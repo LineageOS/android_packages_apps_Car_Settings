@@ -29,6 +29,8 @@ import android.content.Context;
 import android.os.Bundle;
 import android.text.TextUtils;
 
+import androidx.preference.Preference;
+
 import com.android.car.settings.CarSettingsApplication;
 
 import org.xmlpull.v1.XmlPullParserException;
@@ -61,10 +63,11 @@ class PreferenceControllerListHelper {
      *         XML resource contains controllers which cannot be instantiated successfully.
      */
     @NonNull
-    static List<PreferenceController> getPreferenceControllersFromXml(Context context,
+    static List<PreferenceController<? extends Preference>> getPreferenceControllersFromXml(
+            Context context,
             @XmlRes int xmlResId, FragmentController fragmentController,
             CarUxRestrictions uxRestrictions) {
-        List<PreferenceController> controllers = new ArrayList<>();
+        List<PreferenceController<? extends Preference>> controllers = new ArrayList<>();
         List<Bundle> preferenceMetadata;
         try {
             int zoneType = ((CarSettingsApplication) context.getApplicationContext())

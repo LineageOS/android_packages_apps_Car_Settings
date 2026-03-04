@@ -146,4 +146,18 @@
     <attr name="wifiTetherQrCodeRoundedCornerRadius" format="dimension"/>
     <attr name="wifiDetailsShareRoundedCornerRadius" format="dimension"/>
     <attr name="audioSharingQrCodeRoundedCornerRadius" format="dimension"/>
+
+    <declare-styleable name="TopLevelPreference">
+        <attr name="screenType" format="enum">
+            <enum name="undefined" value="0"/>
+            <enum name="uncategorized" value="1"/>
+            <enum name="storage" value="2"/>
+            <enum name="battery" value="3"/>
+            <enum name="mobile_data_usage" value="4"/>
+            <enum name="permissions" value="5"/>
+            <enum name="notifications" value="6"/>
+            <enum name="well_being" value="7"/>
+            <enum name="apps" value="8"/>
+        </attr>
+    </declare-styleable>
 </resources>

@@ -16,39 +16,61 @@
 
 package com.android.car.settings.common;
 
+import static com.android.car.settings.appfunctions.devicestate.ScreenType.UNDEFINED;
+
+import android.annotation.Nullable;
 import android.content.Context;
+import android.content.res.TypedArray;
 import android.util.AttributeSet;
 
 import com.android.car.settings.R;
+import com.android.car.settings.appfunctions.devicestate.ScreenType;
 import com.android.car.ui.preference.CarUiPreference;
 
 /**
  * Extends {@link CarUiPreference} to customize styling for top-level entries.
  */
 public class TopLevelPreference extends CarUiPreference {
+
+    private static final String TAG = "TopLevelPreference";
+
+    private ScreenType mScreenType;
+
     public TopLevelPreference(Context context, AttributeSet attrs,
             int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
-        init(context);
+        init(context, attrs);
     }
 
     public TopLevelPreference(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        init(context);
+        init(context, attrs);
     }
 
     public TopLevelPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init(context);
+        init(context, attrs);
     }
 
     public TopLevelPreference(Context context) {
         super(context);
-        init(context);
+        init(context, null);
     }
 
-    private void init(Context context) {
+    private void init(Context context, @Nullable AttributeSet attrs) {
         setLayoutResource(R.layout.top_level_preference);
         setShowChevron(context.getResources().getBoolean(R.bool.config_top_level_enable_chevrons));
+        if (attrs != null) {
+            TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.TopLevelPreference);
+            int value = a.getInt(R.styleable.TopLevelPreference_screenType, UNDEFINED.getValue());
+            mScreenType = ScreenType.Companion.fromInt(value);
+            a.recycle();
+        } else {
+            mScreenType = UNDEFINED;
+        }
+    }
+
+    public ScreenType getScreenType() {
+        return mScreenType;
     }
 }

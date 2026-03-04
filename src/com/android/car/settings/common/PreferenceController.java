@@ -335,6 +335,16 @@ public abstract class PreferenceController<V extends Preference> implements
         return availabilityStatus == AVAILABLE || availabilityStatus == AVAILABLE_FOR_VIEWING;
     }
 
+    /** Returns whether the preference is available for reading and writing. */
+    public boolean isReadWrite() {
+        return getAvailabilityStatus() == AVAILABLE;
+    }
+
+    /** Returns whether the preference is only available for reading. */
+    public boolean isReadOnly() {
+        return getAvailabilityStatus() == AVAILABLE_FOR_VIEWING;
+    }
+
     // Controller lifecycle ========================================================================
 
     /**

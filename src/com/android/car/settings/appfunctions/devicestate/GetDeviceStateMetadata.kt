@@ -36,18 +36,27 @@ open class GetDeviceStateMetadata(del: Delegate) : AppFunctionBase("getDeviceSta
     ) {
         val metadata =
             DeviceStateMetadataResponse(
-                perScreenMetadata = execute(request, signal),
+                perScreenMetadata = perScreenMetadata(),
                 deviceLocale = Locale.getDefault().toLanguageTag(),
             )
         val response = buildResponse(metadata)
         callback.onResult(response)
     }
 
-    fun execute(
-        request: ExecuteAppFunctionRequest,
-        signal: CancellationSignal,
-    ): List<PerScreenMetadata> {
-        return listOf(buildInvisibleScreen())
+    fun perScreenMetadata(): List<PerScreenMetadata> {
+        val preferences = delegate.getTopLevelPreferences()
+        val metadataList = mutableListOf<PerScreenMetadata>()
+        for (preference in preferences) {
+            if ((preference.screenType != ScreenType.UNDEFINED) && (preference.fragment != null)) {
+                val fragment = delegate.getDeviceStateScreenDataProvider(preference.fragment)
+                val metadata = fragment?.buildPerScreenMetadata(delegate.getContext())
+                if (metadata != null) {
+                    metadataList.add(metadata)
+                }
+            }
+        }
+        metadataList.add(buildInvisibleScreen())
+        return metadataList
     }
 
     protected fun buildInvisibleScreen(): PerScreenMetadata {
@@ -56,45 +65,25 @@ open class GetDeviceStateMetadata(del: Delegate) : AppFunctionBase("getDeviceSta
             description = getString(R.string.invisible_screen_hint),
             intentUri = null,
             deviceStateItemsMetadata = listOf(drivingStateMeta()),
-
         )
     }
 
     protected fun drivingStateMeta(): DeviceStateItemMetadata {
         val res = delegate.getContext().resources
         return deviceStateItemMetadata(
-            keyResId = R.string.invisible_screen_driving_state_key,
+            delegate.getContext(),
+            key = res.getString(R.string.invisible_screen_driving_state_key),
             purposeResId = R.string.invisible_screen_driving_state_purpose,
-            nameResId = R.string.invisible_screen_driving_state_name,
+            name = res.getString(R.string.invisible_screen_driving_state_name),
             sensitiveResId = null,
             writable = null,
-            possibleValues = res.getString(
-                R.string.invisible_screen_driving_state_values,
-                res.getString(R.string.invisible_screen_driving_state_driving),
-                res.getString(R.string.invisible_screen_driving_state_parked)
-            ),
+            possibleValues =
+                res.getString(
+                    R.string.invisible_screen_driving_state_values,
+                    res.getString(R.string.invisible_screen_driving_state_driving),
+                    res.getString(R.string.invisible_screen_driving_state_parked),
+                ),
             R.string.invisible_screen_driving_state_hint,
-        )
-    }
-
-    protected fun deviceStateItemMetadata(
-        keyResId: Int,
-        purposeResId: Int,
-        nameResId: Int,
-        sensitiveResId: Int?,
-        writable: Boolean?,
-        possibleValues: String?,
-        hintResId: Int,
-    ): DeviceStateItemMetadata {
-        val resources = delegate.getContext().resources
-        return DeviceStateItemMetadata(
-            key = resources.getString(keyResId),
-            purpose = resources.getString(purposeResId),
-            name = localizedString(nameResId),
-            sensitivity = if (sensitiveResId != null) resources.getString(sensitiveResId) else null,
-            writable = writable,
-            possibleValues = possibleValues,
-            hintText = resources.getString(hintResId),
         )
     }
 }

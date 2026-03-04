@@ -15,21 +15,18 @@
  */
 package com.android.car.settings.appfunctions.devicestate
 
-import android.app.appfunctions.ExecuteAppFunctionRequest
-import android.os.CancellationSignal
 import com.android.car.settings.R
 import com.google.android.appfunctions.schema.common.v1.devicestate.DeviceStateItem
 import com.google.android.appfunctions.schema.common.v1.devicestate.PerScreenDeviceStates
 
 /** Implementation of the getUncategorizedDeviceState app function. */
 open class GetUncategorizedDeviceState(delegate: Delegate) :
-    GetDeviceState("getUncategorizedDeviceState", delegate) {
+    GetDeviceState(ScreenType.UNCATEGORIZED, "getUncategorizedDeviceState", delegate) {
 
-    override fun execute(
-        request: ExecuteAppFunctionRequest,
-        signal: CancellationSignal,
-    ): List<PerScreenDeviceStates> {
-        return listOf(buildInvisibleScreen())
+    override fun perScreenDeviceStates(): MutableList<PerScreenDeviceStates> {
+        val result = super.perScreenDeviceStates()
+        result.add(buildInvisibleScreen())
+        return result
     }
 
     protected fun buildInvisibleScreen(): PerScreenDeviceStates {
@@ -50,9 +47,10 @@ open class GetUncategorizedDeviceState(delegate: Delegate) :
                 R.string.invisible_screen_driving_state_parked
             }
         return deviceStateItem(
+            delegate.getContext(),
             R.string.invisible_screen_driving_state_key,
             R.string.invisible_screen_driving_state_purpose,
-            R.string.invisible_screen_driving_state_name,
+            getString(R.string.invisible_screen_driving_state_name),
             R.string.invisible_screen_driving_state_hint,
             getString(stateResId),
         )

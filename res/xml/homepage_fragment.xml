@@ -62,7 +62,8 @@
         android:icon="@drawable/ic_top_level_display"
         android:key="@string/pk_display_settings_entry"
         android:title="@string/display_settings"
-        settings:controller="com.android.car.settings.common.DefaultRestrictionsPreferenceController"/>
+        settings:controller="com.android.car.settings.common.DefaultRestrictionsPreferenceController"
+        settings:screenType="uncategorized"/>
     <com.android.car.settings.common.TopLevelPreference
         android:icon="@drawable/ic_top_level_profiles_and_accounts"
         android:key="@string/pk_profiles_and_accounts_settings_entry"

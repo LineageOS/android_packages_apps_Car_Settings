@@ -47,6 +47,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.car.settings.CarSettingsApplication;
 import com.android.car.settings.R;
 import com.android.car.settings.activityembedding.ActivityEmbeddingUtils;
+import com.android.car.settings.appfunctions.devicestate.DeviceStatePreferenceManager;
 import com.android.car.ui.baselayout.Insets;
 import com.android.car.ui.preference.PreferenceFragment;
 import com.android.car.ui.recyclerview.CarUiRecyclerView;
@@ -56,9 +57,14 @@ import com.android.car.ui.toolbar.ToolbarController;
 import com.android.car.ui.utils.ViewUtils;
 import com.android.settingslib.search.Indexable;
 
+import com.google.android.appfunctions.schema.common.v1.devicestate.DeviceStateItem;
+import com.google.android.appfunctions.schema.common.v1.devicestate.DeviceStateItemMetadata;
+
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * Base fragment for all settings. Subclasses must provide a resource id via
@@ -82,8 +88,10 @@ public abstract class SettingsFragment extends PreferenceFragment implements
 
     private static final int MAX_NUM_PENDING_ACTIVITY_RESULT_CALLBACKS = 0xff - 1;
 
-    private final Map<String, PreferenceController> mPreferenceControllersLookup = new ArrayMap<>();
-    private final List<PreferenceController> mPreferenceControllers = new ArrayList<>();
+    private final Map<String, PreferenceController<? extends Preference>>
+            mPreferenceControllersLookup = new ArrayMap<>();
+    private final List<PreferenceController<? extends Preference>>
+            mPreferenceControllers = new ArrayList<>();
     private final SparseArray<ActivityResultCallback> mActivityResultCallbackMap =
             new SparseArray<>();
 
@@ -96,6 +104,12 @@ public abstract class SettingsFragment extends PreferenceFragment implements
      */
     @XmlRes
     protected abstract int getPreferenceScreenResId();
+
+    public Map<String, PreferenceController<? extends Preference>> getPreferenceControllersLookup(
+    ) {
+        return Collections.unmodifiableMap(
+                mPreferenceControllersLookup);
+    }
 
     protected ToolbarController getToolbar() {
         return getFragmentHost().getToolbar();
@@ -146,26 +160,26 @@ public abstract class SettingsFragment extends PreferenceFragment implements
     }
 
     @Override
-    public void onAttach(Context context) {
+    public void onAttach(@NonNull Context context) {
         super.onAttach(context);
-        if (!(getActivity() instanceof UxRestrictionsProvider)) {
+        if (!(context instanceof UxRestrictionsProvider)) {
             throw new IllegalStateException("Must attach to a UxRestrictionsProvider");
         }
-        if (!(getActivity() instanceof FragmentHost)) {
+        if (!(context instanceof FragmentHost)) {
             throw new IllegalStateException("Must attach to a FragmentHost");
         }
 
         TypedValue tv = new TypedValue();
-        getActivity().getTheme().resolveAttribute(androidx.preference.R.attr.preferenceTheme, tv,
+        context.getTheme().resolveAttribute(androidx.preference.R.attr.preferenceTheme, tv,
                 true);
         int theme = tv.resourceId;
         if (theme == 0) {
             throw new IllegalStateException("Must specify preferenceTheme in theme");
         }
         // Construct a context with the theme as controllers may create new preferences.
-        Context styledContext = new ContextThemeWrapper(getActivity(), theme);
+        Context styledContext = new ContextThemeWrapper(context, theme);
 
-        mUxRestrictions = ((UxRestrictionsProvider) requireActivity()).getCarUxRestrictions();
+        mUxRestrictions = ((UxRestrictionsProvider) context).getCarUxRestrictions();
         mPreferenceControllers.clear();
         mPreferenceControllers.addAll(
                 PreferenceControllerListHelper.getPreferenceControllersFromXml(styledContext,
@@ -446,6 +460,34 @@ public abstract class SettingsFragment extends PreferenceFragment implements
     }
 
     private FragmentHost getFragmentHost() {
-        return (FragmentHost) requireActivity();
+        return (FragmentHost) requireContext();
+    }
+
+    private List<DeviceStatePreferenceManager> getDeviceStatePreferenceManagers() {
+        return mPreferenceControllers.stream()
+                .filter(controller -> ((controller instanceof DeviceStatePreferenceManager)
+                            && (controller.isReadWrite() || controller.isReadOnly())))
+                .map(obj -> (DeviceStatePreferenceManager) obj)
+                .collect(Collectors.toList());
+    }
+
+    /** Gathers all {@link DeviceStateItemMetadata} from controllers managed by this fragment. */
+    @NonNull
+    public List<DeviceStateItemMetadata> getDeviceStateItemsMetadata(Context context) {
+        List<DeviceStateItemMetadata> metadataList = new ArrayList<>();
+        for (DeviceStatePreferenceManager manager : getDeviceStatePreferenceManagers()) {
+            metadataList.add(manager.getDeviceStateItemMetadata(context));
+        }
+        return metadataList;
+    }
+
+    /** Gathers all {@link DeviceStateItem} from controllers managed by this fragment. */
+    @NonNull
+    public List<DeviceStateItem> getDeviceStateItems(Context context) {
+        List<DeviceStateItem> stateItemsList = new ArrayList<>();
+        for (DeviceStatePreferenceManager manager : getDeviceStatePreferenceManagers()) {
+            stateItemsList.add(manager.getDeviceStateItem(context));
+        }
+        return stateItemsList;
     }
 }
