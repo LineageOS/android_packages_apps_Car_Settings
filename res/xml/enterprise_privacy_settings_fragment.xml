@@ -30,7 +30,6 @@
             android:title="@string/enterprise_privacy_exposure_desc"
             settings:singleLineTitle="false"
             settings:showChevron="false"/>
-    <!-- TODO(b/206155858): figure out why it doesn't have a title -->
         <Preference android:key="@string/pk_enterprise_privacy_network_logs"
                     settings:controller="com.android.car.settings.enterprise.NetworkLogsPreferenceController"
                     android:title="@string/enterprise_privacy_network_logs"
