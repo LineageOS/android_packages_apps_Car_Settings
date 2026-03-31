@@ -17,12 +17,18 @@
 package com.android.car.settings.devtools;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import com.android.tradefed.testtype.junit4.BaseHostJUnit4Test;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
+
+import java.io.File;
+import java.util.Enumeration;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
 
 /**
  * Tests for development tools and shell scripts related to CarSettings.
@@ -54,5 +60,35 @@ public class DeveloperToolingTest extends BaseHostJUnit4Test {
         String output = getDevice().executeShellCommand(command);
 
         assertThat(output).contains("Starting: Intent { act=" + DEEP_LINK_ACTION);
+    }
+
+    /**
+     * Verifies that the APK is in SINGLE-DEX mode (performance check).
+     *
+     * <p>This test mimics the logic in get_dex_metadata.sh.
+     */
+    @Test
+    public void testDexMetadata_isSingleDex() throws Exception {
+        String output = getDevice().executeShellCommand("pm path " + "com.android.car.settings");
+        String remotePath = output.split(":")[1].trim();
+        File apkFile = getDevice().pullFile(remotePath);
+
+        try (ZipFile zip = new ZipFile(apkFile)) {
+            int dexCount = 0;
+            Enumeration<? extends ZipEntry> entries = zip.entries();
+            while (entries.hasMoreElements()) {
+                ZipEntry entry = entries.nextElement();
+                if (entry.getName().matches("classes.*\\.dex")) {
+                    dexCount++;
+                }
+            }
+
+            assertWithMessage("CarSettings should be in SINGLE-DEX mode whenever possible. "
+                    + "Detected multi-dex, indicating potential bloat (too many linked methods).")
+                    .that(dexCount)
+                    .isEqualTo(1);
+        } finally {
+            apkFile.delete();
+        }
     }
 }
