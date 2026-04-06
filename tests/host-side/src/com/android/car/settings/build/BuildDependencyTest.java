@@ -49,6 +49,23 @@ public class BuildDependencyTest extends BaseHostJUnit4Test {
     }
 
     /**
+     * Verifies that services.core (System Server logic) is not statically linked.
+     *
+     * <p>Candidate: services.core
+     * <p>Why it should not be included:
+     * 1. APK Bloat: Bundling the system server implementation adds massive overhead to the APK.
+     * 2. Architectural Integrity: Apps should interact with system services via Binder APIs,
+     *    not by bundling the service implementation classes.
+     * 3. Runtime Conflicts: Statically linking core system classes can lead to classloader
+     *    conflicts and ClassCastExceptions when passing objects between the app and the system.
+     */
+    @Test
+    public void testDependencyNotIncluded_servicesCore() throws Exception {
+        // Checking for a path inside services.core (com.android.server)
+        assertPathNotIncludedInApk("com/android/server/", "services.core");
+    }
+
+    /**
      * Generalized helper to assert that a specific resource/package path is NOT in the APK.
      *
      * @param pathPrefix The internal path to look for (e.g. "androidx/test/core/")
