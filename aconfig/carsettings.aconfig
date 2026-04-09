@@ -56,3 +56,10 @@ flag {
     description: "Flag that enabled the AppFunctionService which serves device state LLM info"
     bug: "427789419"
 }
+
+flag {
+    name: "catalyst_preference_service"
+    namespace: "car_sys_exp"
+    description: "Flag to enable PreferenceService in CarSettings"
+    bug: "502675335"
+}

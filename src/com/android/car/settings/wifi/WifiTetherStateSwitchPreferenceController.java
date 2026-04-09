@@ -18,45 +18,70 @@ package com.android.car.settings.wifi;
 
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
+import android.net.wifi.WifiManager;
 
 import com.android.car.settings.R;
 import com.android.car.settings.common.ColoredSwitchPreference;
 import com.android.car.settings.common.FragmentController;
-import com.android.car.settings.common.PreferenceController;
+import com.android.car.settings.common.Logger;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
+import com.android.car.settings.preferenceservice.preference.ExportedPreferenceController;
+import com.android.car.settings.wifi.hotspot.WifiHotspotStore;
+import com.android.settingslib.datastore.KeyValueStore;
+import com.android.settingslib.datastore.KeyedObserver;
 
 /**
- * Enables/disables tether state via SwitchPreference.
+ * Controller for Wi-Fi tethering state switch.
  */
 public class WifiTetherStateSwitchPreferenceController extends
-        PreferenceController<ColoredSwitchPreference> implements
-        WifiTetheringHandler.WifiTetheringAvailabilityListener {
+        ExportedPreferenceController<Boolean, ColoredSwitchPreference> {
 
-    private WifiTetheringHandler mWifiTetheringHandler;
+    private static final Logger LOG = new Logger(WifiTetherStateSwitchPreferenceController.class);
+    private final WifiManager mWifiManager;
+    private final ExportedPreference mPreference;
 
-    public WifiTetherStateSwitchPreferenceController(Context context,
-            String preferenceKey,
-            FragmentController fragmentController,
-            CarUxRestrictions uxRestrictions) {
+    private final KeyedObserver<String> mObserver = (key, reason) -> {
+        LOG.d("onKeyChanged key=" + key);
+        refreshUi();
+    };
+
+    public WifiTetherStateSwitchPreferenceController(Context context, String preferenceKey,
+            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
-        mWifiTetheringHandler = new WifiTetheringHandler(context,
-                fragmentController.getSettingsLifecycle(), this);
-    }
-
-    @Override
-    protected Class<ColoredSwitchPreference> getPreferenceType() {
-        return ColoredSwitchPreference.class;
+        mWifiManager = context.getSystemService(WifiManager.class);
+        mPreference = createExportedPreference();
     }
 
     @Override
     protected void updateState(ColoredSwitchPreference preference) {
-        updateSwitchPreference(mWifiTetheringHandler.isWifiTetheringEnabled());
+        preference.setChecked(Boolean.TRUE.equals(getPreferenceValue()));
+        // Disable preference during transient states
+        int state = mWifiManager.getWifiApState();
+        boolean isTransient = (state == WifiManager.WIFI_AP_STATE_ENABLING
+                || state == WifiManager.WIFI_AP_STATE_DISABLING);
+        preference.setEnabled(!isTransient && getAvailabilityStatus() == AVAILABLE);
     }
 
     @Override
     protected boolean handlePreferenceChanged(ColoredSwitchPreference preference, Object newValue) {
         boolean switchOn = (Boolean) newValue;
-        updateSwitchPreference(switchOn);
-        mWifiTetheringHandler.updateWifiTetheringState(switchOn);
+        preference.setChecked(switchOn);
+        setPreferenceValue(switchOn);
+        return true;
+    }
+    protected KeyValueStore getPreferenceStorage() {
+        return mPreference.getPreferenceStorage();
+    }
+
+    @Override
+    public Boolean getPreferenceValue() {
+        return getPreferenceStorage().getValue(WifiHotspotStore.KEY, Boolean.class);
+    }
+
+    @Override
+    public boolean setPreferenceValue(Boolean value) {
+        getPreferenceStorage().setValue(WifiHotspotStore.KEY, Boolean.class, value);
         return true;
     }
 
@@ -68,35 +93,23 @@ public class WifiTetherStateSwitchPreferenceController extends
 
     @Override
     protected void onStartInternal() {
-        mWifiTetheringHandler.onStartInternal();
+        getPreferenceStorage().addObserver(
+                WifiHotspotStore.KEY, mObserver, getContext().getMainExecutor());
     }
 
     @Override
     protected void onStopInternal() {
-        mWifiTetheringHandler.onStopInternal();
+        getPreferenceStorage().removeObserver(WifiHotspotStore.KEY, mObserver);
     }
 
     @Override
-    public void onWifiTetheringAvailable() {
-        updateSwitchPreference(/* switchOn= */ true);
+    protected Class<ColoredSwitchPreference> getPreferenceType() {
+        return ColoredSwitchPreference.class;
     }
 
-    @Override
-    public void onWifiTetheringUnavailable() {
-        updateSwitchPreference(/* switchOn= */ false);
-    }
-
-    @Override
-    public void enablePreference() {
-        getPreference().setEnabled(getAvailabilityStatus() == AVAILABLE);
-    }
-
-    @Override
-    public void disablePreference() {
-        getPreference().setEnabled(false);
-    }
-
-    private void updateSwitchPreference(boolean switchOn) {
-        getPreference().setChecked(switchOn);
+    /** Self-explainatory */
+    public ExportedPreference createExportedPreference() {
+        return PreferenceScreenRegistry.getInstance(getContext())
+                .getExportedPreference(getPreferenceKey());
     }
 }

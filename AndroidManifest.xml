@@ -1347,6 +1347,16 @@
                  android:permission="com.android.car.settings.SET_INITIAL_LOCK"/>
 
 
+        <service
+            android:name=".preferenceservice.CarSettingsPreferenceService"
+            android:featureFlag="com.android.car.settings.catalyst_preference_service"
+            android:permission="android.permission.READ_SYSTEM_PREFERENCES"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.settings.preferences.action.PREFERENCE_SERVICE" />
+            </intent-filter>
+        </service>
+
         <receiver android:name=".bluetooth.BluetoothPairingRequest"
             android:exported="true">
             <intent-filter>
