@@ -120,4 +120,24 @@ public class DeviceAdminStringProviderImplTest {
                         () -> mDeviceAdminStringProvider.getDisabledByParentalControlsTitle());
         assertThat(e.getMessage()).contains("disabled_by_policy_title_parental_controls");
     }
+
+    @Test
+    public void testDisabledByOtherUserSupervisionTitle() {
+        UnsupportedOperationException e =
+                expectThrows(
+                        UnsupportedOperationException.class,
+                        () -> mDeviceAdminStringProvider.getDisabledByOtherUserSupervisionTitle());
+        assertThat(e.getMessage()).contains("disabled_by_policy_title_add_user_supervision");
+    }
+
+    @Test
+    public void testDisabledByOtherUserSupervisionContent() {
+        UnsupportedOperationException e =
+                expectThrows(
+                        UnsupportedOperationException.class,
+                        () ->
+                                mDeviceAdminStringProvider
+                                        .getDisabledByOtherUserSupervisionContent());
+        assertThat(e.getMessage()).contains("disabled_by_policy_content_add_user_supervision");
+    }
 }
