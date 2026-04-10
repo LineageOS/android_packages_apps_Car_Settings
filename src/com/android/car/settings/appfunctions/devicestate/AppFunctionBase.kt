@@ -20,12 +20,17 @@ import android.app.appsearch.GenericDocument
 import android.content.Context
 import android.content.res.Configuration
 import com.android.car.settings.appfunctions.GenericDocumentToPlatformConverter
-import com.google.android.appfunctions.schema.common.v1.devicestate.DeviceStateItem
 import com.google.android.appfunctions.schema.common.v1.devicestate.LocalizedString
 import java.util.Locale
 
 interface Delegate {
     fun getContext(): Context
+
+    fun getDeviceStateScreenDataProvider(className: String?): DeviceStateScreenDataProvider?
+
+    fun getTopLevelPreferences(): List<com.android.car.settings.common.TopLevelPreference>
+
+    fun getDeviceStatePreferenceManager(key: String): DeviceStatePreferenceManager?
 }
 
 /**
@@ -82,22 +87,5 @@ abstract class AppFunctionBase(private val id: String, val delegate: Delegate) :
 
     protected fun getString(resId: Int): String {
         return delegate.getContext().resources.getString(resId)
-    }
-
-    protected fun deviceStateItem(
-        keyResId: Int,
-        purposeResId: Int,
-        nameResId: Int,
-        hintResId: Int,
-        jsonValue: String,
-    ): DeviceStateItem {
-        val resources = delegate.getContext().resources
-        return DeviceStateItem(
-            key = resources.getString(keyResId),
-            purpose = resources.getString(purposeResId),
-            name = localizedString(nameResId),
-            jsonValue = jsonValue,
-            hintText = resources.getString(hintResId),
-        )
     }
 }

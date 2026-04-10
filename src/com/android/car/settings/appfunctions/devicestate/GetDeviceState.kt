@@ -28,12 +28,23 @@ import java.util.Locale
  * Parent class for any app function returning a {@link DeviceStateResponse} which is a List of
  * PerScreenDeviceStates.
  */
-abstract class GetDeviceState(id: String, delegate: Delegate) : AppFunctionBase(id, delegate) {
+open class GetDeviceState(val screenType: ScreenType, id: String, delegate: Delegate) :
+    AppFunctionBase(id, delegate) {
 
-    abstract fun execute(
-        request: ExecuteAppFunctionRequest,
-        signal: CancellationSignal,
-    ): List<PerScreenDeviceStates>
+    protected open fun perScreenDeviceStates(): MutableList<PerScreenDeviceStates> {
+        val preferences = delegate.getTopLevelPreferences()
+        val statesList = mutableListOf<PerScreenDeviceStates>()
+        for (preference in preferences) {
+            if ((screenType == preference.screenType) && (preference.fragment != null)) {
+                val fragment = delegate.getDeviceStateScreenDataProvider(preference.fragment)
+                val states = fragment?.buildPerScreenDeviceStates(delegate.getContext())
+                if (states != null) {
+                    statesList.add(states)
+                }
+            }
+        }
+        return statesList
+    }
 
     final override fun onExecuteAppFunction(
         request: ExecuteAppFunctionRequest,
@@ -42,7 +53,7 @@ abstract class GetDeviceState(id: String, delegate: Delegate) : AppFunctionBase(
     ) {
         val deviceState =
             DeviceStateResponse(
-                perScreenDeviceStates = execute(request, signal),
+                perScreenDeviceStates = perScreenDeviceStates(),
                 deviceLocale = Locale.getDefault().toLanguageTag(),
             )
         val response = buildResponse(deviceState)

@@ -77,6 +77,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="attr" name="profileSwitcherCurrentProfileColor"/>
       <item type="attr" name="profileSwitcherNameTextAppearance"/>
       <item type="attr" name="progress"/>
+      <item type="attr" name="screenType"/>
       <item type="attr" name="searchable"/>
       <item type="attr" name="showChevron"/>
       <item type="attr" name="suggestionsCornerRadius"/>
@@ -1070,6 +1071,13 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="display_density_set_error"/>
       <item type="string" name="display_night_mode_summary"/>
       <item type="string" name="display_settings"/>
+      <item type="string" name="display_settings_screen_brightness_hint"/>
+      <item type="string" name="display_settings_screen_brightness_key"/>
+      <item type="string" name="display_settings_screen_brightness_purpose"/>
+      <item type="string" name="display_settings_screen_brightness_values"/>
+      <item type="string" name="display_settings_screen_hint"/>
+      <item type="string" name="display_settings_screen_id"/>
+      <item type="string" name="display_settings_screen_intent"/>
       <item type="string" name="do_not_allow"/>
       <item type="string" name="domain_url_section_title"/>
       <item type="string" name="domain_urls_summary_none"/>
@@ -1491,6 +1499,9 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="security_unlock_profile_summary"/>
       <item type="string" name="set_data_limit"/>
       <item type="string" name="set_data_warning"/>
+      <item type="string" name="set_device_state_controller_not_found"/>
+      <item type="string" name="set_device_state_controller_read_ony"/>
+      <item type="string" name="set_device_state_current_value_unknown"/>
       <item type="string" name="set_screen_lock"/>
       <item type="string" name="settings_label"/>
       <item type="string" name="settings_license_activity_loading"/>

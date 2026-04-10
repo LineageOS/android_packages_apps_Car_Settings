@@ -15,25 +15,55 @@
  */
 package com.android.car.settings.display;
 
+import android.content.Context;
 import android.provider.Settings;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.XmlRes;
 
 import com.android.car.settings.R;
+import com.android.car.settings.appfunctions.devicestate.DeviceStateScreenDataProvider;
+import com.android.car.settings.appfunctions.devicestate.UtilsKt;
 import com.android.car.settings.common.SettingsFragment;
 import com.android.car.settings.search.CarBaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
+
+import com.google.android.appfunctions.schema.common.v1.devicestate.PerScreenDeviceStates;
+import com.google.android.appfunctions.schema.common.v1.devicestate.PerScreenMetadata;
 
 /**
  * Preference fragment to host Display related preferences.
  */
 @SearchIndexable
-public class DisplaySettingsFragment extends SettingsFragment {
+public class DisplaySettingsFragment extends SettingsFragment
+        implements DeviceStateScreenDataProvider {
 
     @Override
     @XmlRes
     protected int getPreferenceScreenResId() {
         return R.xml.display_settings_fragment;
+    }
+
+    @Override
+    @NonNull
+    public PerScreenMetadata buildPerScreenMetadata(@NonNull Context context) {
+        return UtilsKt.perScreenMetadata(
+                context,
+                R.string.display_settings_screen_id,
+                R.string.display_settings_screen_hint,
+                R.string.display_settings_screen_intent,
+                getDeviceStateItemsMetadata(context));
+    }
+
+    @Override
+    @NonNull
+    public PerScreenDeviceStates buildPerScreenDeviceStates(@NonNull Context context) {
+        return UtilsKt.perScreenDeviceStates(
+                context,
+                R.string.display_settings_screen_id,
+                R.string.display_settings_screen_hint,
+                R.string.display_settings_screen_intent,
+                getDeviceStateItems(context));
     }
 
     public static final CarBaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =

@@ -1,0 +1,35 @@
+Here are sample adb commands to exercise some app functions.
+
+adb shell cmd app_function execute-app-function\
+  --package com.android.car.settings\
+  --function getDeviceStateMetadata\
+  --parameters {}
+
+adb shell cmd app_function execute-app-function\
+  --package com.android.car.settings\
+  --function getUncategorizedDeviceState\
+  --parameters {}
+
+adb shell "cmd app_function execute-app-function\
+  --package com.android.car.settings\
+  --function setDeviceStateItem\
+  --parameters '{\"setDeviceStateItemParams\": {\
+  \"key\": \"brightness_level\",\
+  \"value\": \"65535\",\
+  \"requestInitiatedWhileUnlocked\": true}}'"
+
+adb shell "cmd app_function execute-app-function\
+  --package com.android.car.settings\
+  --function adjustNumericDeviceStateItemByPercentage\
+  --parameters '{\"adjustNumericDeviceStateItemByPercentageParams\": {\
+      \"key\": \"brightness_level\",\
+      \"percentageAdjustment\":-50,\
+      \"requestInitiatedWhileUnlocked\": true}}'"
+
+adb shell "cmd app_function execute-app-function\
+  --package com.android.car.settings\
+  --function offsetNumericDeviceStateItemByValue\
+  --parameters '{\"offsetNumericDeviceStateItemByValueParams\": {\
+      \"key\": \"brightness_level\",\
+      \"valueAdjustment\": 20000.1,\
+      \"requestInitiatedWhileUnlocked\": true}}'"
