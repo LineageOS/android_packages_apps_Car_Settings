@@ -23,7 +23,7 @@
 
     <!-- Terms and conditions -->
     <Preference
-        android:key="terms"
+        android:key="@string/pk_legal_terms"
         android:title="@string/terms_title"
         settings:controller="com.android.car.settings.system.legal.TermsPreferenceController"/>
 

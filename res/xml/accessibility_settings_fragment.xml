@@ -25,7 +25,7 @@
         settings:controller="com.android.car.settings.accessibility.ScreenReaderCategoryPreferenceController">
         <Preference
             android:fragment="com.android.car.settings.accessibility.ScreenReaderSettingsFragment"
-            android:key="@string/psk_screen_reader_settings"
+            android:key="@string/pk_screen_reader_settings"
             android:icon="@drawable/ic_screen_reader_settings"
             settings:controller="com.android.car.settings.accessibility.ScreenReaderSettingsPreferenceController"/>
     </PreferenceCategory>
@@ -34,7 +34,7 @@
         android:title="@string/accessibility_settings_captions_title">
         <Preference
             android:fragment="com.android.car.settings.accessibility.CaptionsSettingsFragment"
-            android:key="@string/psk_captions_settings"
+            android:key="@string/pk_captions_settings"
             android:title="@string/captions_settings_title"
             android:icon="@drawable/ic_video_settings"
             settings:controller="com.android.car.settings.accessibility.CaptionSettingsPreferenceController"/>
