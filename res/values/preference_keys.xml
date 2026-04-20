@@ -376,7 +376,7 @@
     <string name="pk_privacy_extra_settings" translatable="false">privacy_extra_settings</string>
     <string name="pk_mute_camera_switch" translatable="false">privacy_mute_camera</string>
     <string name="pk_mute_mic_switch" translatable="false">privacy_mute_mic</string>
-    <string name="pk_vehicle_data" translatable="false">vehicle_data</string>
+    <string name="pk_vehicle_data" translatable="false">vehicle_data_entry</string>
     <string name="pk_vehicle_data_delete_profile" translatable="false">vehicle_data_delete_profile</string>
     <string name="pk_microphone_access" translatable="false">microphone_access</string>
     <string name="pk_microphone_access_fragment" translatable="false">microphone_access_fragment</string>
@@ -640,7 +640,7 @@
     <string name="pk_usb_debugging_toggle" translatable="false">usb_debugging_toggle</string>
 
     <!-- Security -->
-    <string name="pk_enterprise_privacy_settings" translatable="false">enterprise_privacy_settings</string>
+    <string name="pk_enterprise_privacy_settings" translatable="false">enterprise_privacy_settings_entry</string>
     <string name="pk_manage_device_admin_settings" translatable="false">manage_device_admin_settings</string>
 
     <!-- Device Admin -->
