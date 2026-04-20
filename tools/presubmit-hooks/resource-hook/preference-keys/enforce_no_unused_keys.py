@@ -2,6 +2,15 @@ import os
 import sys
 import xml.etree.ElementTree as ET
 
+# Keys that are temporarily exempt since they are still used in code, or are used for settings
+# search indexing. They should eventually all be removed later.
+EXEMPT_KEYS = {
+    "pk_data_usage_radio_gb",
+    "pk_data_usage_radio_mb",
+    "pk_storage_music_audio_files",
+    "pk_data_usage_settings_entry"
+}
+
 def get_defined_keys(directory):
     defined_keys = set()
     for root, dirs, files in os.walk(directory):
@@ -40,7 +49,17 @@ def check_unused_keys(values_dir, xml_dir):
     defined = get_defined_keys(values_dir)
     used = get_used_keys(xml_dir)
 
-    unused = defined - used
+    raw_unused = defined - used
+
+    # Verify that all exempt keys are actually in the raw unused set
+    invalid_exempts = EXEMPT_KEYS - raw_unused
+    if invalid_exempts:
+        print("Error: The following keys in EXEMPT_KEYS are not unused (they are either used in XML or not defined at all):")
+        for key in sorted(invalid_exempts):
+            print(f"  {key}")
+        sys.exit(1)
+
+    unused = raw_unused - EXEMPT_KEYS
     return unused
 
 if __name__ == '__main__':
