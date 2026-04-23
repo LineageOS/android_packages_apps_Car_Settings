@@ -47,7 +47,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.car.settings.CarSettingsApplication;
 import com.android.car.settings.R;
 import com.android.car.settings.activityembedding.ActivityEmbeddingUtils;
-import com.android.car.settings.appfunctions.devicestate.DeviceStatePreferenceManager;
 import com.android.car.ui.baselayout.Insets;
 import com.android.car.ui.preference.PreferenceFragment;
 import com.android.car.ui.recyclerview.CarUiRecyclerView;
@@ -56,9 +55,6 @@ import com.android.car.ui.toolbar.NavButtonMode;
 import com.android.car.ui.toolbar.ToolbarController;
 import com.android.car.ui.utils.ViewUtils;
 import com.android.settingslib.search.Indexable;
-
-import com.google.android.appfunctions.schema.common.v1.devicestate.DeviceStateItem;
-import com.google.android.appfunctions.schema.common.v1.devicestate.DeviceStateItemMetadata;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -463,31 +459,13 @@ public abstract class SettingsFragment extends PreferenceFragment implements
         return (FragmentHost) requireContext();
     }
 
-    private List<DeviceStatePreferenceManager> getDeviceStatePreferenceManagers() {
+
+    /** Returns all controllers that implement {@link PreferenceValueModifier}. */
+    @NonNull
+    protected List<PreferenceValueModifier> getPreferenceValueModifiers() {
         return mPreferenceControllers.stream()
-                .filter(controller -> ((controller instanceof DeviceStatePreferenceManager)
-                            && (controller.isReadWrite() || controller.isReadOnly())))
-                .map(obj -> (DeviceStatePreferenceManager) obj)
+                .filter(controller -> controller instanceof PreferenceValueModifier)
+                .map(obj -> (PreferenceValueModifier) obj)
                 .collect(Collectors.toList());
-    }
-
-    /** Gathers all {@link DeviceStateItemMetadata} from controllers managed by this fragment. */
-    @NonNull
-    public List<DeviceStateItemMetadata> getDeviceStateItemsMetadata(Context context) {
-        List<DeviceStateItemMetadata> metadataList = new ArrayList<>();
-        for (DeviceStatePreferenceManager manager : getDeviceStatePreferenceManagers()) {
-            metadataList.add(manager.getDeviceStateItemMetadata(context));
-        }
-        return metadataList;
-    }
-
-    /** Gathers all {@link DeviceStateItem} from controllers managed by this fragment. */
-    @NonNull
-    public List<DeviceStateItem> getDeviceStateItems(Context context) {
-        List<DeviceStateItem> stateItemsList = new ArrayList<>();
-        for (DeviceStatePreferenceManager manager : getDeviceStatePreferenceManagers()) {
-            stateItemsList.add(manager.getDeviceStateItem(context));
-        }
-        return stateItemsList;
     }
 }

@@ -31,6 +31,28 @@ carsettings_srcs = [
 ]
 
 android_library {
+    name: "CarSettings-appfunctions",
+    platform_apis: true,
+    srcs: [
+        "src/com/android/car/settings/appfunctions/**/*.kt",
+        "src/com/android/car/settings/appfunctions/**/*.java",
+    ],
+    static_libs: [
+        "androidx.appfunctions_appfunctions",
+        "androidx.appfunctions_appfunctions-service",
+        "appfunctions-schema",
+        "com.android.extensions.appfunctions.impl",
+    ],
+    libs: [
+        "android.car",
+        "CarSettings-core",
+    ],
+    enable_ksp: true,
+    plugins: ["androidx.appfunctions_appfunctions-compiler-plugin"],
+    annotation_processor_flags: ["appfunctions\\\\:aggregateAppFunctions=true"],
+}
+
+android_library {
     name: "CarSettings-core",
     platform_apis: true,
     defaults: [
@@ -39,15 +61,15 @@ android_library {
     ],
 
     srcs: carsettings_srcs,
-
-    optional_uses_libs: ["com.android.extensions.appfunctions"],
+    exclude_srcs: [ // built in CarSettings-appfunctions
+        "src/com/android/car/settings/appfunctions/**/*.kt",
+        "src/com/android/car/settings/appfunctions/**/*.java",
+    ],
 
     static_libs: [
         "androidx.lifecycle_lifecycle-common-java8",
         "androidx.lifecycle_lifecycle-extensions",
         "androidx.core_core",
-        "androidx.appsearch_appsearch",
-        "androidx.appsearch_appsearch-builtin-types",
         "androidx.preference_preference",
         "androidx.window_window",
         "androidx-constraintlayout_constraintlayout",
@@ -98,6 +120,7 @@ android_app {
 
     static_libs: [
         "CarSettings-core",
+        "CarSettings-appfunctions",
     ],
 
     libs: [
@@ -147,6 +170,7 @@ android_app {
 
     static_libs: [
         "CarSettings-core",
+        "CarSettings-appfunctions",
         "androidx.test.core",
     ],
 
@@ -205,6 +229,7 @@ android_app {
 
     static_libs: [
         "CarSettings-core",
+        "CarSettings-appfunctions",
         "androidx.test.core",
     ],
 
@@ -247,6 +272,10 @@ android_library {
 
     manifest: "tests/multivalent/AndroidManifest.xml",
     srcs: carsettings_srcs,
+    exclude_srcs: [
+        "src/com/android/car/settings/appfunctions/**/*.kt",
+        "src/com/android/car/settings/appfunctions/**/*.java",
+    ],
 
     libs: [
         "android.car",
@@ -255,8 +284,6 @@ android_library {
 
     static_libs: [
         "androidx.core_core",
-        "androidx.appsearch_appsearch",
-        "androidx.appsearch_appsearch-builtin-types",
         "androidx.lifecycle_lifecycle-common-java8",
         "androidx.lifecycle_lifecycle-extensions",
         "androidx.preference_preference",
@@ -278,8 +305,6 @@ android_library {
         "com.android.extensions.appfunctions.impl",
         "appfunctions-schema",
     ],
-
-    optional_uses_libs: ["com.android.extensions.appfunctions"],
 
     flags_packages: ["com_android_car_settings_flags"],
 

@@ -1660,6 +1660,7 @@
 
     <!-- TODO: (b/427794560) update strings for app function access when UX is finalized -->
     <!-- AppFunction Permissions Pages --><skip/>
+
     <!-- Title for the entrypoint that navigates to the App Function Access Settings page. [CHAR LIMIT=70]-->
     <string name="app_function_access_settings_title">Agent control of other apps</string>
     <!-- Summary for the entrypoint that navigates to the App Function Access Settings page. [CHAR LIMIT=130]-->

@@ -1073,6 +1073,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="display_settings"/>
       <item type="string" name="display_settings_screen_brightness_hint"/>
       <item type="string" name="display_settings_screen_brightness_key"/>
+      <item type="string" name="display_settings_screen_brightness_name"/>
       <item type="string" name="display_settings_screen_brightness_purpose"/>
       <item type="string" name="display_settings_screen_brightness_values"/>
       <item type="string" name="display_settings_screen_hint"/>
@@ -1832,6 +1833,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="xml" name="alarms_and_reminders_fragment"/>
       <item type="xml" name="app_aspect_ratio_fragment"/>
       <item type="xml" name="app_data_usage_fragment"/>
+      <item type="xml" name="app_metadata"/>
       <item type="xml" name="app_specific_data_usage_fragment"/>
       <item type="xml" name="app_storage_settings_details_fragment"/>
       <item type="xml" name="application_details_fragment"/>

@@ -13,18 +13,24 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.android.car.settings.appfunctions.devicestate
 
-import android.content.Context
-import com.google.android.appfunctions.schema.common.v1.devicestate.PerScreenDeviceStates
-import com.google.android.appfunctions.schema.common.v1.devicestate.PerScreenMetadata
+import com.android.car.settings.common.ScreenCategory
 
-/** Interface to expose preference screen data to app functions. */
-interface DeviceStateScreenDataProvider {
+/**
+ * Delegate that handles Display-related settings by reusing core PreferenceControllers.
+ */
+class DisplayDeviceState(host: AppFunctionHost) :
+    WritableDeviceState(ScreenCategory.DISPLAY, host) {
 
-    /** Builds the [PerScreenMetadata] for this screen. */
-    fun buildPerScreenMetadata(context: Context): PerScreenMetadata
+    override val appFunctionCategory: String = "DISPLAY"
 
-    /** Builds the [PerScreenDeviceStates] for this screen. */
-    fun buildPerScreenDeviceStates(context: Context): PerScreenDeviceStates
+    override suspend fun provideStates(): List<PerScreenDeviceStates> {
+        return discoverDeviceStates()
+    }
+
+    override suspend fun provideMetadata(): List<PerScreenMetadata> {
+        return discoverMetadata()
+    }
 }
