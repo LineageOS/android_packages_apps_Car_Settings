@@ -60,6 +60,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import com.android.car.settings.CarSettingsApplication;
 import com.android.car.settings.R;
 import com.android.car.settings.bluetooth.audiosharing.BaseAudioSharingPreferenceController;
+import com.android.car.settings.sound.audiozone.AudioZoneConfigObservable;
+import com.android.car.settings.sound.audiozone.AudioZoneConfigObservableFactory;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.settingslib.bluetooth.BluetoothCallback;
 import com.android.settingslib.bluetooth.BluetoothEventManager;
@@ -174,6 +176,10 @@ public class AudioRoutesManagerTest {
         mCarVolumeCallbackCaptor = ArgumentCaptor.forClass(CarAudioManager.CarVolumeCallback.class);
         mBluetoothCallbackCaptor = ArgumentCaptor.forClass(BluetoothCallback.class);
         initMocks();
+
+        AudioZoneConfigObservable mockObservable = mock(AudioZoneConfigObservable.class);
+        when(AudioZoneConfigObservableFactory.get(any()))
+                .thenReturn(mockObservable);
     }
 
     @After
@@ -1610,16 +1616,6 @@ public class AudioRoutesManagerTest {
     }
 
     @Test
-    public void tearDown_clearsCallback() {
-        mAudioRoutesManager = createAudioRoutesManager();
-        mAudioRoutesManager.tearDown();
-
-        /* Verifies that {@link CarAudioManager#clearAudioZoneConfigsCallback()} is called in
-          the constructor and {@link #tearDown()}. */
-        verify(mCarAudioManager, times(2)).clearAudioZoneConfigsCallback();
-    }
-
-    @Test
     public void setVolume_usesVolumeControlProfile_withScaledValue() {
         CarAudioZoneConfigInfo deviceZoneConfig = createZoneConfig(
                 /* name= */ DEVICE_AUDIO_ZONE_CONFIG_NAME,
@@ -2150,6 +2146,7 @@ public class AudioRoutesManagerTest {
         mSession = ExtendedMockito.mockitoSession()
                 .mockStatic(LocalBluetoothManager.class)
                 .mockStatic(Toast.class)
+                .mockStatic(AudioZoneConfigObservableFactory.class)
                 .strictness(Strictness.LENIENT)
                 .startMocking();
         when(LocalBluetoothManager.getInstance(any(), any())).thenReturn(mBluetoothManager);
