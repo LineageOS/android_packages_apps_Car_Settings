@@ -54,7 +54,6 @@ import android.bluetooth.BluetoothLeBroadcastMetadata;
 import android.bluetooth.BluetoothLeBroadcastReceiveState;
 import android.bluetooth.BluetoothProfile;
 import android.bluetooth.BluetoothVolumeControl;
-import android.car.media.AudioZoneConfigurationsChangeCallback;
 import android.car.media.CarAudioManager;
 import android.car.media.CarAudioZoneConfigInfo;
 import android.car.media.CarVolumeGroupInfo;
@@ -73,6 +72,8 @@ import com.android.car.settings.CarSettingsApplication;
 import com.android.car.settings.R;
 import com.android.car.settings.bluetooth.audiosharing.BaseLeBroadcastAssistantCallback;
 import com.android.car.settings.common.Logger;
+import com.android.car.settings.sound.audiozone.AudioZoneConfigObservable;
+import com.android.car.settings.sound.audiozone.AudioZoneConfigObservableFactory;
 import com.android.settingslib.bluetooth.BluetoothCallback;
 import com.android.settingslib.bluetooth.CachedBluetoothDevice;
 import com.android.settingslib.bluetooth.LeAudioProfile;
@@ -103,7 +104,8 @@ import java.util.stream.Stream;
  * CarAudioManager.
  * Manages the audio routes and volumes.
  */
-public class AudioRoutesManager {
+public class AudioRoutesManager implements
+        AudioZoneConfigObservable.AudioZoneConfigObserver {
     private static final Logger LOG = new Logger(AudioRoutesManager.class);
     public static final int TIMEOUT_IN_SECS = 5;
     public static final int DEBOUNCE_INTERVAL_IN_MILLIS = 1_000;
@@ -198,9 +200,7 @@ public class AudioRoutesManager {
             if (mLeBroadcastProfile != null) {
                 mLeBroadcastProfile.registerServiceCallBack(mExecutor, mBroadcastCallback);
             }
-            mCarAudioManager.clearAudioZoneConfigsCallback();
-            mCarAudioManager.setAudioZoneConfigsChangeCallback(mExecutor,
-                    mAudioZoneConfigurationsChangeCallback);
+            AudioZoneConfigObservableFactory.get(mContext).addObserver(this);
             mCarAudioManager.registerCarVolumeCallback(mCarVolumeCallback);
         }
         updateAndNotifyAudioRouteItemsIfChanged();
@@ -230,7 +230,7 @@ public class AudioRoutesManager {
     /** Clears the callback so other classes in CarSettings can register it later. */
     public void tearDown() {
         if (mCarAudioManager != null) {
-            mCarAudioManager.clearAudioZoneConfigsCallback();
+            AudioZoneConfigObservableFactory.get(mContext).removeObserver(this);
             mCarAudioManager.unregisterCarVolumeCallback(mCarVolumeCallback);
         }
         if (mVolumeControlProfile != null) {
@@ -546,34 +546,31 @@ public class AudioRoutesManager {
                 updateAndNotifyAudioRouteItemsIfChanged();
             };
 
-    private final AudioZoneConfigurationsChangeCallback mAudioZoneConfigurationsChangeCallback =
-            new AudioZoneConfigurationsChangeCallback() {
-                @Override
-                public void onAudioZoneConfigurationsChanged(
-                        @NonNull List<CarAudioZoneConfigInfo> configs, int status) {
-                    List<CarAudioZoneConfigInfo> relevantConfigs = configs.stream().filter(
-                            info -> info.getZoneId() == mAudioZone).toList();
-                    logConfigChange(relevantConfigs, status);
-                    cancelActiveTimeout();
-                    cancelSelectTimeout();
-                    mCallbackDebouncer = mExecutor.schedule(() -> {
-                        cancelTimeout(mCallbackDebouncer);
-                        updateAndNotifyAudioRouteItemsIfChanged();
-                        restartActiveTimeout();
-                        restartSelectTimeout();
-                    }, DEBOUNCE_INTERVAL_IN_MILLIS, TimeUnit.MILLISECONDS);
-                }
+    @Override
+    public void onAudioZoneConfigurationsChanged(
+            @NonNull List<CarAudioZoneConfigInfo> configs, int status) {
+        List<CarAudioZoneConfigInfo> relevantConfigs = configs.stream().filter(
+                info -> info.getZoneId() == mAudioZone).toList();
+        logConfigChange(relevantConfigs, status);
+        cancelActiveTimeout();
+        cancelSelectTimeout();
+        mCallbackDebouncer = mExecutor.schedule(() -> {
+            cancelTimeout(mCallbackDebouncer);
+            updateAndNotifyAudioRouteItemsIfChanged();
+            restartActiveTimeout();
+            restartSelectTimeout();
+        }, DEBOUNCE_INTERVAL_IN_MILLIS, TimeUnit.MILLISECONDS);
+    }
 
-                private void logConfigChange(List<CarAudioZoneConfigInfo> configs, int status) {
-                    String statusName = switch (status) {
-                        case CONFIG_STATUS_CHANGED -> "CONFIG_STATUS_CHANGED";
-                        case CONFIG_STATUS_AUTO_SWITCHED -> "CONFIG_STATUS_AUTO_SWITCHED";
-                        default -> "Status: " + status;
-                    };
-                    LOG.i("[AudioZoneConfigurationsChangeCallback]: (%s) %s"
-                            .formatted(statusName, zoneConfigInfosToString(configs)));
-                }
-            };
+    private void logConfigChange(List<CarAudioZoneConfigInfo> configs, int status) {
+        String statusName = switch (status) {
+            case CONFIG_STATUS_CHANGED -> "CONFIG_STATUS_CHANGED";
+            case CONFIG_STATUS_AUTO_SWITCHED -> "CONFIG_STATUS_AUTO_SWITCHED";
+            default -> "Status: " + status;
+        };
+        LOG.i("[AudioZoneConfigurationsChangeCallback]: (%s) %s"
+                .formatted(statusName, zoneConfigInfosToString(configs)));
+    }
 
     private void restartActiveTimeout() {
         mActiveTimeout = scheduleTimeout(mActiveTimeout, mActivatingAddress, () -> {
