@@ -102,16 +102,6 @@ public class CarSettingActivities {
         }
 
         @Override
-        protected void onNewIntent(Intent intent) {
-            LOG.v("onNewIntent(%s)".formatted(intent));
-            super.onNewIntent(intent);
-            // Because HomepageActivity is a singleTask activity, after onCreate has already been
-            // called, additional Intents will not call onCreate() again.
-            // Call setIntent() so that they may be processed during onResume()
-            setIntent(intent);
-        }
-
-        @Override
         protected void handleNewIntent(Intent intent) {
             super.handleNewIntent(intent);
             if (intent.getAction() != null && (intent.getAction().equals(Intent.ACTION_MAIN)

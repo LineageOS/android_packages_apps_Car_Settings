@@ -128,6 +128,8 @@ public abstract class BaseCarSettingsActivity extends FragmentActivity implement
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
+        LOG.d("%s: onNewIntent(%s)".formatted(this.getClass().getSimpleName(), intent));
+        setIntent(intent);
         handleNewIntent(intent);
     }
 
@@ -275,9 +277,11 @@ public abstract class BaseCarSettingsActivity extends FragmentActivity implement
             if (targetSecondaryContainer) {
                 intent.putExtra(EXTRA_TARGET_SECONDARY_CONTAINER, true);
             }
+            String currentFragmentName = getCurrentFragment() != null
+                    ? getCurrentFragment().getClass().getSimpleName() : "null";
             LOG.d("Starting a new SubSettingsActivity(%s) from %s(%s). Target secondary: %b"
                     .formatted(fragment.getClass().getSimpleName(), this.getClass().getSimpleName(),
-                            getCurrentFragment().getClass().getSimpleName(),
+                            currentFragmentName,
                             targetSecondaryContainer));
             setIntent(intent);
             startActivity(intent);

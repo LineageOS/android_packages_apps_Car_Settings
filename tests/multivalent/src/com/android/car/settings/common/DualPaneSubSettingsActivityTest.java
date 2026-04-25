@@ -23,26 +23,34 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 
+import android.app.Activity;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
+import android.content.Intent;
 
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.preference.Preference;
+import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.rule.ActivityTestRule;
 
+import com.android.car.settings.activityembedding.ActivityEmbeddingUtils;
+import com.android.car.settings.deeplink.DeepLinkHomepageActivity;
 import com.android.car.settings.testutils.BaseTestSettingsFragment;
 import com.android.car.settings.testutils.TestSubSettingsActivity;
 import com.android.car.ui.toolbar.NavButtonMode;
 import com.android.car.ui.toolbar.ToolbarController;
+import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.mockito.MockitoSession;
 
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -51,15 +59,39 @@ public class DualPaneSubSettingsActivityTest {
     Context mContext = ApplicationProvider.getApplicationContext();
     TestSubSettingsActivity mActivity;
     FragmentManager mFragmentManager;
+    private MockitoSession mSession;
 
     @Rule
     public ActivityTestRule<TestSubSettingsActivity> mActivityTestRule =
-            new ActivityTestRule<>(TestSubSettingsActivity.class);
+            new ActivityTestRule<TestSubSettingsActivity>(TestSubSettingsActivity.class) {
+                @Override
+                protected Intent getActivityIntent() {
+                    Intent intent = new Intent(ApplicationProvider.getApplicationContext(),
+                            TestSubSettingsActivity.class);
+                    intent.putExtra(SubSettingsActivity.KEY_SUB_SETTINGS_FRAGMENT,
+                            BaseTestSettingsFragment.class.getName());
+                    return intent;
+                }
+            };
 
     @Before
     public void setUp() throws Throwable {
         mActivity = mActivityTestRule.getActivity();
         mFragmentManager = mActivity.getSupportFragmentManager();
+
+        mSession = ExtendedMockito.mockitoSession()
+                .mockStatic(ActivityEmbeddingUtils.class)
+                .startMocking();
+
+        ExtendedMockito.when(ActivityEmbeddingUtils.isEmbeddingSplitActivated(any(Activity.class)))
+                .thenReturn(true);
+    }
+
+    @After
+    public void tearDown() {
+        if (mSession != null) {
+            mSession.finishMocking();
+        }
     }
 
     @Test
@@ -142,32 +174,55 @@ public class DualPaneSubSettingsActivityTest {
                 fragmentA.get().getUxRestrictions().isSameRestrictions(newUxRestrictions)).isTrue();
     }
 
+    /**
+     * When applications start a SubSettingsActivity directly (in dual pane mode), it should
+     * have no back button in the toolbar because it is at the top level of the settings hierarchy.
+     *
+     * For example: clicking on "Settings" -> "Sound" should show no back button.
+     */
     @Test
-    public void getToolbar_updateFragmentContainer_navButtonAlwaysBack() throws Throwable {
-        ToolbarController toolbar = mActivity.getToolbar();
-        assertThat(toolbar.getNavButtonMode()).isEquivalentAccordingToCompareTo(
-                NavButtonMode.BACK);
+    public void startActivity_defaultBehavior_hasNoBackButton() {
+        Intent intent = new Intent(ApplicationProvider.getApplicationContext(),
+                TestSubSettingsActivity.class);
+        intent.putExtra(SubSettingsActivity.KEY_SUB_SETTINGS_FRAGMENT,
+                BaseTestSettingsFragment.class.getName());
 
-        BaseTestSettingsFragment fragment1 = new BaseTestSettingsFragment();
-        mActivityTestRule.runOnUiThread(() -> {
-            mActivity.updateFragmentContainer(fragment1);
-        });
-        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
-        mActivityTestRule.runOnUiThread(() -> {
-            fragment1.setupToolbar(fragment1.getToolbar());
-        });
-        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        try (ActivityScenario<TestSubSettingsActivity> scenario = ActivityScenario.launch(intent)) {
+            scenario.onActivity(activity -> {
+                ToolbarController toolbar = activity.getToolbar();
+                assertThat(toolbar.getNavButtonMode()).isEqualTo(NavButtonMode.DISABLED);
+            });
+        }
+    }
 
-        assertThat(toolbar.getNavButtonMode()).isEquivalentAccordingToCompareTo(
-                NavButtonMode.BACK);
+    /**
+     * When CarSettings or another embedded Activity starts a SubSettingsActivity directly through
+     * deep link (in dual pane mode), it should contain the
+     * {@link DeepLinkHomepageActivity#EXTRA_TARGET_SECONDARY_CONTAINER}. This should show a back
+     * button in the toolbar.
+     *
+     * For example: "Settings" -> "OEM System Update" (injected by another app) ->
+     * "Software version" (back to CarSettings with
+     * {@link DeepLinkHomepageActivity#EXTRA_TARGET_SECONDARY_CONTAINER}), there should be a back
+     * button in the toolbar.
+     */
+    @Test
+    public void startActivity_hasExtraTargetSecondaryContainer_hasBackButton() throws Throwable {
+        Intent intent = new Intent(ApplicationProvider.getApplicationContext(),
+                TestSubSettingsActivity.class);
+        intent.putExtra(SubSettingsActivity.KEY_SUB_SETTINGS_FRAGMENT,
+                BaseTestSettingsFragment.class.getName());
+        intent.putExtra(DeepLinkHomepageActivity.EXTRA_TARGET_SECONDARY_CONTAINER, true);
 
+        try (ActivityScenario<TestSubSettingsActivity> scenario = ActivityScenario.launch(intent)) {
+            scenario.onActivity(activity -> {
+                BaseTestSettingsFragment fragment = new BaseTestSettingsFragment();
+                activity.updateFragmentContainer(fragment);
+                activity.getSupportFragmentManager().executePendingTransactions();
 
-        assertThat(toolbar.getNavButtonMode()).isEqualTo(NavButtonMode.BACK);
-
-        mActivityTestRule.runOnUiThread(() -> mActivity.goBack());
-        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
-
-        assertThat(toolbar.getNavButtonMode()).isEquivalentAccordingToCompareTo(
-                NavButtonMode.BACK);
+                ToolbarController toolbar = activity.getToolbar();
+                assertThat(toolbar.getNavButtonMode()).isEqualTo(NavButtonMode.BACK);
+            });
+        }
     }
 }
