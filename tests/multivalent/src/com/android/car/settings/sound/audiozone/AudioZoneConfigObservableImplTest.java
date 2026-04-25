@@ -33,9 +33,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import com.android.car.settings.CarSettingsApplication;
 import com.android.car.settings.sound.audiozone.AudioZoneConfigObservable.AudioZoneConfigObserver;
 
-import org.junit.After;
 import org.junit.Before;
-import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
@@ -46,47 +44,25 @@ import java.util.ArrayList;
 import java.util.List;
 
 @RunWith(AndroidJUnit4.class)
-public class AudioZoneConfigObservableFactoryTest {
+public class AudioZoneConfigObservableImplTest {
 
     @Mock
     private Context mContext;
     @Mock
     private CarSettingsApplication mApplication;
+    @Mock
+    private CarAudioManager mCarAudioManager;
 
-    // Shared mock instance to avoid stale mock references in the singleton.
-    private static CarAudioManager sCarAudioManager;
-
-    private AudioZoneConfigObservable mObservable;
-    private List<AudioZoneConfigObserver> mAddedObservers = new ArrayList<>();
-
-    @BeforeClass
-    public static void setUpClass() {
-        sCarAudioManager = mock(CarAudioManager.class);
-    }
+    private AudioZoneConfigObservableFactory.AudioZoneConfigObservableImpl mObservable;
 
     @Before
     public void setUp() {
         MockitoAnnotations.initMocks(this);
         when(mContext.getApplicationContext()).thenReturn(mApplication);
-        when(mApplication.getCarAudioManager()).thenReturn(sCarAudioManager);
+        when(mApplication.getCarAudioManager()).thenReturn(mCarAudioManager);
 
-        // Clear invocations to ensure test isolation
-        clearInvocations(sCarAudioManager);
-
-        mObservable = AudioZoneConfigObservableFactory.get(mContext);
-    }
-
-    @After
-    public void tearDown() {
-        for (AudioZoneConfigObserver observer : mAddedObservers) {
-            mObservable.removeObserver(observer);
-        }
-        mAddedObservers.clear();
-    }
-
-    private void addObserver(AudioZoneConfigObserver observer) {
-        mObservable.addObserver(observer);
-        mAddedObservers.add(observer);
+        mObservable = new AudioZoneConfigObservableFactory.AudioZoneConfigObservableImpl(
+                mCarAudioManager);
     }
 
     /** Self-explanatory. */
@@ -94,14 +70,14 @@ public class AudioZoneConfigObservableFactoryTest {
     public void addObserver_firstObserver_registersWithCarAudioManager() {
         AudioZoneConfigObserver observer = mock(AudioZoneConfigObserver.class);
 
-        addObserver(observer);
+        mObservable.addObserver(observer);
 
-        verify(sCarAudioManager).setAudioZoneConfigsChangeCallback(any(), any());
+        verify(mCarAudioManager).setAudioZoneConfigsChangeCallback(any(), any());
     }
 
     /**
      * When multiple observers are added, the callback should only be registered with
-     * CarAudioManager once. Otherwise an Exception is thrown by CarAudioManager, which
+     * CarAudioManager once. Otherwise, an Exception is thrown by CarAudioManager, which
      * is the reason why we are creating an Observable pattern in the first place.
      */
     @Test
@@ -109,37 +85,36 @@ public class AudioZoneConfigObservableFactoryTest {
         AudioZoneConfigObserver observer1 = mock(AudioZoneConfigObserver.class);
         AudioZoneConfigObserver observer2 = mock(AudioZoneConfigObserver.class);
 
-        addObserver(observer1);
-        // Reset mock to verify the second invocation is not registered
-        clearInvocations(sCarAudioManager);
+        mObservable.addObserver(observer1);
+        // Reset mock to verify only the second operation
+        clearInvocations(mCarAudioManager);
 
-        addObserver(observer2);
+        mObservable.addObserver(observer2);
 
-        verify(sCarAudioManager, never()).setAudioZoneConfigsChangeCallback(any(), any());
+        verify(mCarAudioManager, never()).setAudioZoneConfigsChangeCallback(any(), any());
     }
 
     /** Self-explanatory. */
     @Test
     public void removeObserver_lastObserver_unregistersFromCarAudioManager() {
         AudioZoneConfigObserver observer = mock(AudioZoneConfigObserver.class);
-        addObserver(observer);
+        mObservable.addObserver(observer);
 
         mObservable.removeObserver(observer);
-        mAddedObservers.remove(observer);
 
-        verify(sCarAudioManager).clearAudioZoneConfigsCallback();
+        verify(mCarAudioManager).clearAudioZoneConfigsCallback();
     }
 
     /** Self-explanatory. This is the main behavior of this class. */
     @Test
     public void onAudioZoneConfigurationsChanged_delegatesToObservers() {
         AudioZoneConfigObserver observer = mock(AudioZoneConfigObserver.class);
-        addObserver(observer);
+        mObservable.addObserver(observer);
 
         // Capture the callback passed to CarAudioManager
         ArgumentCaptor<AudioZoneConfigurationsChangeCallback> callbackCaptor =
                 ArgumentCaptor.forClass(AudioZoneConfigurationsChangeCallback.class);
-        verify(sCarAudioManager).setAudioZoneConfigsChangeCallback(any(), callbackCaptor.capture());
+        verify(mCarAudioManager).setAudioZoneConfigsChangeCallback(any(), callbackCaptor.capture());
         AudioZoneConfigurationsChangeCallback callback = callbackCaptor.getValue();
 
         // Simulate event from CarAudioManager

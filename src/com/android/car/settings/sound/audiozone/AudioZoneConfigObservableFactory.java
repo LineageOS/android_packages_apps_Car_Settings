@@ -42,7 +42,7 @@ public class AudioZoneConfigObservableFactory {
     }
 
     /**
-     * Gets the shared instance of AudioZoneConfigObservable.
+     * Gets the shared instance of {@link AudioZoneConfigObservable}.
      */
     public static synchronized AudioZoneConfigObservable get(Context context) {
         if (sInstance == null) {
@@ -54,12 +54,10 @@ public class AudioZoneConfigObservableFactory {
         return sInstance;
     }
 
-
-
     /**
-     * Private implementation of AudioZoneConfigObservable.
+     * Package-private implementation of {@link AudioZoneConfigObservable}.
      */
-    private static class AudioZoneConfigObservableImpl implements AudioZoneConfigObservable {
+    static class AudioZoneConfigObservableImpl implements AudioZoneConfigObservable {
         private static final Logger LOG = new Logger(AudioZoneConfigObservableImpl.class);
         private final CarAudioManager mCarAudioManager;
         private final Executor mExecutor = Executors.newSingleThreadExecutor();
@@ -79,7 +77,7 @@ public class AudioZoneConfigObservableFactory {
                     }
                 };
 
-        private AudioZoneConfigObservableImpl(CarAudioManager carAudioManager) {
+        AudioZoneConfigObservableImpl(CarAudioManager carAudioManager) {
             mCarAudioManager = carAudioManager;
         }
 
