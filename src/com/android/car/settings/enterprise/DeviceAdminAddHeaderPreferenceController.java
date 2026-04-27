@@ -122,7 +122,6 @@ public final class DeviceAdminAddHeaderPreferenceController
         ComponentName componentName = mDeviceAdminInfo.getComponent();
         preference.setChecked(isActive(componentName));
         if (isProfileOrDeviceOwner(componentName)) {
-            // TODO(b/170332519): once work profiles are supported, they could be removed
             mLogger.d("updateState(): " + ComponentName.flattenToShortString(componentName)
                     + " is PO or DO");
             preference.setEnabled(false);
