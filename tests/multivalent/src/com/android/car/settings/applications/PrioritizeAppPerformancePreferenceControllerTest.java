@@ -50,6 +50,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import com.android.car.settings.common.ConfirmationDialogFragment;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 
 import org.junit.After;
@@ -66,6 +67,9 @@ import org.mockito.quality.Strictness;
 import java.util.Collections;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "InvalidUseOfMatchersException in setUp")
 public final class PrioritizeAppPerformancePreferenceControllerTest {
     private static final String TEST_PKG_NAME = "test.package.name";
     private static final int TEST_UID = 10012345;

@@ -31,16 +31,24 @@ import android.content.Context;
 import android.provider.Settings;
 
 import androidx.test.core.app.ApplicationProvider;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+
+import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
+import org.junit.runner.RunWith;
 import org.mockito.MockitoSession;
 import org.mockito.quality.Strictness;
 
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
+@RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "NPE in tearDown due to failed setUp")
 public class PerfImpactingAppsItemManagerTest {
     private static final int CALLBACK_TIMEOUT_MS = 100;
     private static final String TEST_PKG_NAME = "test.package.name";
