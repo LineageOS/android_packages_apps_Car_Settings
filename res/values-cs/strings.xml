@@ -501,7 +501,7 @@
     <string name="system_advanced_title" msgid="6303355131691523362">"Rozšířená nastavení"</string>
     <string name="system_advanced_summary" msgid="5833643795981791953">"Informace, právní informace, resetování a další"</string>
     <string name="restart_infotainment_system_title" msgid="5174129167446756511">"Restartovat palubní systém"</string>
-    <string name="restart_infotainment_system_dialog_text" msgid="6395281407323116808">"Restartování informačního a zábavního systému auta může chvíli trvat. Chcete pokračovat?"</string>
+    <string name="restart_infotainment_system_dialog_text" msgid="6395281407323116808">"Restartování palubního systému auta může chvíli trvat. Chcete pokračovat?"</string>
     <string name="continue_confirmation" msgid="1598892163951467191">"Pokračovat"</string>
     <string name="firmware_version" msgid="8491753744549309333">"Verze systému Android"</string>
     <string name="security_patch" msgid="4794276590178386903">"Úroveň opravy zabezpečení Android"</string>
@@ -562,13 +562,13 @@
     <string name="reset_app_pref_button_text" msgid="6270820447321231609">"Resetovat aplikace"</string>
     <string name="reset_app_pref_complete_toast" msgid="8709072932243594166">"Předvolby aplikací byly resetovány"</string>
     <string name="factory_reset_title" msgid="4019066569214122052">"Vymazat všechna data (tovární reset)"</string>
-    <string name="factory_reset_summary" msgid="854815182943504327">"Vymazat z informačního a zábavního systému všechna data a profily"</string>
-    <string name="factory_reset_desc" msgid="2774024747279286354">"Touto akcí vymažete všechna data z informačního a zábavního systému vozidla, včetně těchto:\n\n"<li>"vaše účty a profily,"</li>\n<li>"data a nastavení systému a aplikací,"</li>\n<li>"stažené aplikace."</li></string>
+    <string name="factory_reset_summary" msgid="854815182943504327">"Vymazat z palubního systému všechna data a profily"</string>
+    <string name="factory_reset_desc" msgid="2774024747279286354">"Touto akcí vymažete všechna data z palubního systému vozidla, včetně těchto:\n\n"<li>"vaše účty a profily,"</li>\n<li>"data a nastavení systému a aplikací,"</li>\n<li>"stažené aplikace."</li></string>
     <string name="factory_reset_accounts" msgid="5523956654938834209">"Jste přihlášeni k následujícím účtům:"</string>
     <string name="factory_reset_other_users_present" msgid="3852324375352090570">"Pro toto vozidlo byly nastaveny jiné profily."</string>
     <string name="factory_reset_button_text" msgid="2626666247051368256">"Vymazat všechna data"</string>
     <string name="factory_reset_confirm_title" msgid="3354542161765761879">"Vymazat všechna data?"</string>
-    <string name="factory_reset_confirm_desc" msgid="2037199381372030510">"Touto akcí z tohoto informačního a zábavního systému vymažete veškerá data osobního profilu, účty a stažené aplikace.\n\nTuto akci nelze vrátit zpět."</string>
+    <string name="factory_reset_confirm_desc" msgid="2037199381372030510">"Touto akcí z tohoto palubního systému vymažete veškerá data osobního profilu, účty a stažené aplikace.\n\nTuto akci nelze vrátit zpět."</string>
     <string name="factory_reset_confirm_button_text" msgid="1797490544756481809">"Vymazat vše"</string>
     <string name="factory_reset_progress_title" msgid="4580937077054738173">"Mazání"</string>
     <string name="factory_reset_progress_text" msgid="7704636573522634757">"Prosím čekejte…"</string>
@@ -597,7 +597,7 @@
     <string name="signed_in_admin_user" msgid="1267225622818673274">"Jste přihlášeni jako administrátor"</string>
     <string name="grant_admin_permissions_title" msgid="4496239754512028468">"Udělit oprávnění administrátora?"</string>
     <string name="grant_admin_permissions_button_text" msgid="988239414372882401">"Nastavit jako administrátora"</string>
-    <string name="grant_admin_permissions_message" msgid="5205433947453539566">"Administrátor bude moci smazat ostatní profily (včetně administrátorských) a resetovat informační a zábavní systém vozidla."</string>
+    <string name="grant_admin_permissions_message" msgid="5205433947453539566">"Administrátor bude moci smazat ostatní profily (včetně administrátorských) a resetovat palubní systém vozidla."</string>
     <string name="action_not_reversible_message" msgid="740401337875726973">"Tuto akci nelze vrátit zpět."</string>
     <string name="confirm_grant_admin" msgid="7852596890218647682">"Ano, nastavit jako administrátora"</string>
     <string name="create_user_permission_title" msgid="2402003632264628632">"Vytváření nových profilů"</string>
@@ -687,16 +687,16 @@
     <string name="sync_button_sync_cancel" msgid="7739510554513641393">"Zrušit synchronizaci"</string>
     <string name="sync_is_failing" msgid="5766255460901806206">"Nastaly potíže se synchronizací. Služba bude brzy obnovena."</string>
     <string name="privacy_settings_title" msgid="3150145262029229572">"Soukromí"</string>
-    <string name="privacy_vehicle_data_title" msgid="6385777370742595651">"Data informačního a zábavního systému"</string>
+    <string name="privacy_vehicle_data_title" msgid="6385777370742595651">"Data palubního systému"</string>
     <string name="privacy_location_summary" msgid="7019817848470566242">"Ovládání přístupu aplikace k vaší poloze"</string>
     <string name="mute_camera_title" msgid="215494079895460172">"Fotoaparát"</string>
     <string name="mute_camera_summary" msgid="1237452064757403042">"Správa přístupu aplikací k fotoaparátům"</string>
     <string name="mute_mic_title" msgid="2813215197799569553">"Mikrofon"</string>
     <string name="mute_mic_summary" msgid="5426953935775303904">"Ovládání přístupu aplikace k mikrofonu"</string>
-    <string name="vehicle_data_title" msgid="935933215161763721">"Data informačního a zábavního systému"</string>
+    <string name="vehicle_data_title" msgid="935933215161763721">"Data palubního systému"</string>
     <string name="vehicle_data_summary" msgid="9204836361819386115">"Správa aktivit a údajů uložených v tomto vozidlu"</string>
     <string name="vehicle_data_delete_user_title" msgid="9132472153739085346">"Vymazat profil"</string>
-    <string name="vehicle_data_delete_user_summary" msgid="5900205773710111394">"Vymazat profil a účty z informačního a zábavního systému"</string>
+    <string name="vehicle_data_delete_user_summary" msgid="5900205773710111394">"Vymazat profil a účty z palubního systému"</string>
     <string name="action_unavailable" msgid="7087119418684417249">"Tato akce ve vašem profilu není dostupná"</string>
     <string name="microphone_access_settings_title" msgid="6748613084403267254">"Přístup k mikrofonu"</string>
     <string name="microphone_access_settings_summary" msgid="3531690421673836538">"Určete, zda budou mít aplikace přístup k mikrofonům auta"</string>
@@ -847,21 +847,21 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"Nastavit režim jízdy autem"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"Zobrazovat ohraničení"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"Vynutit rozvržení zprava doleva"</string>
-    <string name="device_admin_add_title" msgid="1294399588284546811">"Administrátor informačního a zábavního systému"</string>
+    <string name="device_admin_add_title" msgid="1294399588284546811">"Administrátor palubního systému"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"Aktivované aplikace"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"Deaktivované aplikace"</string>
     <string name="device_admin_apps_description" msgid="1371935499168453457">"Aplikace s tímto oprávněním mají přístup k datům vozidla"</string>
     <string name="device_admin_apps_list_empty" msgid="7634804595645191123">"Žádné administrátorské aplikace vozidla"</string>
-    <string name="device_admin_status" msgid="4041772636856135168">"Tato administrátorská aplikace informačního a zábavního systému pro správu je aktivní a umožňuje aplikaci <xliff:g id="APP_NAME">%1$s</xliff:g> provádět následující operace:"</string>
-    <string name="device_admin_warning" msgid="8997805999333600901">"Aktivací této administrátorské aplikace informačního a zábavního systému pro správu umožníte aplikaci <xliff:g id="APP_NAME">%1$s</xliff:g> provádět následující operace:"</string>
+    <string name="device_admin_status" msgid="4041772636856135168">"Tato administrátorská aplikace palubního systému pro správu je aktivní a umožňuje aplikaci <xliff:g id="APP_NAME">%1$s</xliff:g> provádět následující operace:"</string>
+    <string name="device_admin_warning" msgid="8997805999333600901">"Aktivací této administrátorské aplikace palubního systému pro správu umožníte aplikaci <xliff:g id="APP_NAME">%1$s</xliff:g> provádět následující operace:"</string>
     <string name="add_device_admin_msg" msgid="8188888666879499482">"Aktivovat tuto aplikaci?"</string>
-    <string name="add_device_admin" msgid="7674707256074840333">"Aktivovat tuto aplikaci informačního a zábavního systému"</string>
+    <string name="add_device_admin" msgid="7674707256074840333">"Aktivovat tuto aplikaci palubního systému"</string>
     <string name="deactivate_and_uninstall_device_admin" msgid="596399938769951696">"Deaktivovat a odinstalovat"</string>
-    <string name="remove_device_admin" msgid="3595343390502030723">"Deaktivovat tuto aplikaci informačního a zábavního systému"</string>
+    <string name="remove_device_admin" msgid="3595343390502030723">"Deaktivovat tuto aplikaci palubního systému"</string>
     <string name="admin_profile_owner_message" msgid="8361351256802954556">"Správce organizace může sledovat a spravovat aplikace a data přidružená k tomuto profilu, včetně nastavení, oprávnění, firemního přístupu, aktivity v síti a informací o poloze vozidla."</string>
     <string name="admin_profile_owner_user_message" msgid="366072696508275753">"Správce organizace může sledovat a spravovat aplikace a data přidružená k tomuto profilu, včetně nastavení, oprávnění, firemního přístupu, aktivity v síti a informací o poloze zařízení."</string>
-    <string name="admin_device_owner_message" msgid="896530502350904835">"Správce organizace může sledovat a spravovat aplikace a data přidružená k tomuto informačnímu a zábavnímu systému, včetně nastavení, oprávnění, firemního přístupu, aktivity v síti a informací o poloze vozidla."</string>
-    <string name="admin_financed_message" msgid="7357397436233684082">"Správce organizace má přístup k datům spojeným s tímto informačním a zábavním systémem, může měnit nastavení vozidla a spravovat aplikace."</string>
+    <string name="admin_device_owner_message" msgid="896530502350904835">"Správce organizace může sledovat a spravovat aplikace a data přidružená k tomuto palubnímu systému, včetně nastavení, oprávnění, firemního přístupu, aktivity v síti a informací o poloze vozidla."</string>
+    <string name="admin_financed_message" msgid="7357397436233684082">"Správce organizace má přístup k datům spojeným s tímto palubním systémem, může měnit nastavení vozidla a spravovat aplikace."</string>
     <string name="disabled_by_policy_title" msgid="1121694702115232518">"Toto nastavení není k dispozici"</string>
     <string name="disabled_by_policy_title_adjust_volume" msgid="7002865820552702232">"V tomto spravovaném vozidle nelze změnit hlasitost"</string>
     <string name="disabled_by_policy_title_outgoing_calls" msgid="158752542663419500">"V tomto spravovaném vozidle nelze uskutečňovat odchozí hovory"</string>
@@ -881,7 +881,7 @@
     <string name="footer_learn_more_content_description" msgid="7749452309729272078">"Další informace o službě <xliff:g id="SERVICE">%1$s</xliff:g>"</string>
     <string name="enterprise_privacy_settings" msgid="6496900796150572727">"Informace o spravovaném vozidle"</string>
     <string name="enterprise_privacy_settings_summary_generic" msgid="5850991363779957797">"Nastavení spravovaná administrátorem flotily"</string>
-    <string name="enterprise_privacy_header" msgid="4652489109303330306">"Za účelem poskytnutí přístupu k datům v tomto spravovaném vozidle může administrátor flotily změnit nastavení a nainstalovat software do informačního a zábavního systému.\n\nDalší podrobnosti vám sdělí administrátor flotily."</string>
+    <string name="enterprise_privacy_header" msgid="4652489109303330306">"Za účelem poskytnutí přístupu k datům v tomto spravovaném vozidle může administrátor flotily změnit nastavení a nainstalovat software do palubního systému.\n\nDalší podrobnosti vám sdělí administrátor flotily."</string>
     <string name="enterprise_privacy_exposure_category" msgid="4870494030035008520">"Informace viditelné pro administrátora flotily"</string>
     <string name="enterprise_privacy_exposure_changes_category" msgid="8837106430193547177">"Změny provedené administrátorem flotily"</string>
     <string name="enterprise_privacy_exposure_desc" msgid="7962571201715956427">" "<li>"Data přidružená k účtu spravovaného vozidla"</li>\n" "<li>"Seznam aplikací ve spravovaném vozidle"</li>\n" "<li>"Čas používání a spotřebovaná data v jednotlivých aplikacích"</li></string>
@@ -913,8 +913,8 @@
     <string name="enterprise_privacy_input_method_name" msgid="2027313786295077607">"Nastavit na <xliff:g id="APP_LABEL">%s</xliff:g>"</string>
     <string name="enterprise_privacy_global_http_proxy" msgid="1366593928008294049">"Globální proxy server protokolu HTTP je nastaven"</string>
     <string name="enterprise_privacy_ca_certs_personal" msgid="5677098981429650665">"Důvěryhodné identifikační údaje ve vašem osobním profilu"</string>
-    <string name="enterprise_privacy_device_access_desc" msgid="3442555102576036038">" "<li>"Administrátor může zamknout informační a zábavní systém a resetovat heslo"</li>\n" "<li>"Administrátor může smazat data informačního a zábavního systému"</li></string>
-    <string name="enterprise_privacy_failed_password_wipe_device" msgid="4768743631260876559">"Nezdařené pokusy o zadání hesla před smazáním všech dat informačního a zábavního systému"</string>
+    <string name="enterprise_privacy_device_access_desc" msgid="3442555102576036038">" "<li>"Administrátor může zamknout palubní systém a resetovat heslo"</li>\n" "<li>"Administrátor může smazat data palubního systému"</li></string>
+    <string name="enterprise_privacy_failed_password_wipe_device" msgid="4768743631260876559">"Nezdařené pokusy o zadání hesla před smazáním všech dat palubního systému"</string>
     <string name="enterprise_privacy_failed_password_wipe_current_user" msgid="786246192213446835">"Nezdařené pokusy o zadání hesla před smazáním dat z profilu"</string>
     <plurals name="enterprise_privacy_number_failed_password_wipe" formatted="false" msgid="445847844239023816">
       <item quantity="few"><xliff:g id="COUNT_1">%d</xliff:g> pokusy</item>
@@ -946,7 +946,7 @@
     <string name="sharing_remote_bugreport_dialog_message" msgid="7018120538510110940">"Tato zpráva o chybě je sdílení se správcem organizace tohoto vozidla. Ten vám také poskytne další informace."</string>
     <string name="share_remote_bugreport_action" msgid="5364819432179581532">"Sdílet"</string>
     <string name="decline_remote_bugreport_action" msgid="7287544934032744334">"Odmítnout"</string>
-    <string name="factory_reset_parked_title" msgid="4004694559766549441">"Resetování informačního a zábavního systému"</string>
+    <string name="factory_reset_parked_title" msgid="4004694559766549441">"Resetování palubního systému"</string>
     <string name="factory_reset_parked_text" msgid="1446768795193651311">"Systém přijal požadavek na resetování do továrního nastavení a vymazání všech dat. Můžete ho resetovat hned, nebo se resetuje při příštím nastartování auta. Poté můžete nastavit nový profil"</string>
     <string name="factory_reset_now_button" msgid="4461863686086129437">"Resetovat"</string>
     <string name="factory_reset_later_button" msgid="2653125445148367016">"Resetovat později"</string>
