@@ -45,6 +45,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.android.car.settings.R;
 import com.android.car.settings.testutils.ResourceTestUtils;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestContentProvider;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.car.ui.preference.CarUiPreference;
@@ -223,6 +224,9 @@ public class ExtraSettingsPreferenceControllerTest {
     }
 
     @Test
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "Assertion failure, returns null instead of expected text")
     public void onCreate_hasDynamicTitleData_TitleSet() {
         mMetaData.putString(META_DATA_PREFERENCE_TITLE_URI,
                 TEST_PROVIDER + "/getText/textKey");
@@ -238,6 +242,9 @@ public class ExtraSettingsPreferenceControllerTest {
     }
 
     @Test
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "Assertion failure, returns null instead of expected text")
     public void onCreate_hasDynamicSummaryData_summarySet() {
         mMetaData.putString(META_DATA_PREFERENCE_SUMMARY_URI,
                 TEST_PROVIDER + "/getText/textKey");

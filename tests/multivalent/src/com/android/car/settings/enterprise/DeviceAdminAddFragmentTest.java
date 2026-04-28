@@ -60,6 +60,7 @@ import androidx.test.core.app.ApplicationProvider;
 
 import com.android.car.settings.R;
 import com.android.car.settings.enterprise.DeviceAdminAddHeaderPreferenceController.ActivationListener;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.ui.toolbar.MenuItem;
 import com.android.car.ui.toolbar.ToolbarController;
 
@@ -71,6 +72,9 @@ import org.mockito.Mock;
 
 import java.util.Arrays;
 
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "Inherits failures from BaseEnterpriseTestCase")
 public final class DeviceAdminAddFragmentTest extends BaseEnterpriseTestCase {
 
     private static final String EXPLANATION = "To get to the other side";

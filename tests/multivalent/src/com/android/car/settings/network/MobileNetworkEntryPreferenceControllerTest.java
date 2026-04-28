@@ -60,6 +60,7 @@ import com.android.car.settings.R;
 import com.android.car.settings.common.ColoredTwoActionSwitchPreference;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.settingslib.utils.StringUtil;
@@ -78,6 +79,9 @@ import org.mockito.MockitoSession;
 import java.util.List;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve .testutils.BaseCarSettingsTestActivity")
 public class MobileNetworkEntryPreferenceControllerTest {
 
     private static final String TEST_NETWORK_NAME = "test network name";

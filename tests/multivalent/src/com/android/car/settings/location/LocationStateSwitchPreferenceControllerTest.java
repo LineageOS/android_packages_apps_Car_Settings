@@ -49,6 +49,7 @@ import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.enterprise.ActionDisabledByAdminDialogFragment;
 import com.android.car.settings.testutils.BaseCarSettingsTestActivity;
 import com.android.car.settings.testutils.EnterpriseTestUtils;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 
 import org.junit.Before;
@@ -60,6 +61,9 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve .testutils.BaseCarSettingsTestActivity")
 public class LocationStateSwitchPreferenceControllerTest {
     private LifecycleOwner mLifecycleOwner;
     private Context mContext = spy(ApplicationProvider.getApplicationContext());

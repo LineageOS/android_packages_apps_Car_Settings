@@ -26,10 +26,15 @@ import android.content.res.XmlResourceParser;
 
 import androidx.fragment.app.FragmentActivity;
 
+import com.android.car.settings.testutils.SkipOnRobolectric;
+
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mock;
 
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "Static mocking: class android.os.UserManager is already mocked")
 public final class EnterprisePrivacySettingsFragmentTest extends BaseEnterpriseTestCase {
 
     private EnterprisePrivacySettingsFragment mFragment;

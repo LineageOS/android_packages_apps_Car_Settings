@@ -31,10 +31,14 @@ import androidx.test.rule.ActivityTestRule;
 import com.android.car.settings.testutils.BaseCarSettingsTestActivity;
 import com.android.car.settings.testutils.BaseTestSettingsFragment;
 import com.android.car.settings.testutils.SinglePaneTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.Rule;
 import org.junit.Test;
 
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve SinglePaneTestActivity")
 public class SinglePaneBaseCarSettingsActivityTest
         extends BaseCarSettingsActivityTestCase<SinglePaneTestActivity> {
 

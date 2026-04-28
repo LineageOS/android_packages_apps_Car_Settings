@@ -33,6 +33,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.wifitrackerlib.WifiEntry;
 
@@ -47,6 +48,9 @@ import java.net.InetAddress;
 import java.util.Collections;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Different failure on different methods")
 public class WifiIpv6AddressPreferenceControllerTest {
 
     private Context mContext = ApplicationProvider.getApplicationContext();

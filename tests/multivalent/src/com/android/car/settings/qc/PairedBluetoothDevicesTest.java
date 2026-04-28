@@ -48,6 +48,7 @@ import com.android.car.qc.QCItem;
 import com.android.car.qc.QCList;
 import com.android.car.qc.QCRow;
 import com.android.car.settings.R;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.settingslib.bluetooth.CachedBluetoothDevice;
 import com.android.settingslib.bluetooth.CachedBluetoothDeviceManager;
@@ -70,6 +71,9 @@ import java.util.HashSet;
 import java.util.Set;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "org.mockito.exceptions.misusing.PotentialStubbingProblem: argument mismatch")
 public class PairedBluetoothDevicesTest extends BaseSettingsQCItemTestCase {
     private static final String DEFAULT_NAME = "DEFAULT_NAME";
     private static final String DEFAULT_SUMMARY = "DEFAULT_SUMMARY";

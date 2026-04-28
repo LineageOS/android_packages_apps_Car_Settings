@@ -49,6 +49,7 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.settingslib.applications.ApplicationsState;
 
@@ -119,6 +120,9 @@ public class RecentNotificationsAppsPreferenceControllerTest {
     }
 
     @Test
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "TooFewActualInvocations: mMockApplicationsState.getEntry(...)")
     public void areEvents_showValidRecents() throws Exception {
         long timestamp = System.currentTimeMillis();
         List<UsageEvents.Event> events = new ArrayList<>();
@@ -157,6 +161,9 @@ public class RecentNotificationsAppsPreferenceControllerTest {
     }
 
     @Test
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "TooFewActualInvocations: mMockApplicationsState.getEntry(...)")
     public void areEvents_showMaximumRecents() throws Exception {
         long timestamp = System.currentTimeMillis();
         List<UsageEvents.Event> events = new ArrayList<>();

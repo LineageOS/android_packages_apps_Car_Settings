@@ -23,6 +23,8 @@ import android.net.LinkProperties;
 
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
+import com.android.car.settings.testutils.SkipOnRobolectric;
+
 import org.junit.runner.RunWith;
 import org.mockito.Mock;
 
@@ -31,6 +33,9 @@ import java.net.InetAddress;
 import java.util.Collections;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Different failure on different methods")
 public class WifiSubnetPreferenceControllerTest
         extends WifiDetailsBasePreferenceControllerTestCase{
 

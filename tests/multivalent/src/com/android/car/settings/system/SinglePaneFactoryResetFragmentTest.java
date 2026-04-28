@@ -27,10 +27,14 @@ import androidx.test.rule.ActivityTestRule;
 
 import com.android.car.settings.R;
 import com.android.car.settings.testutils.SinglePaneTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.Rule;
 import org.junit.Test;
 
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve .testutils.SinglePaneTestActivity")
 public class SinglePaneFactoryResetFragmentTest
         extends FactoryResetFragmentTestCase<SinglePaneTestActivity> {
 

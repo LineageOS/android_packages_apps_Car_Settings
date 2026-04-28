@@ -31,10 +31,14 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.rule.ActivityTestRule;
 
 import com.android.car.settings.testutils.DualPaneTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.Rule;
 import org.junit.Test;
 
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve .testutils.DualPaneTestActivity")
 public class DualPaneFactoryResetFragmentTest
         extends FactoryResetFragmentTestCase<DualPaneTestActivity> {
 

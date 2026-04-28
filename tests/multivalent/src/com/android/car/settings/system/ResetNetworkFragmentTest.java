@@ -39,6 +39,7 @@ import androidx.test.rule.ActivityTestRule;
 import com.android.car.settings.R;
 import com.android.car.settings.security.CheckLockActivity;
 import com.android.car.settings.testutils.BaseCarSettingsTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.ui.toolbar.MenuItem;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
@@ -50,6 +51,9 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.MockitoAnnotations;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve .testutils.BaseCarSettingsTestActivity")
 public class ResetNetworkFragmentTest {
     private ResetNetworkFragment mFragment;
     private BaseCarSettingsTestActivity mActivity;

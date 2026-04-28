@@ -35,6 +35,7 @@ import com.android.car.qc.QCItem;
 import com.android.car.qc.QCList;
 import com.android.car.qc.QCRow;
 import com.android.car.settings.R;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
 import org.junit.After;
@@ -46,6 +47,9 @@ import org.mockito.MockitoAnnotations;
 import org.mockito.MockitoSession;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "org.mockito.exceptions.misusing.PotentialStubbingProblem: argument mismatch")
 public class BluetoothSwitchTest extends BaseSettingsQCItemTestCase {
     private BluetoothSwitch mBluetoothSwitch;
     private MockitoSession mSession;
