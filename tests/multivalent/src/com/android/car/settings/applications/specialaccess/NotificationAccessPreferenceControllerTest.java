@@ -21,6 +21,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -130,13 +131,12 @@ public class NotificationAccessPreferenceControllerTest {
     }
 
     @Test
-    @UiThreadTest
     public void onStart_loadsFixedPackage_preferenceDisabled()
             throws PackageManager.NameNotFoundException {
         String[] fixedPackages = new String[] {PACKAGE_NAME};
-        when(mContext.getResources()).thenReturn(mMockResources);
-        when(mMockResources.getStringArray(anyInt()))
-                .thenReturn(fixedPackages);
+        Resources spyResources = spy(mContext.getResources());
+        when(mContext.getResources()).thenReturn(spyResources);
+        doReturn(fixedPackages).when(spyResources).getStringArray(anyInt());
         mPreferenceController = new NotificationAccessPreferenceController(mContext,
                 /* preferenceKey= */ "key", mMockFragmentController,
                 mCarUxRestrictions, mNotificationManager);
