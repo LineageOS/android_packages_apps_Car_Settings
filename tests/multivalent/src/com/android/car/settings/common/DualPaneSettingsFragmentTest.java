@@ -25,12 +25,16 @@ import android.content.Intent;
 import androidx.test.rule.ActivityTestRule;
 
 import com.android.car.settings.testutils.DualPaneTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.Rule;
 import org.junit.Test;
 
 import java.util.concurrent.atomic.AtomicReference;
 
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve DualPaneTestActivity")
 public class DualPaneSettingsFragmentTest extends SettingsFragmentTestCase<DualPaneTestActivity> {
 
     @Rule

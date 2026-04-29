@@ -56,6 +56,7 @@ import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.enterprise.ActionDisabledByAdminDialogFragment;
 import com.android.car.settings.testutils.BluetoothTestUtils;
 import com.android.car.settings.testutils.EnterpriseTestUtils;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.settingslib.bluetooth.CachedBluetoothDevice;
@@ -72,6 +73,9 @@ import org.mockito.quality.Strictness;
 import java.util.List;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "InvalidUseOfMatchersException in setUp")
 public final class BluetoothDeviceProfilesPreferenceControllerMockTest {
     private static final String TEST_RESTRICTION =
             android.os.UserManager.DISALLOW_CONFIG_BLUETOOTH;

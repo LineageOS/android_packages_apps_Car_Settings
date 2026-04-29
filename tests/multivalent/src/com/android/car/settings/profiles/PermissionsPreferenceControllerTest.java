@@ -40,6 +40,7 @@ import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.LogicalPreferenceGroup;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.testutils.RobolectricTestUtils;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
@@ -51,6 +52,9 @@ import org.mockito.Mock;
 import org.mockito.MockitoSession;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "NPE: Cannot invoke android.os.UserManager.hasUserRestriction")
 public class PermissionsPreferenceControllerTest {
 
     private static final String TEST_RESTRICTION = UserManager.DISALLOW_ADD_USER;

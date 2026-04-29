@@ -23,10 +23,15 @@ import android.content.res.XmlResourceParser;
 
 import androidx.fragment.app.FragmentActivity;
 
+import com.android.car.settings.testutils.SkipOnRobolectric;
+
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mock;
 
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "Inherits failures from BaseEnterpriseTestCase")
 public final class EnterpriseSetDefaultAppsListFragmentTest extends BaseEnterpriseTestCase {
 
     private EnterpriseSetDefaultAppsListFragment mFragment;

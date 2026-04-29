@@ -41,6 +41,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.LogicalPreferenceGroup;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.internal.app.LocalePicker;
@@ -49,8 +50,8 @@ import com.android.internal.app.SuggestedLocaleAdapter;
 
 import org.junit.After;
 import org.junit.Before;
-import org.junit.runner.RunWith;
 import org.junit.Test;
+import org.junit.runner.RunWith;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.MockitoSession;
@@ -128,6 +129,9 @@ public class LanguageBasePreferenceControllerTest {
     }
 
     @Test
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "InvalidUseOfMatchersException in tearDown")
     public void testOnPreferenceClick_hasMultipleChildLocales_returnsTrue() {
         when(LocaleUtil.getLocaleArgument(any())).thenReturn(mLocaleInfo);
         ExtendedMockito.when(LocaleStore.getLevelLocales(mContext,
@@ -141,6 +145,9 @@ public class LanguageBasePreferenceControllerTest {
     }
 
     @Test
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "InvalidUseOfMatchersException in tearDown")
     public void testOnPreferenceClick_hasMultipleChildLocales_localeNotUpdated() {
         when(LocaleUtil.getLocaleArgument(any())).thenReturn(mLocaleInfo);
         ExtendedMockito.when(LocaleStore.getLevelLocales(mContext,
@@ -155,6 +162,9 @@ public class LanguageBasePreferenceControllerTest {
     }
 
     @Test
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "InvalidUseOfMatchersException in tearDown")
     public void testOnPreferenceClick_hasMultipleChildLocales_neverCallsGoBack() {
         when(LocaleUtil.getLocaleArgument(any())).thenReturn(mLocaleInfo);
         ExtendedMockito.when(LocaleStore.getLevelLocales(mContext,
@@ -169,6 +179,9 @@ public class LanguageBasePreferenceControllerTest {
     }
 
     @Test
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "InvalidUseOfMatchersException in tearDown")
     public void testOnPreferenceClick_hasSingleChildLocale_returnsTrue() {
         when(LocaleUtil.getLocaleArgument(any())).thenReturn(mLocaleInfo);
         ExtendedMockito.when(LocaleStore.getLevelLocales(mContext,
@@ -180,6 +193,9 @@ public class LanguageBasePreferenceControllerTest {
     }
 
     @Test
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "InvalidUseOfMatchersException in tearDown")
     public void testOnPreferenceClick_hasSingleChildLocale_localeUpdated() {
         when(LocaleUtil.getLocaleArgument(any())).thenReturn(mLocaleInfo);
         ExtendedMockito.when(LocaleStore.getLevelLocales(mContext,
@@ -193,6 +209,9 @@ public class LanguageBasePreferenceControllerTest {
     }
 
     @Test
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "InvalidUseOfMatchersException in tearDown")
     public void testOnPreferenceClick_hasSingleChildLocale_callsGoBack() {
         when(LocaleUtil.getLocaleArgument(any())).thenReturn(mLocaleInfo);
         ExtendedMockito.when(LocaleStore.getLevelLocales(mContext,
@@ -206,6 +225,9 @@ public class LanguageBasePreferenceControllerTest {
     }
 
     @Test
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "InvalidUseOfMatchersException in tearDown")
     public void testOnPreferenceClick_noChildLocale_returnsFalse() {
         when(LocaleUtil.getLocaleArgument(any())).thenReturn(mLocaleInfo);
         Preference preference = new Preference(mContext);
@@ -213,6 +235,9 @@ public class LanguageBasePreferenceControllerTest {
     }
 
     @Test
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "InvalidUseOfMatchersException in tearDown")
     public void testOnPreferenceClick_noChildLocale_localeNotUpdated() {
         when(LocaleUtil.getLocaleArgument(any())).thenReturn(mLocaleInfo);
         Preference preference = new Preference(mContext);
@@ -221,6 +246,9 @@ public class LanguageBasePreferenceControllerTest {
     }
 
     @Test
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "InvalidUseOfMatchersException in tearDown")
     public void testOnPreferenceClick_noChildLocale_neverCallsGoBack() {
         when(LocaleUtil.getLocaleArgument(any())).thenReturn(mLocaleInfo);
         Preference preference = new Preference(mContext);
@@ -229,6 +257,9 @@ public class LanguageBasePreferenceControllerTest {
     }
 
     @Test
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "InvalidUseOfMatchersException in tearDown")
     public void testOnPreferenceClick_hasParentLocale_returnsTrue() {
         when(mLocaleInfo.getParent()).thenReturn(Locale.ENGLISH);
         when(LocaleUtil.getLocaleArgument(any())).thenReturn(mLocaleInfo);
@@ -237,6 +268,9 @@ public class LanguageBasePreferenceControllerTest {
     }
 
     @Test
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "InvalidUseOfMatchersException in tearDown")
     public void testOnPreferenceClick_hasParentLocale_localeUpdated() {
         when(mLocaleInfo.getParent()).thenReturn(Locale.ENGLISH);
         when(LocaleUtil.getLocaleArgument(any())).thenReturn(mLocaleInfo);
@@ -246,6 +280,9 @@ public class LanguageBasePreferenceControllerTest {
     }
 
     @Test
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "InvalidUseOfMatchersException in tearDown")
     public void testOnPreferenceClick_hasParentLocale_callsGoBack() {
         when(mLocaleInfo.getParent()).thenReturn(Locale.ENGLISH);
         when(LocaleUtil.getLocaleArgument(any())).thenReturn(mLocaleInfo);

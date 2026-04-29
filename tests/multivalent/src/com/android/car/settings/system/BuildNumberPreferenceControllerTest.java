@@ -44,6 +44,7 @@ import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.development.DevelopmentSettingsUtil;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.settingslib.utils.StringUtil;
@@ -60,6 +61,9 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "MockitoSession was not concluded with 'finishMocking()'")
 public class BuildNumberPreferenceControllerTest {
     private final Context mContext = spy(ApplicationProvider.getApplicationContext());
     private final CountDownLatch mCountDownLatch = new CountDownLatch(1);

@@ -18,9 +18,14 @@ package com.android.car.settings.qc;
 
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
+import com.android.car.settings.testutils.SkipOnRobolectric;
+
 import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "MockitoSession was not concluded with 'finishMocking()'")
 public class MobileDataRowWorkerTest extends MobileDataBaseWorkerTestCase<MobileDataRowWorker> {
 
     @Override

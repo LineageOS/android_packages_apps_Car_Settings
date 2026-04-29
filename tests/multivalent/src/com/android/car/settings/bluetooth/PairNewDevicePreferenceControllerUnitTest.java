@@ -52,6 +52,7 @@ import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.common.Settings;
 import com.android.car.settings.testutils.EnterpriseTestUtils;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 
 import org.junit.Before;
@@ -62,6 +63,9 @@ import org.mockito.MockitoAnnotations;
 
 import java.util.Collections;
 
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "No instrumentation registered in constructor")
 public final class PairNewDevicePreferenceControllerUnitTest {
     private static final String TEST_RESTRICTION =
             android.os.UserManager.DISALLOW_CONFIG_BLUETOOTH;

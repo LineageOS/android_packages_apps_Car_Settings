@@ -26,6 +26,7 @@ import androidx.test.rule.ActivityTestRule;
 
 import com.android.car.settings.R;
 import com.android.car.settings.testutils.SinglePaneTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestSettingsFragment1;
 import com.android.car.settings.testutils.TestTopLevelMenuFragment;
 
@@ -36,6 +37,9 @@ import org.junit.runner.RunWith;
 import org.mockito.MockitoAnnotations;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve SinglePaneTestActivity")
 public class TopLevelMenuFragmentTest {
 
     private TopLevelMenuFragment mFragment;

@@ -31,6 +31,7 @@ import androidx.test.rule.ActivityTestRule;
 
 import com.android.car.settings.R;
 import com.android.car.settings.testutils.BaseCarSettingsTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.ui.toolbar.ToolbarController;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.settingslib.bluetooth.BluetoothEventManager;
@@ -47,6 +48,9 @@ import org.mockito.MockitoAnnotations;
 import org.mockito.MockitoSession;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve BaseCarSettingsTestActivity")
 public class BluetoothDevicePickerFragmentTest {
     private BluetoothDevicePickerFragment mFragment;
     private BaseCarSettingsTestActivity mActivity;

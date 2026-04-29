@@ -46,6 +46,7 @@ import androidx.test.rule.ActivityTestRule;
 import com.android.car.settings.R;
 import com.android.car.settings.testutils.BaseCarSettingsTestActivity;
 import com.android.car.settings.testutils.PollingCheck;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.ui.toolbar.MenuItem;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.settingslib.RestrictedLockUtils;
@@ -64,6 +65,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve .testutils.BaseCarSettingsTestActivity")
 public class ResetAppPrefFragmentTest {
     private static final String ENABLED_PKG_NAME = "package.name.1";
     private static final String DISABLED_PKG_NAME = "package.name.2";

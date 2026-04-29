@@ -37,6 +37,7 @@ import androidx.test.rule.ActivityTestRule;
 
 import com.android.car.settings.R;
 import com.android.car.settings.testutils.BaseCarSettingsTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.wifitrackerlib.WifiEntry;
 
@@ -54,6 +55,9 @@ import org.mockito.MockitoSession;
 import java.util.List;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve .testutils.BaseCarSettingsTestActivity")
 public class AddWifiFragmentTest {
 
     private Context mContext = ApplicationProvider.getApplicationContext();

@@ -28,6 +28,7 @@ import androidx.test.rule.ActivityTestRule;
 
 import com.android.car.settings.R;
 import com.android.car.settings.testutils.SinglePaneTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -39,6 +40,9 @@ import org.mockito.MockitoAnnotations;
  * Tests for ChooseLockPatternFragment class.
  */
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve .testutils.SinglePaneTestActivity")
 public class ChooseLockPatternFragmentTest {
     private ChooseLockPatternFragment mFragment;
     private FragmentManager mFragmentManager;

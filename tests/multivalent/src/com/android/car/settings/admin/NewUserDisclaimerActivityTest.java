@@ -37,6 +37,7 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.rule.ActivityTestRule;
 
 import com.android.car.settings.common.ConfirmationDialogFragment;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -45,6 +46,9 @@ import org.junit.runner.RunWith;
 import org.mockito.Mock;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "Static mocking: class android.car.Car is already mocked")
 public final class NewUserDisclaimerActivityTest extends AbstractExtendedMockitoTestCase {
     private static final String TAG = NewUserDisclaimerActivityTest.class.getSimpleName();
 

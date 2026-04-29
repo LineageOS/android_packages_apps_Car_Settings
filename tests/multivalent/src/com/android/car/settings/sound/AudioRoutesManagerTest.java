@@ -62,6 +62,7 @@ import com.android.car.settings.R;
 import com.android.car.settings.bluetooth.audiosharing.BaseAudioSharingPreferenceController;
 import com.android.car.settings.sound.audiozone.AudioZoneConfigObservable;
 import com.android.car.settings.sound.audiozone.AudioZoneConfigObservableFactory;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.settingslib.bluetooth.BluetoothCallback;
 import com.android.settingslib.bluetooth.BluetoothEventManager;
@@ -93,6 +94,9 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "NPE: .Session is null and calling org.mockito.MockitoSession.finishMocking")
 public class AudioRoutesManagerTest {
 
     private static final int USAGE = USAGE_MEDIA;
