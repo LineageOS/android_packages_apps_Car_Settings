@@ -40,5 +40,10 @@
       <property name="ignoreMethodNamesRegex" value="^(?!test).*$"/>
       <message key="javadoc.missing" value="Missing a Javadoc comment. Prefer to describe the user journey it is testing for future developers or coding agents, or write /** Title self-explainatory */. This is so we know when to update the tests or sunset them when behaviors change."/>
     </module>
+    <module name="RegexpSinglelineJava">
+      <property name="format" value="@SkipOnRobolectric"/>
+      <property name="message" value="Found @SkipOnRobolectric in file. It will be skipped on CarSettingsMultivalentRoboTests. Please prioritize the Robolectric run in this class if you can. "/>
+      <property name="severity" value="warning"/>
+    </module>
   </module>
 </module>
