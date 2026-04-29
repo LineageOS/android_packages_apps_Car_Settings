@@ -36,10 +36,10 @@ import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.android.car.settings.testutils.RobolectricTestUtils;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
 import org.junit.After;
-import org.junit.Assume;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -49,6 +49,7 @@ import org.mockito.MockitoSession;
 import org.mockito.quality.Strictness;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(reason = SkipOnRobolectric.Reason.NOT_MIGRATED)
 public class CarAspectRatioDialogActivityTest {
     private static final String ACTION_SHOW_DIALOG =
             "com.android.car.settings.aspectRatio.action.SHOW_DIALOG";
@@ -120,11 +121,6 @@ public class CarAspectRatioDialogActivityTest {
 
     @Test
     public void testOnCreate_validIntent_activityResumed() {
-        // TODO(b/394651425): Remove this assumption once the bug is fixed.
-        Assume.assumeFalse(
-                "Skipping test on Robolectric b/394651425",
-                RobolectricTestUtils.isRunningOnRobolectric());
-
         Intent intent = new Intent(ApplicationProvider.getApplicationContext(),
                 CarAspectRatioDialogActivity.class);
         intent.setAction(ACTION_SHOW_DIALOG);

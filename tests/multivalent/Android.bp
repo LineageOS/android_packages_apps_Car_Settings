@@ -123,23 +123,7 @@ android_robolectric_test {
         "src/**/displaycompat/*",
         ":CarSettingsShadows-srcs",
     ],
-    exclude_srcs: [
-        // TODO(b/394651425): include after addressing static dependency.
-        "src/**/applications/PrioritizeAppPerformancePreferenceControllerTest.java",
-        "src/**/applications/assist/DefaultVoiceInputPickerEntryPreferenceControllerTest.java",
-        "src/**/applications/assist/DefaultVoiceInputPickerPreferenceControllerTest.java",
-        "src/**/applications/performance/PerfImpactingAppsPreferenceControllerTest.java",
-        "src/**/applications/specialaccess/AppStateAppOpsBridgeTest.java",
-        "src/**/applications/managedomainurls/ClearDefaultsPreferenceControllerTest.java",
-        "src/**/applications/managedomainurls/DomainUrlsPreferenceControllerTest.java",
-        "src/**/applications/performance/PerfImpactingAppsItemManagerTest.java",
-        // TODO(b/401066343): include after fix.
-        "src/**/applications/assist/ScreenshotContextPreferenceControllerTest.java",
-        // TODO(b/401066270): include after fix.
-        "src/**/applications/assist/TextContextPreferenceControllerTest.java",
-        // TODO(b/401072792): include after fix.
-        "src/**/applications/specialaccess/AppOpsPreferenceControllerTest.java",
-    ],
+
     libs: [
         "android.car.test.utils",
         "android.car",
@@ -167,6 +151,12 @@ android_robolectric_test {
     instrumentation_for: "CarSettingsAppForMultivalentTesting",
     test_options: {
         timeout: 36000,
+        test_runner_options: [
+            {
+                name: "exclude-annotation",
+                value: "com.android.car.settings.testutils.SkipOnRobolectric",
+            },
+        ],
     },
     strict_mode: false,
 }
