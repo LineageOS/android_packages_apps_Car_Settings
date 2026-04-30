@@ -128,6 +128,9 @@ public class CarSettingsApplication extends Application {
             }, filter, 0);
         }
         updateDeepLinkHomepageActivityEnabledState();
+        if (Flags.carDeviceState()) {
+            AppFunctionEnabler.enableAppFunctions(this);
+        }
     }
 
     @VisibleForTesting
