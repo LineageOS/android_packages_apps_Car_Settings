@@ -238,7 +238,7 @@ public abstract class PreferenceController<V extends Preference> implements
     /**
      * Returns the key for the preference managed by this controller set at construction.
      */
-    protected final String getPreferenceKey() {
+    public final String getPreferenceKey() {
         return mPreferenceKey;
     }
 

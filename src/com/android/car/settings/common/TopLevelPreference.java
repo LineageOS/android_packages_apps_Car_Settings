@@ -16,7 +16,7 @@
 
 package com.android.car.settings.common;
 
-import static com.android.car.settings.appfunctions.devicestate.ScreenType.UNDEFINED;
+import static com.android.car.settings.common.ScreenCategory.UNDEFINED;
 
 import android.annotation.Nullable;
 import android.content.Context;
@@ -24,7 +24,6 @@ import android.content.res.TypedArray;
 import android.util.AttributeSet;
 
 import com.android.car.settings.R;
-import com.android.car.settings.appfunctions.devicestate.ScreenType;
 import com.android.car.ui.preference.CarUiPreference;
 
 /**
@@ -34,7 +33,7 @@ public class TopLevelPreference extends CarUiPreference {
 
     private static final String TAG = "TopLevelPreference";
 
-    private ScreenType mScreenType;
+    private ScreenCategory mScreenType;
 
     public TopLevelPreference(Context context, AttributeSet attrs,
             int defStyleAttr, int defStyleRes) {
@@ -63,14 +62,14 @@ public class TopLevelPreference extends CarUiPreference {
         if (attrs != null) {
             TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.TopLevelPreference);
             int value = a.getInt(R.styleable.TopLevelPreference_screenType, UNDEFINED.getValue());
-            mScreenType = ScreenType.Companion.fromInt(value);
+            mScreenType = ScreenCategory.Companion.fromInt(value);
             a.recycle();
         } else {
             mScreenType = UNDEFINED;
         }
     }
 
-    public ScreenType getScreenType() {
+    public ScreenCategory getScreenType() {
         return mScreenType;
     }
 }

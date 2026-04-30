@@ -103,6 +103,14 @@
             android:name="android.window.PROPERTY_ACTIVITY_EMBEDDING_SPLITS_ENABLED"
             android:value="true" />
 
+        <property
+            android:name="android.app.appfunctions.app_function_schema_version"
+            android:value="35" />
+
+        <property
+            android:name="android.app.appfunctions.app_metadata"
+            android:resource="@xml/app_metadata" />
+
         <activity android:name=".admin.FactoryResetActivity"
             android:excludeFromRecents="true"
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
@@ -1338,18 +1346,6 @@
                  android:exported="true"
                  android:permission="com.android.car.settings.SET_INITIAL_LOCK"/>
 
-        <service
-            android:name=".appfunctions.devicestate.DeviceStateService"
-            android:featureFlag="com.android.car.settings.car_device_state"
-            android:permission="android.permission.BIND_APP_FUNCTION_SERVICE"
-            android:exported="true">
-            <!-- Asset file is required as resource is not supported for this property. -->
-            <property android:name="android.app.appfunctions"
-                android:value="app_functions.xml"/>
-            <intent-filter>
-                <action android:name="android.app.appfunctions.AppFunctionService"/>
-            </intent-filter>
-        </service>
 
         <receiver android:name=".bluetooth.BluetoothPairingRequest"
             android:exported="true">

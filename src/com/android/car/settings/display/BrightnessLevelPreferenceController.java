@@ -18,12 +18,9 @@ package com.android.car.settings.display;
 
 import static android.os.UserManager.DISALLOW_CONFIG_BRIGHTNESS;
 
-import static com.android.car.settings.appfunctions.devicestate.UtilsKt.deviceStateItem;
-import static com.android.car.settings.appfunctions.devicestate.UtilsKt.deviceStateItemMetadata;
-import static com.android.car.settings.appfunctions.devicestate.UtilsKt.setDeviceStateItemResponse;
-import static com.android.car.settings.enterprise.ActionDisabledByAdminDialogFragment.DISABLED_BY_ADMIN_CONFIRM_DIALOG_TAG;
 import static com.android.car.settings.enterprise.EnterpriseUtils.hasUserRestrictionByDpm;
 import static com.android.car.settings.enterprise.EnterpriseUtils.hasUserRestrictionByUm;
+import static com.android.car.settings.enterprise.ActionDisabledByAdminDialogFragment.DISABLED_BY_ADMIN_CONFIRM_DIALOG_TAG;
 import static com.android.settingslib.display.BrightnessUtils.GAMMA_SPACE_MAX;
 import static com.android.settingslib.display.BrightnessUtils.GAMMA_SPACE_MIN;
 import static com.android.settingslib.display.BrightnessUtils.convertGammaToLinear;
@@ -42,27 +39,22 @@ import android.os.UserManager;
 import android.provider.Settings;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
 
 import com.android.car.settings.CarSettingsApplication;
 import com.android.car.settings.R;
-import com.android.car.settings.appfunctions.devicestate.DeviceStatePreferenceManager;
-import com.android.car.settings.appfunctions.devicestate.SetterHelper;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.Logger;
+import com.android.car.settings.common.PreferenceActionResult;
 import com.android.car.settings.common.PreferenceController;
+import com.android.car.settings.common.RangeValueModifier;
 import com.android.car.settings.common.SeekBarPreference;
 import com.android.car.settings.enterprise.EnterpriseUtils;
 import com.android.internal.display.BrightnessSynchronizer;
 
-import com.google.android.appfunctions.schema.common.v1.devicestate.DeviceStateItem;
-import com.google.android.appfunctions.schema.common.v1.devicestate.DeviceStateItemMetadata;
-import com.google.android.appfunctions.schema.common.v1.devicestate.SetDeviceStateItemResponse;
-
 /** Business logic for changing the brightness of the display. */
 public class BrightnessLevelPreferenceController extends PreferenceController<SeekBarPreference>
-        implements DeviceStatePreferenceManager {
+        implements RangeValueModifier {
 
     private static final Logger LOG = new Logger(BrightnessLevelPreferenceController.class);
     private static final Uri BRIGHTNESS_URI = Settings.System.getUriFor(
@@ -173,8 +165,11 @@ public class BrightnessLevelPreferenceController extends PreferenceController<Se
     @VisibleForTesting
     int getScreenBrightnessLinearValue() {
         if (mIsVisibleBackgroundUsersSupported && mDisplayManager != null) {
-            float linearFloat = mDisplayManager.getBrightness(getMyOccupantZoneDisplayId());
-            return BrightnessSynchronizer.brightnessFloatToInt(linearFloat);
+            int displayId = getMyOccupantZoneDisplayId();
+            float linearFloat = mDisplayManager.getBrightness(displayId);
+            int linear = BrightnessSynchronizer.brightnessFloatToInt(linearFloat);
+            LOG.d("getScreenBrightnessLinearValue displayId: " + displayId + " linear: " + linear);
+            return linear;
         }
 
         try {
@@ -190,8 +185,9 @@ public class BrightnessLevelPreferenceController extends PreferenceController<Se
     void saveScreenBrightnessLinearValue(int linear) {
         if (mIsVisibleBackgroundUsersSupported) {
             if (mDisplayManager != null) {
+                int displayId = getMyOccupantZoneDisplayId();
                 float linearFloat = BrightnessSynchronizer.brightnessIntToFloat(linear);
-                mDisplayManager.setBrightness(getMyOccupantZoneDisplayId(), linearFloat);
+                mDisplayManager.setBrightness(displayId, linearFloat);
             }
         } else {
             Settings.System.putIntForUser(getContext().getContentResolver(),
@@ -200,66 +196,56 @@ public class BrightnessLevelPreferenceController extends PreferenceController<Se
     }
 
     private int getMyOccupantZoneDisplayId() {
-        return ((CarSettingsApplication) getContext().getApplicationContext())
+        int displayId = ((CarSettingsApplication) getContext().getApplicationContext())
                 .getMyOccupantZoneDisplayId();
+        int contextDisplayId = getContext().getDisplayId();
+        LOG.d("getMyOccupantZoneDisplayId: occupantZoneDisplayId=" + displayId
+                + ", contextDisplayId=" + contextDisplayId);
+        return displayId;
+    }
+
+
+    @Override
+    public String getValue() {
+        return String.valueOf(Math.round((double) getSeekbarValue() * 100.0 / GAMMA_SPACE_MAX));
     }
 
     @Override
-    @NonNull
-    // TODO(b/501179231) add read only flag when needed.
-    public DeviceStateItemMetadata getDeviceStateItemMetadata(@NonNull Context context) {
-        return deviceStateItemMetadata(context, getPreferenceKey(),
-                R.string.display_settings_screen_brightness_purpose,
-                getPreference().getTitle().toString(),
-                null,
-                Boolean.TRUE,
-                context.getString(R.string.display_settings_screen_brightness_values,
-                        GAMMA_SPACE_MIN, GAMMA_SPACE_MAX),
-                R.string.display_settings_screen_brightness_hint);
-    }
-
-    @Override
-    @NonNull
-    // TODO(b/501179231) add read only flag when needed.
-    public DeviceStateItem getDeviceStateItem(@NonNull Context ctx) {
-        return deviceStateItem(
-                ctx,
-                R.string.display_settings_screen_brightness_key,
-                R.string.display_settings_screen_brightness_purpose,
-                getPreference().getTitle().toString(),
-                R.string.display_settings_screen_brightness_hint,
-                "" + getSeekbarValue());
-    }
-
-    @Override
-    @NonNull
-    public SetDeviceStateItemResponse changeValue(@NonNull SetterHelper helper) {
-        int oldValue = getSeekbarValue();
-        int newValue = oldValue;
-        switch (helper.getAfType()) {
-            case SET_ITEM:
-                newValue = Integer.parseInt(helper.getSetItemParams().getValue());
-                LOG.d("changeValue value: " + newValue);
-                break;
-            case OFFSET_BY_VALUE:
-                double offset = helper.getOffsetByValueParams().getValueAdjustment();
-                LOG.d("changeValue offset: " + offset);
-                newValue += (int) offset;
-                break;
-            case ADJUST_BY_PERCENTAGE:
-                int percent = helper.getAdjustByPercentageParams().getPercentageAdjustment();
-                LOG.d("changeValue percent: " + percent);
-                newValue = (int) Math.round(newValue * (1 + ((double) percent) / 100.0));
-                break;
-            default:
-                String error = "Unexpected SetDeviceStateAfType";
-                LOG.e(error + ": " + helper.getAfType());
-                return setDeviceStateItemResponse(false, "" + getSeekbarValue(), error);
+    public PreferenceActionResult setValue(String value) {
+        try {
+            int percentage = Integer.parseInt(value);
+            int gammaValue = (int) Math.round((double) percentage * GAMMA_SPACE_MAX / 100.0);
+            LOG.d("setValue: percentage=" + percentage + ", gammaValue=" + gammaValue);
+            return applyValue(gammaValue);
+        } catch (NumberFormatException e) {
+            String currentPercentage = String.valueOf(
+                    Math.round((double) getSeekbarValue() * 100.0 / GAMMA_SPACE_MAX));
+            return new PreferenceActionResult(false, currentPercentage,
+                    "Invalid number format: " + value);
         }
+    }
 
-        newValue = Math.clamp(newValue, GAMMA_SPACE_MIN, GAMMA_SPACE_MAX);
-        LOG.d("oldValue: " + oldValue + " newValue(clamped): " + newValue);
-        saveScreenBrightnessGammaValue(newValue);
-        return setDeviceStateItemResponse(true, "" + getSeekbarValue(), null);
+    private PreferenceActionResult applyValue(int newValue) {
+        int clampedValue = Math.clamp(newValue, GAMMA_SPACE_MIN, GAMMA_SPACE_MAX);
+        LOG.d("applyValue: newValue=" + newValue + ", clampedValue=" + clampedValue);
+        saveScreenBrightnessGammaValue(clampedValue);
+        String currentPercentage = String.valueOf(
+                Math.round((double) getSeekbarValue() * 100.0 / GAMMA_SPACE_MAX));
+        return new PreferenceActionResult(true, currentPercentage, null);
+    }
+
+    @Override
+    public int getMin() {
+        return 0;
+    }
+
+    @Override
+    public int getMax() {
+        return 100;
+    }
+
+    @Override
+    public int getStep() {
+        return 1;
     }
 }

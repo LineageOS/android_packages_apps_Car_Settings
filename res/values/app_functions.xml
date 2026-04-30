@@ -59,7 +59,8 @@
     </string>
 
 
-    <string name="display_settings_screen_brightness_key" translatable="false">Brightness</string>
+    <string name="display_settings_screen_brightness_name" translatable="false">Brightness</string>
+    <string name="display_settings_screen_brightness_key" translatable="false">brightness_level</string>
     <string name="display_settings_screen_brightness_purpose" translatable="false">
         Property to control the brightness of the display .
     </string>
@@ -68,7 +69,7 @@
         values are inside the supported range.
     </string>
     <string name="display_settings_screen_brightness_values" translatable="false">
-        {"type":"Range", "valueType": "INTEGER", "start": "%1$d", "end": "%2$d", "step": "1"}
+        {"type":"Range", "valueType": "INTEGER", "start": "%1$d", "end": "%2$d", "step": "%3$d"}
     </string>
 
 </resources>

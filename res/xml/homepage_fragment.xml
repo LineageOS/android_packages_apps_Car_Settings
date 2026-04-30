@@ -36,7 +36,8 @@
         android:icon="@drawable/ic_top_level_network_and_internet"
         android:key="@string/pk_network_and_internet_entry"
         android:title="@string/network_and_internet"
-        settings:controller="com.android.car.settings.common.DefaultRestrictionsPreferenceController"/>
+        settings:controller="com.android.car.settings.common.DefaultRestrictionsPreferenceController"
+        settings:screenType="mobile_data_usage"/>
     <com.android.car.settings.common.LogicalPreferenceGroup
         android:key="@string/pk_wireless_extra_settings"
         settings:controller="com.android.car.settings.common.ExtraSettingsPreferenceController">
@@ -63,7 +64,7 @@
         android:key="@string/pk_display_settings_entry"
         android:title="@string/display_settings"
         settings:controller="com.android.car.settings.common.DefaultRestrictionsPreferenceController"
-        settings:screenType="uncategorized"/>
+        settings:screenType="display"/>
     <com.android.car.settings.common.TopLevelPreference
         android:icon="@drawable/ic_top_level_profiles_and_accounts"
         android:key="@string/pk_profiles_and_accounts_settings_entry"
@@ -110,7 +111,8 @@
         android:icon="@drawable/ic_top_level_system"
         android:key="@string/pk_system_settings_entry"
         android:title="@string/system_setting_title"
-        settings:controller="com.android.car.settings.common.DefaultRestrictionsPreferenceController"/>
+        settings:controller="com.android.car.settings.common.DefaultRestrictionsPreferenceController"
+        settings:screenType="battery"/>
     <com.android.car.settings.common.LogicalPreferenceGroup
         android:key="@string/pk_device_extra_settings"
         settings:controller="com.android.car.settings.common.ExtraSettingsPreferenceController">

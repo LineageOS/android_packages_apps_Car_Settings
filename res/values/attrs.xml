@@ -158,6 +158,7 @@
             <enum name="notifications" value="6"/>
             <enum name="well_being" value="7"/>
             <enum name="apps" value="8"/>
+            <enum name="display" value="9"/>
         </attr>
     </declare-styleable>
 </resources>
