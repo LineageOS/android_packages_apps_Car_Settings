@@ -48,7 +48,7 @@ class DeviceStateAppFunctions {
      * Caller should determine which of the above categories are relevant to the user's query.
      * Multiple categories should be used in a single request if the match is unclear.
      */
-    @AppFunction(isDescribedByKDoc = true)
+    @AppFunction(isEnabled = false, isDescribedByKDoc = true)
     suspend fun getSettingsInfo(
         appFunctionContext: AppFunctionContext,
         categories: List<String>
@@ -76,7 +76,7 @@ class DeviceStateAppFunctions {
      * the [itemization_keys] argument to address the correct part of it.
      * For examples key may reference a audio channel to adjust a volume or device that we need to connect to.
      */
-    @AppFunction(isDescribedByKDoc = true)
+    @AppFunction(isEnabled = false, isDescribedByKDoc = true)
     suspend fun getSettersList(
         appFunctionContext: AppFunctionContext
     ): SettersListResult {
@@ -102,7 +102,7 @@ class DeviceStateAppFunctions {
      * To get values of the input parameters you must always call [getSettersList] first.
      *
      */
-    @AppFunction(isDescribedByKDoc = true)
+    @AppFunction(isEnabled = false, isDescribedByKDoc = true)
     suspend fun setToValue(
         appFunctionContext: AppFunctionContext,
         key: String,
@@ -122,7 +122,7 @@ class DeviceStateAppFunctions {
      * To get values of the input parameters you must always call [getSettersList] first.
      *
      */
-    @AppFunction(isDescribedByKDoc = true)
+    @AppFunction(isEnabled = false, isDescribedByKDoc = true)
     suspend fun offsetByValue(
         appFunctionContext: AppFunctionContext,
         key: String,
@@ -142,7 +142,7 @@ class DeviceStateAppFunctions {
      * To get values of the input parameters you must always call [getSettersList] first.
      *
      */
-    @AppFunction(isDescribedByKDoc = true)
+    @AppFunction(isEnabled = false, isDescribedByKDoc = true)
     suspend fun adjustByPercentage(
         appFunctionContext: AppFunctionContext,
         key: String,
