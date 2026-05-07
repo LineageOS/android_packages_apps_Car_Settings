@@ -76,7 +76,6 @@
                     android:key="@string/pk_enterprise_privacy_number_enterprise_set_default_apps"
                     android:title="@string/enterprise_privacy_enterprise_set_default_apps"/>
 
-	<!-- TODO(b/206155695): figure out why it doesn't have a title -->
         <Preference android:key="@string/pk_enterprise_privacy_always_on_vpn_primary_user"
                     settings:controller="com.android.car.settings.enterprise.AlwaysOnVpnCurrentUserPreferenceController"
                     android:selectable="false"/>
