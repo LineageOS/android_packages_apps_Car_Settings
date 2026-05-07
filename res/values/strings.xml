@@ -520,6 +520,14 @@
     <string name="language_settings">Languages</string>
     <!-- Title of Languages & input settings screen. [CHAR LIMIT=30] -->
     <string name="languages_and_input_settings">Languages &amp; input</string>
+    <!-- Title for Numbering Format preference -->
+    <string name="regional_numbering_format_title">Numbering format</string>
+    <!-- Summary for default numbering format -->
+    <string name="numbering_format_default">Default</string>
+    <!-- Summary for Latin numbering format -->
+    <string name="numbering_format_latn">Latin</string>
+    <!-- Summary for Arabic numbering format -->
+    <string name="numbering_format_arab">Arabic</string>
     <!-- Language picker list suggested locale header [CHAR LIMIT=40] -->
     <string name="language_picker_list_suggested_header">Suggested</string>
     <!-- Language picker list all other locales header [CHAR LIMIT=40] -->
