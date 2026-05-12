@@ -91,8 +91,7 @@ android_library {
         "car-data-subscription-lib",
         "oem-token-lib",
         "com_android_systemui_car_flags_lib",
-        "com.android.extensions.appfunctions.impl",
-        "appfunctions-schema",
+        "androidx.appfunctions_appfunctions",
     ],
 
     libs: [
@@ -305,8 +304,7 @@ android_library {
         "car-data-subscription-lib",
         "oem-token-lib",
         "com_android_systemui_car_flags_lib",
-        "com.android.extensions.appfunctions.impl",
-        "appfunctions-schema",
+        "androidx.appfunctions_appfunctions",
     ],
 
     flags_packages: ["com_android_car_settings_flags"],
