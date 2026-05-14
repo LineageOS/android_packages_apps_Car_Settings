@@ -15,11 +15,13 @@
   ~ limitations under the License.
   -->
 <AppFunctionAppMetadata xmlns:appfn="http://schemas.android.com/apk/androidx.appfunctions"
-    appfn:description="API for interacting with device settings.
-- Querying Settings:
-  - Use [getSettingsInfo] to retrieve setting values.
-  - [getSettingsInfo] cannot modify settings.
-
-- Modifying Settings:
-  - Call [getSettersList] to get a list of modifiable settings.
-  - After calling [getSettersList], call  call a setter method [setToValue], [offsetByValue], or [adjustByPercentage]." />
+    appfn:displayDescription="Car Device Assistance"
+    appfn:description="
+    API for interacting with device settings.
+    - Querying Settings:
+      - Use [getSettingsInfo] to retrieve setting values.
+      - [getSettingsInfo] cannot modify settings.
+    - Modifying Settings:
+      - Call [getSettersList] to get a list of modifiable settings.
+      - After calling [getSettersList], call  call a setter method [setToValue], [offsetByValue], or [adjustByPercentage].
+    " />
