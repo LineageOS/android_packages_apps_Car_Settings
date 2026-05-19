@@ -21,7 +21,6 @@ import static com.android.car.settings.common.PreferenceController.CONDITIONALLY
 
 import static com.google.common.truth.Truth.assertThat;
 
-import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.any;
@@ -163,7 +162,8 @@ public class AdasLocationSwitchPreferenceControllerTest {
                 .registerReceiver(broadcastReceiverArgumentCaptor.capture(),
                         intentFilterCaptor.capture(), eq(Context.RECEIVER_NOT_EXPORTED));
         List<IntentFilter> actions = intentFilterCaptor.getAllValues();
-        assertTrue(actions.get(0).hasAction(LocationManager.ACTION_ADAS_GNSS_ENABLED_CHANGED));
+        assertThat(actions.get(0).hasAction(LocationManager.ACTION_ADAS_GNSS_ENABLED_CHANGED))
+                .isTrue();
 
         when(mLocationManager.isAdasGnssLocationEnabled()).thenReturn(true);
         broadcastReceiverArgumentCaptor.getValue().onReceive(mContext,
@@ -187,7 +187,7 @@ public class AdasLocationSwitchPreferenceControllerTest {
                 .registerReceiver(broadcastReceiverArgumentCaptor.capture(),
                         intentFilterCaptor.capture(), eq(Context.RECEIVER_NOT_EXPORTED));
         List<IntentFilter> actions = intentFilterCaptor.getAllValues();
-        assertTrue(actions.get(0).hasAction(LocationManager.MODE_CHANGED_ACTION));
+        assertThat(actions.get(0).hasAction(LocationManager.MODE_CHANGED_ACTION)).isTrue();
 
         when(mLocationManager.isLocationEnabled()).thenReturn(true);
         when(mLocationManager.isAdasGnssLocationEnabled()).thenReturn(true);
