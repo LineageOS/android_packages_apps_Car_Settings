@@ -16,16 +16,18 @@
 
 package com.android.car.settings.appfunctions.devicestate
 
+import android.content.Context
+
 /**
  * A central registry for all DeviceState delegates.
  */
-class DeviceStateRegistry(val host: AppFunctionHost) {
+class DeviceStateRegistry(val context: Context) {
 
     private val delegates: List<DeviceStateDelegateBase> by lazy {
         listOf(
-            DisplayDeviceState(host),
-            NetworkDeviceState(host),
-            UncategorizedDeviceState(host)
+            DisplayDeviceState(context),
+            NetworkDeviceState(context),
+            UncategorizedDeviceState(context)
         )
     }
 

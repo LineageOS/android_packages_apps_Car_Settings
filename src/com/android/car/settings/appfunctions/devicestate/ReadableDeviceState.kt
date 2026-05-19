@@ -18,7 +18,6 @@ package com.android.car.settings.appfunctions.devicestate
 import android.content.Context
 import android.util.Log
 import com.android.car.settings.R
-import com.android.car.settings.common.ScreenCategory
 import com.android.car.settings.preferenceservice.PreferenceScreenRegistry
 import java.util.Locale
 
@@ -30,8 +29,8 @@ import java.util.Locale
  */
 abstract class ReadableDeviceState(
     val category: ScreenCategory,
-    host: AppFunctionHost
-) : DeviceStateDelegateBase(host) {
+    context: Context
+) : DeviceStateDelegateBase(context) {
 
     companion object {
         private const val TAG = "ReadableDeviceState"
@@ -43,7 +42,6 @@ abstract class ReadableDeviceState(
     abstract suspend fun provideStates(): List<PerScreenDeviceStates>
 
     protected open fun discoverDeviceStates(): List<PerScreenDeviceStates> {
-        val context = host.getContext()
         val statesList = mutableListOf<PerScreenDeviceStates>()
         val registry = PreferenceScreenRegistry.getInstance(context)
         val screenKeys = getScreenKeysForCategory(category)
@@ -81,7 +79,6 @@ abstract class ReadableDeviceState(
     }
 
     protected open fun discoverMetadata(): List<PerScreenMetadata> {
-        val context = host.getContext()
         val metadataList = mutableListOf<PerScreenMetadata>()
         val registry = PreferenceScreenRegistry.getInstance(context)
         val screenKeys = getScreenKeysForCategory(category)
@@ -112,7 +109,6 @@ abstract class ReadableDeviceState(
     }
 
     private fun getScreenKeysForCategory(category: ScreenCategory): List<String> {
-        val context = host.getContext()
         return when (category) {
             ScreenCategory.DISPLAY -> listOf(context.getString(R.string.pk_display_settings_entry))
             ScreenCategory.NETWORK -> listOf(context.getString(R.string.psk_wifi_tether))

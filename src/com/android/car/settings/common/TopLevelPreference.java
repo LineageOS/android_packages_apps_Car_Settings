@@ -16,11 +16,8 @@
 
 package com.android.car.settings.common;
 
-import static com.android.car.settings.common.ScreenCategory.UNDEFINED;
-
 import android.annotation.Nullable;
 import android.content.Context;
-import android.content.res.TypedArray;
 import android.util.AttributeSet;
 
 import com.android.car.settings.R;
@@ -32,8 +29,6 @@ import com.android.car.ui.preference.CarUiPreference;
 public class TopLevelPreference extends CarUiPreference {
 
     private static final String TAG = "TopLevelPreference";
-
-    private ScreenCategory mScreenType;
 
     public TopLevelPreference(Context context, AttributeSet attrs,
             int defStyleAttr, int defStyleRes) {
@@ -59,17 +54,5 @@ public class TopLevelPreference extends CarUiPreference {
     private void init(Context context, @Nullable AttributeSet attrs) {
         setLayoutResource(R.layout.top_level_preference);
         setShowChevron(context.getResources().getBoolean(R.bool.config_top_level_enable_chevrons));
-        if (attrs != null) {
-            TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.TopLevelPreference);
-            int value = a.getInt(R.styleable.TopLevelPreference_screenType, UNDEFINED.getValue());
-            mScreenType = ScreenCategory.Companion.fromInt(value);
-            a.recycle();
-        } else {
-            mScreenType = UNDEFINED;
-        }
-    }
-
-    public ScreenCategory getScreenType() {
-        return mScreenType;
     }
 }

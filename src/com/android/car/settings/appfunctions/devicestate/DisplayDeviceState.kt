@@ -16,13 +16,13 @@
 
 package com.android.car.settings.appfunctions.devicestate
 
-import com.android.car.settings.common.ScreenCategory
+import android.content.Context
 
 /**
  * Delegate that handles Display-related settings by reusing core PreferenceControllers.
  */
-class DisplayDeviceState(host: AppFunctionHost) :
-    WritableDeviceState(ScreenCategory.DISPLAY, host) {
+class DisplayDeviceState(context: Context) :
+    WritableDeviceState(ScreenCategory.DISPLAY, context) {
 
     override val appFunctionCategory: String = "DISPLAY"
 

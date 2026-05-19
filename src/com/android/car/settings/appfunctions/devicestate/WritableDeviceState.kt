@@ -17,7 +17,6 @@ package com.android.car.settings.appfunctions.devicestate
 
 import android.content.Context
 import android.util.Log
-import com.android.car.settings.common.ScreenCategory
 import com.android.car.settings.preferenceservice.PreferenceScreenRegistry
 import com.android.car.settings.preferenceservice.preference.ExportedPreference
 import kotlin.math.roundToInt
@@ -27,8 +26,8 @@ import kotlin.math.roundToInt
  */
 abstract class WritableDeviceState(
     category: ScreenCategory,
-    host: AppFunctionHost
-) : ReadableDeviceState(category, host) {
+    context: Context
+) : ReadableDeviceState(category, context) {
 
     override val isWritableByDefault: Boolean = true
 
@@ -181,7 +180,7 @@ abstract class WritableDeviceState(
     }
 
     private fun getExportedPreference(key: String): ExportedPreference? {
-        val registry = PreferenceScreenRegistry.getInstance(host.getContext())
+        val registry = PreferenceScreenRegistry.getInstance(context)
         return registry.getExportedPreference(key)
     }
 

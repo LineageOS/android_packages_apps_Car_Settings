@@ -17,29 +17,7 @@ package com.android.car.settings.appfunctions.devicestate
 
 import android.content.Context
 import android.content.res.Configuration
-import com.android.car.settings.common.DeviceStateMetadataProvider
-import com.android.car.settings.common.PreferenceValueModifier
-import com.android.car.settings.common.TopLevelPreference
 import java.util.Locale
-
-/**
- * Interface that provides the context for executing device state logic.
- * This is primarily implemented by the top-level AppFunction adapter to supply
- * the application context to the child delegates.
- */
-interface AppFunctionHost {
-    /** Returns the application context. */
-    fun getContext(): Context
-
-    /** Returns a [DeviceStateMetadataProvider] for the given fragment class name. */
-    fun getDeviceStateMetadataProvider(className: String?): DeviceStateMetadataProvider?
-
-    /** Returns the list of top-level preferences from the homepage. */
-    fun getTopLevelPreferences(): List<TopLevelPreference>
-
-    /** Returns a [PreferenceValueModifier] for the given preference key. */
-    fun getPreferenceValueModifier(key: String): PreferenceValueModifier?
-}
 
 /**
  * Base class for all internal device state logic delegates.
@@ -47,9 +25,9 @@ interface AppFunctionHost {
  * This class provides common utilities and context access to simplify the creation
  * of specific logic handlers.
 
- * @param host An interface to fetch Android Context and other services.
+ * @param context The Android Context.
  */
-abstract class DeviceStateDelegateBase(val host: AppFunctionHost) {
+abstract class DeviceStateDelegateBase(val context: Context) {
 
     /**
      * The high-level category this delegate belongs to (e.g., "BATTERY", "NETWORK").
@@ -72,7 +50,6 @@ abstract class DeviceStateDelegateBase(val host: AppFunctionHost) {
      * Useful when logging or when a fallback English string is specifically required.
      */
     protected val englishContext: Context by lazy {
-        val context = host.getContext()
         val configuration = Configuration(context.resources.configuration)
         configuration.setLocale(Locale.ENGLISH)
         return@lazy context.createConfigurationContext(configuration)
@@ -85,7 +62,7 @@ abstract class DeviceStateDelegateBase(val host: AppFunctionHost) {
     protected fun localizedString(resId: Int): LocalizedString {
         return LocalizedString(
             english = englishContext.resources.getString(resId),
-            localized = host.getContext().resources.getString(resId)
+            localized = context.resources.getString(resId)
         )
     }
 
@@ -94,6 +71,6 @@ abstract class DeviceStateDelegateBase(val host: AppFunctionHost) {
      * @param resId The string resource ID.
      */
     protected fun getString(resId: Int): String {
-        return host.getContext().resources.getString(resId)
+        return context.resources.getString(resId)
     }
 }

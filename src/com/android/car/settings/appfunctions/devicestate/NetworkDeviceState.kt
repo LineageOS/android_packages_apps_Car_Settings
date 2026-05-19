@@ -16,13 +16,13 @@
 
 package com.android.car.settings.appfunctions.devicestate
 
-import com.android.car.settings.common.ScreenCategory
+import android.content.Context
 
 /**
  * Delegate that handles Network/Mobile Data settings by reusing core PreferenceControllers.
  */
-class NetworkDeviceState(host: AppFunctionHost) :
-    WritableDeviceState(ScreenCategory.NETWORK, host) {
+class NetworkDeviceState(context: Context) :
+    WritableDeviceState(ScreenCategory.NETWORK, context) {
 
     override val appFunctionCategory: String = "NETWORK"
 
