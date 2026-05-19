@@ -23,7 +23,7 @@ import static com.android.car.settings.system.FactoryResetFragment.CHECK_LOCK_RE
 
 import static com.google.common.truth.Truth.assertThat;
 
-import static org.junit.Assert.assertNotNull;
+
 
 import android.content.Intent;
 
@@ -60,9 +60,9 @@ public class DualPaneFactoryResetFragmentTest
         InstrumentationRegistry.getInstrumentation().waitForIdleSync();
 
         Intent intent = mActivity.getStartActivityListener().getLastValue();
-        assertNotNull(intent);
+        assertThat(intent).isNotNull();
         String fragmentClass = intent.getStringExtra(KEY_SUB_SETTINGS_FRAGMENT);
-        assertNotNull(fragmentClass);
+        assertThat(fragmentClass).isNotNull();
         assertThat(fragmentClass).isEqualTo(FactoryResetConfirmFragment.class.getName());
     }
 }
