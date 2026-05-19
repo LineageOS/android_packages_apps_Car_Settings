@@ -24,6 +24,7 @@ class DeviceStateRegistry(val host: AppFunctionHost) {
     private val delegates: List<DeviceStateDelegateBase> by lazy {
         listOf(
             DisplayDeviceState(host),
+            NetworkDeviceState(host),
             UncategorizedDeviceState(host)
         )
     }

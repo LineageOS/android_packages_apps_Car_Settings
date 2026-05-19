@@ -115,6 +115,7 @@ abstract class ReadableDeviceState(
         val context = host.getContext()
         return when (category) {
             ScreenCategory.DISPLAY -> listOf(context.getString(R.string.pk_display_settings_entry))
+            ScreenCategory.NETWORK -> listOf(context.getString(R.string.psk_wifi_tether))
             else -> emptyList()
         }
     }

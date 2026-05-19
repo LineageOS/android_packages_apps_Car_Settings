@@ -70,7 +70,8 @@ enum class ScreenCategory(val value: Int) {
     NOTIFICATIONS(6),
     WELL_BEING(7),
     APPS(8),
-    DISPLAY(9);
+    DISPLAY(9),
+    NETWORK(10);
 
     companion object {
         @JvmStatic
