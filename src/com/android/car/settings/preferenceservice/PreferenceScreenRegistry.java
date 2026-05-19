@@ -20,6 +20,7 @@ import android.content.Context;
 
 import androidx.annotation.Nullable;
 
+import com.android.car.settings.display.DisplaySettingsScreen;
 import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
 import com.android.car.settings.wifi.hotspot.WifiHotspotScreen;
@@ -42,6 +43,10 @@ public class PreferenceScreenRegistry {
         // Register the WifiHotspotScreen
         WifiHotspotScreen wifiHotspotScreen = new WifiHotspotScreen(context);
         mScreens.put(wifiHotspotScreen.getScreenKey(), wifiHotspotScreen);
+
+        // Register the DisplaySettingsScreen
+        DisplaySettingsScreen displaySettingsScreen = new DisplaySettingsScreen(context);
+        mScreens.put(displaySettingsScreen.getScreenKey(), displaySettingsScreen);
     }
 
     /** Returns the singleton instance. */
@@ -53,7 +58,7 @@ public class PreferenceScreenRegistry {
     }
 
     /** Returns all registered screens. */
-    Collection<PreferenceScreen> getAllExportedScreens() {
+    public Collection<PreferenceScreen> getAllExportedScreens() {
         return mScreens.values();
     }
 

@@ -15,8 +15,11 @@
  */
 package com.android.car.settings.appfunctions.devicestate
 
+import android.content.Context
 import android.util.Log
+import com.android.car.settings.R
 import com.android.car.settings.common.ScreenCategory
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry
 import java.util.Locale
 
 /**
@@ -39,93 +42,81 @@ abstract class ReadableDeviceState(
      */
     abstract suspend fun provideStates(): List<PerScreenDeviceStates>
 
-    /**
-     * Default implementation that discovers states from core fragments based on [category].
-     */
     protected open fun discoverDeviceStates(): List<PerScreenDeviceStates> {
-        val preferences = host.getTopLevelPreferences()
-        val statesList = mutableListOf<PerScreenDeviceStates>()
         val context = host.getContext()
-        for (preference in preferences) {
-            if ((category == preference.screenType) && (preference.fragment != null)) {
-                val key = preference.key
-                val title = preference.title?.toString()
-                if (key == null || title == null) {
-                    Log.w(
-                        TAG,
-                        "Skipping preference for category $category due to missing key or " +
-                            "title: key=$key, title=$title"
-                    )
-                    continue
-                }
-                val provider = host.getDeviceStateMetadataProvider(preference.fragment)
-                val metadata = provider?.getSettingsMetadata(context)
-                if (metadata != null) {
-                    val deviceStateItems = metadata.map { meta ->
-                        DeviceStateItem(
-                            key = meta.key,
-                            purpose = meta.purpose,
-                            name = toLocalizedString(meta.name),
-                            jsonValue = meta.jsonValue,
-                            hintText = meta.hint
-                        )
+        val statesList = mutableListOf<PerScreenDeviceStates>()
+        val registry = PreferenceScreenRegistry.getInstance(context)
+        val screenKeys = getScreenKeysForCategory(category)
+        for (screenKey in screenKeys) {
+            val exportedScreen = registry.getExportedScreen(screenKey)
+            if (exportedScreen != null) {
+                Log.d(TAG, "Found exported screen for key: $screenKey")
+                val deviceStateItems = exportedScreen.preferenceHierarchy.map { meta ->
+                    val store = exportedScreen.getStore(meta.key)
+                    val value = if (meta.valueType != null) {
+                        store?.getValue(meta.key, meta.valueType)
+                    } else {
+                        null
                     }
-                    statesList.add(
-                        PerScreenDeviceStates(
-                            id = key,
-                            description = title,
-                            deviceStateItems = deviceStateItems
-                        )
+                    val jsonValue = value?.toString()
+
+                    DeviceStateItem(
+                        key = meta.key,
+                        purpose = context.getString(meta.purpose),
+                        name = toLocalizedString(context.getString(meta.title)),
+                        jsonValue = jsonValue,
+                        hintText = if (meta.hint != 0) context.getString(meta.hint) else ""
                     )
                 }
+                statesList.add(
+                    PerScreenDeviceStates(
+                        id = screenKey,
+                        description = context.getString(exportedScreen.titleResId),
+                        deviceStateItems = deviceStateItems
+                    )
+                )
             }
         }
         return statesList
     }
 
-    /**
-     * Default implementation that discovers metadata from core fragments based on [category].
-     */
     protected open fun discoverMetadata(): List<PerScreenMetadata> {
-        val preferences = host.getTopLevelPreferences()
-        val metadataList = mutableListOf<PerScreenMetadata>()
         val context = host.getContext()
-        for (preference in preferences) {
-            if ((category == preference.screenType) && (preference.fragment != null)) {
-                val key = preference.key
-                val title = preference.title?.toString()
-                if (key == null || title == null) {
-                    Log.w(
-                        TAG,
-                        "Skipping preference for category $category due to missing key or " +
-                            "title: key=$key, title=$title"
-                    )
-                    continue
-                }
-                val provider = host.getDeviceStateMetadataProvider(preference.fragment)
-                val metadata = provider?.getSettingsMetadata(context)
-                if (metadata != null) {
-                    val deviceStateItemsMetadata = metadata.map { meta ->
-                        DeviceStateItemMetadata(
-                            key = meta.key,
-                            purpose = meta.purpose,
-                            name = toLocalizedString(meta.name),
-                            sensitivity = null,
-                            possibleValues = meta.possibleValues,
-                            hint = meta.hint
-                        )
-                    }
-                    metadataList.add(
-                        PerScreenMetadata(
-                            id = key,
-                            description = title,
-                            deviceStateItemsMetadata = deviceStateItemsMetadata
-                        )
+        val metadataList = mutableListOf<PerScreenMetadata>()
+        val registry = PreferenceScreenRegistry.getInstance(context)
+        val screenKeys = getScreenKeysForCategory(category)
+        for (screenKey in screenKeys) {
+            val exportedScreen = registry.getExportedScreen(screenKey)
+            if (exportedScreen != null) {
+                Log.d(TAG, "Found exported screen for key: $screenKey")
+                val deviceStateItemsMetadata = exportedScreen.preferenceHierarchy.map { meta ->
+                    DeviceStateItemMetadata(
+                        key = meta.key,
+                        purpose = context.getString(meta.purpose),
+                        name = toLocalizedString(context.getString(meta.title)),
+                        sensitivity = null,
+                        possibleValues = meta.getPossibleValues(context),
+                        hint = if (meta.hint != 0) context.getString(meta.hint) else ""
                     )
                 }
+                metadataList.add(
+                    PerScreenMetadata(
+                        id = screenKey,
+                        description = context.getString(exportedScreen.titleResId),
+                        deviceStateItemsMetadata = deviceStateItemsMetadata
+                    )
+                )
             }
         }
         return metadataList
+    }
+
+    private fun getScreenKeysForCategory(category: ScreenCategory): List<String> {
+        val context = host.getContext()
+        return when (category) {
+            ScreenCategory.DISPLAY -> listOf(context.getString(R.string.pk_display_settings_entry))
+            else -> emptyList()
+        }
     }
 
     /**

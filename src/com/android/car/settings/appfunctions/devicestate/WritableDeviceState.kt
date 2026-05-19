@@ -15,8 +15,11 @@
  */
 package com.android.car.settings.appfunctions.devicestate
 
-import com.android.car.settings.common.PreferenceValueModifier
+import android.content.Context
+import android.util.Log
 import com.android.car.settings.common.ScreenCategory
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry
+import com.android.car.settings.preferenceservice.preference.ExportedPreference
 import kotlin.math.roundToInt
 
 /**
@@ -29,10 +32,15 @@ abstract class WritableDeviceState(
 
     override val isWritableByDefault: Boolean = true
 
+    companion object {
+        private const val TAG = "WritableDeviceState"
+    }
+
     /**
      * Returns true if this delegate handles the given key, either manually or via a preference controller.
      */
-    open fun handlesKey(key: String): Boolean = getModifier(key) != null
+    open fun handlesKey(key: String): Boolean =
+        getExportedPreference(key) != null
 
     /**
      * Sets the setting with the given key to a specific value.
@@ -42,18 +50,31 @@ abstract class WritableDeviceState(
         value: String,
         itemizationKeys: List<String>?
     ): ActionSummary {
-        val modifier = getModifier(key)
+        val exportedPref = getExportedPreference(key)
             ?: return ActionSummary(id = key, result = "Setting $key to $value is not supported")
-
-        val response = modifier.setValue(value)
-        return ActionSummary(
-            id = key,
-            result = if (response.isSuccess) {
-                "Successfully set $key to $value"
-            } else {
-                "Failed to set $key: ${response.errorMessage}"
+        try {
+            val store = exportedPref.preferenceStorage
+            val meta = exportedPref.metadata
+            val valueType = meta.valueType
+            if (valueType == null) {
+                return ActionSummary(
+                    id = key,
+                    result = "Failed to set $key: Setting has no value type"
+                )
             }
-        )
+
+            val typedValue = convertStringToType(value, valueType)
+                ?: return ActionSummary(
+                    id = key,
+                    result = "Failed to set $key: Invalid value type"
+                )
+
+            store.setValue(key, valueType as Class<Any>, typedValue)
+            return ActionSummary(id = key, result = "Successfully set $key to $value")
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to set $key to $value", e)
+            return ActionSummary(id = key, result = "Failed to set $key: ${e.message}")
+        }
     }
 
     /**
@@ -64,28 +85,45 @@ abstract class WritableDeviceState(
         offset: Double,
         itemizationKeys: List<String>?
     ): ActionSummary {
-        val modifier = getModifier(key)
+        val exportedPref = getExportedPreference(key)
             ?: return ActionSummary(
                 id = key,
-                result = "Offsetting $key by $offset is not supported")
-
-        val currentValStr = modifier.getValue()
-        val currentVal = currentValStr.toDoubleOrNull()
-            ?: return ActionSummary(
-                id = key,
-                result = "Failed to offset $key: current value '$currentValStr' is not numeric"
+                result = "Offsetting $key by $offset is not supported"
             )
-
-        val newValue = (currentVal + offset).roundToInt()
-        val response = modifier.setValue(newValue.toString())
-        return ActionSummary(
-            id = key,
-            result = if (response.isSuccess) {
-                "Successfully offset $key by $offset (new value: $newValue)"
-            } else {
-                "Failed to offset $key: ${response.errorMessage}"
+        try {
+            val store = exportedPref.preferenceStorage
+            val meta = exportedPref.metadata
+            val valueType = meta.valueType
+            if (valueType == null) {
+                return ActionSummary(
+                    id = key,
+                    result = "Failed to offset $key: Setting has no value type"
+                )
             }
-        )
+
+            val currentVal = store.getValue(key, valueType)
+            val currentDouble = convertToDouble(currentVal)
+                ?: return ActionSummary(
+                    id = key,
+                    result = "Failed to offset $key: current value '$currentVal' is not numeric"
+                )
+
+            val newValueDouble = currentDouble + offset
+            val typedValue = convertDoubleToType(newValueDouble, valueType)
+                ?: return ActionSummary(
+                    id = key,
+                    result = "Failed to offset $key: Unsupported type"
+                )
+
+            store.setValue(key, valueType as Class<Any>, typedValue)
+            return ActionSummary(
+                id = key,
+                result = "Successfully offset $key by $offset (new value: $typedValue)"
+            )
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to offset $key by $offset", e)
+            return ActionSummary(id = key, result = "Failed to offset $key: ${e.message}")
+        }
     }
 
     /**
@@ -96,43 +134,97 @@ abstract class WritableDeviceState(
         percentage: Int,
         itemizationKeys: List<String>?
     ): ActionSummary {
-        val modifier = getModifier(key)
+        val exportedPref = getExportedPreference(key)
             ?: return ActionSummary(
                 id = key,
                 result = "Adjusting $key by $percentage% is not supported"
             )
-
-        val currentValStr = modifier.getValue()
-        val currentVal = currentValStr.toDoubleOrNull()
-            ?: return ActionSummary(
-                id = key,
-                result = "Failed to adjust $key: current value '$currentValStr' is not numeric"
-            )
-
-        val newValue = if (currentVal == 0.0 && percentage > 0) {
-            // If current is 0, we treat percentage as absolute for convenience
-            percentage.toDouble()
-        } else {
-            currentVal * (1.0 + percentage.toDouble() / 100.0)
-        }.roundToInt()
-
-        val response = modifier.setValue(newValue.toString())
-        return ActionSummary(
-            id = key,
-            result = if (response.isSuccess) {
-                "Successfully adjusted $key by $percentage% (new value: $newValue)"
-            } else {
-                "Failed to adjust $key: ${response.errorMessage}"
+        try {
+            val store = exportedPref.preferenceStorage
+            val meta = exportedPref.metadata
+            val valueType = meta.valueType
+            if (valueType == null) {
+                return ActionSummary(
+                    id = key,
+                    result = "Failed to adjust $key: Setting has no value type"
+                )
             }
-        )
+
+            val currentVal = store.getValue(key, valueType)
+            val currentDouble = convertToDouble(currentVal)
+                ?: return ActionSummary(
+                    id = key,
+                    result = "Failed to adjust $key: current value '$currentVal' is not numeric"
+                )
+
+            val newValueDouble = if (currentDouble == 0.0 && percentage > 0) {
+                percentage.toDouble()
+            } else {
+                currentDouble * (1.0 + percentage.toDouble() / 100.0)
+            }
+
+            val typedValue = convertDoubleToType(newValueDouble, valueType)
+                ?: return ActionSummary(
+                    id = key,
+                    result = "Failed to adjust $key: Unsupported type"
+                )
+
+            store.setValue(key, valueType as Class<Any>, typedValue)
+            return ActionSummary(
+                id = key,
+                result = "Successfully adjusted $key by $percentage% (new value: $typedValue)"
+            )
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to adjust $key by $percentage%", e)
+            return ActionSummary(id = key, result = "Failed to adjust $key: ${e.message}")
+        }
     }
 
-    protected fun getModifier(key: String): PreferenceValueModifier? {
-        var modifier = host.getPreferenceValueModifier(key)
-        if (modifier == null) {
-            discoverDeviceStates()
-            modifier = host.getPreferenceValueModifier(key)
+    private fun getExportedPreference(key: String): ExportedPreference? {
+        val registry = PreferenceScreenRegistry.getInstance(host.getContext())
+        return registry.getExportedPreference(key)
+    }
+
+    private fun convertStringToType(value: String, type: Class<*>): Any? {
+        return try {
+            when (type) {
+                String::class.java -> value
+                java.lang.Boolean::class.java, Boolean::class.javaPrimitiveType -> {
+                    value.toBooleanStrictOrNull()
+                        ?: (value == "1" || value.equals("true", ignoreCase = true))
+                }
+                java.lang.Integer::class.java, Int::class.javaPrimitiveType -> {
+                    value.toDoubleOrNull()?.toInt() ?: value.toInt()
+                }
+                java.lang.Double::class.java, Double::class.javaPrimitiveType -> {
+                    value.toDouble()
+                }
+                java.lang.Float::class.java, Float::class.javaPrimitiveType -> {
+                    value.toFloat()
+                }
+                else -> null
+            }
+        } catch (e: Exception) {
+            null
         }
-        return modifier
+    }
+
+    private fun convertToDouble(value: Any?): Double? {
+        return when (value) {
+            is Number -> value.toDouble()
+            is String -> value.toDoubleOrNull()
+            is Boolean -> if (value) 1.0 else 0.0
+            else -> null
+        }
+    }
+
+    private fun convertDoubleToType(value: Double, type: Class<*>): Any? {
+        return when (type) {
+            java.lang.Integer::class.java, Int::class.javaPrimitiveType -> value.roundToInt()
+            java.lang.Double::class.java, Double::class.javaPrimitiveType -> value
+            java.lang.Float::class.java, Float::class.javaPrimitiveType -> value.toFloat()
+            String::class.java -> value.toString()
+            else -> null
+        }
     }
 }
