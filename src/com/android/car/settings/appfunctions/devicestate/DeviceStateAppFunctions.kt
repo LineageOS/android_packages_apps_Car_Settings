@@ -26,13 +26,11 @@ import java.util.Locale
  */
 class DeviceStateAppFunctions {
 
-    private var host: HeadlessFragmentHost? = null
     private var registry: DeviceStateRegistry? = null
 
     private fun getRegistry(appFunctionContext: AppFunctionContext): DeviceStateRegistry {
-        val currentHost =
-            host ?: HeadlessFragmentHost(appFunctionContext.context).also { host = it }
-        return registry ?: DeviceStateRegistry(currentHost).also { registry = it }
+        val context = appFunctionContext.context
+        return registry ?: DeviceStateRegistry(context).also { registry = it }
     }
 
     /**
@@ -42,8 +40,9 @@ class DeviceStateAppFunctions {
      * @param categories the list of categories names.
      *
      * The categories can be one of the following:
-     * * DISPLAY - Display settings - brightness level and other display related information.
-     * * UNCATEGORIZED - All other settings that do not match existing category.
+     * * DISPLAY - Display settings (brightness, etc.).
+     * * NETWORK - Network settings (Wi-Fi, Hotspot, etc.).
+     * * UNCATEGORIZED - All other settings.
      *
      * Caller should determine which of the above categories are relevant to the user's query.
      * Multiple categories should be used in a single request if the match is unclear.

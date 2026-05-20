@@ -15,12 +15,12 @@
  */
 package com.android.car.settings.appfunctions.devicestate
 
+import android.content.Context
 import com.android.car.settings.R
-import com.android.car.settings.common.ScreenCategory
 
 /** Implementation of the uncategorizedDeviceState app function. */
-open class UncategorizedDeviceState(host: AppFunctionHost) :
-    WritableDeviceState(ScreenCategory.UNCATEGORIZED, host) {
+open class UncategorizedDeviceState(context: Context) :
+    WritableDeviceState(ScreenCategory.UNCATEGORIZED, context) {
 
     override val appFunctionCategory: String = "UNCATEGORIZED"
 
@@ -54,7 +54,7 @@ open class UncategorizedDeviceState(host: AppFunctionHost) :
     }
 
     protected fun drivingStateMeta(): DeviceStateItemMetadata {
-        val res = host.getContext().resources
+        val res = context.resources
         return DeviceStateItemMetadata(
             key = getString(R.string.invisible_screen_driving_state_key),
             purpose = getString(R.string.invisible_screen_driving_state_purpose),

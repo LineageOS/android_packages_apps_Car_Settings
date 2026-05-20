@@ -40,4 +40,9 @@ public class WifiHotspotScreen extends PreferenceScreen {
     public String getScreenKey() {
         return mKey;
     }
+
+    @Override
+    public int getTitleResId() {
+        return R.string.tether_settings_title_all;
+    }
 }

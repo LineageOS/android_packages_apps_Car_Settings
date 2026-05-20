@@ -22,7 +22,6 @@ import static com.android.car.settings.enterprise.EnterpriseUtils.hasUserRestric
 import static com.android.car.settings.enterprise.EnterpriseUtils.hasUserRestrictionByUm;
 import static com.android.car.settings.enterprise.ActionDisabledByAdminDialogFragment.DISABLED_BY_ADMIN_CONFIRM_DIALOG_TAG;
 import static com.android.settingslib.display.BrightnessUtils.GAMMA_SPACE_MAX;
-import static com.android.settingslib.display.BrightnessUtils.GAMMA_SPACE_MIN;
 import static com.android.settingslib.display.BrightnessUtils.convertGammaToLinear;
 import static com.android.settingslib.display.BrightnessUtils.convertLinearToGamma;
 
@@ -45,16 +44,13 @@ import com.android.car.settings.CarSettingsApplication;
 import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.Logger;
-import com.android.car.settings.common.PreferenceActionResult;
 import com.android.car.settings.common.PreferenceController;
-import com.android.car.settings.common.RangeValueModifier;
 import com.android.car.settings.common.SeekBarPreference;
 import com.android.car.settings.enterprise.EnterpriseUtils;
 import com.android.internal.display.BrightnessSynchronizer;
 
 /** Business logic for changing the brightness of the display. */
-public class BrightnessLevelPreferenceController extends PreferenceController<SeekBarPreference>
-        implements RangeValueModifier {
+public class BrightnessLevelPreferenceController extends PreferenceController<SeekBarPreference> {
 
     private static final Logger LOG = new Logger(BrightnessLevelPreferenceController.class);
     private static final Uri BRIGHTNESS_URI = Settings.System.getUriFor(
@@ -205,47 +201,4 @@ public class BrightnessLevelPreferenceController extends PreferenceController<Se
     }
 
 
-    @Override
-    public String getValue() {
-        return String.valueOf(Math.round((double) getSeekbarValue() * 100.0 / GAMMA_SPACE_MAX));
-    }
-
-    @Override
-    public PreferenceActionResult setValue(String value) {
-        try {
-            int percentage = Integer.parseInt(value);
-            int gammaValue = (int) Math.round((double) percentage * GAMMA_SPACE_MAX / 100.0);
-            LOG.d("setValue: percentage=" + percentage + ", gammaValue=" + gammaValue);
-            return applyValue(gammaValue);
-        } catch (NumberFormatException e) {
-            String currentPercentage = String.valueOf(
-                    Math.round((double) getSeekbarValue() * 100.0 / GAMMA_SPACE_MAX));
-            return new PreferenceActionResult(false, currentPercentage,
-                    "Invalid number format: " + value);
-        }
-    }
-
-    private PreferenceActionResult applyValue(int newValue) {
-        int clampedValue = Math.clamp(newValue, GAMMA_SPACE_MIN, GAMMA_SPACE_MAX);
-        LOG.d("applyValue: newValue=" + newValue + ", clampedValue=" + clampedValue);
-        saveScreenBrightnessGammaValue(clampedValue);
-        String currentPercentage = String.valueOf(
-                Math.round((double) getSeekbarValue() * 100.0 / GAMMA_SPACE_MAX));
-        return new PreferenceActionResult(true, currentPercentage, null);
-    }
-
-    @Override
-    public int getMin() {
-        return 0;
-    }
-
-    @Override
-    public int getMax() {
-        return 100;
-    }
-
-    @Override
-    public int getStep() {
-        return 1;
-    }
 }

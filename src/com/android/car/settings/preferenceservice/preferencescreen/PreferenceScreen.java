@@ -44,6 +44,11 @@ public abstract class PreferenceScreen {
     public abstract String getScreenKey();
 
     /**
+     * Return the title resource ID for the screen.
+     */
+    public abstract int getTitleResId();
+
+    /**
      * Registers a preference with its metadata and store. Subclasses should call this in their
      * constructor to build the screen.
      */

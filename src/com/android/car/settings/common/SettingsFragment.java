@@ -60,7 +60,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 /**
  * Base fragment for all settings. Subclasses must provide a resource id via
@@ -457,15 +456,5 @@ public abstract class SettingsFragment extends PreferenceFragment implements
 
     private FragmentHost getFragmentHost() {
         return (FragmentHost) requireContext();
-    }
-
-
-    /** Returns all controllers that implement {@link PreferenceValueModifier}. */
-    @NonNull
-    protected List<PreferenceValueModifier> getPreferenceValueModifiers() {
-        return mPreferenceControllers.stream()
-                .filter(controller -> controller instanceof PreferenceValueModifier)
-                .map(obj -> (PreferenceValueModifier) obj)
-                .collect(Collectors.toList());
     }
 }

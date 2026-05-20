@@ -16,6 +16,10 @@
 
 package com.android.car.settings.preferenceservice.preference;
 
+import android.content.Context;
+
+import androidx.annotation.Nullable;
+
 import com.android.settingslib.metadata.PreferenceMetadata;
 /**
  * Base metadata for a preference base on SettingsLib's {@link PreferenceMetadata}. Returns stubbed
@@ -26,6 +30,17 @@ public interface BasePreferenceMetadata extends PreferenceMetadata {
     /** Stubbed to return empty array by default until tags are supported. */
     default String[] getTags() {
         return new String[0];
+    }
+
+    /** Returns the resource ID for the hint, or 0 if none. */
+    default int getHint() {
+        return 0;
+    }
+
+    /** Returns a string representation of possible values, or null if not applicable. */
+    @Nullable
+    default String getPossibleValues(Context context) {
+        return null;
     }
 
     /**
