@@ -20,8 +20,7 @@ import static com.android.car.qc.QCItem.QC_ACTION_TOGGLE_STATE;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
+
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -82,8 +81,9 @@ public class MobileDataRowTest extends BaseSettingsQCItemTestCase {
         when(mDataUsageController.isMobileDataSupported()).thenReturn(true);
         when(mDataUsageController.isMobileDataEnabled()).thenReturn(false);
         QCRow row = getRow();
-        assertEquals(mContext.getString(R.string.mobile_network_state_off), row.getSubtitle());
-        assertNull(row.getActionText());
+        assertThat(row.getSubtitle())
+                .isEqualTo(mContext.getString(R.string.mobile_network_state_off));
+        assertThat(row.getActionText()).isNull();
     }
 
     @Test
@@ -92,8 +92,8 @@ public class MobileDataRowTest extends BaseSettingsQCItemTestCase {
         when(mTelephonyManager.getNetworkOperatorName()).thenReturn("");
         when(mDataUsageController.isMobileDataEnabled()).thenReturn(true);
         QCRow row = getRow();
-        assertEquals(mContext.getString(
-                R.string.connectivity_inactive_prompt), row.getSubtitle());
+        assertThat(row.getSubtitle()).isEqualTo(mContext.getString(
+                R.string.connectivity_inactive_prompt));
     }
 
     @Test
