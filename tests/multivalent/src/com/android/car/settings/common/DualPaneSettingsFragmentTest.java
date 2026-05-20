@@ -18,8 +18,6 @@ package com.android.car.settings.common;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import static org.junit.Assert.assertNotNull;
-
 import android.content.Intent;
 
 import androidx.test.rule.ActivityTestRule;
@@ -55,8 +53,8 @@ public class DualPaneSettingsFragmentTest extends SettingsFragmentTestCase<DualP
             mFragment.launchFragment(otherFragment.get());
         });
         Intent intent = mActivity.getStartActivityListener().getLastValue();
-        assertNotNull(intent);
-        assertNotNull(intent.getComponent());
+        assertThat(intent).isNotNull();
+        assertThat(intent.getComponent()).isNotNull();
         assertThat(intent.getComponent().getClassName()).isEqualTo(
                 SubSettingsActivity.class.getName());
     }
