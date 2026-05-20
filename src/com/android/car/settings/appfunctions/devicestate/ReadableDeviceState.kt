@@ -122,6 +122,10 @@ abstract class ReadableDeviceState(
                 // WiFi tethering (Hotspot)
                 context.getString(R.string.psk_wifi_tether),
             )
+            ScreenCategory.SOUND -> listOf(
+                // Sound settings
+                context.getString(R.string.psk_sound_settings)
+            )
             else -> emptyList()
         }
     }

@@ -27,6 +27,7 @@ class DeviceStateRegistry(val context: Context) {
         listOf(
             DisplayDeviceState(context),
             NetworkDeviceState(context),
+            SoundDeviceState(context),
             UncategorizedDeviceState(context)
         )
     }

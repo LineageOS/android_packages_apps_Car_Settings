@@ -24,6 +24,7 @@ import com.android.car.settings.display.DisplaySettingsScreen;
 import com.android.car.settings.network.networkandinternet.NetworkAndInternetScreen;
 import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.sound.SoundSettingsScreen;
 import com.android.car.settings.wifi.hotspot.WifiHotspotScreen;
 import com.android.car.settings.wifi.togglestate.WifiSettingsScreen;
 
@@ -57,6 +58,10 @@ public class PreferenceScreenRegistry {
         // Register the NetworkAndInternetScreen
         NetworkAndInternetScreen networkAndInternetScreen = new NetworkAndInternetScreen(context);
         mScreens.put(networkAndInternetScreen.getScreenKey(), networkAndInternetScreen);
+
+        // Register the SoundSettingsScreen
+        SoundSettingsScreen soundSettingsScreen = new SoundSettingsScreen(context);
+        mScreens.put(soundSettingsScreen.getScreenKey(), soundSettingsScreen);
     }
 
     /** Returns the singleton instance. */
