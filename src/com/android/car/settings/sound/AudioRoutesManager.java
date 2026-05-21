@@ -607,7 +607,7 @@ public class AudioRoutesManager implements
 
     private void cancelTimeout(ScheduledFuture<?> timer) {
         if (timer != null) {
-            boolean cancelled = timer.cancel(/* mayInterruptIfRunning= */ false);
+            timer.cancel(/* mayInterruptIfRunning= */ false);
         }
     }
 

@@ -429,8 +429,6 @@ public class BluetoothBondedDevicesPreferenceControllerTest {
 
         InstrumentationRegistry.getInstrumentation().waitForIdleSync();
 
-        String toastText = mContext.getResources().getString(R.string.action_unavailable);
-
         devicePreference.getActionItem(MultiActionPreference.ActionItem.ACTION_ITEM2).onClick();
 
         verify(mFragmentController).showDialog(any(), any());
@@ -446,8 +444,6 @@ public class BluetoothBondedDevicesPreferenceControllerTest {
                 (BluetoothDevicePreference) mPreferenceGroup.getPreference(0);
 
         InstrumentationRegistry.getInstrumentation().waitForIdleSync();
-
-        String toastText = mContext.getResources().getString(R.string.action_unavailable);
 
         devicePreference.getActionItem(MultiActionPreference.ActionItem.ACTION_ITEM3).onClick();
 
