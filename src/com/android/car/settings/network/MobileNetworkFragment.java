@@ -28,10 +28,12 @@ import androidx.annotation.VisibleForTesting;
 import androidx.annotation.XmlRes;
 
 import com.android.car.settings.R;
-import com.android.car.settings.common.SettingsFragment;
 import com.android.car.settings.datausage.DataUsagePreferenceController;
 import com.android.car.settings.datausage.DataUsageSummaryPreferenceController;
 import com.android.car.settings.datausage.DataWarningAndLimitPreferenceController;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreenFragment;
 import com.android.car.settings.search.CarBaseSearchIndexProvider;
 import com.android.car.ui.toolbar.ToolbarController;
 import com.android.internal.telephony.flags.Flags;
@@ -45,8 +47,14 @@ import java.util.List;
 
 /** Mobile network settings homepage. */
 @SearchIndexable
-public class MobileNetworkFragment extends SettingsFragment implements
+public class MobileNetworkFragment extends PreferenceScreenFragment implements
         MobileNetworkUpdateManager.MobileNetworkUpdateListener {
+
+    @Override
+    protected PreferenceScreen createScreen(Context context) {
+        return PreferenceScreenRegistry.getInstance(context)
+                .getExportedScreen(context.getString(R.string.psk_mobile_network));
+    }
 
     @VisibleForTesting
     static final String ARG_NETWORK_SUB_ID = "network_sub_id";
