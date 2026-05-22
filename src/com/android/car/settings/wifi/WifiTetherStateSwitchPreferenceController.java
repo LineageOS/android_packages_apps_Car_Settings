@@ -107,9 +107,11 @@ public class WifiTetherStateSwitchPreferenceController extends
         return ColoredSwitchPreference.class;
     }
 
-    /** Self-explainatory */
+    /** Self-explanatory */
     public ExportedPreference createExportedPreference() {
         return PreferenceScreenRegistry.getInstance(getContext())
-                .getExportedPreference(getPreferenceKey());
+                .getExportedPreference(
+                        getContext().getString(R.string.psk_wifi_tether),
+                        getPreferenceKey());
     }
 }

@@ -28,19 +28,35 @@ import androidx.annotation.VisibleForTesting;
 import com.android.car.settings.R;
 import com.android.car.settings.common.ColoredSwitchPreference;
 import com.android.car.settings.common.FragmentController;
+import com.android.car.settings.common.Logger;
 import com.android.car.settings.common.PowerPolicyListener;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
+import com.android.car.settings.preferenceservice.preference.ExportedPreferenceController;
+import com.android.car.settings.wifi.togglestate.WifiStateStore;
+import com.android.settingslib.datastore.KeyValueStore;
+import com.android.settingslib.datastore.KeyedObserver;
 
 /**
  * Enables/disables Wifi state via ColoredSwitchPreference.
  */
 public class WifiStateSwitchPreferenceController extends
-        WifiBasePreferenceController<ColoredSwitchPreference> {
+        ExportedPreferenceController<Boolean, ColoredSwitchPreference> {
+
+    private static final Logger LOG = new Logger(WifiStateSwitchPreferenceController.class);
 
     @VisibleForTesting
     final PowerPolicyListener mPowerPolicyListener;
 
+    private final WifiManager mWifiManager;
+    private final ExportedPreference mPreference;
+
     private boolean mIsPowerPolicyOn = true;
-    private boolean mIsWifiEnabled;
+
+    private final KeyedObserver<String> mObserver = (key, reason) -> {
+        LOG.d("onKeyChanged key=" + key);
+        refreshUi();
+    };
 
     public WifiStateSwitchPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController,
@@ -51,6 +67,8 @@ public class WifiStateSwitchPreferenceController extends
             mIsPowerPolicyOn = isOn;
             refreshUi();
         });
+        mWifiManager = context.getSystemService(WifiManager.class);
+        mPreference = createExportedPreference();
     }
 
     @Override
@@ -60,14 +78,36 @@ public class WifiStateSwitchPreferenceController extends
 
     @Override
     protected void updateState(ColoredSwitchPreference preference) {
-        updateSwitchPreference();
+        preference.setChecked(Boolean.TRUE.equals(getPreferenceValue()));
+        // Disable preference during transient states
+        int state = mWifiManager != null
+                ? mWifiManager.getWifiState() : WifiManager.WIFI_STATE_UNKNOWN;
+        boolean isTransient = (state == WifiManager.WIFI_STATE_ENABLING
+                || state == WifiManager.WIFI_STATE_DISABLING);
+        preference.setEnabled(!isTransient && getAvailabilityStatus() == AVAILABLE);
     }
 
     @Override
     protected boolean handlePreferenceChanged(ColoredSwitchPreference preference,
             Object newValue) {
         boolean wifiEnabled = (Boolean) newValue;
-        getCarWifiManager().setWifiEnabled(wifiEnabled);
+        preference.setChecked(wifiEnabled);
+        setPreferenceValue(wifiEnabled);
+        return true;
+    }
+
+    protected KeyValueStore getPreferenceStorage() {
+        return mPreference.getPreferenceStorage();
+    }
+
+    @Override
+    public Boolean getPreferenceValue() {
+        return getPreferenceStorage().getValue(WifiStateStore.KEY, Boolean.class);
+    }
+
+    @Override
+    public boolean setPreferenceValue(Boolean value) {
+        getPreferenceStorage().setValue(WifiStateStore.KEY, Boolean.class, value);
         return true;
     }
 
@@ -91,8 +131,13 @@ public class WifiStateSwitchPreferenceController extends
 
     @Override
     protected void onStartInternal() {
-        super.onStartInternal();
-        onWifiStateChanged(getCarWifiManager().getWifiState());
+        getPreferenceStorage().addObserver(
+                WifiStateStore.KEY, mObserver, getContext().getMainExecutor());
+    }
+
+    @Override
+    protected void onStopInternal() {
+        getPreferenceStorage().removeObserver(WifiStateStore.KEY, mObserver);
     }
 
     @Override
@@ -106,26 +151,23 @@ public class WifiStateSwitchPreferenceController extends
     }
 
     @Override
-    public void onWifiEntriesChanged() {
-        // intentional no-op
-    }
-
-    @Override
-    public void onWifiStateChanged(int state) {
-        mIsWifiEnabled = (state == WifiManager.WIFI_STATE_ENABLED
-                || state == WifiManager.WIFI_STATE_ENABLING);
-        refreshUi();
-    }
-
-    private void updateSwitchPreference() {
-        getPreference().setChecked(mIsWifiEnabled);
-    }
-
-    @Override
     public int getDefaultAvailabilityStatus() {
         if (mIsPowerPolicyOn) {
             return WifiUtil.getAvailabilityStatus(getContext());
         }
         return AVAILABLE_FOR_VIEWING;
+    }
+
+    /** Self-explanatory */
+    public ExportedPreference createExportedPreference() {
+        String screenKey;
+        if (getContext().getString(R.string.pk_wifi_entry_state_switch)
+                .equals(getPreferenceKey())) {
+            screenKey = getContext().getString(R.string.psk_network_and_internet);
+        } else {
+            screenKey = getContext().getString(R.string.psk_wifi_list);
+        }
+        return PreferenceScreenRegistry.getInstance(getContext())
+                .getExportedPreference(screenKey, getPreferenceKey());
     }
 }
