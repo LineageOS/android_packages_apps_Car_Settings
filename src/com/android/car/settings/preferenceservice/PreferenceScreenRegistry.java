@@ -21,9 +21,11 @@ import android.content.Context;
 import androidx.annotation.Nullable;
 
 import com.android.car.settings.display.DisplaySettingsScreen;
+import com.android.car.settings.network.networkandinternet.NetworkAndInternetScreen;
 import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
 import com.android.car.settings.wifi.hotspot.WifiHotspotScreen;
+import com.android.car.settings.wifi.togglestate.WifiSettingsScreen;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -47,6 +49,14 @@ public class PreferenceScreenRegistry {
         // Register the DisplaySettingsScreen
         DisplaySettingsScreen displaySettingsScreen = new DisplaySettingsScreen(context);
         mScreens.put(displaySettingsScreen.getScreenKey(), displaySettingsScreen);
+
+        // Register the WifiSettingsScreen
+        WifiSettingsScreen wifiSettingsScreen = new WifiSettingsScreen(context);
+        mScreens.put(wifiSettingsScreen.getScreenKey(), wifiSettingsScreen);
+
+        // Register the NetworkAndInternetScreen
+        NetworkAndInternetScreen networkAndInternetScreen = new NetworkAndInternetScreen(context);
+        mScreens.put(networkAndInternetScreen.getScreenKey(), networkAndInternetScreen);
     }
 
     /** Returns the singleton instance. */
@@ -68,13 +78,20 @@ public class PreferenceScreenRegistry {
         return mScreens.get(screenKey);
     }
 
-    /** Returns the exported preference record globally for the given key. */
+    /** Returns the exported preference record for the given screen and preference key. */
+    @Nullable
+    public ExportedPreference getExportedPreference(String screenKey, String preferenceKey) {
+        PreferenceScreen screen = getExportedScreen(screenKey);
+        return screen != null ? screen.getPreference(preferenceKey) : null;
+    }
+
+    /** Returns the exported preference record for the given preference key across all screens. */
     @Nullable
     public ExportedPreference getExportedPreference(String preferenceKey) {
         for (PreferenceScreen screen : mScreens.values()) {
-            ExportedPreference record = screen.getPreference(preferenceKey);
-            if (record != null) {
-                return record;
+            ExportedPreference preference = screen.getPreference(preferenceKey);
+            if (preference != null) {
+                return preference;
             }
         }
         return null;

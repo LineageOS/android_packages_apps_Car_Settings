@@ -110,8 +110,18 @@ abstract class ReadableDeviceState(
 
     private fun getScreenKeysForCategory(category: ScreenCategory): List<String> {
         return when (category) {
-            ScreenCategory.DISPLAY -> listOf(context.getString(R.string.pk_display_settings_entry))
-            ScreenCategory.NETWORK -> listOf(context.getString(R.string.psk_wifi_tether))
+            ScreenCategory.DISPLAY -> listOf(
+                // Display settings (top-level)
+                context.getString(R.string.pk_display_settings_entry)
+            )
+            ScreenCategory.NETWORK -> listOf(
+                // Network & Internet (top-level)
+                context.getString(R.string.psk_network_and_internet),
+                // WiFi settings (toggle and list of networks)
+                context.getString(R.string.psk_wifi_list),
+                // WiFi tethering (Hotspot)
+                context.getString(R.string.psk_wifi_tether),
+            )
             else -> emptyList()
         }
     }

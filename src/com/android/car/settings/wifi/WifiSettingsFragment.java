@@ -15,6 +15,7 @@
  */
 package com.android.car.settings.wifi;
 
+import android.content.Context;
 import android.net.wifi.WifiManager;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -24,7 +25,9 @@ import androidx.annotation.Nullable;
 import androidx.annotation.XmlRes;
 
 import com.android.car.settings.R;
-import com.android.car.settings.common.SettingsFragment;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreenFragment;
 import com.android.car.settings.search.CarBaseSearchIndexProvider;
 import com.android.car.ui.toolbar.ProgressBarController;
 import com.android.car.ui.toolbar.ToolbarController;
@@ -37,7 +40,7 @@ import java.util.List;
  * Main page to host Wifi related preferences.
  */
 @SearchIndexable
-public class WifiSettingsFragment extends SettingsFragment
+public class WifiSettingsFragment extends PreferenceScreenFragment
         implements CarWifiManager.Listener {
 
     private static final int SEARCHING_DELAY_MILLIS = 1700;
@@ -47,6 +50,12 @@ public class WifiSettingsFragment extends SettingsFragment
     private ProgressBarController mProgressBar;
     @Nullable
     private String mConnectedWifiEntryKey;
+
+    @Override
+    protected PreferenceScreen createScreen(Context context) {
+        return PreferenceScreenRegistry.getInstance(context)
+                .getExportedScreen(context.getString(R.string.psk_wifi_list));
+    }
 
     @Override
     @XmlRes
