@@ -21,7 +21,6 @@ import android.content.Context;
 import androidx.annotation.Nullable;
 
 import com.android.car.settings.display.DisplaySettingsScreen;
-import com.android.car.settings.network.mobile.MobileNetworkScreen;
 import com.android.car.settings.network.networkandinternet.NetworkAndInternetScreen;
 import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
@@ -58,10 +57,6 @@ public class PreferenceScreenRegistry {
         // Register the NetworkAndInternetScreen
         NetworkAndInternetScreen networkAndInternetScreen = new NetworkAndInternetScreen(context);
         mScreens.put(networkAndInternetScreen.getScreenKey(), networkAndInternetScreen);
-
-        // Register the MobileNetworkScreen
-        MobileNetworkScreen mobileNetworkScreen = new MobileNetworkScreen(context);
-        mScreens.put(mobileNetworkScreen.getScreenKey(), mobileNetworkScreen);
     }
 
     /** Returns the singleton instance. */

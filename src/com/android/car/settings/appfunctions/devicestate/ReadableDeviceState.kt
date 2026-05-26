@@ -121,8 +121,6 @@ abstract class ReadableDeviceState(
                 context.getString(R.string.psk_wifi_list),
                 // WiFi tethering (Hotspot)
                 context.getString(R.string.psk_wifi_tether),
-                // Mobile network settings
-                context.getString(R.string.psk_mobile_network),
             )
             else -> emptyList()
         }
