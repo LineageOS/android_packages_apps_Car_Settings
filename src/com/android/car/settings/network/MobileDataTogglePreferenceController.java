@@ -81,6 +81,10 @@ public class MobileDataTogglePreferenceController extends
         super(context, preferenceKey, fragmentController, uxRestrictions);
         mSubscriptionManager = subscriptionManager;
         mPreference = createExportedPreference();
+        if (mPreference == null) {
+            throw new IllegalStateException("Preference with key '" + preferenceKey
+                    + "' is not registered in PreferenceScreenRegistry.");
+        }
     }
 
     @Override
