@@ -1394,6 +1394,9 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="notifications_recently_sent"/>
       <item type="string" name="number_of_device_admins"/>
       <item type="string" name="number_of_device_admins_none"/>
+      <item type="string" name="numbering_format_arab"/>
+      <item type="string" name="numbering_format_default"/>
+      <item type="string" name="numbering_format_latn"/>
       <item type="string" name="okay"/>
       <item type="string" name="one"/>
       <item type="string" name="opening_links_add_links_summary"/>
@@ -1434,6 +1437,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="qc_ui_mode_title"/>
       <item type="string" name="really_remove_account_message"/>
       <item type="string" name="really_remove_account_title"/>
+      <item type="string" name="regional_numbering_format_title"/>
       <item type="string" name="regulatory_info_text"/>
       <item type="string" name="regulatory_labels"/>
       <item type="string" name="remove_account_error_title"/>
