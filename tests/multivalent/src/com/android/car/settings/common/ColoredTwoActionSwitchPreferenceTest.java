@@ -18,8 +18,6 @@ package com.android.car.settings.common;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import static junit.framework.Assert.assertTrue;
-
 import android.content.Context;
 import android.view.View;
 import android.widget.Switch;
@@ -77,8 +75,8 @@ public class ColoredTwoActionSwitchPreferenceTest {
 
         mPref.onBindViewHolder(mHolder);
 
-        assertTrue(((Switch) mRootView.findViewById(
-                R.id.colored_preference_secondary_action_concrete)).isChecked());
+        assertThat(((Switch) mRootView.findViewById(
+                R.id.colored_preference_secondary_action_concrete)).isChecked()).isTrue();
     }
 
     @Test
