@@ -81,6 +81,8 @@ public class VolumeSettingsPreferenceController extends
         updatePreferenceByKey(key);
     };
 
+    private final KeyedObserver<String> mConfigObserver;
+
     public VolumeSettingsPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
         this(context, preferenceKey, fragmentController, uxRestrictions,
@@ -97,6 +99,28 @@ public class VolumeSettingsPreferenceController extends
         mUiHandler = new Handler(Looper.getMainLooper());
         mExecutor = context.getMainExecutor();
         mVolumeStore = new VolumeStore(context);
+
+        mConfigObserver = (key, reason) -> {
+            LOG.d("onConfigChanged");
+            CarAudioManager carAudioManager = getCarAudioManager();
+            if (carAudioManager != null) {
+                for (VolumeSeekBarPreference pref : mVolumePreferences) {
+                    String prefKey = pref.getKey();
+                    if (prefKey != null) {
+                        mVolumeStore.removeObserver(prefKey, mObserver);
+                    }
+                }
+                generateVolumePreferences(carAudioManager);
+                for (VolumeSeekBarPreference pref : mVolumePreferences) {
+                    String prefKey = pref.getKey();
+                    if (prefKey != null) {
+                        mVolumeStore.addObserver(prefKey, mObserver,
+                                getContext().getMainExecutor());
+                    }
+                }
+                refreshUi();
+            }
+        };
 
         CarAudioManager carAudioManager = getCarAudioManager();
         if (carAudioManager == null) {
@@ -139,6 +163,8 @@ public class VolumeSettingsPreferenceController extends
                 mVolumeStore.addObserver(key, mObserver, getContext().getMainExecutor());
             }
         }
+        mVolumeStore.addObserver(VolumeStore.KEY_VOLUME_CONFIG_CHANGED, mConfigObserver,
+                getContext().getMainExecutor());
     }
 
     @Override
@@ -149,11 +175,18 @@ public class VolumeSettingsPreferenceController extends
                 mVolumeStore.removeObserver(key, mObserver);
             }
         }
+        mVolumeStore.removeObserver(VolumeStore.KEY_VOLUME_CONFIG_CHANGED, mConfigObserver);
     }
 
     @VisibleForTesting
     void triggerObserverForKey(String key) {
         mObserver.onKeyChanged(key, com.android.settingslib.metadata.PreferenceChangeReason.VALUE);
+    }
+
+    @VisibleForTesting
+    void triggerConfigObserver() {
+        mConfigObserver.onKeyChanged(VolumeStore.KEY_VOLUME_CONFIG_CHANGED,
+                com.android.settingslib.metadata.PreferenceChangeReason.VALUE);
     }
 
     @VisibleForTesting
@@ -345,7 +378,8 @@ public class VolumeSettingsPreferenceController extends
                 .getMyAudioZoneId();
     }
 
-    private CarAudioManager getCarAudioManager() {
+    @VisibleForTesting
+    protected CarAudioManager getCarAudioManager() {
         return ((CarSettingsApplication) getContext().getApplicationContext())
                 .getCarAudioManager();
     }

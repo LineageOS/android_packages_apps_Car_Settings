@@ -252,12 +252,18 @@ public class VolumeSettingsPreferenceControllerTest {
 
     @Test
     public void updateState_nullCarAudioManager_addsErrorPreference() {
-        when(mCarSettingsApplication.getCarAudioManager()).thenReturn(null);
+        PreferenceManager preferenceManager = new PreferenceManager(mContext);
+        PreferenceScreen screen = preferenceManager.createPreferenceScreen(mContext);
 
-        mPreferenceController.refreshUi();
+        TestVolumeSettingsPreferenceController controller =
+                new TestVolumeSettingsPreferenceController(mContext, "key", mFragmentController,
+                        mCarUxRestrictions, mRingtoneManager);
+        controller.setMockCarAudioManager(null);
 
-        assertThat(mPreferenceGroup.getPreferenceCount()).isEqualTo(1);
-        androidx.preference.Preference preference = mPreferenceGroup.getPreference(0);
+        controller.updateState(screen);
+
+        assertThat(screen.getPreferenceCount()).isEqualTo(1);
+        androidx.preference.Preference preference = screen.getPreference(0);
         assertThat(preference.getKey()).isEqualTo("sound_settings_unavailable");
         assertThat(preference.isSelectable()).isFalse();
     }
@@ -359,6 +365,8 @@ public class VolumeSettingsPreferenceControllerTest {
     public void onGroupVolumeChanged_differentValue_updatesVolumeSeekbar() {
         when(mCarAudioManager.getVolumeGroupInfo(ZONE_ID, TEST_PRIMARY_ZONE_GROUP_0))
                 .thenReturn(TEST_PRIMARY_ZONE_NEW_VOLUME_INFO);
+        when(mCarAudioManager.getGroupVolume(ZONE_ID, TEST_PRIMARY_ZONE_GROUP_0))
+                .thenReturn(TEST_NEW_VOLUME);
 
         mPreferenceController.onCreate(mLifecycleOwner);
         mPreferenceController.refreshUi();
@@ -399,6 +407,8 @@ public class VolumeSettingsPreferenceControllerTest {
     public void onGroupMuteChanged_differentValue_updatesMutedState() {
         when(mCarAudioManager.getVolumeGroupInfo(ZONE_ID, TEST_PRIMARY_ZONE_GROUP_0))
                 .thenReturn(TEST_PRIMARY_ZONE_MUTED_GROUP_INFO);
+        when(mCarAudioManager.isVolumeGroupMuted(ZONE_ID, TEST_PRIMARY_ZONE_GROUP_0))
+                .thenReturn(true);
 
         mPreferenceController.onCreate(mLifecycleOwner);
         mPreferenceController.refreshUi();
@@ -454,6 +464,11 @@ public class VolumeSettingsPreferenceControllerTest {
 
     @Test
     public void onVolumeGroupEvent_differentGroupInfo_updatesVolumeSeekbar() {
+        when(mCarAudioManager.getVolumeGroupInfo(ZONE_ID, TEST_PRIMARY_ZONE_GROUP_0))
+                .thenReturn(TEST_PRIMARY_ZONE_NEW_VOLUME_INFO);
+        when(mCarAudioManager.getGroupVolume(ZONE_ID, TEST_PRIMARY_ZONE_GROUP_0))
+                .thenReturn(TEST_NEW_VOLUME);
+
         mPreferenceController.onCreate(mLifecycleOwner);
         mPreferenceController.refreshUi();
 
@@ -489,6 +504,11 @@ public class VolumeSettingsPreferenceControllerTest {
 
     @Test
     public void onVolumeGroupEvent_groupMuteChanged_updatesVolumeSeekbar() {
+        when(mCarAudioManager.getVolumeGroupInfo(ZONE_ID, TEST_PRIMARY_ZONE_GROUP_0))
+                .thenReturn(TEST_PRIMARY_ZONE_MUTED_GROUP_INFO);
+        when(mCarAudioManager.isVolumeGroupMuted(ZONE_ID, TEST_PRIMARY_ZONE_GROUP_0))
+                .thenReturn(true);
+
         mPreferenceController.onCreate(mLifecycleOwner);
         mPreferenceController.refreshUi();
 
@@ -520,7 +540,7 @@ public class VolumeSettingsPreferenceControllerTest {
         mPreferenceController.refreshUi();
         when(mCarAudioManager.getVolumeGroupCount(ZONE_ID)).thenReturn(2);
 
-        mPreferenceController.triggerObserverForKey("volume_voice_communication");
+        mPreferenceController.triggerConfigObserver();
         InstrumentationRegistry.getInstrumentation().waitForIdleSync();
 
         assertThat(mPreferenceGroup.getPreferenceCount()).isEqualTo(2);
@@ -700,11 +720,26 @@ public class VolumeSettingsPreferenceControllerTest {
     private static class TestVolumeSettingsPreferenceController extends
             VolumeSettingsPreferenceController {
 
+        private CarAudioManager mMockCarAudioManager;
+        private boolean mUseMock = false;
+
         TestVolumeSettingsPreferenceController(Context context, String preferenceKey,
                 FragmentController fragmentController, CarUxRestrictions uxRestrictions,
                 VolumeSettingsRingtoneManager ringtoneManager) {
             super(context, preferenceKey, fragmentController, uxRestrictions, ringtoneManager);
         }
+
+        void setMockCarAudioManager(CarAudioManager mock) {
+            mMockCarAudioManager = mock;
+            mUseMock = true;
+        }
+
+        @Override
+        protected CarAudioManager getCarAudioManager() {
+            return mUseMock ? mMockCarAudioManager : super.getCarAudioManager();
+        }
+
+
 
         @Override
         public int carVolumeItemsXml() {

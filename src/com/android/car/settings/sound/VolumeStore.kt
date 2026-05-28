@@ -17,6 +17,7 @@
 package com.android.car.settings.sound
 
 import android.car.media.CarAudioManager
+import android.car.media.CarVolumeGroupEvent
 import android.car.media.CarVolumeGroupEventCallback
 import android.content.Context
 import com.android.car.settings.CarSettingsApplication
@@ -31,6 +32,10 @@ import com.android.settingslib.metadata.PreferenceChangeReason
  */
 class VolumeStore(private val context: Context) :
     AbstractKeyedDataObservable<String>(), KeyValueStore {
+
+    companion object {
+        const val KEY_VOLUME_CONFIG_CHANGED = "volume_config_changed"
+    }
 
     private val logger = Logger(VolumeStore::class.java)
     private val carAudioManager: CarAudioManager? by lazy {
@@ -51,6 +56,12 @@ class VolumeStore(private val context: Context) :
 
     private val volumeGroupEventCallback = CarVolumeGroupEventCallback { events ->
         logger.d("onVolumeGroupEvent events=$events")
+        val configChanged = events.any {
+            (it.eventTypes and CarVolumeGroupEvent.EVENT_TYPE_ZONE_CONFIGURATION_CHANGED) != 0
+        }
+        if (configChanged) {
+            notifyChange(KEY_VOLUME_CONFIG_CHANGED, PreferenceChangeReason.VALUE)
+        }
         notifyAllUsagesChanged()
     }
 
