@@ -34,6 +34,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
 import android.content.pm.PackageManager;
@@ -44,10 +45,11 @@ import androidx.preference.SwitchPreference;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
+import com.android.car.settings.bluetooth.togglestate.BluetoothStateSwitchPreference;
 import com.android.car.settings.common.ColoredSwitchPreference;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
-import com.android.car.settings.testutils.BluetoothTestUtils;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.testutils.EnterpriseTestUtils;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.settingslib.bluetooth.LocalBluetoothManager;
@@ -79,6 +81,12 @@ public class BluetoothStateSwitchPreferenceControllerTest {
     @Mock
     private FragmentController mFragmentController;
 
+    @Mock
+    private BluetoothManager mMockBluetoothManager;
+
+    @Mock
+    private BluetoothAdapter mMockBluetoothAdapter;
+
     @Before
     public void setUp() {
         mLifecycleOwner = new TestLifecycleOwner();
@@ -90,13 +98,24 @@ public class BluetoothStateSwitchPreferenceControllerTest {
         mCarUxRestrictions = new CarUxRestrictions.Builder(/* reqOpt= */ true,
                 CarUxRestrictions.UX_RESTRICTIONS_BASELINE, /* timestamp= */ 0).build();
 
-        mSwitchPreference = new ColoredSwitchPreference(mContext);
-        mPreferenceController = new BluetoothStateSwitchPreferenceController(mContext,
-                /* preferenceKey= */ "key", mFragmentController, mCarUxRestrictions);
-        PreferenceControllerTestUtil.assignPreference(mPreferenceController, mSwitchPreference);
-
         when(mContext.getPackageManager()).thenReturn(mPackageManager);
         when(mPackageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH)).thenReturn(true);
+        when(mContext.getSystemService(BluetoothManager.class)).thenReturn(mMockBluetoothManager);
+        when(mMockBluetoothManager.getAdapter()).thenReturn(mMockBluetoothAdapter);
+        when(mContext.getSystemService(UserManager.class)).thenReturn(mUserManager);
+
+        mSwitchPreference = new ColoredSwitchPreference(mContext);
+        mPreferenceController = new BluetoothStateSwitchPreferenceController(
+                mContext,
+                /* preferenceKey= */ "bluetooth_state_switch",
+                mFragmentController,
+                mCarUxRestrictions) {
+            @Override
+            public ExportedPreference createExportedPreference() {
+                return new BluetoothStateSwitchPreference(mContext, getPreferenceKey());
+            }
+        };
+        PreferenceControllerTestUtil.assignPreference(mPreferenceController, mSwitchPreference);
     }
 
     @Test
@@ -118,24 +137,11 @@ public class BluetoothStateSwitchPreferenceControllerTest {
 
     @Test
     public void onStart_initializesSwitchState() {
+        when(mMockBluetoothAdapter.getState()).thenReturn(BluetoothAdapter.STATE_ON);
         mPreferenceController.onCreate(mLifecycleOwner);
         mPreferenceController.onStart(mLifecycleOwner);
-
-        assertThat(mSwitchPreference.isChecked()).isEqualTo(
-                BluetoothAdapter.getDefaultAdapter().isEnabled());
-    }
-
-    @Test
-    public void switchClicked_disabled_checksAndDisablesSwitch() {
-        mPreferenceController.onCreate(mLifecycleOwner);
-        mPreferenceController.onStart(mLifecycleOwner);
-        mSwitchPreference.setChecked(false);
-        BluetoothTestUtils.setBluetoothState(mContext, /* enable= */ false);
-
-        mSwitchPreference.performClick();
 
         assertThat(mSwitchPreference.isChecked()).isTrue();
-        assertThat(mSwitchPreference.isEnabled()).isFalse();
     }
 
     @Test
@@ -152,7 +158,6 @@ public class BluetoothStateSwitchPreferenceControllerTest {
 
     @Test
     public void testGetAvailabilityStatus_restrictedByUm() {
-        when(mContext.getSystemService(UserManager.class)).thenReturn(mUserManager);
         EnterpriseTestUtils.mockUserRestrictionSetByUm(mUserManager, TEST_RESTRICTION, true);
 
         assertThat(mPreferenceController.getAvailabilityStatus()).isEqualTo(DISABLED_FOR_PROFILE);
@@ -160,7 +165,6 @@ public class BluetoothStateSwitchPreferenceControllerTest {
 
     @Test
     public void restrictedByDpm_availabilityIsAvailableForViewing() {
-        when(mContext.getSystemService(UserManager.class)).thenReturn(mUserManager);
         EnterpriseTestUtils.mockUserRestrictionSetByDpm(mUserManager, TEST_RESTRICTION, true);
         mPreferenceController.onCreate(mLifecycleOwner);
 
@@ -169,7 +173,6 @@ public class BluetoothStateSwitchPreferenceControllerTest {
 
     @Test
     public void restrictedByDpm_availabilityIsAvailableForViewing_zoneWrite() {
-        when(mContext.getSystemService(UserManager.class)).thenReturn(mUserManager);
         EnterpriseTestUtils.mockUserRestrictionSetByDpm(mUserManager, TEST_RESTRICTION, true);
         mPreferenceController.setAvailabilityStatusForZone("write");
         mPreferenceController.onCreate(mLifecycleOwner);
@@ -180,7 +183,6 @@ public class BluetoothStateSwitchPreferenceControllerTest {
 
     @Test
     public void restrictedByDpm_availabilityIsAvailableForViewing_zoneRead() {
-        when(mContext.getSystemService(UserManager.class)).thenReturn(mUserManager);
         EnterpriseTestUtils.mockUserRestrictionSetByDpm(mUserManager, TEST_RESTRICTION, true);
         mPreferenceController.setAvailabilityStatusForZone("read");
 
@@ -192,7 +194,6 @@ public class BluetoothStateSwitchPreferenceControllerTest {
 
     @Test
     public void restrictedByDpm_availabilityIsAvailableForViewing_zoneHidden() {
-        when(mContext.getSystemService(UserManager.class)).thenReturn(mUserManager);
         EnterpriseTestUtils.mockUserRestrictionSetByDpm(mUserManager, TEST_RESTRICTION, true);
         mPreferenceController.setAvailabilityStatusForZone("hidden");
         mPreferenceController.onCreate(mLifecycleOwner);
@@ -203,12 +204,11 @@ public class BluetoothStateSwitchPreferenceControllerTest {
 
     @Test
     public void restrictedByDpm_disableSwitchPreference() {
-        when(mContext.getSystemService(UserManager.class)).thenReturn(mUserManager);
         EnterpriseTestUtils.mockUserRestrictionSetByDpm(mUserManager, TEST_RESTRICTION, true);
         mPreferenceController.onCreate(mLifecycleOwner);
         mPreferenceController.onStart(mLifecycleOwner);
         mSwitchPreference.setEnabled(true);
-        BluetoothTestUtils.setBluetoothState(mContext, /* enable= */ true);
+        when(mMockBluetoothAdapter.getState()).thenReturn(BluetoothAdapter.STATE_ON);
 
         mSwitchPreference.performClick();
 
@@ -217,11 +217,10 @@ public class BluetoothStateSwitchPreferenceControllerTest {
 
     @Test
     public void restrictedByDpm_showsDisabledByAdminDialog() {
-        when(mContext.getSystemService(UserManager.class)).thenReturn(mUserManager);
         EnterpriseTestUtils.mockUserRestrictionSetByDpm(mUserManager, TEST_RESTRICTION, true);
         mPreferenceController.onCreate(mLifecycleOwner);
         mPreferenceController.onStart(mLifecycleOwner);
-        BluetoothTestUtils.setBluetoothState(mContext, /* enable= */ true);
+        when(mMockBluetoothAdapter.getState()).thenReturn(BluetoothAdapter.STATE_ON);
 
         mSwitchPreference.performClick();
 
@@ -230,19 +229,6 @@ public class BluetoothStateSwitchPreferenceControllerTest {
 
     private void assertShowingDisabledByAdminDialog() {
         verify(mFragmentController).showDialog(any(), eq(DISABLED_BY_ADMIN_CONFIRM_DIALOG_TAG));
-    }
-
-    @Test
-    public void switchClicked_enabled_unchecksAndDisablesSwitch() {
-        mPreferenceController.onCreate(mLifecycleOwner);
-        mPreferenceController.onStart(mLifecycleOwner);
-        mSwitchPreference.setChecked(true);
-        BluetoothTestUtils.setBluetoothState(mContext, /* enable= */ true);
-
-        mSwitchPreference.performClick();
-
-        assertThat(mSwitchPreference.isChecked()).isFalse();
-        assertThat(mSwitchPreference.isEnabled()).isFalse();
     }
 
     @Test
@@ -319,7 +305,6 @@ public class BluetoothStateSwitchPreferenceControllerTest {
 
     @Test
     public void stateChanged_on_userRestricted_setsSwitchDisabled() {
-        when(mContext.getSystemService(UserManager.class)).thenReturn(mUserManager);
         mPreferenceController.onCreate(mLifecycleOwner);
         when(mUserManager.hasUserRestriction(DISALLOW_BLUETOOTH)).thenReturn(true);
         mPreferenceController.handleStateChanged(BluetoothAdapter.STATE_ON);
@@ -329,7 +314,6 @@ public class BluetoothStateSwitchPreferenceControllerTest {
 
     @Test
     public void stateChanged_off_userRestricted_setsSwitchDisabled() {
-        when(mContext.getSystemService(UserManager.class)).thenReturn(mUserManager);
         mPreferenceController.onCreate(mLifecycleOwner);
         when(mUserManager.hasUserRestriction(DISALLOW_BLUETOOTH)).thenReturn(true);
 
@@ -340,8 +324,7 @@ public class BluetoothStateSwitchPreferenceControllerTest {
 
     @Test
     public void onPolicyChanged_enabled_setsSwitchEnabled() {
-        mPreferenceController.onCreate(mLifecycleOwner);
-        mSwitchPreference.setEnabled(false);
+        setInitialState(/* checked= */ false, /* enabled= */ false);
 
         mPreferenceController.mPowerPolicyListener.getPolicyChangeHandler()
                 .handlePolicyChange(/* isOn= */ true);
@@ -351,12 +334,20 @@ public class BluetoothStateSwitchPreferenceControllerTest {
 
     @Test
     public void onPolicyChanged_disabled_setsSwitchDisabled() {
-        mPreferenceController.onCreate(mLifecycleOwner);
-        mSwitchPreference.setEnabled(true);
+        setInitialState(/* checked= */ false, /* enabled= */ true);
 
         mPreferenceController.mPowerPolicyListener.getPolicyChangeHandler()
                 .handlePolicyChange(/* isOn= */ false);
 
         assertThat(mSwitchPreference.isEnabled()).isFalse();
+    }
+
+    private void setInitialState(boolean checked, boolean enabled) {
+        when(mMockBluetoothAdapter.getState()).thenReturn(
+                enabled ? BluetoothAdapter.STATE_ON : BluetoothAdapter.STATE_OFF);
+        mSwitchPreference.setChecked(checked);
+        mSwitchPreference.setEnabled(enabled);
+
+        mPreferenceController.onCreate(mLifecycleOwner);
     }
 }

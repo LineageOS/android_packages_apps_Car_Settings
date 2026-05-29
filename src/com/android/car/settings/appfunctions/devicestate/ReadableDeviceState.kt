@@ -123,6 +123,8 @@ abstract class ReadableDeviceState(
                 context.getString(R.string.psk_wifi_tether),
                 // Mobile network settings
                 context.getString(R.string.psk_mobile_network),
+                // Bluetooth settings
+                context.getString(R.string.psk_bluetooth_settings),
             )
             ScreenCategory.SOUND -> listOf(
                 // Sound settings

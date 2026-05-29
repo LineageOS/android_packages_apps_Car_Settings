@@ -23,11 +23,9 @@ import static android.os.UserManager.DISALLOW_CONFIG_BLUETOOTH;
 import static com.android.car.settings.enterprise.EnterpriseUtils.getAvailabilityStatusRestricted;
 
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
 import android.car.drivingstate.CarUxRestrictions;
-import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.os.UserManager;
 import android.widget.Toast;
@@ -35,34 +33,33 @@ import android.widget.Toast;
 import androidx.annotation.VisibleForTesting;
 
 import com.android.car.settings.R;
+import com.android.car.settings.bluetooth.togglestate.BluetoothStateStore;
 import com.android.car.settings.common.ColoredSwitchPreference;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PowerPolicyListener;
-import com.android.car.settings.common.PreferenceController;
 import com.android.car.settings.enterprise.EnterpriseUtils;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
+import com.android.car.settings.preferenceservice.preference.ExportedPreferenceController;
 import com.android.settingslib.bluetooth.LocalBluetoothManager;
+import com.android.settingslib.datastore.KeyValueStore;
+import com.android.settingslib.datastore.KeyedObserver;
 
 /**
  * Enables/disables bluetooth state via SwitchPreference.
  */
 public class BluetoothStateSwitchPreferenceController extends
-        PreferenceController<ColoredSwitchPreference> {
+        ExportedPreferenceController<Boolean, ColoredSwitchPreference> {
 
     private final Context mContext;
-    private final IntentFilter mIntentFilter = new IntentFilter(
-            BluetoothAdapter.ACTION_STATE_CHANGED);
-    private final BroadcastReceiver mReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            int state = intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR);
-            handleStateChanged(state);
-        }
-    };
-    private final BluetoothAdapter mBluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
+    private final BluetoothAdapter mBluetoothAdapter;
     private LocalBluetoothManager mLocalBluetoothManager;
     private UserManager mUserManager;
-    private boolean mUpdating = false;
     private boolean mIsPowerOn = true;
+    private final ExportedPreference mPreference;
+    private boolean mUpdating = false;
+
+    private final KeyedObserver<String> mObserver;
 
     @VisibleForTesting
     final PowerPolicyListener mPowerPolicyListener;
@@ -78,6 +75,14 @@ public class BluetoothStateSwitchPreferenceController extends
                     mIsPowerOn = isPowerOn;
                     enableSwitchPreference(getPreference(), /* enabled= */ mIsPowerOn);
                 });
+        BluetoothManager manager = context.getSystemService(BluetoothManager.class);
+        mBluetoothAdapter = manager != null ? manager.getAdapter() : null;
+        mPreference = createExportedPreference();
+        mObserver = (key, reason) -> {
+            if (mBluetoothAdapter != null) {
+                handleStateChanged(mBluetoothAdapter.getState());
+            }
+        };
     }
 
     @Override
@@ -87,8 +92,7 @@ public class BluetoothStateSwitchPreferenceController extends
 
     @Override
     protected void updateState(ColoredSwitchPreference preference) {
-        updateSwitchPreference(mBluetoothAdapter.getState() == BluetoothAdapter.STATE_ON
-                || mBluetoothAdapter.getState() == BluetoothAdapter.STATE_TURNING_ON);
+        updateSwitchPreference(Boolean.TRUE.equals(getPreferenceValue()));
     }
 
     @Override
@@ -99,16 +103,28 @@ public class BluetoothStateSwitchPreferenceController extends
         }
         enableSwitchPreference(preference, /* enabled= */ false);
         boolean bluetoothEnabled = (Boolean) newValue;
-        if (bluetoothEnabled) {
-            mBluetoothAdapter.enable();
-        } else {
-            mBluetoothAdapter.disable();
-        }
+        setPreferenceValue(bluetoothEnabled);
+        return true;
+    }
+
+    protected KeyValueStore getPreferenceStorage() {
+        return mPreference.getPreferenceStorage();
+    }
+
+    @Override
+    public Boolean getPreferenceValue() {
+        return getPreferenceStorage().getValue(BluetoothStateStore.KEY, Boolean.class);
+    }
+
+    @Override
+    public boolean setPreferenceValue(Boolean value) {
+        getPreferenceStorage().setValue(BluetoothStateStore.KEY, Boolean.class, value);
         return true;
     }
 
     @Override
     protected void onCreateInternal() {
+        super.onCreateInternal();
         mUserManager = mContext.getSystemService(UserManager.class);
         mLocalBluetoothManager = BluetoothUtils.getLocalBtManager(mContext);
         if (mLocalBluetoothManager == null) {
@@ -119,10 +135,6 @@ public class BluetoothStateSwitchPreferenceController extends
                 mContext.getString(R.string.bluetooth_state_switch_content_description));
         preference.setClickableWhileDisabled(true);
         preference.setDisabledClickListener(p -> {
-            // This is logic when clicking while disabled:
-            // 1. If power is off, then show a toast with the related error message;
-            // 2. If restricted by DPM, show a dialog message with the related restriction message;
-            // 3. Do nothing otherwise.
             if (!mIsPowerOn) {
                 Toast.makeText(getContext(),
                         getContext().getString(R.string.power_component_disabled),
@@ -136,7 +148,8 @@ public class BluetoothStateSwitchPreferenceController extends
 
     @Override
     protected int getDefaultAvailabilityStatus() {
-        if (!mContext.getPackageManager().hasSystemFeature(PackageManager.FEATURE_BLUETOOTH)) {
+        if (!mContext.getPackageManager().hasSystemFeature(PackageManager.FEATURE_BLUETOOTH)
+                || mBluetoothAdapter == null) {
             return UNSUPPORTED_ON_DEVICE;
         }
         return getAvailabilityStatusRestricted(mContext, DISALLOW_CONFIG_BLUETOOTH);
@@ -144,9 +157,12 @@ public class BluetoothStateSwitchPreferenceController extends
 
     @Override
     protected void onStartInternal() {
-        mContext.registerReceiver(mReceiver, mIntentFilter);
+        getPreferenceStorage().addObserver(
+                BluetoothStateStore.KEY, mObserver, getContext().getMainExecutor());
         mLocalBluetoothManager.setForegroundActivity(mContext);
-        handleStateChanged(mBluetoothAdapter.getState());
+        if (mBluetoothAdapter != null) {
+            handleStateChanged(mBluetoothAdapter.getState());
+        }
     }
 
     @Override
@@ -156,7 +172,7 @@ public class BluetoothStateSwitchPreferenceController extends
 
     @Override
     protected void onStopInternal() {
-        mContext.unregisterReceiver(mReceiver);
+        getPreferenceStorage().removeObserver(BluetoothStateStore.KEY, mObserver);
         mLocalBluetoothManager.setForegroundActivity(null);
     }
 
@@ -196,7 +212,7 @@ public class BluetoothStateSwitchPreferenceController extends
     }
 
     private void updateSwitchPreference(boolean enabled) {
-        String bluetoothName = BluetoothAdapter.getDefaultAdapter().getName();
+        String bluetoothName = mBluetoothAdapter != null ? mBluetoothAdapter.getName() : "";
         getPreference().setSummary(enabled ? getContext()
                 .getString(R.string.bluetooth_state_switch_summary, bluetoothName) : null);
         getPreference().setChecked(enabled);
@@ -204,5 +220,12 @@ public class BluetoothStateSwitchPreferenceController extends
 
     private void enableSwitchPreference(ColoredSwitchPreference preference, boolean enabled) {
         preference.setEnabled(enabled && getAvailabilityStatus() == AVAILABLE);
+    }
+
+    @VisibleForTesting
+    ExportedPreference createExportedPreference() {
+        String screenKey = getContext().getString(R.string.psk_bluetooth_settings);
+        return PreferenceScreenRegistry.getInstance(getContext())
+                .getExportedPreference(screenKey, getPreferenceKey());
     }
 }
