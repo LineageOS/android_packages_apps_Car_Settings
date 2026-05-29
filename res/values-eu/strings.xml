@@ -248,14 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Multimedia-edukia"</string>
     <string name="language_settings" msgid="2079258598337245546">"Hizkuntzak"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Hizkuntzak eta idazketa"</string>
-    <!-- no translation found for regional_numbering_format_title (3061584872654291093) -->
-    <skip />
-    <!-- no translation found for numbering_format_default (9119974072877475096) -->
-    <skip />
-    <!-- no translation found for numbering_format_latn (4853021713831806613) -->
-    <skip />
-    <!-- no translation found for numbering_format_arab (2652017037282453208) -->
-    <skip />
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Zenbakitze-formatua"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Lehenetsia"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Latindarra"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Arabiarra"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Iradokitakoak"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Hizkuntza guztiak"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Teklatua"</string>
@@ -687,7 +683,7 @@
     <string name="account_sync_summary_all_off" msgid="6550959714035312414">"Elementu guztiek desaktibatuta daukate sinkronizazioa"</string>
     <string name="sync_disabled" msgid="393531064334628258">"Sinkroniz. DESAKTIBATUTA"</string>
     <string name="sync_error" msgid="6698021343089247914">"Sinkronizazio-errorea"</string>
-    <string name="last_synced" msgid="4745124489150101529">"Azken sinkronizazioa: <xliff:g id="LAST_SYNC_TIME">%1$s</xliff:g>"</string>
+    <string name="last_synced" msgid="4745124489150101529">"Azken sinkronizatze-data: <xliff:g id="LAST_SYNC_TIME">%1$s</xliff:g>"</string>
     <string name="sync_in_progress" msgid="1237573373537382416">"Sinkronizatzen…"</string>
     <string name="sync_one_time_sync" msgid="491707183321353107">"Sakatu sinkronizatzeko (<xliff:g id="LAST_SYNC_TIME">
 %1$s</xliff:g>)"</string>

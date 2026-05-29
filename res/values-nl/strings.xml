@@ -248,14 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Media"</string>
     <string name="language_settings" msgid="2079258598337245546">"Talen"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Talen en invoer"</string>
-    <!-- no translation found for regional_numbering_format_title (3061584872654291093) -->
-    <skip />
-    <!-- no translation found for numbering_format_default (9119974072877475096) -->
-    <skip />
-    <!-- no translation found for numbering_format_latn (4853021713831806613) -->
-    <skip />
-    <!-- no translation found for numbering_format_arab (2652017037282453208) -->
-    <skip />
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Nummeringsindeling"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Standaard"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Latijn"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Arabisch"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Voorgesteld"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Alle talen"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Toetsenbord"</string>
