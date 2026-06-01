@@ -406,6 +406,8 @@
     <string name="bluetooth_vehicle_mac_address">Vehicle\'s Bluetooth address: <xliff:g example="12:34:56:AB:CD:EF" id="address">%1$s</xliff:g></string>
     <!-- Description of a remote device's Bluetooth MAC address. [CHAR LIMIT=50] -->
     <string name="bluetooth_device_mac_address">Device\'s Bluetooth address: <xliff:g example="12:34:56:AB:CD:EF" id="address">%1$s</xliff:g></string>
+    <!-- Purpose of the Bluetooth device address parameter. [CHAR LIMIT=NONE] -->
+    <string name="bluetooth_device_address_purpose">The MAC address of the Bluetooth device.</string>
     <!-- Title for the vehicle's current Bluetooth name, e.g. "My Car". [CHAR LIMIT=30] -->
     <string name="bluetooth_name">Vehicle name</string>
     <!-- Dialog title to change the vehicle's Bluetooth name. [CHAR LIMIT=30] -->
@@ -442,6 +444,8 @@
     <string name="bluetooth_ask_enablement_and_discovery_no_name">An app wants to turn on Bluetooth and make your headunit visible to other devices for <xliff:g id="timeout">%1$d</xliff:g> seconds.</string>
     <!-- Content description for bluetooth state switch. [CHAR LIMIT=NONE] -->
     <string name="bluetooth_state_switch_content_description" translatable="false">Bluetooth toggle switch</string>
+    <!-- Content description for bluetooth connection state. [CHAR LIMIT=NONE] -->
+    <string name="bluetooth_connection_state_content_description" translatable="false">Bluetooth connection state</string>
     <!-- Bluetooth settings screen, setting option description for how the user's device will show up on other devices [CHAR LIMIT=100] -->
     <string name="bluetooth_state_switch_summary">Visible as %1$s to other devices</string>
     <!-- Title of user's current connected devices category [CHAR LIMIT=60] -->

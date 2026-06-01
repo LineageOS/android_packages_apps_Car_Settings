@@ -39,14 +39,14 @@ open class UncategorizedDeviceState(context: Context) :
         return result
     }
 
-    override suspend fun provideMetadata(): List<PerScreenMetadata> {
+    override suspend fun provideMetadata(): List<InternalPerScreenMetadata> {
         val result = discoverMetadata().toMutableList()
         result.add(buildUncategorizedMetadata())
         return result
     }
 
-    protected fun buildUncategorizedMetadata(): PerScreenMetadata {
-        return PerScreenMetadata(
+    protected fun buildUncategorizedMetadata(): InternalPerScreenMetadata {
+        return InternalPerScreenMetadata(
             id = getString(R.string.invisible_screen_id),
             description = getString(R.string.invisible_screen_hint),
             deviceStateItemsMetadata = listOf(drivingStateMeta()),

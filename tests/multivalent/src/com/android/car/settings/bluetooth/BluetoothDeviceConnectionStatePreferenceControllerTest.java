@@ -32,6 +32,7 @@ import androidx.lifecycle.LifecycleOwner;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
+import com.android.car.settings.R;
 import com.android.car.settings.common.ActionButtonInfo;
 import com.android.car.settings.common.ActionButtonsPreference;
 import com.android.car.settings.common.FragmentController;
@@ -49,11 +50,11 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 @RunWith(AndroidJUnit4.class)
-public class BluetoothDeviceActionButtonsPreferenceControllerTest {
+public class BluetoothDeviceConnectionStatePreferenceControllerTest {
     private LifecycleOwner mLifecycleOwner;
     private Context mContext = ApplicationProvider.getApplicationContext();
     private ActionButtonsPreference mActionButtonsPreference;
-    private BluetoothDeviceActionButtonsPreferenceController mPreferenceController;
+    private BluetoothDeviceConnectionStatePreferenceController mPreferenceController;
     private CarUxRestrictions mCarUxRestrictions;
 
     @Mock
@@ -77,8 +78,9 @@ public class BluetoothDeviceActionButtonsPreferenceControllerTest {
         when(mCachedDevice.getAddress()).thenReturn(address);
 
         mActionButtonsPreference = new ActionButtonsPreference(mContext);
-        mPreferenceController = new BluetoothDeviceActionButtonsPreferenceController(mContext,
-                /* preferenceKey= */ "key", mFragmentController, mCarUxRestrictions);
+        String preferenceKey = mContext.getString(R.string.pk_bluetooth_device_connection_state);
+        mPreferenceController = new BluetoothDeviceConnectionStatePreferenceController(mContext,
+                preferenceKey, mFragmentController, mCarUxRestrictions);
         mPreferenceController.setCachedDevice(mCachedDevice);
         PreferenceControllerTestUtil.assignPreference(mPreferenceController,
                 mActionButtonsPreference);

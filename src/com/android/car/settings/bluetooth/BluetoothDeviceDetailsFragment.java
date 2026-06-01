@@ -16,9 +16,7 @@
 
 package com.android.car.settings.bluetooth;
 
-import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
-import android.bluetooth.BluetoothManager;
 import android.content.Context;
 import android.os.Bundle;
 
@@ -75,8 +73,8 @@ public class BluetoothDeviceDetailsFragment extends SettingsFragment {
 
         use(BluetoothDeviceNamePreferenceController.class,
                 R.string.pk_bluetooth_device_name).setCachedDevice(mCachedDevice);
-        use(BluetoothDeviceActionButtonsPreferenceController.class,
-                R.string.pk_bluetooth_device_action_buttons).setCachedDevice(mCachedDevice);
+        use(BluetoothDeviceConnectionStatePreferenceController.class,
+                R.string.pk_bluetooth_device_connection_state).setCachedDevice(mCachedDevice);
         use(BluetoothDeviceProfilesPreferenceController.class,
                 R.string.pk_bluetooth_device_profiles).setCachedDevice(mCachedDevice);
         use(BluetoothDeviceAddressPreferenceController.class,

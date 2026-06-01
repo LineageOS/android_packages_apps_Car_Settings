@@ -17,6 +17,8 @@ package com.android.car.settings.appfunctions.devicestate
 
 import android.content.Context
 import android.util.Log
+import com.android.car.settings.preferenceservice.preference.BasePreferenceMetadata
+import com.android.settingslib.datastore.KeyValueStore
 import kotlin.math.roundToInt
 
 /**
@@ -31,6 +33,18 @@ abstract class WritableDeviceState(
 
     companion object {
         private const val TAG = "WritableDeviceState"
+    }
+
+    protected fun setValueToStore(
+        store: KeyValueStore,
+        meta: BasePreferenceMetadata,
+        key: String,
+        value: Any?,
+        itemizationKeys: List<String>?
+    ) {
+        val valueType = meta.valueType ?: return
+        val resolvedKey = resolveKey(store, key, itemizationKeys)
+        store.setValue(resolvedKey, valueType as Class<Any>, value)
     }
 
     /**
@@ -60,7 +74,7 @@ abstract class WritableDeviceState(
                     result = "Failed to set $key: Invalid value type"
                 )
 
-            store.setValue(key, valueType as Class<Any>, typedValue)
+            setValueToStore(store, meta, key, typedValue, itemizationKeys)
             return ActionSummary(id = key, result = "Successfully set $key to $value")
         } catch (e: Exception) {
             Log.e(TAG, "Failed to set $key to $value", e)
@@ -92,7 +106,7 @@ abstract class WritableDeviceState(
                 )
             }
 
-            val currentVal = store.getValue(key, valueType)
+            val currentVal = getValueFromStore(store, meta, key, itemizationKeys)
             val currentDouble = convertToDouble(currentVal)
                 ?: return ActionSummary(
                     id = key,
@@ -106,7 +120,7 @@ abstract class WritableDeviceState(
                     result = "Failed to offset $key: Unsupported type"
                 )
 
-            store.setValue(key, valueType as Class<Any>, typedValue)
+            setValueToStore(store, meta, key, typedValue, itemizationKeys)
             return ActionSummary(
                 id = key,
                 result = "Successfully offset $key by $offset (new value: $typedValue)"
@@ -141,7 +155,7 @@ abstract class WritableDeviceState(
                 )
             }
 
-            val currentVal = store.getValue(key, valueType)
+            val currentVal = getValueFromStore(store, meta, key, itemizationKeys)
             val currentDouble = convertToDouble(currentVal)
                 ?: return ActionSummary(
                     id = key,
@@ -160,7 +174,7 @@ abstract class WritableDeviceState(
                     result = "Failed to adjust $key: Unsupported type"
                 )
 
-            store.setValue(key, valueType as Class<Any>, typedValue)
+            setValueToStore(store, meta, key, typedValue, itemizationKeys)
             return ActionSummary(
                 id = key,
                 result = "Successfully adjusted $key by $percentage% (new value: $typedValue)"

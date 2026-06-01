@@ -17,6 +17,9 @@
 package com.android.car.settings.appfunctions.devicestate
 
 import android.content.Context
+import com.android.car.settings.R
+import com.android.car.settings.preferenceservice.ItemizableStore
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry
 
 /**
  * Delegate that handles Network/Mobile Data settings by reusing core PreferenceControllers.
@@ -30,7 +33,44 @@ class NetworkDeviceState(context: Context) :
         return discoverDeviceStates()
     }
 
-    override suspend fun provideMetadata(): List<PerScreenMetadata> {
+    override suspend fun provideMetadata(): List<InternalPerScreenMetadata> {
         return discoverMetadata()
+    }
+
+    override fun getScreenItemizationType(screenKey: String): String? {
+        return if (screenKey == context.getString(R.string.psk_bluetooth_device_details)) {
+            "bluetooth_device"
+        } else {
+            super.getScreenItemizationType(screenKey)
+        }
+    }
+
+    override fun getGlobalItemizations(): List<ItemizationType> {
+        return getStoreItemizations(context)
+    }
+
+    private fun getStoreItemizations(context: Context): List<ItemizationType> {
+        val registry = PreferenceScreenRegistry.getInstance(context)
+        val screenKey = context.getString(
+            com.android.car.settings.R.string.psk_bluetooth_device_details
+        )
+        val exportedScreen = registry.getExportedScreen(screenKey) ?: return emptyList()
+
+        val connectionStateKey = context.getString(
+            com.android.car.settings.R.string.pk_bluetooth_device_connection_state
+        )
+        val store = exportedScreen.getStore(connectionStateKey)
+
+        if (store is ItemizableStore) {
+            return store.getItems().map { (type, items) ->
+                ItemizationType(
+                    key = type,
+                    values = items.map { item ->
+                        ItemizationDetail(key = item.key, value = item.name)
+                    }
+                )
+            }
+        }
+        return emptyList()
     }
 }

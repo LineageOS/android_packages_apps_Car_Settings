@@ -63,33 +63,56 @@ class DeviceStateAppFunctions {
     }
 
     /**
-     * Provides a list of writable device settings and their metadata.
+     * Retrieves the current value of a specific device setting.
      *
-     * Use [getSettersList] when user wants to modify settings for a given categories on their device.
-     * @param categories the list of categories names.
+     * Use [getSettingValue] when the user wants to read the state of a specific setting.
+     * To get the valid keys, you should typically call [getDeviceStateMetadata] or [getSettingsInfo] first.
      *
-     * @param categories the list of categories names.
-     * @return list containing settings metadata that can be used to modify settings using [setToValue],
-     * [offsetByValue], or [adjustByPercentage] methods.
-     * Result may contain[itemization] field. In that case the setting is composite and setters should use
-     * the [itemization_keys] argument to address the correct part of it.
-     * For examples key may reference a audio channel to adjust a volume or device that we need to connect to.
+     * @param key The unique identifier key for the setting.
+     * @param itemizationKeys Optional list of keys to address a specific part of a composite setting.
+     *                         For example, a Bluetooth device MAC address.
      */
     @AppFunction(isEnabled = true, isDescribedByKDoc = true)
-    suspend fun getSettersList(
+    suspend fun getSettingValue(
+        appFunctionContext: AppFunctionContext,
+        key: String,
+        itemizationKeys: List<String>? = null
+    ): DeviceStateItem {
+        val registry = getRegistry(appFunctionContext)
+        val reader = findReaderForKey(registry, key)
+            ?: throw IllegalArgumentException("Setting $key is not readable")
+        return reader.getSettingValue(key, itemizationKeys)
+    }
+
+    /**
+     * Provides a list of device settings and their metadata across logical screens.
+     *
+     * Use [getDeviceStateMetadata] when user wants to discover available settings or modify settings for given categories on their device.
+     * Result may contain [itemizationTypes] field. In that case the setting is composite and agents should use
+     * the [itemizationKeys] argument to address the correct part of it.
+     * For example key may reference an audio channel to adjust volume or a Bluetooth device to connect to.
+     */
+    @AppFunction(isEnabled = true, isDescribedByKDoc = true)
+    suspend fun getDeviceStateMetadata(
         appFunctionContext: AppFunctionContext
-    ): SettersListResult {
+    ): DeviceStateMetadataResponse {
         val registry = getRegistry(appFunctionContext)
         val metadataResponse = fetchMetadata(registry)
 
-        return metadataResponse.toSettersListResult()
+        return metadataResponse.toPublicModel()
     }
 
-    private suspend fun fetchMetadata(registry: DeviceStateRegistry): DeviceStateMetadataResponse {
+    private suspend fun fetchMetadata(
+        registry: DeviceStateRegistry
+    ): InternalDeviceStateMetadataResponse {
         val combinedMetadata = registry.getAllDelegates().flatMap { it.provideMetadata() }
+        val combinedItemizations = registry.getAllDelegates()
+            .flatMap { it.getGlobalItemizations() }
+            .distinctBy { it.key }
 
-        return DeviceStateMetadataResponse(
+        return InternalDeviceStateMetadataResponse(
             perScreenMetadata = combinedMetadata,
+            itemizations = combinedItemizations,
             deviceLocale = Locale.getDefault().toLanguageTag(),
         )
     }
@@ -98,7 +121,7 @@ class DeviceStateAppFunctions {
      * Sets a device setting to a specific value.
      *
      * Use [setToValue] to modify a setting to a specific value. This could be used to toggle a setting to "True" or "False" or set a numerical or percentage setting to a very specific value like "0" or "100%".
-     * To get values of the input parameters you must always call [getSettersList] first.
+     * To get values of the input parameters you must always call [getDeviceStateMetadata] first.
      *
      */
     @AppFunction(isEnabled = true, isDescribedByKDoc = true)
@@ -106,11 +129,11 @@ class DeviceStateAppFunctions {
         appFunctionContext: AppFunctionContext,
         key: String,
         value: String,
-        itemization_keys: List<String>? = null
+        itemizationKeys: List<String>? = null
     ): ActionSummary {
         val registry = getRegistry(appFunctionContext)
         val modifier = findModifierForKey(registry, key)
-        return modifier?.setToValue(key, value, itemization_keys)
+        return modifier?.setToValue(key, value, itemizationKeys)
             ?: ActionSummary(id = key, result = "Setting $key to $value is not supported")
     }
 
@@ -118,7 +141,7 @@ class DeviceStateAppFunctions {
      * Offsets a numeric device setting by a specific value.
      *
      * Use [offsetByValue] to offset a numeric setting value. This could be used to increase or decrease a setting by a specific amount.
-     * To get values of the input parameters you must always call [getSettersList] first.
+     * To get values of the input parameters you must always call [getDeviceStateMetadata] first.
      *
      */
     @AppFunction(isEnabled = false, isDescribedByKDoc = true)
@@ -126,11 +149,11 @@ class DeviceStateAppFunctions {
         appFunctionContext: AppFunctionContext,
         key: String,
         offset: Double,
-        itemization_keys: List<String>? = null
+        itemizationKeys: List<String>? = null
     ): ActionSummary {
         val registry = getRegistry(appFunctionContext)
         val modifier = findModifierForKey(registry, key)
-        return modifier?.offsetByValue(key, offset, itemization_keys)
+        return modifier?.offsetByValue(key, offset, itemizationKeys)
             ?: ActionSummary(id = key, result = "Offsetting $key by $offset is not supported")
     }
 
@@ -138,7 +161,7 @@ class DeviceStateAppFunctions {
      * Adjusts a numeric device setting by a percentage.
      *
      * Use [adjustByPercentage] to adjust a numeric setting by a percentage. This could be used to increase or decrease a setting by a percentage relative to its current value or range.
-     * To get values of the input parameters you must always call [getSettersList] first.
+     * To get values of the input parameters you must always call [getDeviceStateMetadata] first.
      *
      */
     @AppFunction(isEnabled = false, isDescribedByKDoc = true)
@@ -146,11 +169,11 @@ class DeviceStateAppFunctions {
         appFunctionContext: AppFunctionContext,
         key: String,
         percentage: Int,
-        itemization_keys: List<String>? = null
+        itemizationKeys: List<String>? = null
     ): ActionSummary {
         val registry = getRegistry(appFunctionContext)
         val modifier = findModifierForKey(registry, key)
-        return modifier?.adjustByPercentage(key, percentage, itemization_keys)
+        return modifier?.adjustByPercentage(key, percentage, itemizationKeys)
             ?: ActionSummary(
                 id = key,
                 result = "Adjusting $key by $percentage% is not supported"
@@ -162,5 +185,14 @@ class DeviceStateAppFunctions {
         key: String
     ): WritableDeviceState? {
         return registry.getWritableDelegates().firstOrNull { it.handlesKey(key) }
+    }
+
+    private fun findReaderForKey(
+        registry: DeviceStateRegistry,
+        key: String
+    ): ReadableDeviceState? {
+        return registry.getAllDelegates()
+            .filterIsInstance<ReadableDeviceState>()
+            .firstOrNull { it.handlesKey(key) }
     }
 }

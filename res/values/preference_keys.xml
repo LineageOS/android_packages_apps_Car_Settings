@@ -159,9 +159,7 @@
     </string>
     <string name="pk_bluetooth_device_picker" translatable="false">bluetooth_device_picker</string>
     <string name="pk_bluetooth_state_switch" translatable="false">bluetooth_state_switch</string>
-    <string name="pk_bluetooth_device_action_buttons" translatable="false">
-        bluetooth_device_action_buttons
-    </string>
+    <string name="pk_bluetooth_device_connection_state" translatable="false">bluetooth_device_connection_state</string>
 
     <!-- Notifications Settings -->
     <string name="pk_notifications_settings_recently_sent" translatable="false">
