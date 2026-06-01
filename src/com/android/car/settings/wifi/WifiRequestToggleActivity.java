@@ -23,6 +23,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageItemInfo;
 import android.content.pm.PackageManager;
 import android.net.wifi.WifiManager;
 import android.os.Bundle;
@@ -108,7 +109,10 @@ public class WifiRequestToggleActivity extends FragmentActivity {
         try {
             PackageManager pm = getPackageManager();
             ApplicationInfo ai = pm.getApplicationInfo(getLaunchedFromPackage(), /* flags= */ 0);
-            mAppLabel = pm.getApplicationLabel(ai);
+            mAppLabel = ai.loadSafeLabel(pm,
+                    PackageItemInfo.DEFAULT_MAX_LABEL_SIZE_PX,
+                    PackageItemInfo.SAFE_LABEL_FLAG_TRIM
+                            | PackageItemInfo.SAFE_LABEL_FLAG_FIRST_LINE);
         } catch (PackageManager.NameNotFoundException e) {
             LOG.e("Couldn't find app with package name " + getLaunchedFromPackage());
             finish();
