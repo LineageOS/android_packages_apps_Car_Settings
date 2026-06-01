@@ -519,6 +519,18 @@
     <string name="bluetooth_bonded_phone_toggle_content_description">Phone</string>
     <!-- Content description for media toggle switch for a paired/bonded bluetooth device. [CHAR LIMIT=NONE] -->
     <string name="bluetooth_bonded_media_toggle_content_description">Media</string>
+    <!-- Title for phone calls profile preference. [CHAR LIMIT=40] -->
+    <string name="bluetooth_profile_phone_calls">Phone calls</string>
+    <!-- Title for media audio profile preference. [CHAR LIMIT=40] -->
+    <string name="bluetooth_profile_media_audio">Media audio</string>
+    <!-- Title for internet access profile preference. [CHAR LIMIT=40] -->
+    <string name="bluetooth_profile_internet_access">Internet access</string>
+    <!-- Content description for phone calls profile preference. [CHAR LIMIT=NONE] -->
+    <string name="bluetooth_profile_phone_calls_content_description">Phone calls profile toggle</string>
+    <!-- Content description for media audio profile preference. [CHAR LIMIT=NONE] -->
+    <string name="bluetooth_profile_media_audio_content_description">Media audio profile toggle</string>
+    <!-- Content description for internet access profile preference. [CHAR LIMIT=NONE] -->
+    <string name="bluetooth_profile_internet_access_content_description">Internet access profile toggle</string>
 
     <!-- Language settings screen heading. [CHAR LIMIT=30] -->
     <string name="language_settings">Languages</string>
