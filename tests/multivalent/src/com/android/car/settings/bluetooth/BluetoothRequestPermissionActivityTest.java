@@ -91,8 +91,10 @@ public class BluetoothRequestPermissionActivityTest {
         TestBluetoothRequestPermissionActivity.PACKAGE_MANAGER = mMockPackageManager;
         TestBluetoothRequestPermissionActivity.CALLING_PACKAGE = PACKAGE_NAME;
 
+        ApplicationInfo applicationInfo = new ApplicationInfo();
+        applicationInfo.packageName = PACKAGE_NAME;
         when(mMockPackageManager.getApplicationInfo(PACKAGE_NAME, 0))
-                .thenReturn(new ApplicationInfo());
+                .thenReturn(applicationInfo);
 
         mSession = ExtendedMockito.mockitoSession().mockStatic(
                 LocalBluetoothManager.class, withSettings().lenient()).startMocking();
