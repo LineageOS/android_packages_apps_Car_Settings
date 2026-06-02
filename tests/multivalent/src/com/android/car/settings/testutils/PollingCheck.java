@@ -16,7 +16,8 @@
 
 package com.android.car.settings.testutils;
 
-import junit.framework.Assert;
+import static com.google.common.truth.Truth.assertWithMessage;
+import static junit.framework.Assert.fail;
 
 import java.util.concurrent.Callable;
 import java.util.function.BooleanSupplier;
@@ -58,7 +59,7 @@ public abstract class PollingCheck {
             try {
                 Thread.sleep(TIME_SLICE);
             } catch (InterruptedException e) {
-                Assert.fail("unexpected InterruptedException");
+                fail("unexpected InterruptedException");
             }
 
             if (check()) {
@@ -68,7 +69,7 @@ public abstract class PollingCheck {
             timeout -= TIME_SLICE;
         }
 
-        Assert.assertTrue(mErrorMessage, check());
+        assertWithMessage(mErrorMessage).that(check()).isTrue();
     }
 
     public static void check(CharSequence message, long timeout, Callable<Boolean> condition)
@@ -82,7 +83,7 @@ public abstract class PollingCheck {
             timeout -= TIME_SLICE;
         }
 
-        Assert.fail(message.toString());
+        fail(message.toString());
     }
 
     public static void waitFor(final PollingCheckCondition condition) {
