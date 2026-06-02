@@ -18,6 +18,7 @@ package com.android.car.settings.network;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import static org.junit.Assert.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.spy;
@@ -47,6 +48,8 @@ import androidx.test.rule.ActivityTestRule;
 import com.android.car.settings.common.ConfirmationDialogFragment;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
+import com.android.car.settings.network.mobile.MobileDataStore;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.testutils.BaseCarSettingsTestActivity;
 import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
@@ -85,6 +88,8 @@ public class MobileDataTogglePreferenceControllerTest {
     private ContentResolver mMockContentResolver;
     @Mock
     private SubscriptionManager mMockSubscriptionManager;
+    @Mock
+    private ExportedPreference mMockExportedPreference;
     @Rule
     public ActivityTestRule<BaseCarSettingsTestActivity> mActivityTestRule =
             new ActivityTestRule<>(BaseCarSettingsTestActivity.class);
@@ -113,9 +118,17 @@ public class MobileDataTogglePreferenceControllerTest {
         mCarUxRestrictions = new CarUxRestrictions.Builder(/* reqOpt= */ true,
                 CarUxRestrictions.UX_RESTRICTIONS_BASELINE, /* timestamp= */ 0).build();
         mPreference = new SwitchPreference(mContext);
+        MobileDataStore mobileDataStore = new MobileDataStore(mContext);
+        when(mMockExportedPreference.getPreferenceStorage()).thenReturn(mobileDataStore);
+
         mPreferenceController = new MobileDataTogglePreferenceController(mContext,
                 "key", mMockFragmentController, mCarUxRestrictions,
-                mMockSubscriptionManager);
+                mMockSubscriptionManager) {
+            @Override
+            public ExportedPreference createExportedPreference() {
+                return mMockExportedPreference;
+            }
+        };
         mPreferenceController.setFields(SUB_ID);
         PreferenceControllerTestUtil.assignPreference(mPreferenceController, mPreference);
 
@@ -416,5 +429,13 @@ public class MobileDataTogglePreferenceControllerTest {
         });
         InstrumentationRegistry.getInstrumentation().waitForIdleSync();
         return (AlertDialog) dialog.getDialog();
+    }
+
+    @Test
+    public void constructor_unregisteredKey_throwsIllegalStateException() {
+        assertThrows(IllegalStateException.class, () -> {
+            new MobileDataTogglePreferenceController(mContext, "unregistered_key",
+                    mMockFragmentController, mCarUxRestrictions, mMockSubscriptionManager);
+        });
     }
 }
