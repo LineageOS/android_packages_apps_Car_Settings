@@ -232,92 +232,93 @@ public class BluetoothStateSwitchPreferenceControllerTest {
     }
 
     @Test
-    public void stateChanged_turningOn_setsSwitchChecked() {
-        mPreferenceController.onCreate(mLifecycleOwner);
-
-        mPreferenceController.handleStateChanged(BluetoothAdapter.STATE_TURNING_ON);
-
-        assertThat(mSwitchPreference.isChecked()).isTrue();
-    }
-
-    @Test
-    public void stateChanged_turningOn_setsSwitchDisabled() {
-        mPreferenceController.onCreate(mLifecycleOwner);
-
-        mPreferenceController.handleStateChanged(BluetoothAdapter.STATE_TURNING_ON);
-
-        assertThat(mSwitchPreference.isEnabled()).isFalse();
-    }
-
-    @Test
-    public void stateChanged_on_setsSwitchChecked() {
-        mPreferenceController.onCreate(mLifecycleOwner);
-
-        mPreferenceController.handleStateChanged(BluetoothAdapter.STATE_ON);
+    public void onBluetoothStateChanged_turningOn_setsSwitchChecked() {
+        setInitialState(/* checked= */ false, /* enabled= */ true);
+        when(mMockBluetoothAdapter.getState()).thenReturn(BluetoothAdapter.STATE_TURNING_ON);
+        mPreferenceController.refreshUi();
 
         assertThat(mSwitchPreference.isChecked()).isTrue();
     }
 
     @Test
-    public void stateChanged_on_setsSwitchEnabled() {
-        mPreferenceController.onCreate(mLifecycleOwner);
-
-        mPreferenceController.handleStateChanged(BluetoothAdapter.STATE_ON);
-
-        assertThat(mSwitchPreference.isEnabled()).isTrue();
-    }
-
-    @Test
-    public void stateChanged_turningOff_setsSwitchUnchecked() {
-        mPreferenceController.onCreate(mLifecycleOwner);
-
-        mPreferenceController.handleStateChanged(BluetoothAdapter.STATE_TURNING_OFF);
-
-        assertThat(mSwitchPreference.isChecked()).isFalse();
-    }
-
-    @Test
-    public void stateChanged_turningOff_setsSwitchDisabled() {
-        mPreferenceController.onCreate(mLifecycleOwner);
-
-        mPreferenceController.handleStateChanged(BluetoothAdapter.STATE_TURNING_OFF);
+    public void onBluetoothStateChanged_turningOn_setsSwitchDisabled() {
+        setInitialState(/* checked= */ false, /* enabled= */ true);
+        when(mMockBluetoothAdapter.getState()).thenReturn(BluetoothAdapter.STATE_TURNING_ON);
+        mPreferenceController.refreshUi();
 
         assertThat(mSwitchPreference.isEnabled()).isFalse();
     }
 
     @Test
-    public void stateChanged_off_setsSwitchUnchecked() {
-        mPreferenceController.onCreate(mLifecycleOwner);
+    public void onBluetoothStateChanged_on_setsSwitchChecked() {
+        setInitialState(/* checked= */ false, /* enabled= */ true);
+        when(mMockBluetoothAdapter.getState()).thenReturn(BluetoothAdapter.STATE_ON);
+        mPreferenceController.refreshUi();
 
-        mPreferenceController.handleStateChanged(BluetoothAdapter.STATE_OFF);
-
-        assertThat(mSwitchPreference.isChecked()).isFalse();
+        assertThat(mSwitchPreference.isChecked()).isTrue();
     }
 
     @Test
-    public void stateChanged_off_setsSwitchEnabled() {
-        mPreferenceController.onCreate(mLifecycleOwner);
-
-        mPreferenceController.handleStateChanged(BluetoothAdapter.STATE_OFF);
+    public void onBluetoothStateChanged_on_setsSwitchEnabled() {
+        setInitialState(/* checked= */ false, /* enabled= */ true);
+        when(mMockBluetoothAdapter.getState()).thenReturn(BluetoothAdapter.STATE_ON);
+        mPreferenceController.refreshUi();
 
         assertThat(mSwitchPreference.isEnabled()).isTrue();
     }
 
     @Test
-    public void stateChanged_on_userRestricted_setsSwitchDisabled() {
-        mPreferenceController.onCreate(mLifecycleOwner);
-        when(mUserManager.hasUserRestriction(DISALLOW_BLUETOOTH)).thenReturn(true);
-        mPreferenceController.handleStateChanged(BluetoothAdapter.STATE_ON);
+    public void onBluetoothStateChanged_turningOff_setsSwitchUnchecked() {
+        setInitialState(/* checked= */ true, /* enabled= */ true);
+        when(mMockBluetoothAdapter.getState()).thenReturn(BluetoothAdapter.STATE_TURNING_OFF);
+        mPreferenceController.refreshUi();
+
+        assertThat(mSwitchPreference.isChecked()).isFalse();
+    }
+
+    @Test
+    public void onBluetoothStateChanged_turningOff_setsSwitchDisabled() {
+        setInitialState(/* checked= */ true, /* enabled= */ true);
+        when(mMockBluetoothAdapter.getState()).thenReturn(BluetoothAdapter.STATE_TURNING_OFF);
+        mPreferenceController.refreshUi();
 
         assertThat(mSwitchPreference.isEnabled()).isFalse();
     }
 
     @Test
-    public void stateChanged_off_userRestricted_setsSwitchDisabled() {
-        mPreferenceController.onCreate(mLifecycleOwner);
-        when(mUserManager.hasUserRestriction(DISALLOW_BLUETOOTH)).thenReturn(true);
+    public void onBluetoothStateChanged_off_setsSwitchUnchecked() {
+        setInitialState(/* checked= */ true, /* enabled= */ true);
+        when(mMockBluetoothAdapter.getState()).thenReturn(BluetoothAdapter.STATE_OFF);
+        mPreferenceController.refreshUi();
 
-        mPreferenceController.handleStateChanged(BluetoothAdapter.STATE_OFF);
+        assertThat(mSwitchPreference.isChecked()).isFalse();
+    }
+
+    @Test
+    public void onBluetoothStateChanged_off_setsSwitchEnabled() {
+        setInitialState(/* checked= */ true, /* enabled= */ true);
+        when(mMockBluetoothAdapter.getState()).thenReturn(BluetoothAdapter.STATE_OFF);
+        mPreferenceController.refreshUi();
+
+        assertThat(mSwitchPreference.isEnabled()).isTrue();
+    }
+
+    @Test
+    public void onBluetoothStateChanged_on_userRestricted_setsSwitchDisabled() {
+        setInitialState(/* checked= */ true, /* enabled= */ true);
+        when(mUserManager.hasUserRestriction(DISALLOW_BLUETOOTH)).thenReturn(true);
+        when(mMockBluetoothAdapter.getState()).thenReturn(BluetoothAdapter.STATE_ON);
+        mPreferenceController.refreshUi();
+
+        assertThat(mSwitchPreference.isEnabled()).isFalse();
+    }
+
+    @Test
+    public void onBluetoothStateChanged_off_userRestricted_setsSwitchDisabled() {
+        setInitialState(/* checked= */ false, /* enabled= */ true);
+        when(mUserManager.hasUserRestriction(DISALLOW_BLUETOOTH)).thenReturn(true);
+        when(mMockBluetoothAdapter.getState()).thenReturn(BluetoothAdapter.STATE_OFF);
+        mPreferenceController.refreshUi();
 
         assertThat(mSwitchPreference.isEnabled()).isFalse();
     }

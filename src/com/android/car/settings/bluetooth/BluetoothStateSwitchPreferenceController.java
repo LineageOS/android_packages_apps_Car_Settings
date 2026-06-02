@@ -57,9 +57,10 @@ public class BluetoothStateSwitchPreferenceController extends
     private UserManager mUserManager;
     private boolean mIsPowerOn = true;
     private final ExportedPreference mPreference;
-    private boolean mUpdating = false;
 
-    private final KeyedObserver<String> mObserver;
+    private final KeyedObserver<String> mObserver = (key, reason) -> {
+        refreshUi();
+    };
 
     @VisibleForTesting
     final PowerPolicyListener mPowerPolicyListener;
@@ -73,16 +74,11 @@ public class BluetoothStateSwitchPreferenceController extends
         mPowerPolicyListener = new PowerPolicyListener(context, BLUETOOTH,
                 isPowerOn -> {
                     mIsPowerOn = isPowerOn;
-                    enableSwitchPreference(getPreference(), /* enabled= */ mIsPowerOn);
+                    refreshUi();
                 });
         BluetoothManager manager = context.getSystemService(BluetoothManager.class);
         mBluetoothAdapter = manager != null ? manager.getAdapter() : null;
         mPreference = createExportedPreference();
-        mObserver = (key, reason) -> {
-            if (mBluetoothAdapter != null) {
-                handleStateChanged(mBluetoothAdapter.getState());
-            }
-        };
     }
 
     @Override
@@ -92,16 +88,28 @@ public class BluetoothStateSwitchPreferenceController extends
 
     @Override
     protected void updateState(ColoredSwitchPreference preference) {
-        updateSwitchPreference(Boolean.TRUE.equals(getPreferenceValue()));
+        preference.setChecked(Boolean.TRUE.equals(getPreferenceValue()));
+
+        int state = mBluetoothAdapter != null
+                ? mBluetoothAdapter.getState()
+                : BluetoothAdapter.STATE_OFF;
+        boolean isTransient = (state == BluetoothAdapter.STATE_TURNING_ON
+                || state == BluetoothAdapter.STATE_TURNING_OFF);
+
+        preference.setEnabled(!isTransient && mIsPowerOn && !isUserRestricted()
+                && getAvailabilityStatus() == AVAILABLE);
+
+        String bluetoothName = mBluetoothAdapter != null ? mBluetoothAdapter.getName() : "";
+        preference.setSummary(preference.isChecked() ? getContext()
+                .getString(R.string.bluetooth_state_switch_summary, bluetoothName) : null);
     }
 
     @Override
     protected boolean handlePreferenceChanged(ColoredSwitchPreference preference,
             Object newValue) {
-        if (mUpdating) {
-            return false;
-        }
-        enableSwitchPreference(preference, /* enabled= */ false);
+        // Disable the preference immediately to prevent spam-clicking and avoid
+        // transient state race conditions while the Bluetooth stack updates.
+        preference.setEnabled(false);
         boolean bluetoothEnabled = (Boolean) newValue;
         setPreferenceValue(bluetoothEnabled);
         return true;
@@ -160,9 +168,7 @@ public class BluetoothStateSwitchPreferenceController extends
         getPreferenceStorage().addObserver(
                 BluetoothStateStore.KEY, mObserver, getContext().getMainExecutor());
         mLocalBluetoothManager.setForegroundActivity(mContext);
-        if (mBluetoothAdapter != null) {
-            handleStateChanged(mBluetoothAdapter.getState());
-        }
+        refreshUi();
     }
 
     @Override
@@ -183,43 +189,6 @@ public class BluetoothStateSwitchPreferenceController extends
 
     private boolean isUserRestricted() {
         return mUserManager.hasUserRestriction(DISALLOW_BLUETOOTH);
-    }
-
-    @VisibleForTesting
-    void handleStateChanged(int state) {
-        // Set updating state to prevent additional updates while trying to reflect the new
-        // adapter state.
-        mUpdating = true;
-        switch (state) {
-            case BluetoothAdapter.STATE_TURNING_ON:
-                enableSwitchPreference(getPreference(), /* enabled= */ false);
-                updateSwitchPreference(true);
-                break;
-            case BluetoothAdapter.STATE_ON:
-                enableSwitchPreference(getPreference(), /* enabled= */ !isUserRestricted());
-                updateSwitchPreference(true);
-                break;
-            case BluetoothAdapter.STATE_TURNING_OFF:
-                enableSwitchPreference(getPreference(), /* enabled= */ false);
-                updateSwitchPreference(false);
-                break;
-            case BluetoothAdapter.STATE_OFF:
-            default:
-                enableSwitchPreference(getPreference(), /* enabled= */ !isUserRestricted());
-                updateSwitchPreference(false);
-        }
-        mUpdating = false;
-    }
-
-    private void updateSwitchPreference(boolean enabled) {
-        String bluetoothName = mBluetoothAdapter != null ? mBluetoothAdapter.getName() : "";
-        getPreference().setSummary(enabled ? getContext()
-                .getString(R.string.bluetooth_state_switch_summary, bluetoothName) : null);
-        getPreference().setChecked(enabled);
-    }
-
-    private void enableSwitchPreference(ColoredSwitchPreference preference, boolean enabled) {
-        preference.setEnabled(enabled && getAvailabilityStatus() == AVAILABLE);
     }
 
     @VisibleForTesting
