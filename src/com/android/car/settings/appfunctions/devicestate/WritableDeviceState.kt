@@ -17,8 +17,6 @@ package com.android.car.settings.appfunctions.devicestate
 
 import android.content.Context
 import android.util.Log
-import com.android.car.settings.preferenceservice.PreferenceScreenRegistry
-import com.android.car.settings.preferenceservice.preference.ExportedPreference
 import kotlin.math.roundToInt
 
 /**
@@ -34,12 +32,6 @@ abstract class WritableDeviceState(
     companion object {
         private const val TAG = "WritableDeviceState"
     }
-
-    /**
-     * Returns true if this delegate handles the given key, either manually or via a preference controller.
-     */
-    open fun handlesKey(key: String): Boolean =
-        getExportedPreference(key) != null
 
     /**
      * Sets the setting with the given key to a specific value.
@@ -177,11 +169,6 @@ abstract class WritableDeviceState(
             Log.e(TAG, "Failed to adjust $key by $percentage%", e)
             return ActionSummary(id = key, result = "Failed to adjust $key: ${e.message}")
         }
-    }
-
-    private fun getExportedPreference(key: String): ExportedPreference? {
-        val registry = PreferenceScreenRegistry.getInstance(context)
-        return registry.getExportedPreference(key)
     }
 
     private fun convertStringToType(value: String, type: Class<*>): Any? {
