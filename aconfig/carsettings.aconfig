@@ -63,3 +63,10 @@ flag {
     description: "Flag to enable PreferenceService in CarSettings"
     bug: "502675335"
 }
+
+flag {
+    name: "computer_control_permissions"
+    namespace: "car_sys_exp"
+    description: "Flag to show the Computer Control special app access and settings."
+    bug: "519723816"
+}
