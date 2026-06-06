@@ -163,13 +163,13 @@
     <string name="wifi_ap_2G_5G" msgid="5526758464441623079">"2.4 與 5.0 GHz"</string>
     <string name="wifi_ap_band_select_one" msgid="615578175244067396">"請至少為 Wi-Fi 無線基地台選擇一個頻帶："</string>
     <string name="tether_settings_title_all" msgid="6076625733772210734">"Wi‑Fi 熱點"</string>
-    <string name="hotspot_settings_title" msgid="8220814387592756713">"無線基地台"</string>
+    <string name="hotspot_settings_title" msgid="8220814387592756713">"熱點"</string>
     <string name="wifi_hotspot_switch_title" msgid="5011183846278097937">"使用 Wi‑Fi 熱點"</string>
     <string name="wifi_hotspot_state_off" msgid="6096709579204322798">"關閉"</string>
     <string name="wifi_hotspot_keep_on_title" msgid="2920327805105370804">"開車時一律使用無線基地台"</string>
     <string name="wifi_hotspot_keep_on_summary" msgid="7701814310702163462">"在車輛發動時啟用無線基地台"</string>
     <string name="wifi_hotspot_qr_code_text" msgid="6074599244483100567">"掃描這個 QR code 即可加入「%s」"</string>
-    <string name="wifi_hotspot_qr_code_password_text" msgid="400288180113940870">"無線基地台密碼：%s"</string>
+    <string name="wifi_hotspot_qr_code_password_text" msgid="400288180113940870">"熱點密碼：%s"</string>
     <string name="wifi_ask_enable" msgid="4452418245680754578">"「<xliff:g id="REQUESTER">%s</xliff:g>」要求開啟 Wi-Fi"</string>
     <string name="wifi_ask_disable" msgid="2949290055916181553">"「<xliff:g id="REQUESTER">%s</xliff:g>」要求關閉 Wi-Fi"</string>
     <string name="wifi_error" msgid="3105105447117289410">"發生錯誤"</string>
@@ -224,7 +224,7 @@
     <string name="share_audio_switch_summary" msgid="5123598607194828495">"聆聽者需要使用自己的 LE Audio 耳機"</string>
     <string name="share_audio_test_sound_title" msgid="7570329148373530884">"播放測試音效"</string>
     <string name="share_audio_test_sound_summary" msgid="7071332264787908147">"所有聆聽者應該都聽得到"</string>
-    <string name="audio_sharing_active_media_devices" msgid="3845107517790253262">"有效的媒體裝置"</string>
+    <string name="audio_sharing_active_media_devices" msgid="3845107517790253262">"使用中的媒體裝置"</string>
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"音訊串流設定"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"音訊串流 QR code"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"掃描 QR code 即可連線"</string>
@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"媒體"</string>
     <string name="language_settings" msgid="2079258598337245546">"語言"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"語言與輸入設定"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"數字格式"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"預設"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"羅馬數字"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"阿拉伯數字"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"建議"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"所有語言"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"鍵盤"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"警示音效"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"鈴聲、通知和鬧鐘"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"選擇媒體輸出裝置"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"聽取中"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"可加入"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"連線中..."</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"即將開始廣播…"</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"連線中..."</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"無法連線至「%1$s」"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"無法開始分享音訊"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"退出中..."</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"無法加入「%1$s」的廣播"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"無法離開「%1$s」的廣播"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"正在將媒體切換到「%1$s」"</string>
     <string name="display_brightness" msgid="5718970880488110840">"亮度"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"將螢幕調整為適合在低光源環境中查看的亮度"</string>
@@ -329,7 +343,7 @@
     <string name="default_applications" msgid="1558183275638697087">"預設應用程式"</string>
     <string name="performance_impacting_apps" msgid="3439260699394720569">"影響效能的應用程式"</string>
     <string name="app_permissions" msgid="32799922508313948">"應用程式權限"</string>
-    <string name="app_permissions_summary" msgid="5402214755935368418">"控管可存取資料的應用程式"</string>
+    <string name="app_permissions_summary" msgid="5402214755935368418">"控管應用程式的資料存取權"</string>
     <string name="applications_settings" msgid="794261395191035632">"應用程式資訊"</string>
     <string name="force_stop" msgid="1616958676171167028">"停止應用程式"</string>
     <string name="force_stop_dialog_title" msgid="4481858344628934971">"要停止應用程式嗎？"</string>
@@ -356,7 +370,7 @@
     <string name="unused_apps" msgid="648471933781010395">"未使用的應用程式"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{# 個未使用的應用程式}other{# 個未使用的應用程式}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"移除權限並釋出空間"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"顯示比例 (實驗設定)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"顯示比例"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"開啟"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"應用程式預設"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"全螢幕"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"注意：重新啟動後，你必須將車輛解鎖，才能執行這個應用程式。"</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"小幫手和語音輸入"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"小幫手應用程式"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"使用畫面中的文字"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"允許小幫手應用程式使用畫面中的文字內容"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"使用螢幕截圖"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"允許小幫手應用程式使用螢幕截圖"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"使用畫面和應用程式資料"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"允許此助理從畫面顯示的應用程式存取資訊和內容"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"語音輸入"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"自動填入服務"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"無"</string>
@@ -425,7 +437,7 @@
     <string name="apps_recently_opened" msgid="5320377037971195984">"最近開啟的應用程式"</string>
     <string name="apps_view_all_apps_title" msgid="2322120325505230530">"查看全部 %1$d 個應用程式"</string>
     <string name="apps_permission_manager_title" msgid="8776335943862484131">"權限管理員"</string>
-    <string name="apps_permission_manager_summary" msgid="4180424218228141274">"控管可存取資料的應用程式"</string>
+    <string name="apps_permission_manager_summary" msgid="4180424218228141274">"控管應用程式的資料存取權"</string>
     <string name="apps_default_apps_summary" msgid="2017792579839972926">"Google 助理和其他應用程式"</string>
     <string name="performance_impacting_apps_summary" msgid="7762122057244111162">"{count,plural, =1{# 個應用程式會影響效能}other{# 個應用程式會影響效能}}"</string>
     <string name="apps_special_app_access_summary" msgid="6464767436309742163">"系統和其他設定"</string>
@@ -700,8 +712,6 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"車輛製造商為輔助駕駛，而必須使用的應用程式"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"政策"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"車輛製造商或許仍可存取車輛攝影機"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"其他應用程式的代理控制選項"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"在裝置和其他應用程式中執行操作"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"資訊娛樂系統應用程式"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"允許資訊娛樂系統應用程式拍照及錄影"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"允許"</string>
@@ -709,6 +719,12 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"不允許"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"僅限使用應用程式時"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"每次都詢問"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"其他應用程式的代理控制選項"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"在裝置和其他應用程式中執行操作"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"應用程式存取權"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"允許這個代理在應用程式中存取資訊或執行動作"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"代理存取權"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"代理可以在這個應用程式中存取資訊或執行動作"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"安全性"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"螢幕鎖定"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"無"</string>
@@ -835,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"開啟行車模式"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"顯示版面配置界限"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"強制使用從右至左版面配置方向"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"自訂疊加"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"資訊娛樂系統管理員"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"已啟用的應用程式"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"已停用的應用程式"</string>
@@ -972,4 +987,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"查看方案"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"完成"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"本車輛不支援這項功能"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"關閉"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"套用"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"建立"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"顯示比例設定"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"變更顯示比例後，應用程式會重新啟動。你可能會失去未儲存的變更內容。部分應用程式可能未針對某些顯示比例完成最佳化調整。"</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"應用程式預設"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"全螢幕"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"半螢幕"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"無法更新顯示比例設定。"</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"顯示大小和文字"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"放大或縮小畫面上的所有內容。變更顯示比例後，應用程式會重新啟動。你可能會失去未儲存的變更內容。部分應用程式可能未針對特定大小完成最佳化調整。"</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"0.85 倍"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"1 倍 (預設)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"1.25 倍"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"1.5 倍"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"無法更新顯示大小和文字。"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"要建立小工具並允許存取？"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"建立「<xliff:g id="WIDGET_LABEL">%2$s</xliff:g>」小工具後，「<xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>」即可存取所有顯示的內容。"</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"一律允許「<xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>」建立小工具並存取其資料"</string>
 </resources>

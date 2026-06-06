@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Nội dung nghe nhìn"</string>
     <string name="language_settings" msgid="2079258598337245546">"Ngôn ngữ"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Ngôn ngữ và nhập liệu"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Định dạng đánh số"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Mặc định"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Latinh"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Ả Rập"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Đề xuất"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Tất cả ngôn ngữ"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Bàn phím"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"Âm thanh cảnh báo"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"Nhạc chuông, thông báo, báo thức"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"Phát nội dung nghe nhìn trên"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"Đang nghe"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"Có thể tham gia"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"Đang kết nối..."</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"Đang bắt đầu truyền tin..."</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"Đang kết nối..."</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"Không kết nối được với %1$s"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"Không bắt đầu chia sẻ âm thanh được"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"Đang rời khỏi..."</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"Không thể tham gia phát sóng từ %1$s"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"Không thể rời khỏi phát sóng từ %1$s"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"Đang chuyển nội dung đa phương tiện sang %1$s"</string>
     <string name="display_brightness" msgid="5718970880488110840">"Độ sáng"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"Điều chỉnh màn hình trong điều kiện ánh sáng yếu"</string>
@@ -356,7 +370,7 @@
     <string name="unused_apps" msgid="648471933781010395">"Ứng dụng không dùng đến"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{# ứng dụng không dùng đến}other{# ứng dụng không dùng đến}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"Xóa quyền và giải phóng dung lượng"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"Tỷ lệ khung hình (Thử nghiệm)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"Tỷ lệ khung hình"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"Mở"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"Theo mặc định của ứng dụng"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"Toàn màn hình"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"Lưu ý: Sau khi khởi động lại, ứng dụng này sẽ không hoạt động cho đến khi bạn mở khóa xe."</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"Trợ lý và nhập bằng giọng nói"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"Ứng dụng trợ lý"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"Sử dụng văn bản trên màn hình"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"Cho phép ứng dụng trợ lý truy cập vào nội dung trên màn hình dưới dạng văn bản"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"Sử dụng ảnh chụp màn hình"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"Cho phép ứng dụng trợ lý truy cập vào hình ảnh màn hình"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"Dùng dữ liệu của màn hình và ứng dụng"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"Cho phép trợ lý này truy cập vào thông tin và nội dung của ứng dụng đang mở trên màn hình của bạn"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"Nhập bằng giọng nói"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"Dịch vụ tự động điền"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"Không có"</string>
@@ -700,8 +712,6 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"Các ứng dụng mà nhà sản xuất ô tô cần để hỗ trợ bạn lái xe"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Chính sách"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Có thể nhà sản xuất ô tô vẫn có quyền truy cập vào camera ô tô của bạn"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Tác nhân kiểm soát các ứng dụng khác"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Thao tác trên thiết bị và trong các ứng dụng khác"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Ứng dụng thông tin giải trí"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Cho phép các ứng dụng thông tin giải trí chụp ảnh và quay video"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Được phép"</string>
@@ -709,6 +719,12 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"Không được phép"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"Chỉ khi dùng ứng dụng"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"Luôn hỏi"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Tác nhân kiểm soát các ứng dụng khác"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Thao tác trên thiết bị và trong các ứng dụng khác"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"Quyền truy cập của ứng dụng"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"Cho phép tác nhân này truy cập vào thông tin hoặc thao tác trong ứng dụng"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"Quyền truy cập của tác nhân"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"Tác nhân có thể truy cập vào thông tin hoặc thao tác trong ứng dụng này"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"Bảo mật"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"Phương thức khóa màn hình"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"Không"</string>
@@ -835,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"Thiết lập chế độ lái xe"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"Hiện ranh giới bố cục"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"Buộc hiện hướng bố cục phải sang trái"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"Lớp phủ tuỳ chỉnh"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"Quản trị hệ thống thông tin giải trí"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"Ứng dụng đã kích hoạt"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"Ứng dụng đã hủy kích hoạt"</string>
@@ -972,4 +987,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Xem các gói"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Xong"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Ô tô của bạn không hỗ trợ tính năng này"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"Đóng"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"Áp dụng"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"Tạo"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Chế độ cài đặt tỷ lệ khung hình"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"Ứng dụng sẽ khởi động lại khi bạn thay đổi tỷ lệ khung hình. Bạn có thể sẽ mất những thay đổi chưa lưu. Có thể một số ứng dụng chưa được tối ưu hoá cho một số tỷ lệ khung hình nhất định."</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Mặc định của ứng dụng"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Toàn màn hình"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Nửa màn hình"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"Không cập nhật được chế độ cài đặt tỷ lệ khung hình."</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"Kích thước hiển thị và kích cỡ văn bản"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"Phóng to hoặc thu nhỏ mọi nội dung trên màn hình. Ứng dụng sẽ khởi động lại khi bạn thay đổi tỷ lệ khung hình. Bạn có thể bị mất những thay đổi chưa lưu. Một số ứng dụng có thể chưa được tối ưu hoá cho một số kích thước."</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"0,85x"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"1x (mặc định)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"1,25x"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"1,5x"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"Không cập nhật được kích thước hiển thị và kích cỡ văn bản."</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Tạo tiện ích và cho phép truy cập?"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Sau khi bạn tạo tiện ích <xliff:g id="WIDGET_LABEL">%2$s</xliff:g>, <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> có thể truy cập vào mọi dữ liệu được hiển thị."</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Luôn cho phép <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> tạo các tiện ích và truy cập dữ liệu của chúng"</string>
 </resources>

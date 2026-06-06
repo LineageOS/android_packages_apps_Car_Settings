@@ -22,7 +22,9 @@ import androidx.annotation.XmlRes;
 
 import com.android.car.settings.R;
 import com.android.car.settings.common.CarSettingActivities.WifiTetherActivity;
-import com.android.car.settings.common.SettingsFragment;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreenFragment;
 import com.android.car.settings.search.CarBaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
@@ -30,9 +32,14 @@ import com.android.settingslib.search.SearchIndexable;
  * Fragment to host tethering-related preferences.
  */
 @SearchIndexable
-public class WifiTetherFragment extends SettingsFragment {
+public class WifiTetherFragment extends PreferenceScreenFragment {
 
     @Override
+    protected PreferenceScreen createScreen(Context context) {
+        return PreferenceScreenRegistry.getInstance(context)
+                .getExportedScreen(context.getString(R.string.psk_wifi_tether));
+    }
+
     @XmlRes
     protected int getPreferenceScreenResId() {
         return R.xml.wifi_tether_fragment;

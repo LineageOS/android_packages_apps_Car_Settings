@@ -30,6 +30,8 @@ import com.android.car.settings.common.Logger;
  * Utility class for retrieving Activity Embedding configurations to handle dual-pane layout.
  */
 public class ActivityEmbeddingUtils {
+    public static final String EXTRA_IS_PLACEHOLDER_ACTIVITY =
+            "com.android.car.settings.EXTRA_IS_PLACEHOLDER_ACTIVITY";
     // The smallest value of the smallest-width (sw) of the window in any rotation when
     // the split should be used.
     // Without rotation enabled, it is safe to set this number to 0dp;
@@ -46,7 +48,7 @@ public class ActivityEmbeddingUtils {
     public static boolean isEmbeddingActivityEnabled(Context context) {
         SplitController.SplitSupportStatus splitStatus =
                 SplitController.getInstance(context).getSplitSupportStatus();
-        LOG.d("Current embedding backend split status: " + splitStatus);
+        LOG.v("Current embedding backend split status: " + splitStatus);
         boolean configForceSinglePane = context.getResources().getBoolean(
                 R.bool.config_global_force_single_pane);
         return splitStatus == SplitController.SplitSupportStatus.SPLIT_AVAILABLE
@@ -82,9 +84,16 @@ public class ActivityEmbeddingUtils {
      */
     static float getSplitRatio(Context context) {
         if (sSplitRatio == 0) {
+            //TODO: (b/492274665) enforce a dynamically updated split ratio
             float homepageWidth = context.getResources().getDimension(R.dimen.top_level_menu_width)
                     + context.getResources().getDimension(R.dimen.top_level_divider_width);
-            sSplitRatio = homepageWidth / getTaskAreaMaxWindowWidth(context);
+            int windowWidth = getTaskAreaMaxWindowWidth(context);
+            if (windowWidth < homepageWidth) {
+                LOG.e("Defaulting to 0.5 splitRatio. Invalid width was returned by WindowManager: "
+                        + windowWidth + ", it should not be less than homepage: " + homepageWidth);
+                return 0.5f;
+            }
+            sSplitRatio = homepageWidth / windowWidth;
         }
         return sSplitRatio;
     }
@@ -93,8 +102,10 @@ public class ActivityEmbeddingUtils {
      * Returns the Intent to launch the default activity in dual-pane settings.
      */
     public static Intent getPlaceholderIntent(Context context) {
-        return new Intent().setClassName(context.getPackageName(),
-                context.getString(R.string.config_homepage_placeholder_class));
+        return new Intent()
+                .setClassName(context.getPackageName(),
+                        context.getString(R.string.config_homepage_placeholder_class))
+                .putExtra(EXTRA_IS_PLACEHOLDER_ACTIVITY, true);
     }
 
     /**

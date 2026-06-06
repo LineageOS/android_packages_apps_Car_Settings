@@ -31,6 +31,7 @@ import android.widget.Toast;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
 import org.junit.After;
@@ -42,6 +43,9 @@ import org.mockito.MockitoSession;
 import org.mockito.quality.Strictness;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "MockitoSession was not concluded with 'finishMocking()'")
 public class DisabledQCToastBroadcastReceiverTest {
     private static final String TEST_MESSAGE = "test_message";
     private Context mContext = ApplicationProvider.getApplicationContext();

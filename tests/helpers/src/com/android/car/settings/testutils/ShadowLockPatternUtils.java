@@ -25,6 +25,8 @@ import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 import org.robolectric.annotation.Resetter;
 
+import java.time.Duration;
+
 /**
  * Shadow for LockPatternUtils.
  */
@@ -38,7 +40,6 @@ public class ShadowLockPatternUtils {
     private static byte[] sSavedPattern;
     private static LockscreenCredential sClearLockCredential;
     private static int sClearLockUser = NO_USER;
-
 
     @Resetter
     public static void reset() {
@@ -103,5 +104,15 @@ public class ShadowLockPatternUtils {
             sClearLockUser = userId;
         }
         return true;
+    }
+
+    /**
+     * Gets the lockout end time for a given user.
+     *
+     * @return the time since boot of the lockout end time.
+     */
+    @Implementation
+    public Duration getLockoutEndTime(int userId) {
+        return Duration.ZERO;
     }
 }

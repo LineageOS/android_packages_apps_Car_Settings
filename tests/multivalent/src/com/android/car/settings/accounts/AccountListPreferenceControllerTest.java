@@ -52,6 +52,7 @@ import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.profiles.ProfileHelper;
 import com.android.car.settings.testutils.EnterpriseTestUtils;
 import com.android.car.settings.testutils.ResourceTestUtils;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.settingslib.accounts.AuthenticatorHelper;
@@ -72,6 +73,9 @@ import java.util.Set;
 
 // TODO(b/201465719) add unittest to show ActionDisabledByAdminDialog
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "UnfinishedStubbingException in initMocks")
 public class AccountListPreferenceControllerTest {
     private static final String TEST_RESTRICTION =
             android.os.UserManager.DISALLOW_MODIFY_ACCOUNTS;

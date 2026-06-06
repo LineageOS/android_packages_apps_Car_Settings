@@ -21,15 +21,15 @@
     android:title="@string/hardware_info"
     android:key="@string/psk_hardware_info">
     <Preference
-        android:key="pk_hardware_info_device_model"
+        android:key="@string/pk_hardware_info_device_model"
         android:title="@string/model_info"
         settings:controller="com.android.car.settings.system.hardwareinfo.DeviceModelPreferenceController"/>
     <Preference
-        android:key="pk_hardware_info_device_serial"
+        android:key="@string/pk_hardware_info_device_serial"
         android:title="@string/status_serial_number"
         settings:controller="com.android.car.settings.system.hardwareinfo.SerialNumberPreferenceController"/>
     <Preference
-        android:key="pk_hardware_info_device_revision"
+        android:key="@string/pk_hardware_info_device_revision"
         android:title="@string/hardware_revision"
         settings:controller="com.android.car.settings.system.hardwareinfo.HardwareRevisionPreferenceController"/>
 </PreferenceScreen>

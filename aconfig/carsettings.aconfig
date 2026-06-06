@@ -16,13 +16,6 @@ flag {
 }
 
 flag {
-    name: "hotspot_ui_speed_update"
-    namespace: "car_sys_exp"
-    description: "Flag to update hotspot band page with dual band support"
-    bug: "193605871"
-}
-
-flag {
     name: "update_date_and_time_page"
     namespace: "car_sys_exp"
     description: "Flag to display a single toggle for automatic local time in date/time page."
@@ -44,15 +37,36 @@ flag {
 }
 
 flag {
-    name: "car_settings_multi_casting"
-    namespace: "car_sys_exp"
-    description: "Flag to display the multi-casting feature in Car Settings."
-    bug: "406359269"
-}
-
-flag {
     name: "app_function_access_permissions_ui"
     namespace: "car_sys_exp"
     description: "Flag to show app function permission pages."
     bug: "427789419"
+}
+
+flag {
+    name: "new_audio_routing_ui"
+    namespace: "car_sys_exp"
+    description: "An UI update to fragment for audio route picker."
+    bug: "450096763"
+}
+
+flag {
+    name: "car_device_state"
+    namespace: "car_sys_exp"
+    description: "Flag that enabled the AppFunctionService which serves device state LLM info"
+    bug: "427789419"
+}
+
+flag {
+    name: "catalyst_preference_service"
+    namespace: "car_sys_exp"
+    description: "Flag to enable PreferenceService in CarSettings"
+    bug: "502675335"
+}
+
+flag {
+    name: "computer_control_permissions"
+    namespace: "car_sys_exp"
+    description: "Flag to show the Computer Control special app access and settings."
+    bug: "519723816"
 }

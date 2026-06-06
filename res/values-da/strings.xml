@@ -30,8 +30,8 @@
     <string name="mobile_network_summary_count" msgid="760865625847664029">"{count,plural, =1{# SIM-kort}one{# SIM-kort}other{# SIM-kort}}"</string>
     <string name="mobile_network_active_sim" msgid="1901674954229832811">"Aktiv/knyttet til SIM-kort"</string>
     <string name="mobile_network_inactive_sim" msgid="3644984830926224318">"Inaktiv/knyttet til SIM-kort"</string>
-    <string name="mobile_network_active_esim" msgid="5175362818078597096">"Aktivt/eSIM"</string>
-    <string name="mobile_network_inactive_esim" msgid="7273712403773327964">"Inaktivt/eSIM"</string>
+    <string name="mobile_network_active_esim" msgid="5175362818078597096">"Aktivt/eSIM-kort"</string>
+    <string name="mobile_network_inactive_esim" msgid="7273712403773327964">"Inaktivt/eSIM-kort"</string>
     <string name="mobile_network_list_add_more" msgid="6174294462747070655">"Tilføj flere"</string>
     <string name="mobile_network_toggle_title" msgid="3515647310810280063">"Mobildata"</string>
     <string name="mobile_network_toggle_summary" msgid="8698267487987697148">"Brug data via mobilnetværk"</string>
@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Medier"</string>
     <string name="language_settings" msgid="2079258598337245546">"Sprog"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Sprog og indtastning"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Nummereringsformat"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Standard"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Latin"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Arabisk"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Foreslået"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Alle sprog"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Tastatur"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"Underretningslyde"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"Ringetone, notifikationer, alarm"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"Afspil medie på"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"Lytter"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"Kan deltage"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"Opretter forbindelse…"</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"Starter broadcast…"</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"Opretter forbindelse…"</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"Kunne ikke oprette forbindelse til %1$s"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"Lyddeling kunne ikke startes"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"Forlader…"</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"Kunne ikke deltage i broadcasten fra %1$s"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"Kunne ikke forlade broadcasten fra %1$s"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"Skifter medie til %1$s"</string>
     <string name="display_brightness" msgid="5718970880488110840">"Lysstyrke"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"Tilpas skærmen til svag belysning"</string>
@@ -330,7 +344,7 @@
     <string name="performance_impacting_apps" msgid="3439260699394720569">"Apps, der påvirker ydeevnen"</string>
     <string name="app_permissions" msgid="32799922508313948">"Apptilladelser"</string>
     <string name="app_permissions_summary" msgid="5402214755935368418">"Administrer dine apps\' adgang til data"</string>
-    <string name="applications_settings" msgid="794261395191035632">"Appinfo"</string>
+    <string name="applications_settings" msgid="794261395191035632">"Appoplysninger"</string>
     <string name="force_stop" msgid="1616958676171167028">"Stands app"</string>
     <string name="force_stop_dialog_title" msgid="4481858344628934971">"Vil du standse appen?"</string>
     <string name="force_stop_dialog_text" msgid="4354954014318432599">"Hvis du tvinger en app til at standse, kan det medføre, at den ikke fungerer korrekt."</string>
@@ -342,7 +356,7 @@
     <string name="disable_text" msgid="4358165448648990820">"Deaktiver"</string>
     <string name="enable_text" msgid="1794971777861881238">"Aktivér"</string>
     <string name="uninstall_text" msgid="277907956072833012">"Afinstaller"</string>
-    <string name="app_disable_dialog_text" msgid="7731155411006654025">"Hvis du deaktiverer denne app, kan det medføre, at Android-apps og andre apps ikke fungerer korrekt."</string>
+    <string name="app_disable_dialog_text" msgid="7731155411006654025">"Hvis du deaktiverer denne app, kan Android og andre apps forhindres i at fungere korrekt."</string>
     <string name="app_disable_dialog_positive" msgid="4448684722791563349">"Deaktiver appen"</string>
     <string name="not_installed" msgid="4163454337822508007">"Ikke installeret for denne profil"</string>
     <string name="permissions_label" msgid="2701446753515612685">"Tilladelser"</string>
@@ -356,7 +370,7 @@
     <string name="unused_apps" msgid="648471933781010395">"Apps, du ikke bruger"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{# ubrugt app}one{# ubrugt app}other{# ubrugte apps}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"Fjern tilladelser, og frigør plads"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"Billedformat (eksperimentel)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"Billedformat"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"Åbn"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"Standardindstilling for appen"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"Fuld skærm"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"Bemærk! Efter en genstart kan denne app ikke starte, før du låser dit køretøj op."</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"Assistance og indtaling"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"Assistanceapp"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"Brug tekst fra skærmen"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"Giv assistanceappen adgang til skærmens indhold som tekst"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"Brug screenshot"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"Giv assistanceappen adgang til et billede af skærmen"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"Brug skærm- og appdata"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"Giv denne assistent adgang til oplysninger og indhold fra den app, der er åben på din skærm"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"Indtaling"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"Autofyld-tjeneste"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"Ingen"</string>
@@ -540,9 +552,9 @@
     <string name="reset_network_item_wifi" msgid="2876370861806060314"><li>"Wi‑Fi-netværk og adgangskoder"</li></string>
     <string name="reset_network_item_mobile" msgid="5747282716664480997"><li>"Mobildata"</li></string>
     <string name="reset_network_item_bluetooth" msgid="7475279871421815601"><li>"Telefoner og Bluetooth-enheder"</li></string>
-    <string name="reset_esim_title" msgid="8132107637911831211">"Nulstil alle eSIM til køretøjer"</string>
+    <string name="reset_esim_title" msgid="8132107637911831211">"Nulstil alle eSIM-kort til køretøjer"</string>
     <string name="reset_esim_desc" msgid="1437276625485586740">"Dette medfører ikke, at din serviceaftale annulleres."</string>
-    <string name="reset_esim_error_title" msgid="7245109418130525492">"eSIM kan ikke nulstilles"</string>
+    <string name="reset_esim_error_title" msgid="7245109418130525492">"eSIM-kort kan ikke nulstilles"</string>
     <string name="reset_network_select" msgid="2433825874868038739">"Vælg netværk"</string>
     <string name="reset_network_button_text" msgid="8374174455632765033">"Nulstil indstillinger"</string>
     <string name="reset_network_confirm_title" msgid="5255502723840197663">"Vil du nulstille?"</string>
@@ -700,8 +712,6 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"Apps, som producenten af din bil påkræver til kørselshjælp"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Politik"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Bilproducenten har muligvis stadig adgang til bilens kamera"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Agentstyring af andre apps"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Udfør handlinger på din enhed og i andre apps"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Infotainmentapps"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Tillad, at infotainmentapps kan tage billeder og optage video"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Tilladt"</string>
@@ -709,6 +719,12 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"Ikke tilladt"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"Kun mens appen bruges"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"Spørg hver gang"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Agentstyring af andre apps"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Udfør handlinger på din enhed og i andre apps"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"Appadgang"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"Tillad, at denne agent tilgår oplysninger eller foretager handlinger i apps"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"Adgang for agent"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"Agenter, der kan tilgå oplysninger eller foretage handlinger i denne app"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"Sikkerhed"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"Skærmlås"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"Ingen"</string>
@@ -835,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"Indstil kørsel"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"Vis layoutgrænser"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"Tving visning fra højre mod venstre"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"Tilpasningsoverlejring"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"Administrator af infotainmentsystemet"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"Aktiverede apps"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"Deaktiverede apps"</string>
@@ -972,4 +987,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Se abonnementer"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Udfør"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Dit køretøj understøtter ikke denne funktion"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"Luk"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"Anvend"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"Opret"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Indstillinger for billedformat"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"Denne app genstartes, når du ændrer billedformatet. Du mister muligvis ændringer, der ikke er gemt. Visse apps er muligvis ikke optimeret til bestemte billedformater."</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Standardindstilling for appen"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Fuld skærm"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Halv skærm"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"Indstillingerne for billedformat kunne ikke opdateres."</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"Skærmstørrelse og tekst"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"Gør alt på skærmen større eller mindre. Denne app genstartes, når du ændrer billedformatet. Du mister muligvis ændringer, der ikke er gemt. Visse apps er muligvis ikke optimeret til en bestemt størrelse."</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"0.85x"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"1x (standard)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"1,25x"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"1,5x"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"Skærmstørrelsen og teksten kunne ikke opdateres."</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Vil du oprette en widget og tillade adgang?"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Når du har oprettet widgetten <xliff:g id="WIDGET_LABEL">%2$s</xliff:g>, kan <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> tilgå alt, hvad der vises."</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Tillad altid, at <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> opretter widgets og får adgang til deres data"</string>
 </resources>

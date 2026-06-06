@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Media"</string>
     <string name="language_settings" msgid="2079258598337245546">"Mga Wika"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Mga wika at input"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Format ng numbering"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Default"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Latin"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Arabic"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Iminumungkahi"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Lahat ng wika"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Keyboard"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"Mga tunog ng alerto"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"Ringtone, mga notification, alarm"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"I-play ang media sa"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"Nakikinig"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"Available na sumali"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"Kumokonekta..."</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"Sinisimulan ang pag-broadcast..."</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"Kumokonekta..."</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"Hindi nakakonekta sa %1$s"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"Hindi nasimulan ang pag-share ng audio"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"Umaalis..."</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"Hindi nakasali sa broadcast mula kay %1$s"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"Hindi nakaalis sa broadcast mula kay %1$s"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"Inililipat ang media sa %1$s"</string>
     <string name="display_brightness" msgid="5718970880488110840">"Liwanag"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"I-adjust ang screen para sa mahinang ilaw"</string>
@@ -356,7 +370,7 @@
     <string name="unused_apps" msgid="648471933781010395">"Mga hindi ginagamit na app"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{# hindi ginagamit na app}one{# hindi ginagamit na app}other{# na hindi ginagamit na app}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"Alisin ang pahintulot, i-clear ang space"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"Aspect ratio (Pang-eksperimento)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"Aspect ratio"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"Buksan"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"Default ng app"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"Full screen"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"Tandaan: Pagkatapos ng pag-reboot, hindi makakapagsimula ang app na ito hangga\'t hindi mo ina-unlock ang iyong sasakyan."</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"Assist at voice input"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"Assist app"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"Gamitin ang text mula sa screen"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"Payagan ang assist app na i-access ang mga content ng screen bilang text"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"Gamitin ang screenshot"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"Payagan ang assist app na i-access ang isang larawan ng screen"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"Gamitin ang data ng screen at app"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"Payagan ang assistant na ito na mag-access ng impormasyon at content mula sa app na nakabukas sa iyong screen"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"Input na boses"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"Serbisyo ng autofill"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"Wala"</string>
@@ -700,8 +712,6 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"Mga app na nire-require ng manufacturer ng iyong kotse para tulungan kang magmaneho"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Patakaran"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Posibleng may access pa rin ang manufacturer ng iyong kotse sa camera ng kotse mo"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Kontrol ng ahente sa iba pang app"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Magsagawa ng mga aksyon sa iyong device at sa iba pang app"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Mga infotainment app"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Payagan ang mga infotainment app na kumuha ng mga larawan at mag-record ng video"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Pinapahintulutan"</string>
@@ -709,6 +719,12 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"Hindi pinapahintulutan"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"Habang ginagamit lang ang app"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"Tanungin palagi"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Kontrol ng ahente sa iba pang app"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Magsagawa ng mga aksyon sa iyong device at sa iba pang app"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"Access ng app"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"Payagan ang agent na ito na ma-access ang impormasyon o umaksyon sa mga app"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"Access ng agent"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"Mga agent na puwedeng mag-access ng impormasyon o umaksyon sa app na ito"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"Seguridad"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"Lock ng screen"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"Wala"</string>
@@ -835,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"Itakda ang driving mode"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"Ipakita ang mga hangganan ng layout"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"Ipilit ang RTL na direksyon ng layout"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"Overlay ng pag-customize"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"Admin ng infotainment system"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"Mga na-activate na app"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"Mga na-deactivate na app"</string>
@@ -972,4 +987,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Tingnan ang mga plan"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Tapos na"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Hindi sinusuportahan ng iyong device ang feature na ito"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"Isara"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"Ilapat"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"Gumawa"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Mga Setting ng Aspect Ratio"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"Magre-restart ang app kapag binago mo ang aspect ratio. Posibleng mawala ang mga hindi na-save na pagbabago. Posibleng hindi naka-optimize ang ilang app para sa ilang partikular na aspect ratio."</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Default ng app"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Full screen"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Kalahating screen"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"Hindi na-update ang mga setting ng aspect ratio."</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"Laki ng display at text"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"Gawing mas malaki o mas maliit ang lahat ng nasa screen. Magre-restart ang app kapag binago mo ang aspect ratio. Posibleng mawala ang mga hindi na-save na pagbabago. Posibleng hindi naka-optimize para sa partikular na laki ang ilang app."</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"0.85x"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"1x (default)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"1.25x"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"1.5x"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"Hindi na-update ang laki ng display at text."</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Gawin ang widget at magbigay ng access?"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Pagkatapos mong gawin ang widget ng <xliff:g id="WIDGET_LABEL">%2$s</xliff:g>, maa-access ng <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> ang lahat ng ipinapakita."</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Palaging payagan ang <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> na gumawa ng mga widget at i-access ang data ng mga ito"</string>
 </resources>

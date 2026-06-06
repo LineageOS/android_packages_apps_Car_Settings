@@ -134,7 +134,7 @@
     <string name="wifi_gateway" msgid="4975799192860431013">"ಗೇಟ್‌ವೇ"</string>
     <string name="wifi_preferences_title" msgid="772788844257225510">"ವೈ-ಫೈ ಆದ್ಯತೆಗಳು"</string>
     <string name="wifi_wakeup" msgid="7451825226044542000">"ವೈ-ಫೈ ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆನ್ ಮಾಡಿ"</string>
-    <string name="wifi_wakeup_summary" msgid="7237521683331291414">"ನಿಮ್ಮ ಮನೆಯ ನೆಟ್‌ವರ್ಕ್‍ನಂತಹ ಉಳಿಸಿದ ಉನ್ನತ-ಗುಣಮಟ್ಟದ ನೆಟ್‌ವರ್ಕ್‌ಗಳ ಸಮೀಪದಲ್ಲಿರುವಾಗ ವೈ-ಫೈ ಸ್ವಯಂ ಆನ್ ಆಗುತ್ತದೆ"</string>
+    <string name="wifi_wakeup_summary" msgid="7237521683331291414">"ನಿಮ್ಮ ಮನೆಯ ನೆಟ್‌ವರ್ಕ್‍ನಂತಹ ಸೇವ್ ಮಾಡಿದ ಉನ್ನತ-ಗುಣಮಟ್ಟದ ನೆಟ್‌ವರ್ಕ್‌ಗಳ ಸಮೀಪದಲ್ಲಿರುವಾಗ ವೈ-ಫೈ ಸ್ವಯಂ ಆನ್ ಆಗುತ್ತದೆ"</string>
     <string name="wifi_wakeup_summary_no_location" msgid="2821576525488435259">"ಸ್ಥಳವನ್ನು ಆಫ್ ಮಾಡಿರುವ ಕಾರಣ ಲಭ್ಯವಿಲ್ಲ. "<annotation id="link">"ಸ್ಥಳವನ್ನು"</annotation>" ಆನ್ ಮಾಡಿ."</string>
     <string name="wifi_settings_scanning_required_title" msgid="2726782203331704928">"ವೈ-ಫೈ ಸ್ಕ್ಯಾನ್‌ ಮಾಡುವಿಕೆಯನ್ನು ಆನ್ ಮಾಡಬೇಕೆ?"</string>
     <string name="wifi_settings_scanning_required_turn_on" msgid="4464931023377210050">"ಆನ್ ಮಾಡಿ"</string>
@@ -187,7 +187,7 @@
     <string name="bluetooth_settings_title" msgid="3794688574569688649">"ಬ್ಲೂಟೂತ್‌"</string>
     <string name="bluetooth_toggle_title" msgid="1431803611346881088">"ಬ್ಲೂಟೂತ್ ಬಳಸಿ"</string>
     <string name="bluetooth_device" msgid="3178478829314083240">"ಹೆಸರಿಸದಿರುವ ಸಾಧನ"</string>
-    <string name="bluetooth_paired_devices" msgid="6463199569164652410">"ಜೋಡಿಸಲಾದ ಸಾಧನಗಳು"</string>
+    <string name="bluetooth_paired_devices" msgid="6463199569164652410">"ಪೇರ್ ಮಾಡಲಾದ ಸಾಧನಗಳು"</string>
     <string name="bluetooth_pair_new_device" msgid="6948753485443263095">"ಹೊಸ ಸಾಧನವನ್ನು ಪೇರ್ ಮಾಡಿ"</string>
     <string name="bluetooth_pair_new_device_summary" msgid="2497221247690369031">"ಪೇರ್ ಮಾಡಲು ಬ್ಲೂಟೂತ್ ಆನ್ ಆಗುತ್ತದೆ"</string>
     <string name="bluetooth_disconnect_title" msgid="7675271355910637528">"ಸಾಧನದ ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸುವುದೇ?"</string>
@@ -235,7 +235,7 @@
     <string name="bluetooth_enable_alphanumeric_pin" msgid="1636575922217263060">"ಅಕ್ಷರಗಳು ಅಥವಾ ಚಿಹ್ನೆಗಳನ್ನು ಪಿನ್‌ ಹೊಂದಿದೆ"</string>
     <string name="bluetooth_enter_passkey_msg" msgid="5955236916732265593">"ಜೋಡಣೆ ಕೋಡ್‌ ಟೈಪ್‌ ಮಾಡಿ ತದನಂತರ ರಿಟರ್ನ್‌ ಅಥವಾ ಎಂಟರ್‌ ಒತ್ತಿ."</string>
     <string name="bluetooth_pairing_request" msgid="4769675459526556801">"<xliff:g id="DEVICE_NAME">%1$s</xliff:g> ಜೊತೆ ಪೇರ್ ಮಾಡಬೇಕೇ?"</string>
-    <string name="bluetooth_pairing_shares_phonebook" msgid="2015966932886300630">"ನಿಮ್ಮ ಸಂಪರ್ಕಗಳು ಹಾಗೂ ಕರೆ ಇತಿಹಾಸವನ್ನು ಪ್ರವೇಶಿಸಲು <xliff:g id="DEVICE_NAME">%1$s</xliff:g> ಸಾಧನವನ್ನು ಅನುಮತಿಸಿ"</string>
+    <string name="bluetooth_pairing_shares_phonebook" msgid="2015966932886300630">"ನಿಮ್ಮ ಸಂಪರ್ಕಗಳು ಹಾಗೂ ಕರೆ ಇತಿಹಾಸವನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು <xliff:g id="DEVICE_NAME">%1$s</xliff:g> ಸಾಧನವನ್ನು ಅನುಮತಿಸಿ"</string>
     <string name="bluetooth_enter_pin_other_device" msgid="7825091249522704764">"ನಿಮಗೆ ಇತರ ಸಾಧನದಲ್ಲಿ ಈ ಪಿನ್‌ ಟೈಪ್‌ ಮಾಡುವ ಅಗತ್ಯವಿರಬಹುದು."</string>
     <string name="bluetooth_enter_passkey_other_device" msgid="7147248221018865922">"ನಿಮಗೆ ಇತರ ಸಾಧನದಲ್ಲಿ ಈ ಪಾಸ್‌ಕೀಯನ್ನು ಟೈಪ್‌ ಮಾಡುವ ಅಗತ್ಯವಿರಬಹುದು."</string>
     <string name="bluetooth_pin_values_hint_16_digits" msgid="418776900816984778">"16 ಅಂಕೆಗಳು ಆಗಿರಬೇಕು"</string>
@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"ಮೀಡಿಯಾ"</string>
     <string name="language_settings" msgid="2079258598337245546">"ಭಾಷೆಗಳು"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"ಭಾಷೆಗಳು &amp; ಇನ್‌ಪುಟ್"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"ಸಂಖ್ಯಾ ಫಾರ್ಮ್ಯಾಟ್"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"ಡಿಫಾಲ್ಟ್"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"ಲ್ಯಾಟಿನ್"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"ಅರೇಬಿಕ್"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"ಸೂಚಿಸಲಾಗಿರುವುದು"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"ಎಲ್ಲಾ ಭಾಷೆಗಳು"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"ಕೀಬೋರ್ಡ್"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"ಅಲರ್ಟ್ ಧ್ವನಿಗಳು"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"ರಿಂಗ್‌ಟೋನ್, ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ಅಲಾರಾಂ"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"ಇದರಲ್ಲಿ ಮಾಧ್ಯಮವನ್ನು ಪ್ಲೇ ಮಾಡಿ:"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"ಆಲಿಸಲಾಗುತ್ತಿದೆ"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"ಸೇರಲು ಲಭ್ಯವಿದೆ"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"ಕನೆಕ್ಟ್ ಮಾಡಲಾಗುತ್ತಿದೆ..."</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"ಪ್ರಸಾರವನ್ನು ಪ್ರಾರಂಭಿಸಲಾಗುತ್ತಿದೆ..."</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"ಕನೆಕ್ಟ್ ಮಾಡಲಾಗುತ್ತಿದೆ..."</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"%s ಗೆ ಕನೆಕ್ಟ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"ಆಡಿಯೋ ಹಂಚಿಕೊಳ್ಳುವಿಕೆ ಪ್ರಾರಂಭಿಸಲು ವಿಫಲವಾಗಿದೆ"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"ತೊರೆಯಲಾಗುತ್ತಿದೆ…"</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"%1$s ನಿಂದ ಪ್ರಸಾರಕ್ಕೆ ಸೇರಲು ವಿಫಲವಾಗಿದೆ"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"%1$s ನಿಂದ ಪ್ರಸಾರವನ್ನು ತೊರೆಯಲು ವಿಫಲವಾಗಿದೆ"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"ಮೀಡಿಯಾವನ್ನು %1$s ಗೆ ಬದಲಾಯಿಸಲಾಗುತ್ತಿದೆ"</string>
     <string name="display_brightness" msgid="5718970880488110840">"ಪ್ರಖರತೆ"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"ಸ್ಕ್ರೀನ್ ಅನ್ನು ಕಡಿಮೆ ಬೆಳಕಿಗೆ ಅಡ್ಜಸ್ಟ್ ಮಾಡಿ"</string>
@@ -356,7 +370,7 @@
     <string name="unused_apps" msgid="648471933781010395">"ಬಳಕೆಯಾಗದ ಆ್ಯಪ್‌ಗಳು"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{# ಬಳಕೆಯಾಗದ ಆ್ಯಪ್}one{# ಬಳಕೆಯಾಗದ ಆ್ಯಪ್‌ಗಳು}other{# ಬಳಕೆಯಾಗದ ಆ್ಯಪ್‌ಗಳು}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"ಅನುಮತಿಗಳನ್ನು ತೆಗೆಯಿರಿ, ಸ್ಥಳ ಮುಕ್ತಗೊಳಿಸಿ"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"ದೃಶ್ಯಾನುಪಾತ (ಪ್ರಾಯೋಗಿಕ)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"ದೃಶ್ಯಾನುಪಾತ"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"ತೆರೆಯಿರಿ"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"ಆ್ಯಪ್‌ ಡೀಫಾಲ್ಟ್‌"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"ಪೂರ್ಣ ಪರದೆ"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"ಗಮನಿಸಿ: ರೀಬೂಟ್‌ ಮಾಡಿದ ನಂತರ, ನಿಮ್ಮ ಫೋನ್ ಅನ್ನು ನೀವು ಅನ್‌ಲಾಕ್ ಮಾಡುವ ತನಕ ಈ ಆ್ಯಪ್‌ ಪ್ರಾರಂಭಗೊಳ್ಳುವುದಿಲ್ಲ"</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"ಅಸಿಸ್ಟೆಂಟ್ ಮತ್ತು ಧ್ವನಿ ಇನ್‌ಪುಟ್"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"ಅಸಿಸ್ಟೆಂಟ್ ಆ್ಯಪ್‌"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"ಪರದೆಯಿಂದ ಪಠ್ಯವನ್ನು ಬಳಸಿ"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"ಅಸಿಸ್ಟೆಂಟ್ ಆ್ಯಪ್‌ಗೆ ಸ್ಕ್ರೀನ್ ವಿಷಯಗಳನ್ನು ಪಠ್ಯದಂತೆ ಪ್ರವೇಶಿಸಲು ಅನುಮತಿಸಿ"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಬಳಸಿ"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"ಅಸಿಸ್ಟೆಂಟ್ ಆ್ಯಪ್‌ಗೆ ಪರದೆಯ ಚಿತ್ರವನ್ನು ಪ್ರವೇಶಿಸಲು ಅನುಮತಿಸಿ"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"ಸ್ಕ್ರೀನ್ ಮತ್ತು ಆ್ಯಪ್ ಡೇಟಾವನ್ನು ಬಳಸಿ"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"ನಿಮ್ಮ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ತೆರೆದಿರುವ ಆ್ಯಪ್‌ನಿಂದ ಮಾಹಿತಿ ಮತ್ತು ಕಂಟೆಂಟ್ ಅನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು ಈ ಅಸಿಸ್ಟೆಂಟ್‌ಗೆ ಅನುಮತಿ ನೀಡಿ"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"ಧ್ವನಿ ಇನ್‌ಪುಟ್‌"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"ಸ್ವಯಂ ಭರ್ತಿ ಸೇವೆ"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"ಯಾವುದೂ ಬೇಡ"</string>
@@ -479,7 +491,7 @@
     <string name="location_adas_app_info_summary" msgid="7806057735910556609">"ಡ್ರೈವ್ ಮಾಡುವಾಗ ಈ ಬಿಲ್ಟ್-ಇನ್ ಫೀಚರ್‌ಗಳು ಸಹಾಯ ಮಾಡಲು ನಿಮ್ಮ ಕಾರ್‌ನ ಸ್ಥಳಕ್ಕೆ ಆ್ಯಕ್ಸೆಸ್‌ನ ಅಗತ್ಯವಿದೆ.\n\nಪ್ರತಿ ಆ್ಯಪ್‌ನ ಗೌಪ್ಯತೆ ನೀತಿಯನ್ನು ಪರಿಶೀಲಿಸುವ ಮೂಲಕ ಅವರು ನಿಮ್ಮ ಸ್ಥಳ ಡೇಟಾವನ್ನು ಹೇಗೆ ಬಳಸುತ್ತಾರೆ ಎಂಬುದರ ಕುರಿತು ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ."</string>
     <string name="microphone_settings_title" msgid="7125554350537136922">"ಮೈಕ್ರೋಫೋನ್"</string>
     <string name="microphone_toggle_title" msgid="911586035332827275">"ಮೈಕ್ರೋಫೋನ್ ಅನ್ನು ಬಳಸಿ"</string>
-    <string name="microphone_toggle_summary" msgid="2682653449849128626">"ನಿಮ್ಮ ಮೈಕ್ರೊಫೋನ್ ಅನ್ನು ಪ್ರವೇಶಿಸಲು ಎಲ್ಲಾ ಆ್ಯಪ್‌ಗಳಿಗೆ ಅನುಮತಿಸಿ"</string>
+    <string name="microphone_toggle_summary" msgid="2682653449849128626">"ನಿಮ್ಮ ಮೈಕ್ರೊಫೋನ್ ಅನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು ಎಲ್ಲಾ ಆ್ಯಪ್‌ಗಳಿಗೆ ಅನುಮತಿಸಿ"</string>
     <string name="microphone_manage_permissions" msgid="7280905792151988183">"ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿಗಳನ್ನು ನಿರ್ವಹಿಸಿ"</string>
     <string name="microphone_recently_accessed" msgid="2084292372486026607">"ಇತ್ತೀಚಿಗೆ ಪ್ರವೇಶಿಸಿರುವುದು"</string>
     <string name="microphone_no_recent_access" msgid="6412908936060990649">"ಇತ್ತೀಚಿನ ಯಾವುದೇ ಆ್ಯಪ್‌ಗಳಿಲ್ಲ"</string>
@@ -546,7 +558,7 @@
     <string name="reset_network_select" msgid="2433825874868038739">"ನೆಟ್‌ವರ್ಕ್ ಆಯ್ಕೆಮಾಡಿ"</string>
     <string name="reset_network_button_text" msgid="8374174455632765033">"ಸೆಟ್ಟಿಂಗ್‌ ಮರುಹೊಂದಿಸಿ"</string>
     <string name="reset_network_confirm_title" msgid="5255502723840197663">"ಮರುಹೊಂದಿಸುವುದೇ?"</string>
-    <string name="reset_network_confirm_desc" msgid="7721698076856330212">"ಎಲ್ಲಾ ನೆಟ್‌ವರ್ಕ್‌ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಮರುಹೊಂದಿಸುವುದೇ? ನೀವು ಈ ಕ್ರಿಯೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ!"</string>
+    <string name="reset_network_confirm_desc" msgid="7721698076856330212">"ಎಲ್ಲಾ ನೆಟ್‌ವರ್ಕ್‌ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಮರುಹೊಂದಿಸಬೇಕೇ? ಈ ಕ್ರಿಯೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲು ನಿಮಗೆ ಸಾಧ್ಯವಾಗುವುದಿಲ್ಲ!"</string>
     <string name="reset_network_confirm_button_text" msgid="5246859685069024851">"ಸೆಟ್ಟಿಂಗ್‌ ಮರುಹೊಂದಿಸಿ"</string>
     <string name="reset_network_complete_toast" msgid="3804108209431416865">"ನೆಟ್‌ವರ್ಕ್‌ ಸೆಟ್ಟಿಂಗ್‌ ಅನ್ನು ಮರುಹೊಂದಿಸಲಾಗಿದೆ"</string>
     <string name="reset_app_pref_title" msgid="5855420038951743992">"ಆ್ಯಪ್ ಪ್ರಾಶಸ್ತ್ಯಗಳನ್ನು ಮರುಹೊಂದಿಸಿ"</string>
@@ -686,7 +698,7 @@
     <string name="mute_mic_title" msgid="2813215197799569553">"ಮೈಕ್ರೋಫೋನ್"</string>
     <string name="mute_mic_summary" msgid="5426953935775303904">"ಮೈಕ್ರೋಫೋನ್‌ಗೆ ಆ್ಯಪ್‌ನ ಪ್ರವೇಶವನ್ನು ನಿಯಂತ್ರಿಸಿ"</string>
     <string name="vehicle_data_title" msgid="935933215161763721">"ಇನ್‌ಫೋಟೈನ್‌ಮೆಂಟ್ ಸಿಸ್ಟಂ ಡೇಟಾ"</string>
-    <string name="vehicle_data_summary" msgid="9204836361819386115">"ಈ ವಾಹನದಲ್ಲಿ ಉಳಿಸಿದ ಚಟುವಟಿಕೆಗಳು ಮತ್ತು ಮಾಹಿತಿಯನ್ನು ನಿರ್ವಹಿಸಿ"</string>
+    <string name="vehicle_data_summary" msgid="9204836361819386115">"ಈ ವಾಹನದಲ್ಲಿ ಸೇವ್ ಮಾಡಿದ ಚಟುವಟಿಕೆಗಳು ಮತ್ತು ಮಾಹಿತಿಯನ್ನು ನಿರ್ವಹಿಸಿ"</string>
     <string name="vehicle_data_delete_user_title" msgid="9132472153739085346">"ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಅನ್ನು ಅಳಿಸಿ"</string>
     <string name="vehicle_data_delete_user_summary" msgid="5900205773710111394">"ಇನ್‌ಫೋಟೈನ್‌ಮೆಂಟ್ ಸಿಸ್ಟಂನಿಂದ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಮತ್ತು ಖಾತೆಗಳನ್ನು ಅಳಿಸಿ"</string>
     <string name="action_unavailable" msgid="7087119418684417249">"ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ಗೆ ಈ ಕ್ರಿಯೆ ಲಭ್ಯವಿಲ್ಲ"</string>
@@ -700,8 +712,6 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"ನಿಮ್ಮ ಕಾರ್‌ನ ತಯಾರಕರ ಪ್ರಕಾರ, ಡ್ರೈವಿಂಗ್ ಕುರಿತಾಗಿ ನಿಮಗೆ ನೆರವಾಗಲು ಈ ಆ್ಯಪ್‌ಗಳು ಅಗತ್ಯವಿವೆ"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"ನೀತಿ"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"ನಿಮ್ಮ ಕಾರ್‌ನ ತಯಾರಕರು ಇನ್ನೂ ನಿಮ್ಮ ಕಾರ್‌ನ ಕ್ಯಾಮರಾಗೆ ಆ್ಯಕ್ಸೆಸ್ ಅನ್ನು ಹೊಂದಿರಬಹುದು"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"ಇತರ ಆ್ಯಪ್‌ಗಳ ಏಜೆಂಟ್ ನಿಯಂತ್ರಣ"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಮತ್ತು ಇತರ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಕ್ರಿಯೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"ಇನ್‌ಫೋಟೈನ್‌ಮೆಂಟ್ ಆ್ಯಪ್‌ಗಳು"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"ಚಿತ್ರಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಲು ಮತ್ತು ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡಲು ಇನ್‌ಫೋಟೇನ್‌ಮೆಂಟ್ ಆ್ಯಪ್‌ಗಳನ್ನು ಅನುಮತಿಸಿ"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"ಅನುಮತಿಸಲಾಗಿದೆ"</string>
@@ -709,6 +719,12 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"ಅನುಮತಿಸಲಾಗುವುದಿಲ್ಲ"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"ಆ್ಯಪ್ ಅನ್ನು ಬಳಸುವಾಗ ಮಾತ್ರ"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"ಪ್ರತಿ ಬಾರಿ ಕೇಳಿ"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"ಇತರ ಆ್ಯಪ್‌ಗಳ ಏಜೆಂಟ್ ನಿಯಂತ್ರಣ"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಮತ್ತು ಇತರ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಕ್ರಿಯೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"ಆ್ಯಪ್ ಆ್ಯಕ್ಸೆಸ್"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಮಾಹಿತಿಯನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು ಅಥವಾ ಕ್ರಮಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಲು ಈ ಏಜೆಂಟ್‌ಗೆ ಅನುಮತಿಸಿ"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"ಏಜೆಂಟ್ ಆ್ಯಕ್ಸೆಸ್"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"ಈ ಆ್ಯಪ್‌ನಲ್ಲಿ ಮಾಹಿತಿಯನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಬಹುದಾದ ಅಥವಾ ಕ್ರಮಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಬಹುದಾದ ಏಜೆಂಟ್‌ಗಳು"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"ಭದ್ರತೆ"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"ಸ್ಕ್ರೀನ್ ಲಾಕ್"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"ಯಾವುದೂ ಇಲ್ಲ"</string>
@@ -743,7 +759,7 @@
     <string name="lockpattern_does_not_support_rotary" msgid="7356367113555659428">"ಪ್ಯಾಟರ್ನ್ ರೋಟರಿಯನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ, ಸ್ಪರ್ಶಿಸಿ"</string>
     <string name="okay" msgid="4589873324439764349">"ಸರಿ"</string>
     <string name="remove_screen_lock_title" msgid="1234382338764193387">"ಸ್ಕ್ರೀನ್ ಲಾಕ್ ತೆಗೆದುಹಾಕಿ"</string>
-    <string name="remove_screen_lock_message" msgid="6675850371585564965">"ಇದು ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಯಾರು ಬೇಕಾದರೂ ಪ್ರವೇಶಿಸಲು ಅನುಮತಿಸುತ್ತದೆ"</string>
+    <string name="remove_screen_lock_message" msgid="6675850371585564965">"ಇದು ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಯಾರು ಬೇಕಾದರೂ ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು ಅನುಮತಿಸುತ್ತದೆ"</string>
     <string name="security_profile_lock_title" msgid="3082523481292617350">"ಪ್ರೊಫೈಲ್ ಲಾಕ್"</string>
     <string name="security_unlock_profile_summary" msgid="6742592419759865631">"ಸ್ವಯಂಚಾಲಿತ ಅನ್‌ಲಾಕ್ ಮಾಡುವಿಕೆಯನ್ನು ಸೆಟಪ್ ಮಾಡುವುದು"</string>
     <string name="lock_settings_enter_pin" msgid="1669172111244633904">"ನಿಮ್ಮ ಪಿನ್ ನಮೂದಿಸಿ"</string>
@@ -817,9 +833,9 @@
     <string name="assistant_and_voice_setting_title" msgid="737733881661819853">"Assistant ಮತ್ತು ಧ್ವನಿ"</string>
     <string name="assistant_and_voice_assistant_app_title" msgid="5981647244625171285">"ಡಿಜಿಟಲ್ ಅಸಿಸ್ಟೆಂಟ್ ಆ್ಯಪ್"</string>
     <string name="assistant_and_voice_use_text_from_screen_title" msgid="5851460943413795599">"ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿರುವ ಪಠ್ಯವನ್ನು ಬಳಸಿ"</string>
-    <string name="assistant_and_voice_use_text_from_screen_summary" msgid="4161751708121301541">"ಸ್ಕ್ರೀನ್‌ನ ವಿಷಯಗಳನ್ನು ಪ್ರವೇಶಿಸಲು Assistant ಗೆ ಅನುಮತಿಸಿ"</string>
+    <string name="assistant_and_voice_use_text_from_screen_summary" msgid="4161751708121301541">"ಸ್ಕ್ರೀನ್‌ನ ಕಂಟೆಂಟ್‌ಗಳನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು Assistant ಗೆ ಅನುಮತಿಸಿ"</string>
     <string name="assistant_and_voice_use_screenshot_title" msgid="1930735578425470046">"ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅನ್ನು ಬಳಸಿ"</string>
-    <string name="assistant_and_voice_use_screenshot_summary" msgid="3738474919393817950">"Assistant ಗೆ ಸ್ಕ್ರೀನ್ ಚಿತ್ರವನ್ನು ಪ್ರವೇಶಿಸಲು ಅನುಮತಿಸಿ"</string>
+    <string name="assistant_and_voice_use_screenshot_summary" msgid="3738474919393817950">"Assistant ಗೆ ಸ್ಕ್ರೀನ್ ಚಿತ್ರವನ್ನುಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು ಅನುಮತಿಸಿ"</string>
     <string name="notifications_recently_sent" msgid="9051696542615302799">"ಇತ್ತೀಚೆಗೆ ಕಳುಹಿಸಿರುವುದು"</string>
     <string name="notifications_all_apps" msgid="3557079551048958846">"ಎಲ್ಲಾ ಆ್ಯಪ್‌ಗಳು"</string>
     <string name="profiles_and_accounts_settings_title" msgid="2672643892127659812">"ಪ್ರೊಫೈಲ್‌ಗಳು ಮತ್ತು ಖಾತೆಗಳು"</string>
@@ -835,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"ಡ್ರೈವಿಂಗ್ ಅನ್ನು ಸೆಟ್ ಮಾಡಿ"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"ಲೇಔಟ್ ಪರಿಮಿತಿಗಳನ್ನು ತೋರಿಸು"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"RTL ಲೇಔಟ್ ನಿರ್ದೇಶನವನ್ನು ಕಾರ್ಯಗತಗೊಳಿಸಿ"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"ಕಸ್ಟಮೈಸೇಶನ್‌ ಓವರ್‌ಲೇ"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"ಇನ್‌ಫೋಟೈನ್‌ಮೆಂಟ್ ಸಿಸ್ಟಂ ನಿರ್ವಾಹಕರು"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"ಸಕ್ರಿಯಗೊಂಡ ಆ್ಯಪ್‌ಗಳು"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"ನಿಷ್ಕ್ರಿಯಗೊಂಡ ಆ್ಯಪ್‌ಗಳು"</string>
@@ -850,7 +865,7 @@
     <string name="admin_profile_owner_message" msgid="8361351256802954556">"ಸಂಸ್ಥೆಯ ನಿರ್ವಾಹಕರು ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ಅನುಮತಿಗಳು, ಕಾರ್ಪೊರೇಟ್‌ ಆ್ಯಕ್ಸೆಸ್, ನೆಟ್‌‌ವರ್ಕ್‌ ಚಟುವಟಿಕೆ ಮತ್ತು ಸಾಧನದ ಸ್ಥಳ ಮಾಹಿತಿಯನ್ನು ಒಳಗೊಂಡಂತೆ ಈ ಬಳಕೆದಾರರಿಗೆ ಸಂಬಂಧಿಸಿದ ಆ್ಯಪ್‌ಗಳು ಮತ್ತು ಡೇಟಾವನ್ನು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡಬಹುದು ಮತ್ತು ನಿರ್ವಹಿಸಬಹುದು."</string>
     <string name="admin_profile_owner_user_message" msgid="366072696508275753">"ಸಂಸ್ಥೆಯ ನಿರ್ವಾಹಕರು ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ಅನುಮತಿಗಳು, ಕಾರ್ಪೊರೇಟ್‌ ಆ್ಯಕ್ಸೆಸ್, ನೆಟ್‌‌ವರ್ಕ್‌ ಚಟುವಟಿಕೆ ಮತ್ತು ಸಾಧನದ ಸ್ಥಳ ಮಾಹಿತಿಯನ್ನು ಒಳಗೊಂಡಂತೆ ಈ ಪ್ರೊಫೈಲ್‌ಗೆ ಸಂಬಂಧಿಸಿದ ಆ್ಯಪ್‌ಗಳು ಮತ್ತು ಡೇಟಾವನ್ನು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡಬಹುದು ಮತ್ತು ನಿರ್ವಹಿಸಬಹುದು."</string>
     <string name="admin_device_owner_message" msgid="896530502350904835">"ಸಂಸ್ಥೆಯ ನಿರ್ವಾಹಕರು ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ಅನುಮತಿಗಳು, ಕಾರ್ಪೊರೇಟ್‌ ಆ್ಯಕ್ಸೆಸ್, ನೆಟ್‌‌ವರ್ಕ್‌ ಚಟುವಟಿಕೆ ಮತ್ತು ವಾಹನದ ಸ್ಥಳ ಮಾಹಿತಿಯನ್ನು ಒಳಗೊಂಡಂತೆ ಈ ಇನ್‌ಫೋಟೈನ್‌ಮೆಂಟ್ ಸಿಸ್ಟಂಗೆ ಸಂಬಂಧಿಸಿದ ಆ್ಯಪ್‌ಗಳು ಮತ್ತು ಡೇಟಾವನ್ನು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡಬಹುದು ಮತ್ತು ನಿರ್ವಹಿಸಬಹುದು."</string>
-    <string name="admin_financed_message" msgid="7357397436233684082">"ಸಂಸ್ಥೆಯ ನಿರ್ವಾಹಕರು ಈ ಇನ್‌ಫೋಟೈನ್‌ಮೆಂಟ್ ಸಿಸ್ಟಂಗೆ ಸಂಬಂಧಿಸಿದ ಡೇಟಾವನ್ನು ಪ್ರವೇಶಿಸಲು, ಆ್ಯಪ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಲು ಮತ್ತು ಈ ವಾಹನ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಾಗಬಹುದು."</string>
+    <string name="admin_financed_message" msgid="7357397436233684082">"ಸಂಸ್ಥೆಯ ನಿರ್ವಾಹಕರು ಈ ಇನ್‌ಫೋಟೈನ್‌ಮೆಂಟ್ ಸಿಸ್ಟಂಗೆ ಸಂಬಂಧಿಸಿದ ಡೇಟಾವನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು, ಆ್ಯಪ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಲು ಮತ್ತು ಈ ವಾಹನ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಾಗಬಹುದು."</string>
     <string name="disabled_by_policy_title" msgid="1121694702115232518">"ಅದು ಲಭ್ಯವಿಲ್ಲ"</string>
     <string name="disabled_by_policy_title_adjust_volume" msgid="7002865820552702232">"ಈ ನಿರ್ವಹಿಸಿದ ವಾಹನದಲ್ಲಿ ವಾಲ್ಯೂಮ್ ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ"</string>
     <string name="disabled_by_policy_title_outgoing_calls" msgid="158752542663419500">"ಈ ನಿರ್ವಹಿಸಿದ ವಾಹನದಲ್ಲಿ ಕರೆಗಳನ್ನು ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ"</string>
@@ -958,7 +973,7 @@
     <string name="screen_reader_description_title" msgid="8766666406552388012">"ಸೆಟ್ಟಿಂಗ್‌ಗಳು"</string>
     <string name="camera_settings_title" msgid="2837785830355288903">"ಕ್ಯಾಮರಾ"</string>
     <string name="camera_toggle_title" msgid="1990732328673068456">"ಕ್ಯಾಮರಾವನ್ನು ಬಳಸಿ"</string>
-    <string name="camera_toggle_summary" msgid="5751159996822627567">"ನಿಮ್ಮ ಕ್ಯಾಮರಾವನ್ನು ಪ್ರವೇಶಿಸಲು ಎಲ್ಲಾ ಆ್ಯಪ್‌ಗಳಿಗೆ ಅನುಮತಿಸಿ"</string>
+    <string name="camera_toggle_summary" msgid="5751159996822627567">"ನಿಮ್ಮ ಕ್ಯಾಮರಾವನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು ಎಲ್ಲಾ ಆ್ಯಪ್‌ಗಳಿಗೆ ಅನುಮತಿಸಿ"</string>
     <string name="camera_manage_permissions" msgid="9005596413781984368">"ಕ್ಯಾಮರಾ ಅನುಮತಿಗಳನ್ನು ನಿರ್ವಹಿಸಿ"</string>
     <string name="camera_recently_accessed" msgid="8084100710444691977">"ಇತ್ತೀಚಿಗೆ ಪ್ರವೇಶಿಸಿರುವುದು"</string>
     <string name="camera_no_recent_access" msgid="965105023454777859">"ಇತ್ತೀಚಿನ ಯಾವುದೇ ಆ್ಯಪ್‌ಗಳಿಲ್ಲ"</string>
@@ -972,4 +987,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"ಪ್ಲಾನ್‌ಗಳನ್ನು ನೋಡಿ"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"ಮುಗಿದಿದೆ"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"ನಿಮ್ಮ ವಾಹನವು ಈ ಫೀಚರ್ ಅನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"ಮುಚ್ಚಿರಿ"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"ಅನ್ವಯಿಸಿ"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"ರಚಿಸಿ"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"ದೃಶ್ಯಾನುಪಾತ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"ನೀವು ದೃಶ್ಯಾನುಪಾತವನ್ನು ಬದಲಾಯಿಸಿದಾಗ ಆ್ಯಪ್ ಮರುಪ್ರಾರಂಭವಾಗುತ್ತದೆ. ಸೇವ್ ಮಾಡದಿರುವ ಬದಲಾವಣೆಗಳನ್ನು ನೀವು ಕಳೆದುಕೊಳ್ಳಬಹುದು. ಕೆಲವು ಆ್ಯಪ್‌ಗಳನ್ನು ನಿರ್ದಿಷ್ಟ ದೃಶ್ಯಾನುಪಾತಗಳಿಗಾಗಿ ಆಪ್ಟಿಮೈಸ್ ಮಾಡದೇ ಇರಬಹುದು."</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"ಆ್ಯಪ್ ಡೀಫಾಲ್ಟ್"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"ಫುಲ್‌ಸ್ಕ್ರೀನ್"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"ಅರ್ಧ ಸ್ಕ್ರೀನ್"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"ದೃಶ್ಯಾನುಪಾತ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ."</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"ಡಿಸ್‌ಪ್ಲೇ ಗಾತ್ರ ಮತ್ತು ಪಠ್ಯ"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"ಸ್ಕ್ರೀನ್ ಮೇಲಿನ ಎಲ್ಲವನ್ನೂ ದೊಡ್ಡದಾಗಿ ಅಥವಾ ಚಿಕ್ಕದಾಗಿ ಕಾಣುವಂತೆ ಮಾಡಿ. ನೀವು ದೃಶ್ಯಾನುಪಾತವನ್ನು ಬದಲಾಯಿಸಿದಾಗ ಆ್ಯಪ್ ಮರುಪ್ರಾರಂಭವಾಗುತ್ತದೆ. ಸೇವ್ ಮಾಡದಿರುವ ಬದಲಾವಣೆಗಳನ್ನು ನೀವು ಕಳೆದುಕೊಳ್ಳಬಹುದು. ಕೆಲವು ಆ್ಯಪ್‌ಗಳನ್ನು ನಿರ್ದಿಷ್ಟ ಗಾತ್ರಕ್ಕೆ ಆಪ್ಟಿಮೈಸ್ ಮಾಡದೇ ಇರಬಹುದು."</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"0.85x"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"1x (ಡೀಫಾಲ್ಟ್)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"1.25x"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"1.5x"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"ಡಿಸ್‌ಪ್ಲೇ ಗಾತ್ರ ಮತ್ತು ಪಠ್ಯವನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ."</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"ವಿಜೆಟ್ ರಚಿಸಿ, ಆ್ಯಕ್ಸೆಸ್ ಅನ್ನು ಅನುಮತಿಸಬೇಕೆ?"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"ನೀವು <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> ವಿಜೆಟ್ ಅನ್ನು ರಚಿಸಿದ ನಂತರ, <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> ಪ್ರದರ್ಶಿಸಲಾದ ಎಲ್ಲವನ್ನೂ ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಬಹುದು."</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"ವಿಜೆಟ್‌ಗಳನ್ನು ರಚಿಸಲು ಮತ್ತು ಅವುಗಳ ಡೇಟಾವನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> ಅನ್ನು ಯಾವಾಗಲೂ ಅನುಮತಿಸಿ"</string>
 </resources>

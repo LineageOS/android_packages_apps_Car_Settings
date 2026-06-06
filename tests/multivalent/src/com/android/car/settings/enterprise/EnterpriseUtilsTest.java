@@ -40,10 +40,14 @@ import android.app.admin.DeviceAdminInfo;
 import android.content.ComponentName;
 import android.os.UserManager;
 
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
 import org.junit.Test;
 
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "Static mocking: class android.os.UserManager is already mocked")
 public final class EnterpriseUtilsTest extends BaseEnterpriseTestCase {
 
     private static final String TEST_RESTRICTION = "test_restriction";

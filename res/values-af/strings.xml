@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Media"</string>
     <string name="language_settings" msgid="2079258598337245546">"Tale"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Tale en invoer"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Numeringformaat"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Verstek"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Latyn"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Arabies"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Voorgestel"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Alle tale"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Sleutelbord"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"Opletberigklanke"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"Luitoon, kennisgewings, wekker"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"Speel media op"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"Luister tans"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"Beskikbaar om aan te sluit"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"Koppel tans …"</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"Begin tans uitsending …"</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"Koppel tans …"</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"Kon nie aan %1$s koppel nie"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"Kon nie oudiodeling begin nie"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"Verlaat tans …"</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"Kon nie by uitsending vanaf %1$s aansluit nie"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"Kon nie uitsending vanaf %1$s verlaat nie"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"Skakel media oor na %1$s"</string>
     <string name="display_brightness" msgid="5718970880488110840">"Helderheid"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"Pas skerm aan by swak lig"</string>
@@ -356,7 +370,7 @@
     <string name="unused_apps" msgid="648471933781010395">"Ongebruikte apps"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{# ongebruikte app}other{# ongebruikte apps}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"Verwyder toestemmings en maak spasie oop"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"Aspekverhouding (eksperimenteel)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"Aspekverhouding"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"Maak oop"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"Appverstek"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"Volskerm"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"Let wel: Ná \'n herselflaai kan hierdie app nie begin voordat jy jou voertuig ontsluit het nie."</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"Bystand en steminvoer"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"Bystandprogram"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"Gebruik teks op die skerm"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"Gee die bystandapp toegang tot die skerminhoud as teks"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"Gebruik skermkiekie"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"Gee die bystandapp toegang tot ’n prent van die skerm."</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"Gebruik skerm- en appdata"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"Gee hierdie assistent toegang tot inligting en inhoud van die app wat op jou skerm oop is"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"Steminvoer"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"Outovuldiens"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"Geen"</string>
@@ -519,7 +531,7 @@
     <string name="copyright_title" msgid="4220237202917417876">"Kopiereg"</string>
     <string name="license_title" msgid="936705938435249965">"Lisensie"</string>
     <string name="terms_title" msgid="5201471373602628765">"Bepalings en voorwaardes"</string>
-    <string name="webview_license_title" msgid="6442372337052056463">"Stelsel se WebView-lisensies"</string>
+    <string name="webview_license_title" msgid="6442372337052056463">"System WebView-lisensies"</string>
     <string name="wallpaper_attributions" msgid="9201272150014500697">"Muurpapiere"</string>
     <string name="wallpaper_attributions_values" msgid="4292446851583307603">"Verskaffers van satellietbeelde:\n©2014 CNES / Astrium, DigitalGlobe, Bluesky"</string>
     <string name="model_info" msgid="4966408071657934452">"Model"</string>
@@ -530,7 +542,7 @@
     <string name="settings_license_activity_unavailable" msgid="6104592821991010350">"Kon nie die lisensies laai nie."</string>
     <string name="settings_license_activity_loading" msgid="6163263123009681841">"Laai tans …"</string>
     <string name="show_dev_countdown" msgid="7416958516942072383">"{count,plural, =1{Jy het nou # stap oor voordat jy \'n ontwikkelaar is.}other{Jy het nou # stappe oor voordat jy \'n ontwikkelaar is.}}"</string>
-    <string name="show_dev_on" msgid="5339077400040834808">"Jy is nou \'n ontwikkelaar!"</string>
+    <string name="show_dev_on" msgid="5339077400040834808">"Jy is nou ’n ontwikkelaar!"</string>
     <string name="show_dev_already" msgid="1678087328973865736">"Dis nie nodig nie – jy is reeds \'n ontwikkelaar."</string>
     <string name="developer_options_settings" msgid="1530739225109118480">"Ontwikkelaaropsies"</string>
     <string name="reset_options_title" msgid="4388902952861833420">"Terugstellingopsies"</string>
@@ -700,8 +712,6 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"Apps wat deur jou motor se vervaardiger vereis word om jou te help bestuur"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Beleid"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Jou motorvervaardiger het dalk steeds toegang tot jou motor se kamera"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Agentbeheer van ander apps"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Voer handelinge op jou toestel en in ander apps uit"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Inligtingvermaakapps"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Laat inligtingvermaakapps toe om foto\'s en video te neem"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Toegelaat"</string>
@@ -709,6 +719,12 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"Nie toegelaat nie"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"Net terwyl jy die app gebruik"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"Vra elke keer"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Agentbeheer van ander apps"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Voer handelinge op jou toestel en in ander apps uit"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"Apptoegang"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"Laat hierdie agent toe om in apps toegang tot inligting te kry en aksie te neem"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"Agenttoegang"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"Agente wat in hierdie app toegang tot inligting kan kry of aksies kan neem"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"Sekuriteit"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"Skermslot"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"Geen"</string>
@@ -752,7 +768,7 @@
     <string name="confirm_your_pin_header" msgid="9096581288537156102">"Voer jou PIN weer in"</string>
     <string name="choose_lock_pin_hints" msgid="7362906249992020844">"PIN moet minstens 4 syfers hê"</string>
     <string name="lockpin_invalid_pin" msgid="2149191577096327424">"PIN is ongeldig; moet minstens 4 syfers bevat."</string>
-    <string name="confirm_pins_dont_match" msgid="4607110139373520720">"PIN\'e stem nie ooreen nie"</string>
+    <string name="confirm_pins_dont_match" msgid="4607110139373520720">"PIN’e stem nie ooreen nie"</string>
     <string name="error_saving_lockpin" msgid="9011960139736000393">"Kon nie PIN stoor nie"</string>
     <string name="lockscreen_wrong_pin" msgid="4922465731473805306">"Verkeerde PIN"</string>
     <string name="lockscreen_wrong_password" msgid="5757087577162231825">"Verkeerde wagwoord"</string>
@@ -835,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"Stel bestuurmodus"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"Wys uitleg se grense"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"Verplig RTL-uitlegrigting"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"Pasmakingoorlegger"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"Inligtingvermaakstelseladmin"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"Geaktiveerde programme"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"Gedeaktiveerde programme"</string>
@@ -972,4 +987,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Sien pakkette"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Klaar"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Jou voertuig steun nie hierdie kenmerk nie"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"Maak toe"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"Pas toe"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"Skep"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Aspekverhoudinginstellings"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"Die app sal herbegin as jy die aspekverhouding verander. Jy kan ongestoorde veranderinge verloor. Sommige apps sal dalk nie vir sekere aspekverhoudings geoptimeer wees nie."</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Appverstek"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Volskerm"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Halfskerm"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"Kon nie die aspekverhoudinginstellings opdateer nie."</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"Vertoongrootte en teks"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"Laat alles op die skerm groter of kleiner lyk. Die app sal herbegin wanneer jy die aspekverhouding verander. Jy kan ongestoorde veranderinge verloor. Sommige apps is dalk nie vir sekere groottes geoptimeer nie."</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"0,85x"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"1x (verstek)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"1,25x"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"1,5x"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"Kon nie die vertoongrootte en teks opdateer nie."</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Skep legstuk en laat toegang toe?"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Nadat jy die <xliff:g id="WIDGET_LABEL">%2$s</xliff:g>-legstuk geskep het, kan <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> toegang kry tot alles wat vertoon word."</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Laat <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> altyd toe om legstukke te skep en toegang tot hul data te kry"</string>
 </resources>

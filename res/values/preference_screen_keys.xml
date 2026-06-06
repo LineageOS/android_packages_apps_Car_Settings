@@ -39,7 +39,8 @@
     <string name="psk_bluetooth_settings" translatable="false">bluetooth_settings_screen</string>
     <string name="psk_audio_sharing" translatable="false">audio_sharing_screen</string>
     <string name="psk_audio_streaming" translatable="false">audio_streaming_screen</string>
-    <string name="psk_audio_route_selecting" translatable="false">audio_route_selecting_screen</string>
+
+    <string name="psk_audio_route_picker" translatable="false">audio_route_picker_screen</string>
     <string name="psk_camera_settings" translatable="false">camera_settings_screen</string>
     <string name="psk_camera_recent_requests" translatable="false">camera_recent_requests_screen</string>
     <string name="psk_child_locale_picker" translatable="false">child_locale_picker_screen</string>
@@ -54,9 +55,7 @@
     <string name="psk_developer_options" translatable="false">developer_options_screen</string>
     <string name="psk_device_admin_add" translatable="false">device_admin_add_screen</string>
     <string name="psk_device_admin_apps" translatable="false">device_admin_apps_screen</string>
-    <string name="psk_enterprise_privacy_device_access_category" translatable="false">enterprise_privacy_device_access_category</string>
-    <string name="psk_enterprise_privacy_exposure_category" translatable="false">enterprise_privacy_exposure_category</string>
-    <string name="psk_enterprise_privacy_exposure_changes_category" translatable="false">enterprise_privacy_exposure_changes_category</string>
+
     <string name="psk_enterprise_privacy_settings" translatable="false">enterprise_privacy_settings</string>
     <string name="psk_enterprise_privacy_list_camera_access_packages" translatable="false">enterprise_privacy_list_camera_access_packages</string>
     <string name="psk_enterprise_privacy_list_installed_packages" translatable="false">enterprise_privacy_list_installed_packages</string>
@@ -72,7 +71,7 @@
     <string name="psk_legal_information" translatable="false">legal_information_screen</string>
     <string name="psk_location_recently_accessed" translatable="false">location_recently_accessed_screen</string>
     <string name="psk_location_settings" translatable="false">location_settings_screen</string>
-    <string name="psk_adas_settings" translatable="false">adas_settings_screen</string>
+
     <string name="psk_microphone_recent_requests" translatable="false">microphone_recent_requests_screen</string>
     <string name="psk_microphone_settings" translatable="false">microphone_settings_screen</string>
     <string name="psk_assistant_and_voice_settings" translatable="false">assistant_and_voice_settings</string>
@@ -118,4 +117,8 @@
     <string name="psk_accessibility_settings" translatable="false">accessibility_settings_screen</string>
     <string name="psk_captions_settings" translatable="false">captions_settings_screen</string>
     <string name="psk_screen_reader_settings" translatable="false">screen_reader_settings_screen</string>
+    <string name="psk_microphone_access" translatable="false">microphone_access_screen</string>
+    <string name="psk_camera_access" translatable="false">camera_access_screen</string>
+    <string name="psk_location_access" translatable="false">location_access_screen</string>
+    <string name="psk_enterprise_set_default_apps" translatable="false">enterprise_set_default_apps_screen</string>
 </resources>

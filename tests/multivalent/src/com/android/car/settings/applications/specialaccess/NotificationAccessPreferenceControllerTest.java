@@ -21,6 +21,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -46,6 +47,7 @@ import androidx.preference.TwoStatePreference;
 import androidx.test.annotation.UiThreadTest;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
 
 import com.android.car.settings.common.ConfirmationDialogFragment;
 import com.android.car.settings.common.FragmentController;
@@ -129,13 +131,12 @@ public class NotificationAccessPreferenceControllerTest {
     }
 
     @Test
-    @UiThreadTest
     public void onStart_loadsFixedPackage_preferenceDisabled()
             throws PackageManager.NameNotFoundException {
         String[] fixedPackages = new String[] {PACKAGE_NAME};
-        when(mContext.getResources()).thenReturn(mMockResources);
-        when(mMockResources.getStringArray(anyInt()))
-                .thenReturn(fixedPackages);
+        Resources spyResources = spy(mContext.getResources());
+        when(mContext.getResources()).thenReturn(spyResources);
+        doReturn(fixedPackages).when(spyResources).getStringArray(anyInt());
         mPreferenceController = new NotificationAccessPreferenceController(mContext,
                 /* preferenceKey= */ "key", mMockFragmentController,
                 mCarUxRestrictions, mNotificationManager);
@@ -232,7 +233,11 @@ public class NotificationAccessPreferenceControllerTest {
         dialogFragment.onClick(/* dialog= */ null, DialogInterface.BUTTON_POSITIVE);
 
         PollingCheck.waitFor(
-                () -> mPreferenceController.mAsyncTask.getStatus() == AsyncTask.Status.FINISHED);
+                () -> {
+                    InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+                    return mPreferenceController.mAsyncTask.getStatus() ==
+                            AsyncTask.Status.FINISHED;
+                });
 
         verify(mNotificationManager).removeAutomaticZenRules(any());
     }

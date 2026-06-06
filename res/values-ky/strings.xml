@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Медиа"</string>
     <string name="language_settings" msgid="2079258598337245546">"Тилдер"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Тилдер жана киргизүү ыкмасы"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Номерлөө форматы"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Демейки"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Латынча"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Арабча"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Сунушталган тилдер"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Бардык тилдер"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Баскычтоп"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"Эскертүүлөрдүн үндөрү"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"Рингтон, билдирмелер, ойготкуч"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"Медианы төмөнкүдө ойнотуу:"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"Угуп жатат"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"Кошулууга болот"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"Туташууда…"</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"Кабарлоо башталууда..."</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"Туташууда…"</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"%1$s түзмөгүнө туташкан жок"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"Чогуу угуу башталган жок"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"Чыгууда..."</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"Түз берүүгө кошулуу мүмкүн болгон жок (%1$s)"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"Түз берүүдөн чыгуу мүмкүн болгон жок (%1$s)"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"Медиа төмөнкүгө которулууда: %1$s"</string>
     <string name="display_brightness" msgid="5718970880488110840">"Жарыктыгы"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"Экрандын жарыктыгын күңүрт жерге жараша тууралоо"</string>
@@ -356,7 +370,7 @@
     <string name="unused_apps" msgid="648471933781010395">"Колдонулбаган колдонмолор"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{# иштетилбеген колдонмо}other{# иштетилбеген колдонмо}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"Уруксаттарды өчүрүп, орун бошотуу"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"Тараптардын катнашы (сынамык)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"Тараптардын катнашы"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"Ачуу"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"Колдонмодогу демейки маани"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"Толук экран"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"Эскертүү: Өчүрүп-күйгүзгөндөн кийин, бул колдонмо унааңыздын кулпусу ачылмайынча иштебейт."</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"Жардамчы жана айтып киргизүү"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"Көмөкчү колдонмо"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"Экрандагы текстти колдонуу"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"Көмөкчү колдонмого экрандагы текстти колдонууга уруксат берүү"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"Скриншотту колдонуу"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"Көмөкчү колдонмого экрандагы сүрөттү көрүүгө уруксат бересиз"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"Экран жана колдонмодогуларды колдонуу"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"Бул жардамчыга экраныңызда ачылып турган колдонмодогу маалыматты жана контентти колдонууга уруксат бериңиз"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"Айтып киргизүү"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"Автотолтуруу кызматы"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"Жок"</string>
@@ -700,8 +712,6 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"Унаа айдоого жардам берүүчү унааны өндүрүүчү тарабынан талап кылынган колдонмолор"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Эрежелер"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Өндүрүүчү унааңыздын камерасын колдоно бериши мүмкүн"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Агенттер аркылуу башка колдонмолорду көзөмөлдөө"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Түзмөгүңүздө жана башка колдонмолордо аракеттерди аткарыңыз"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Инфозоок колдонмолору"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Инфозоок колдонмолоруна сүрөттөр менен видеолорду тартканга уруксат бериңиз"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Уруксат берилген"</string>
@@ -709,6 +719,12 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"Тыюу салынган"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"Колдонмо ачылып турганда гана"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"Ар дайым суралсын"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Агенттер аркылуу башка колдонмолорду көзөмөлдөө"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Түзмөгүңүздө жана башка колдонмолордо аракеттерди аткарыңыз"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"Колдонмого кирүү"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"Бул агентке маалыматтарга кирип же колдонмолордо чара көрүүгө уруксат берүү"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"Агенттин кирүү мүмкүнчүлүгү"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"Маалыматтарга кирип же бул колдонмодо чара көрө алган агенттер"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"Коопсуздук"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"Экран кулпусу"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"Жок"</string>
@@ -723,7 +739,7 @@
     <string name="continue_button_text" msgid="5129979170426836641">"Улантуу"</string>
     <string name="lockscreen_retry_button_text" msgid="5314212350698701242">"Кайталоо"</string>
     <string name="lockscreen_skip_button_text" msgid="3755748786396198091">"Өткөрүп жиберүү"</string>
-    <string name="set_screen_lock" msgid="5239317292691332780">"Экран кулпусун коюу"</string>
+    <string name="set_screen_lock" msgid="5239317292691332780">"Экранга кулпу коюу"</string>
     <string name="lockscreen_choose_your_pin" msgid="1645229555410061526">"PIN кодуңузду тандаңыз"</string>
     <string name="lockscreen_choose_your_password" msgid="4487577710136014069">"Сырсөзүңүздү тандаңыз"</string>
     <string name="current_screen_lock" msgid="637651611145979587">"Учурдагы экран кулпусу"</string>
@@ -835,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"Айдоо режимин коюу"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"Калыптын чектерин көрсөтүү"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"Калыпты оңдон солго жайгаштыруу"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"Ыңгайлаштыруу үчүн оверлей элементи"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"Инфозоок тутумунун администратору"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"Иштетилген колдонмолор"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"Өчүрүлгөн колдонмолор"</string>
@@ -972,4 +987,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Тарифтик пландарды көрүү"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Бүттү"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Унааңызда бул функция иштебейт"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"Жабуу"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"Колдонуу"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"Түзүү"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Тараптардын катнашынын параметрлери"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"Тараптардын катнашын өзгөрткөндө бул колдонмо өчүп күйөт. Өзгөртүүлөрүңүз сакталбай калышы мүмкүн. Айрым колдонмолор белгилүү бир тараптардын катнаштары үчүн оптималдаштырылбашы мүмкүн."</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Колдонмодогу демейки маани"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Толук экран"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Жарым экран"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"Тараптардын катнашынын параметрлери жаңыртылган жок."</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"Көрсөтүү өлчөмү жана текст"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"Экрандагы нерселерди чоңойтуп же кичирейтиңиз. Тараптардын катнашын өзгөрткөндө бул колдонмо өчүп күйөт. Өзгөртүүлөрүңүз сакталбай калышы мүмкүн. Айрым колдонмолор белгилүү бир өлчөм үчүн оптималдаштырылбашы мүмкүн."</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"0,85x"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"1x (демейки)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"1,25x"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"1,5x"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"Көрсөтүү өлчөмү жана текст жаңыртылган жок."</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Виджетти түзүп, аны колдонуу мүмкүнчүлүгүн бересизби?"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"<xliff:g id="WIDGET_LABEL">%2$s</xliff:g> виджети түзүлгөндөн кийин <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> көрүнүп турган бардык нерселерди колдоно алат."</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"<xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> колдонмосуна виджеттерди түзүп, андагы маалыматтарды колдонууга ар дайым уруксат берүү"</string>
 </resources>

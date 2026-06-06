@@ -38,6 +38,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.LogicalPreferenceGroup;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
@@ -52,6 +53,9 @@ import org.mockito.quality.Strictness;
 import java.util.Collections;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "MockitoSession was not concluded with 'finishMocking()'")
 public class ProfilesListPreferenceControllerTest {
 
     private static final UserInfo TEST_CURRENT_USER = new UserInfo(/* id= */ 10,

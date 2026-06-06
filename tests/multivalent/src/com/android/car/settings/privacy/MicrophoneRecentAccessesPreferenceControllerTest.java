@@ -43,6 +43,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.settingslib.applications.RecentAppOpsAccess;
 
@@ -161,6 +162,9 @@ public class MicrophoneRecentAccessesPreferenceControllerTest {
 
     @Test
     @UiThreadTest
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "org.mockito.exceptions.misusing.PotentialStubbingProblem: arg mismatch")
     public void refreshUi_clickViewAll_launchesFragment() {
         when(mRecentMicrophoneAccesses.getAppListSorted(/* showSystem= */ true))
                 .thenReturn(Collections.singletonList(mock(RecentAppOpsAccess.Access.class)));

@@ -68,7 +68,7 @@
     <string name="cycle_reset_day_of_month_picker_positive_button" msgid="6919858010423269305">"Postavi"</string>
     <string name="data_warning_limit_title" msgid="4950868241810828601">"Upozorenje o potrošnji"</string>
     <string name="app_usage_cycle" msgid="8445927080245880296">"Ciklus potrošnje podatkovnog prometa"</string>
-    <string name="mobile_data_usage" msgid="8171519864391091861">"Potrošnja podatkovnog prometa"</string>
+    <string name="mobile_data_usage" msgid="8171519864391091861">"Potrošnja mobilnih podataka"</string>
     <string name="set_data_warning" msgid="6628236612886588097">"Postavi upozorenje o potrošnji"</string>
     <string name="data_warning" msgid="116776633806885370">"Upozorenje o podatkov. prometu"</string>
     <string name="set_data_limit" msgid="7136539812414500084">"Postavi ograničenje prometa"</string>
@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Mediji"</string>
     <string name="language_settings" msgid="2079258598337245546">"Jezici"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Jezici i unos"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Format brojeva"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Zadano"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Rimski"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Arapski"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Predloženo"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Svi jezici"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Tipkovnica"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"Zvukovi upozorenja"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"Melodija zvona, obavijesti, alarm"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"Reprod. medijskih sadržaja je uključena"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"Slušanje"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"Dostupno za pridruživanje"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"Povezivanje..."</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"Pokretanje emitiranja..."</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"Povezivanje..."</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"Nije uspjelo povezivanje s uređajem %1$s"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"Zajedničko slušanje nije pokrenuto"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"Napuštanje..."</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"Pridruživanje emitiranju korisnika %1$s nije uspjelo"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"Napuštanje emitiranja korisnika %1$s nije uspjelo"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"Promjena medija na: %1$s"</string>
     <string name="display_brightness" msgid="5718970880488110840">"Svjetlina"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"Prilagodba zaslona slabom osvjetljenju"</string>
@@ -356,7 +370,7 @@
     <string name="unused_apps" msgid="648471933781010395">"Nekorištene aplikacije"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{# nekorištena aplikacija}one{# nekorištena aplikacija}few{# nekorištene aplikacije}other{# nekorištenih aplikacija}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"Ukloni dopuštenja i oslobodi prostor"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"Omjer slike (eksperimentalno)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"Omjer slike"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"Otvori"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"Zadano za aplikaciju"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"Cijeli zaslon"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"Napomena: nakon ponovnog pokretanja ova se aplikacija ne može pokrenuti dok ne otključate vozilo."</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"Pomoćnik i glasovni unos"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"Aplikacija pomoćnik"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"Koristi tekst sa zaslona"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"Dopustite aplikaciji pomoćniku da pristupi sadržaju zaslona kao tekstu"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"Koristi snimku zaslona"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"Dopustite aplikaciji za pomoć da pristupa slici na zaslonu"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"Upotreba podataka o aktivnosti na zaslonu i podataka aplikacije"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"Dopustite tom asistentu da pristupa podacima i sadržaju iz aplikacije koja je otvorena na vašem zaslonu"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"Glasovni unos"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"Usluga automatskog popunjavanja"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"Nijedna"</string>
@@ -515,7 +527,7 @@
     <string name="contributors_title" msgid="7698463793409916113">"Suradnici"</string>
     <string name="manual" msgid="4819839169843240804">"Ručno"</string>
     <string name="regulatory_labels" msgid="3165587388499646779">"Regulatorne oznake"</string>
-    <string name="safety_and_regulatory_info" msgid="1204127697132067734">"Priručnik o sigurnosti i zakonskim propisima"</string>
+    <string name="safety_and_regulatory_info" msgid="1204127697132067734">"Priručnik o sigurnosti i propisima"</string>
     <string name="copyright_title" msgid="4220237202917417876">"Autorska prava"</string>
     <string name="license_title" msgid="936705938435249965">"Licenca"</string>
     <string name="terms_title" msgid="5201471373602628765">"Uvjeti i odredbe"</string>
@@ -700,8 +712,6 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"Aplikacije koje zahtijeva proizvođač vašeg automobila i koje vam pomažu prilikom vožnje"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Pravila"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Vaš proizvođač automobila možda i dalje ima pristup kameri automobila"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Pristup aplikacije agenta za druge aplikacije"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Izvršite radnje na uređaju i u drugim aplikacijama"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Aplikacije za informiranje i zabavu"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Dopustite aplikacijama za informiranje i zabavu da snimaju fotografije i videozapise"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Dopušteno"</string>
@@ -709,6 +719,12 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"Nije dopušteno"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"Samo dok upotrebljavate aplikaciju"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"Pitaj svaki put"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Pristup aplikacije agenta za druge aplikacije"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Izvršite radnje na uređaju i u drugim aplikacijama"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"Pristup aplikaciji"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"Dopustite ovom agentu da pristupa podacima ili poduzima radnje u aplikacijama"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"Pristup agenta"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"Agenti koji mogu pristupati podacima ili poduzimati radnje u ovoj aplikaciji"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"Sigurnost"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"Zaključavanje zaslona"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"Ništa"</string>
@@ -735,7 +751,7 @@
     <string name="lockpattern_recording_inprogress" msgid="1575019990484725964">"Dignite prst kad završite"</string>
     <string name="lockpattern_pattern_entered" msgid="6103071005285320575">"Uzorak je snimljen"</string>
     <string name="lockpattern_need_to_confirm" msgid="4648070076022940382">"Ponovno iscrtajte uzorak za potvrdu"</string>
-    <string name="lockpattern_recording_incorrect_too_short" msgid="2417932185815083082">"Povežite bar četiri točke. Pokušajte ponovo."</string>
+    <string name="lockpattern_recording_incorrect_too_short" msgid="2417932185815083082">"Povežite barem 4 točke. Pokušajte ponovno."</string>
     <string name="lockpattern_pattern_wrong" msgid="929223969555399363">"Pogrešan uzorak"</string>
     <string name="lockpattern_settings_help_how_to_record" msgid="4436556875843192284">"Kako iscrtati uzorak za otključavanje"</string>
     <string name="error_saving_lockpattern" msgid="2933512812768570130">"Pogreška pri spremanju uzorka"</string>
@@ -835,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"Postavi način za vožnju"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"Prikaži okvir izgleda"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"Prisilna upotreba izgleda zdesna ulijevo"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"Preklapanje prilagodbe"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"Administrator sustava za informiranje i zabavu"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"Aktivirane aplikacije"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"Deaktivirane aplikacije"</string>
@@ -978,4 +993,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Prikaži pakete"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Gotovo"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Vaše vozilo ne podržava tu značajku"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"Zatvori"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"Primijeni"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"Izradi"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Postavke omjera slike"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"Aplikacija će se ponovno pokrenuti kad promijenite omjer slike. Možda ćete izgubiti nespremljene promjene. Neke aplikacije možda nisu optimizirane za određene omjere slike."</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Zadano za aplikaciju"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Cijeli zaslon"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Pola zaslona"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"Ažuriranje postavki omjera slike nije uspjelo."</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"Veličina prikaza i teksta"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"Povećajte ili smanjite sve na zaslonu. Aplikacija će se ponovno pokrenuti kad promijenite omjer slike. Možda ćete izgubiti nespremljene promjene. Neke aplikacije možda nisu optimizirane za određenu veličinu."</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"0,85x"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"1x (zadano)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"1,25x"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"1,5x"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"Ažuriranje veličine prikaza i teksta nije uspjelo."</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Želite li izraditi widget i odobriti pristup?"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Nakon što izradite widget <xliff:g id="WIDGET_LABEL">%2$s</xliff:g>, aplikacija <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> može pristupiti svemu što se prikazuje."</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Uvijek dopusti aplikaciji <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> izradu widgeta i pristupanje podacima tih widgeta"</string>
 </resources>

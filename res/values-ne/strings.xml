@@ -92,8 +92,8 @@
     <string name="wifi_starting" msgid="473253087503153167">"Wi-Fi सक्रिय गरिँदै…"</string>
     <string name="wifi_stopping" msgid="3534173972547890148">"Wi-Fi निष्क्रिय पारिँदै…"</string>
     <string name="loading_wifi_list" msgid="8584901433195876465">"Wi‑Fi को सूची लोड गर्दै"</string>
-    <string name="wifi_disabled" msgid="5013262438128749950">"Wi‑Fi असक्षम पारिएको छ"</string>
-    <string name="wifi_failed_forget_message" msgid="121732682699377206">"नेटवर्कलाई बिर्सन सकिएन"</string>
+    <string name="wifi_disabled" msgid="5013262438128749950">"Wi‑Fi अफ गरिएको छ"</string>
+    <string name="wifi_failed_forget_message" msgid="121732682699377206">"नेटवर्क हटाउन सकिएन"</string>
     <string name="wifi_failed_connect_message" msgid="4447498225022147324">"नेटवर्कमा जडान गर्न सकिएन"</string>
     <string name="wifi_setup_add_network" msgid="3660498520389954620">"नेटवर्क थप्नुहोस्"</string>
     <string name="wifi_setup_connect" msgid="3512399573397979101">"जडान गर्ने"</string>
@@ -113,7 +113,7 @@
     <string name="wifi_ip_address" msgid="3128140627890954061">"IP एड्रेस"</string>
     <string name="show_password" msgid="2074628020371139240">"पासवर्ड देखाउनुहोस्"</string>
     <string name="default_network_name_summary" msgid="8148402439232464276">"नेटवर्कको नाम हाल्नुहोस्"</string>
-    <string name="default_password_summary" msgid="8789594645836902982">"पासवर्ड प्रविष्टि गर्नुहोस्"</string>
+    <string name="default_password_summary" msgid="8789594645836902982">"पासवर्ड हाल्नुहोस्"</string>
     <string name="access_point_tag_key" msgid="1517143378973053337">"access_point_tag_key"</string>
   <string-array name="wifi_signals">
     <item msgid="4897376984576812606">"कमजोर"</item>
@@ -126,7 +126,7 @@
     <string name="wifi_band_24ghz" msgid="8972492390639295220">"२.४ GHz"</string>
     <string name="wifi_band_5ghz" msgid="2023762623523105080">"५ GHz"</string>
     <string name="wifi_network_detail" msgid="9070182553555487360">"नेटवर्कको विवरण"</string>
-    <string name="wifi_mac_address" msgid="1466178247802349180">"म्याक एड्रेस"</string>
+    <string name="wifi_mac_address" msgid="1466178247802349180">"MAC एड्रेस"</string>
     <string name="wifi_ip_address_title" msgid="300539799594024884">"IP एड्रेस"</string>
     <string name="wifi_subnet_mask" msgid="6238171812379380608">"सबनेट मास्क"</string>
     <string name="wifi_dns" msgid="1841448353154932801">"DNS"</string>
@@ -195,9 +195,9 @@
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"सवारी साधनको ब्लुटुथ एड्रेस: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"यन्त्रको ब्लुटुथ एड्रेस: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"गाडीको नाम"</string>
-    <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"यो सवारी साधनको पुनः नामकरण गर्नुहोस्"</string>
-    <string name="bluetooth_rename_device" msgid="8406868875363878712">"यन्त्रको पुनः नामकरण गर्नुहोस्"</string>
-    <string name="bluetooth_rename_button" msgid="2397892174725986383">"पुनः नामकरण गर्नुहोस्"</string>
+    <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"यो सवारी साधनको नाम बदल्नुहोस्"</string>
+    <string name="bluetooth_rename_device" msgid="8406868875363878712">"डिभाइसको नाम बदल्नुहोस्"</string>
+    <string name="bluetooth_rename_button" msgid="2397892174725986383">"नाम बदल्नुहोस्"</string>
     <string name="bluetooth_available_devices" msgid="1854446368146061448">"उपलब्ध डिभाइस"</string>
     <string name="bluetooth_profiles" msgid="5580372290862835951">"प्रोफाइलहरू"</string>
     <string name="bluetooth_error_title" msgid="2341600997536511742"></string>
@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"मिडिया"</string>
     <string name="language_settings" msgid="2079258598337245546">"भाषाहरू"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"भाषा र इनपुट"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"नम्बरको फर्म्याट"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"डिफल्ट"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"ल्याटिन"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"अरबी"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"सिफारिस गरिएको"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"सबै भाषाहरू"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"किबोर्ड"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"अलर्टका ध्वनि"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"रिङटोन, सूचनाहरू, अलार्म"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"निम्नमा मिडिया प्ले गर्नुहोस्"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"सुनिँदै छ"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"सामेल हुन उपलब्ध"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"कनेक्ट गरिँदै छ…"</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"ब्रोडकास्ट सुरु गरिँदै छ..."</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"कनेक्ट गरिँदै छ…"</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"%1$s मा कनेक्ट गर्न सकिएन"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"अडियो सेयर गर्ने सुविधा सुरु गर्न सकिएन"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"ब्रोडकास्टबाट बाहिरिँदै छ..."</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"%1$s को ब्रोडकास्टमा सामेल हुन सकिएन"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"%1$s को ब्रोडकास्टबाट बाहिरिन सकिएन"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"मिडिया %1$s मार्फत प्ले गर्न लागिँदै छ"</string>
     <string name="display_brightness" msgid="5718970880488110840">"ब्राइटनेस"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"कम प्रकाशमा उपयुक्त हुने गरी स्क्रिनको चमक समायोजन गर्नुहोस्"</string>
@@ -356,7 +370,7 @@
     <string name="unused_apps" msgid="648471933781010395">"प्रयोग नगरिएका एपहरू"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{प्रयोग नगरिएको # एप}other{प्रयोग नगरिएका # वटा एप}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"अनुमति रद्द गर्नुहोस् र ठाउँ खाली गर्नुहोस्"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"एस्पेक्ट रेसियो (परीक्षणका क्रममा रहेको)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"एस्पेक्ट रेसियो"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"खोल्नुहोस्"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"एपको डिफल्ट एस्पेक्ट रेसियो"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"फुल स्क्रिन"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"टिपोट: पुनः बुट गरेप्रश्चात तपाईंले आफ्नो सवारी साधन अनलक नगरेसम्म यो एप सुरु हुन सक्दैन।"</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"सहायक र आवाज संलग्न इनपुट"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"सहायक एप"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"स्क्रिनमा रहेको पाठ प्रयोग गर्नुहोस्"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"सहायक एपलाई स्क्रिनमा रहेको कुनै सामग्रीमाथि पाठका रूपमा पहुँच राख्ने अनुमति दिनुहोस्"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"स्क्रिनसट प्रयोग गर्नुहोस्"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"सहायक एपलाई स्क्रिनमा रहेको कुनै छविमाथि पहुँच राख्ने अनुमति दिनुहोस्"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"स्क्रिन तथा एपसम्बन्धी डेटा प्रयोग गर्नुहोस्"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"यो एसिस्टेन्टलाई तपाईंको स्क्रिनमा खोलिएको एपमा भएको जानकारी र कन्टेन्ट एक्सेस गर्ने अनुमति दिनुहोस्"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"आवाज संलग्न इनपुट"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"अटोफिल सेवा"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"कुनै पनि होइन"</string>
@@ -656,7 +668,7 @@
     <string name="data_usage_auto_sync_on_dialog_title" msgid="8068513213445588532">"डेटा स्वतः सिंक गर्न दिने हो?"</string>
     <string name="data_usage_auto_sync_on_dialog" msgid="8683935973719807821">"तपाईंले इन्टरनेटमार्फत आफ्ना खाताहरूमा कुनै परिवर्तन गर्नुभयो भने उक्त परिवर्तन तपाईंको गाडीमा स्वतः कपी गरिने छ।\n\nकेही खाताहरूका हकमा भने तपाईंले गाडीमार्फत गरेका परिवर्तनहरू पनि इन्टरनेटमा स्वतः कपी गरिन्छ।"</string>
     <string name="data_usage_auto_sync_off_dialog_title" msgid="6683011954002351091">"डेटा स्वतः सिंक गर्न नदिने हो?"</string>
-    <string name="data_usage_auto_sync_off_dialog" msgid="5040873073016183315">"यस कार्यले डेटाको बचत गर्ने छ तर तपाईंले हालसालको जानकारी सङ्कलन गर्न प्रत्येक खातालाई म्यानुअल तरिकाले सिंक गर्नु पर्ने हुन्छ। यसका अतिरिक्त, अद्याविधिक हुँदा तपाईं सूचना प्राप्त गर्नु हुने छैन।"</string>
+    <string name="data_usage_auto_sync_off_dialog" msgid="5040873073016183315">"यस कार्यले डेटाको बचत गर्ने छ तर तपाईंले हालसालको जानकारी सङ्कलन गर्न प्रत्येक खातालाई म्यानुअल तरिकाले सिंक गर्नु पर्ने हुन्छ। यसका अतिरिक्त, अद्याविधिक हुँदा तपाईं नोटिफिकेसन प्राप्त गर्नु हुने छैन।"</string>
     <string name="account_details_title" msgid="7529571432258448573">"खातासम्बन्धी जानकारी"</string>
     <string name="add_account_title" msgid="5988746086885210040">"खाता हाल्नुहोस्"</string>
     <string name="add_an_account" msgid="1072285034300995091">"खाता हाल्नुहोस्"</string>
@@ -700,8 +712,6 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"तपाईंको कार उत्पादकका अनुसार तपाईंलाई गाडी चलाउन मद्दत गर्ने आवश्यक एपहरू"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"नीति"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"तपाईंको कारको उत्पादकसँग अझै पनि तपाईंको कारको क्यामेराको एक्सेस हुन सक्छ"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"अन्य एपहरूको एजेन्ट कन्ट्रोल"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"आफ्नो डिभाइस र अन्य एपहरूमा कारबाहीहरू गर्नुहोस्"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"इन्फोटेनमेन्ट एपहरू"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"इन्फोटेनमेन्ट एपहरूलाई फोटो खिच्ने र भिडियो रेकर्ड गर्ने अनुमति दिनुहोस्"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"अनुमति दिइएका"</string>
@@ -709,6 +719,12 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"अनुमति नदिइएका"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"एप चलाएका बेला मात्र"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"हरेक पटक सोध्नुहोस्"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"अन्य एपहरूको एजेन्ट कन्ट्रोल"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"आफ्नो डिभाइस र अन्य एपहरूमा कारबाहीहरू गर्नुहोस्"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"एपको एक्सेस"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"यो एजेन्टलाई एपमा भएको जानकारी एक्सेस गर्ने वा कारबाहीहरू गर्ने अनुमति दिनुहोस्"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"एजेन्ट एक्सेस"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"यो एपमा भएको जानकारी एक्सेस गर्न वा कारबाहीहरू गर्न सक्ने एजेन्टहरू"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"सुरक्षा"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"स्क्रिन लक"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"कुनै पनि होइन"</string>
@@ -747,7 +763,7 @@
     <string name="security_profile_lock_title" msgid="3082523481292617350">"प्रोफाइल लक"</string>
     <string name="security_unlock_profile_summary" msgid="6742592419759865631">"स्वतः अनलक हुने सुविधा सेटअप गर्नुहोस्"</string>
     <string name="lock_settings_enter_pin" msgid="1669172111244633904">"आफ्नो PIN हाल्नुहोस्"</string>
-    <string name="lock_settings_enter_password" msgid="2636669926649496367">"आफ्नो पासवर्ड प्रविष्टि गर्नुहोस्"</string>
+    <string name="lock_settings_enter_password" msgid="2636669926649496367">"आफ्नो पासवर्ड हाल्नुहोस्"</string>
     <string name="choose_lock_pin_message" msgid="2963792070267774417">"सुरक्षाका ला‍गि एउटा PIN सेट गर्नुहोस्"</string>
     <string name="confirm_your_pin_header" msgid="9096581288537156102">"PIN फेरि हाल्नुहोस्"</string>
     <string name="choose_lock_pin_hints" msgid="7362906249992020844">"PIN कम्तीमा ४ अङ्कको हुनै पर्ने"</string>
@@ -772,17 +788,17 @@
     <string name="lockpassword_password_recently_used" msgid="8255729487108602924">"यन्त्रको व्यवस्थापकले पछिल्लो पासवर्ड प्रयोग गर्ने अनुमति दिँदैन"</string>
     <string name="error_saving_password" msgid="8334882262622500658">"पासवर्ड सुरक्षित गर्ने क्रममा त्रुटि भयो"</string>
     <string name="lockpassword_password_denylisted_by_admin" msgid="8611831198794524730">"तपाईंका IT एड्मिनले धेरै प्रयोग हुने पासवर्डहरूको प्रयोगमा रोक लगाउनु भएको छ। कुनै फरक पासवर्ड प्रयोग गरी हेर्नुहोस्।"</string>
-    <string name="lockpassword_password_requires_alpha" msgid="713641878535268163">"अनिवार्य रूपमा कम्तीमा पनि एउटा अक्षर समावेश हुनु पर्छ"</string>
-    <string name="lockpassword_password_requires_digit" msgid="8120467503175627546">"अनिवार्य रूपमा कम्तीमा पनि एउटा अङ्क समावेश हुनु पर्छ"</string>
-    <string name="lockpassword_password_requires_symbol" msgid="6294855131052831204">"अनिवार्य रूपमा कम्तीमा पनि एउटा चिन्ह समावेश हुनु पर्छ"</string>
-    <string name="lockpassword_password_requires_letters" msgid="324864645474528299">"{count,plural, =1{अनिवार्य रूपमा कम्तीमा पनि # अक्षर समावेश हुनु पर्छ}other{अनिवार्य रूपमा कम्तीमा पनि # वटा अक्षर समावेश हुनु पर्छ}}"</string>
-    <string name="lockpassword_password_requires_lowercase" msgid="5373735547134824114">"{count,plural, =1{अनिवार्य रूपमा कम्तीमा पनि # लोवरकेसका अक्षर समावेश हुनु पर्छ}other{अनिवार्य रूपमा कम्तीमा पनि # वटा लोवरकेसका अक्षर समावेश हुनु पर्छ}}"</string>
-    <string name="lockpassword_password_requires_uppercase" msgid="2002482631049525313">"{count,plural, =1{अनिवार्य रूपमा कम्तीमा पनि # अप्परकेसका अक्षर समावेश हुनु पर्छ}other{अनिवार्य रूपमा कम्तीमा पनि # वटा अप्परकेसका अक्षर समावेश हुनु पर्छ}}"</string>
+    <string name="lockpassword_password_requires_alpha" msgid="713641878535268163">"कम्तीमा पनि एउटा अक्षर समावेश हुनु पर्छ"</string>
+    <string name="lockpassword_password_requires_digit" msgid="8120467503175627546">"कम्तीमा पनि एउटा अङ्क समावेश हुनु पर्छ"</string>
+    <string name="lockpassword_password_requires_symbol" msgid="6294855131052831204">"कम्तीमा पनि एउटा चिन्ह समावेश हुनु पर्छ"</string>
+    <string name="lockpassword_password_requires_letters" msgid="324864645474528299">"{count,plural, =1{कम्तीमा पनि # अक्षर समावेश हुनु पर्छ}other{कम्तीमा पनि # वटा अक्षर समावेश हुनु पर्छ}}"</string>
+    <string name="lockpassword_password_requires_lowercase" msgid="5373735547134824114">"{count,plural, =1{कम्तीमा पनि # लोवरकेसका अक्षर समावेश हुनु पर्छ}other{कम्तीमा पनि # वटा लोवरकेसका अक्षर समावेश हुनु पर्छ}}"</string>
+    <string name="lockpassword_password_requires_uppercase" msgid="2002482631049525313">"{count,plural, =1{कम्तीमा पनि # अप्परकेसका अक्षर समावेश हुनु पर्छ}other{कम्तीमा पनि # वटा अप्परकेसका अक्षर समावेश हुनु पर्छ}}"</string>
     <string name="lockpassword_password_requires_numeric" msgid="5694949801691947801">"{count,plural, =1{कम्तीमा पनि # अङ्क समावेश हुनु पर्छ}other{कम्तीमा पनि # वटा अङ्क समावेश हुनु पर्छ}}"</string>
-    <string name="lockpassword_password_requires_symbols" msgid="1789501049908004075">"{count,plural, =1{अनिवार्य रूपमा कम्तीमा पनि # विशेष चिन्ह समावेश हुनु पर्छ}other{अनिवार्य रूपमा कम्तीमा पनि # वटा विशेष चिन्ह समावेश हुनु पर्छ}}"</string>
-    <string name="lockpassword_password_requires_nonletter" msgid="3089186186422638926">"{count,plural, =1{अनिवार्य रूपमा कम्तीमा पनि अक्षरबाहेकका # वर्ण समावेश हुनु पर्छ}other{अनिवार्य रूपमा कम्तीमा पनि अक्षरबाहेकका # वटा वर्ण समावेश हुनु पर्छ}}"</string>
-    <string name="lockpassword_password_requires_nonnumerical" msgid="1677123573552379526">"{count,plural, =1{अनिवार्य रूपमा कम्तीमा पनि अङ्कबाहेकका # वर्ण समावेश हुनु पर्छ}other{अनिवार्य रूपमा कम्तीमा पनि अङ्कबाहेकका # वटा वर्ण समावेश हुनु पर्छ}}"</string>
-    <string name="lockpassword_password_too_short" msgid="3898753131694105832">"{count,plural, =1{अनिवार्य रूपमा कम्तीमा पनि # भन्दा कम वर्ण समावेश हुनु पर्छ}other{अनिवार्य रूपमा कम्तीमा पनि # भन्दा कम वर्ण समावेश हुनु पर्छ}}"</string>
+    <string name="lockpassword_password_requires_symbols" msgid="1789501049908004075">"{count,plural, =1{कम्तीमा पनि # विशेष चिन्ह समावेश हुनु पर्छ}other{कम्तीमा पनि # वटा विशेष चिन्ह समावेश हुनु पर्छ}}"</string>
+    <string name="lockpassword_password_requires_nonletter" msgid="3089186186422638926">"{count,plural, =1{कम्तीमा पनि अक्षरबाहेकका # वर्ण समावेश हुनु पर्छ}other{कम्तीमा पनि अक्षरबाहेकका # वटा वर्ण समावेश हुनु पर्छ}}"</string>
+    <string name="lockpassword_password_requires_nonnumerical" msgid="1677123573552379526">"{count,plural, =1{कम्तीमा पनि अङ्कबाहेकका # वर्ण समावेश हुनु पर्छ}other{कम्तीमा पनि अङ्कबाहेकका # वटा वर्ण समावेश हुनु पर्छ}}"</string>
+    <string name="lockpassword_password_too_short" msgid="3898753131694105832">"{count,plural, =1{कम्तीमा पनि # भन्दा कम वर्ण समावेश हुनु पर्छ}other{कम्तीमा पनि # भन्दा कम वर्ण समावेश हुनु पर्छ}}"</string>
     <string name="lockpassword_pin_too_short" msgid="3671037384464545169">"{count,plural, =1{कम्तीमा पनि # अङ्क समावेश हुनु पर्छ}other{कम्तीमा पनि # वटा अङ्क समावेश हुनु पर्छ}}"</string>
     <string name="lockpassword_password_too_long" msgid="1709616257350671045">"{count,plural, =1{अनिवार्य रूपमा # भन्दा कम वर्ण हुनु पर्छ}other{अनिवार्य रूपमा # भन्दा कम वर्ण हुनु पर्छ}}"</string>
     <string name="lockpassword_pin_too_long" msgid="8315542764465856288">"{count,plural, =1{अनिवार्य रूपमा # भन्दा कम अङ्क हुनु पर्छ}other{अनिवार्य रूपमा # भन्दा कम अङ्क हुनु पर्छ}}"</string>
@@ -835,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"ड्राइभिङ मोड सेट गर्नुहोस्"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"लेआउटका सीमाहरू देखाउनुहोस्"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"RTL लेआउट बलपूर्वक प्रयोग गर्नुहोस्"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"कस्टमाइजेसन ओभरले"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"इन्फोटेनमेन्ट प्रणालीका एड्मिन"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"एक्टिभेट गरिएका एपहरू"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"डिएक्टिभेट गरिएका एपहरू"</string>
@@ -847,9 +862,9 @@
     <string name="add_device_admin" msgid="7674707256074840333">"इन्फोटेनमेन्ट प्रणालीको यो एप एक्टिभेट गर्नुहोस्"</string>
     <string name="deactivate_and_uninstall_device_admin" msgid="596399938769951696">"डिएक्टिभेट गर्नुहोस् र अनइन्स्टल गर्नुहोस्"</string>
     <string name="remove_device_admin" msgid="3595343390502030723">"इन्फोटेनमेन्ट प्रणालीको यो एप डिएक्टिभेट गर्नुहोस्"</string>
-    <string name="admin_profile_owner_message" msgid="8361351256802954556">"सङ्गठनका प्रबन्धक सम्बन्धित सेटिङ, अनुमति, संस्थागत पहुँच, नेटवर्कसम्बन्धी क्रियाकलाप र सवारी साधनको लोकेसनसम्बन्धी जानकारीसहित यो प्रोफाइलसँग सम्बन्धित एप र डेटाको निरीक्षण तथा व्यवस्थापन गर्न सक्छन्।"</string>
-    <string name="admin_profile_owner_user_message" msgid="366072696508275753">"सङ्गठनका प्रबन्धक सम्बन्धित सेटिङ, अनुमति, संस्थागत पहुँच, नेटवर्कसम्बन्धी क्रियाकलाप र यो डिभाइसको लोकेसनसम्बन्धी जानकारीसहित यो प्रोफाइलसँग सम्बन्धित एप र डेटाको निरीक्षण तथा व्यवस्थापन गर्न सक्छन्।"</string>
-    <string name="admin_device_owner_message" msgid="896530502350904835">"सङ्गठनका प्रबन्धक सम्बन्धित सेटिङ, अनुमति, संस्थागत पहुँच, नेटवर्कसम्बन्धी क्रियाकलाप र सवारी साधनको लोकेसनसम्बन्धी जानकारीसहित यो इन्फोटेनमेन्ट प्रणालीसँग सम्बन्धित एप र डेटाको निरीक्षण तथा व्यवस्थापन गर्न सक्छन्।"</string>
+    <string name="admin_profile_owner_message" msgid="8361351256802954556">"सङ्गठनका प्रबन्धक सम्बन्धित सेटिङ, अनुमति, संस्थागत एस्सेस, नेटवर्कसम्बन्धी क्रियाकलाप र सवारी साधनको लोकेसनसम्बन्धी जानकारीसहित यो प्रोफाइलसँग सम्बन्धित एप र डेटाको निरीक्षण तथा व्यवस्थापन गर्न सक्छन्।"</string>
+    <string name="admin_profile_owner_user_message" msgid="366072696508275753">"सङ्गठनका प्रबन्धक सम्बन्धित सेटिङ, अनुमति, संस्थागत एस्सेस, नेटवर्कसम्बन्धी क्रियाकलाप र यो डिभाइसको लोकेसनसम्बन्धी जानकारीसहित यो प्रोफाइलसँग सम्बन्धित एप र डेटाको निरीक्षण तथा व्यवस्थापन गर्न सक्छन्।"</string>
+    <string name="admin_device_owner_message" msgid="896530502350904835">"सङ्गठनका प्रबन्धक सम्बन्धित सेटिङ, अनुमति, संस्थागत एस्सेस, नेटवर्कसम्बन्धी क्रियाकलाप र सवारी साधनको लोकेसनसम्बन्धी जानकारीसहित यो इन्फोटेनमेन्ट प्रणालीसँग सम्बन्धित एप र डेटाको निरीक्षण तथा व्यवस्थापन गर्न सक्छन्।"</string>
     <string name="admin_financed_message" msgid="7357397436233684082">"सङ्गठनका प्रबन्धक यो इन्फोटेनमेन्ट प्रणालीसँग सम्बन्धित डेटा एक्सेस गर्न, एपहरू व्यवस्थापन गर्न र यो सवारी साधनका सेटिङ परिवर्तन गर्न सक्छन्।"</string>
     <string name="disabled_by_policy_title" msgid="1121694702115232518">"तपाईं यो सेटिङ खोल्न सक्नुहुन्न"</string>
     <string name="disabled_by_policy_title_adjust_volume" msgid="7002865820552702232">"व्यवस्थापन गरिएको यो सवारी साधनमा भोल्युम घटबढ गर्न सकिँदैन"</string>
@@ -930,7 +945,7 @@
     <string name="factory_reset_later_text" msgid="6371031843489938419">"अर्को पटक कार स्टार्ट हुँदा इन्फोटेनमेन्ट प्रणाली रिसेट हुने छ।"</string>
     <string name="factory_reset_driving_text" msgid="6833832382688900191">"रिसेट गर्न कार पार्क गरिएको अवस्थामा हुनु पर्छ।"</string>
     <string name="power_component_disabled" msgid="7084144472096800457">"यो सेटिङ अहिले नै परिवर्तन गर्न मिल्दैन"</string>
-    <string name="accessibility_settings_title" msgid="2615042088419230347">"सर्वसुलभता"</string>
+    <string name="accessibility_settings_title" msgid="2615042088419230347">"एक्सेसिबिलिटी"</string>
     <string name="accessibility_settings_captions_title" msgid="4635141293524800795">"क्याप्सनहरू"</string>
     <string name="captions_settings_title" msgid="5738067618097295831">"क्याप्सनसम्बन्धी प्राथमिकताहरू"</string>
     <string name="captions_settings_off" msgid="7568096968016015626">"अफ छ"</string>
@@ -970,6 +985,25 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"योजनाहरू हेर्नुहोस्"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"तपाईंको इन्टरनेट योजनाको म्याद सकिएको छ"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"योजनाहरू हेर्नुहोस्"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"पूरा भयो"</string>
+    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"भयो"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"तपाईंको कारमा यो सुविधा प्रयोग गर्न मिल्दैन"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"बन्द गर्नुहोस्"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"लागू गर्नुहोस्"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"बनाउनुहोस्"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"एस्पेक्ट रेसियोसम्बन्धी सेटिङ"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"तपाईंले एस्पेक्ट रेसियो बदल्नुभयो भने एप रिस्टार्ट हुने छ। तपाईंले सेभ नगरिएका परिवर्तनहरू गुमाउन सक्नुहुन्छ। केही एपहरू निश्चित एस्पेक्ट रेसियोका लागि अप्टिमाइज नगरिन सक्छन्।"</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"एपको डिफल्ट एस्पेक्ट रेसियो"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"फुल स्क्रिन"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"आधा स्क्रिन"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"एस्पेक्ट रेसियोसम्बन्धी सेटिङ अपडेट गर्न सकिएन।"</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"डिस्प्लेको आकार र टेक्स्ट"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"स्क्रिनमा भएका सबै कुरा अझ ठुला वा अझ साना बनाउनुहोस्। तपाईंले एस्पेक्ट रेसियो बदल्नुभयो भने एप रिस्टार्ट हुने छ। सेभ नगरिएका परिवर्तनहरू गुम्न सक्छन्। केही एपहरू निश्चित आकारका लागि अप्टिमाइज नगरिएका हुन सक्छन्।"</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"०.८५x"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"१x (डिफल्ट)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"१.२५x"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"१.५x"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"डिस्प्लेको आकार र टेक्स्ट अपडेट गर्न सकिएन।"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"विजेट बनाउने र एक्सेस दिने हो?"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"तपाईंले <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> विजेट बनाएपछि <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> ले त्यसमा देखाइने सबै कुरा एक्सेस गर्न सक्छ।"</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"<xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> लाई सधैँ विजेटहरू बनाउने र तिनको डेटा एक्सेस गर्ने अनुमति दिनुहोस्"</string>
 </resources>

@@ -520,6 +520,14 @@
     <string name="language_settings">Languages</string>
     <!-- Title of Languages & input settings screen. [CHAR LIMIT=30] -->
     <string name="languages_and_input_settings">Languages &amp; input</string>
+    <!-- Title for Numbering Format preference -->
+    <string name="regional_numbering_format_title">Numbering format</string>
+    <!-- Summary for default numbering format -->
+    <string name="numbering_format_default">Default</string>
+    <!-- Summary for Latin numbering format -->
+    <string name="numbering_format_latn">Latin</string>
+    <!-- Summary for Arabic numbering format -->
+    <string name="numbering_format_arab">Arabic</string>
     <!-- Language picker list suggested locale header [CHAR LIMIT=40] -->
     <string name="language_picker_list_suggested_header">Suggested</string>
     <!-- Language picker list all other locales header [CHAR LIMIT=40] -->
@@ -572,6 +580,29 @@
     <string name="sound_alert_sounds_summary">Ringtone, notifications, alarm</string>
     <!-- Title for the audio routes selector. [CHAR LIMIT=40] -->
     <string name="audio_route_selector_title">Play media on</string>
+    <!-- Summary for the connected audio state. [CHAR LIMIT=40] -->
+    <string name="audio_route_preference_listening">Listening</string>
+    <!-- Summary for the available to join audio state. [CHAR LIMIT=40] -->
+    <string name="audio_route_preference_available_to_join">Available to join</string>
+    <!-- Summary for unicast connecting audio state. [CHAR LIMIT=40] -->
+    <string name="audio_route_preference_connecting_device">Connecting...</string>
+    <!-- Summary for BLE connecting audio state. [CHAR LIMIT=40] -->
+    <string name="audio_route_preference_starting_broadcast">Starting broadcast...</string>
+    <!-- Summary for BLE connecting audio state. [CHAR LIMIT=40] -->
+    <string name="audio_route_preference_connecting_broadcast">Connecting...</string>
+    <!-- Summary for the connecting audio state failed. [CHAR LIMIT=40] -->
+    <string name="audio_route_preference_connecting_failed">Failed to connect to %1$s</string>
+    <!-- Summary for broadcast connecting audio state failed. [CHAR LIMIT=40] -->
+    <string name="audio_route_preference_starting_broadcast_failed">Failed to start audio sharing</string>
+    <!-- Summary for leaving broadcast audio state. [CHAR LIMIT=40] -->
+    <string name="audio_route_preference_leaving_broadcast">Leaving...</string>
+    <!-- Summary for broadcast joining audio state failed. [CHAR LIMIT=60] -->
+    <string name="audio_route_preference_joining_broadcast_failed">Failed to join broadcast from %1$s</string>
+    <!-- Summary for broadcast leaving audio state failed. [CHAR LIMIT=60] -->
+    <string name="audio_route_preference_leaving_broadcast_failed">Failed to leave broadcast from %1$s</string>
+
+
+
     <!-- Toast informing the audio route is being changed. [CHAR LIMIT=80] -->
     <string name="audio_route_selector_toast">Switching media to %1$s</string>
 
@@ -782,7 +813,7 @@
     <!-- Label of a switch preference that controls whether the system will remove the permissions and free up space when the app has not been used for months [CHAR LIMIT=40]-->
     <string name="unused_apps_switch">Remove permissions and free up space</string>
     <!-- Label for changing an application's aspect ratio setting. This is an experimental setting [CHAR LIMIT=40] -->
-    <string name="aspect_ratio_label">Aspect ratio (Experimental)</string>
+    <string name="aspect_ratio_label">Aspect ratio</string>
     <!-- Button label for opening the app action [CHAR LIMIT=20] -->
     <string name="aspect_ratio_action_button">Open</string>
     <!-- [CHAR LIMIT=NONE] Label for opening the app in app default aspect ratio -->
@@ -850,13 +881,9 @@
     <!-- Default assistant settings title. This setting allows users to select the default assistant for the device. [CHAR LIMIT=40] -->
     <string name="assist_app_settings">Assist app</string>
     <!-- Title for the text context preference to determine whether assist can access the data currently displayed on-screen [CHAR LIMIT=40] -->
-    <string name="assist_access_context_title">Use text from screen</string>
+    <string name="assist_access_screen_context_title">Use screen and app data</string>
     <!-- Summary for the text context preference to determine whether assist can access the data currently displayed on-screen [CHAR LIMIT=NONE] -->
-    <string name="assist_access_context_summary">Allow the assist app to access the screen contents as text</string>
-    <!-- Title for the screenshot context preference to determine whether assist can access the screenshot of your screen [CHAR LIMIT=40] -->
-    <string name="assist_access_screenshot_title">Use screenshot</string>
-    <!-- Summary for the screenshot context preference to determine whether assist can access the screenshot of your screen [CHAR LIMIT=NONE] -->
-    <string name="assist_access_screenshot_summary">Allow the assist app to access an image of the screen</string>
+    <string name="assist_access_screen_context_summary">Allow this assistant to access info and content from the app open on your screen</string>
     <!-- Title of the screen of the voice input settings [CHAR_LIMIT=40]-->
     <string name="voice_input_settings_title">Voice input</string>
     <!-- Title of the autofill service settings screen. [CHAR LIMIT=40] -->
@@ -1624,10 +1651,6 @@
     <string name="camera_access_disclaimer_summary">
         Your car manufacturer may still have access to your car\u2019s camera
     </string>
-    <!-- Title for the entrypoint that navigates to the App Function Access Settings page. [CHAR LIMIT=70]-->
-    <string name="app_function_access_settings_title">Agent control of other apps</string>
-    <!-- Summary for the entrypoint that navigates to the App Function Access Settings page. [CHAR LIMIT=130]-->
-    <string name="app_function_access_settings_summary">Perform actions on your device and in other apps</string>
     <!-- Title of infotainment apps accessing camera [CHAR LIMIT=40]-->
     <string name="camera_infotainment_apps_toggle_title">Infotainment apps</string>
     <!-- Summary of infotainment apps accessing camera [CHAR LIMIT=NONE]-->
@@ -1642,6 +1665,22 @@
     <string name="permission_grant_in_use">Only while using the app</string>
     <!-- Summary for the apps which have been granted permission for one-time use [CHAR LIMIT=40]-->
     <string name="permission_grant_ask">Ask every time</string>
+
+    <!-- TODO: (b/427794560) update strings for app function access when UX is finalized -->
+    <!-- AppFunction Permissions Pages --><skip/>
+
+    <!-- Title for the entrypoint that navigates to the App Function Access Settings page. [CHAR LIMIT=70]-->
+    <string name="app_function_access_settings_title">Agent control of other apps</string>
+    <!-- Summary for the entrypoint that navigates to the App Function Access Settings page. [CHAR LIMIT=130]-->
+    <string name="app_function_access_settings_summary">Perform actions on your device and in other apps</string>
+    <!-- Title for the entrypoint that navigates to the Manage App Function Access for specific Agent Settings page. [CHAR LIMIT=70]-->
+    <string name="agent_app_function_access_settings_title">App access</string>
+    <!-- Summary for the entrypoint that navigates to the Manage App Function Access for specific Agent Settings page. [CHAR LIMIT=130]-->
+    <string name="agent_app_function_access_settings_summary">Allow this agent to access info or take actions in apps</string>
+    <!-- Title for the entrypoint that navigates to the App Function Access of this Target app Settings page. [CHAR LIMIT=70]-->
+    <string name="target_app_function_access_settings_title">Agent access</string>
+    <!-- Summary for the entrypoint that navigates to the App Function Access  of this Target app Settings page. [CHAR LIMIT=130]-->
+    <string name="target_app_function_access_settings_summary">Agents that can access info or take actions in this app</string>
 
     <!-- security lock --><skip/>
     <!-- Title for security settings [CHAR LIMIT=20] -->
@@ -2008,9 +2047,6 @@
     <string name="show_layout_bounds_title">Show layout bounds</string>
     <!-- A quick control entry to control whether to force show the RTL layout direction [CHAR LIMIT=40] -->
     <string name="show_force_rtl_title">Force RTL layout direction</string>
-    <!-- A quick control entry to control whether the customization overlay is enabled or not [CHAR LIMIT=40] -->
-    <string name="show_customization_overlay_title">Customization overlay</string>
-
 
     <!-- Device Policy Management --><skip/>
     <!-- Device admin add activity title -->
@@ -2349,4 +2385,30 @@
     <!-- Toast message to let the user know that there is no supported function for this intent. [CHAR LIMIT=80]
     TODO(b/371591484): to update this string when UX finalizes it.-->
     <string name="unsupported_intents_toast_text">Your vehicle does not support this feature</string>
+
+    <string name="dialog_close_button_text">Close</string>
+    <string name="dialog_apply_button_text">Apply</string>
+    <string name="dialog_create_button_text">Create</string>
+
+    <string name="aspect_ratio_dialog_title">Aspect Ratio Settings</string>
+    <string name="aspect_ratio_dialog_message">The app will restart when you change the aspect ratio. You may lose unsaved changes. Some apps may not be optimized for certain aspect ratios.</string>
+    <string name="aspect_ratio_dialog_app_default_text">App default</string>
+    <string name="aspect_ratio_dialog_full_screen_text">Full screen</string>
+    <string name="aspect_ratio_dialog_half_screen_text">Half screen</string>
+    <string name="aspect_ratio_set_error">Failed to update the aspect ratio settings.</string>
+
+    <string name="display_density_dialog_title">Display size and text</string>
+    <string name="display_density_dialog_message">Make everything onscreen look bigger or smaller. The app will restart when you change the aspect ratio. You may lose unsaved changes. Some apps may not be optimized for certain size.</string>
+    <string name="display_density_dialog_smaller_text">0.85x</string>
+    <string name="display_density_dialog_default_text">1x (default)</string>
+    <string name="display_density_dialog_large_text">1.25x</string>
+    <string name="display_density_dialog_larger_text">1.5x</string>
+    <string name="display_density_set_error">Failed to update the display size and text.</string>
+
+    <!-- Title in dialog that pops up when an app requests permission to bind a widget [CHAR LIMIT=NONE] -->
+    <string name="allow_bind_app_widget_activity_allow_bind_title">Create widget and allow access?</string>
+    <!-- Message in dialog that pops up when an app requests permission to bind a widget [CHAR LIMIT=NONE] -->
+    <string name="allow_bind_app_widget_activity_allow_bind">After you create <xliff:g id="widget_label">%2$s</xliff:g> widget, <xliff:g id="widget_host_name">%1$s</xliff:g> can access everything displayed.</string>
+    <!-- Text for checkbox that pops up when an app requests permission to bind a widget [CHAR LIMIT=NONE] -->
+    <string name="allow_bind_app_widget_activity_always_allow_bind">Always allow <xliff:g id="widget_host_name">%1$s</xliff:g> to create widgets and access their data</string>
 </resources>

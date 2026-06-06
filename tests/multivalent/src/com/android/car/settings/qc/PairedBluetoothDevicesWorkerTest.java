@@ -26,6 +26,7 @@ import android.content.Context;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.settingslib.bluetooth.BluetoothEventManager;
 import com.android.settingslib.bluetooth.LocalBluetoothManager;
@@ -39,6 +40,9 @@ import org.mockito.MockitoAnnotations;
 import org.mockito.MockitoSession;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "MockitoSession was not concluded with 'finishMocking()'")
 public class PairedBluetoothDevicesWorkerTest {
     private final Context mContext = ApplicationProvider.getApplicationContext();
     private PairedBluetoothDevicesWorker mWorker;

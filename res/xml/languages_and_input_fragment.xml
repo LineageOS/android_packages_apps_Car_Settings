@@ -26,6 +26,12 @@
         settings:controller="com.android.car.settings.language.LanguageSettingsEntryPreferenceController"
         settings:occupant_front_passenger="read"
         settings:occupant_rear_passenger="read"/>
+    <ListPreference
+        android:key="@string/pk_regional_numbering_format"
+        android:title="@string/regional_numbering_format_title"
+        android:dialogTitle="@string/regional_numbering_format_title"
+        settings:controller="com.android.car.settings.language.RegionalNumberingFormatPreferenceController"
+        settings:iconSpaceReserved="true"/>
     <com.android.car.ui.preference.CarUiTwoActionIconPreference
         android:fragment="com.android.car.settings.applications.defaultapps.DefaultAutofillPickerFragment"
         android:key="@string/pk_autofill_picker_entry"

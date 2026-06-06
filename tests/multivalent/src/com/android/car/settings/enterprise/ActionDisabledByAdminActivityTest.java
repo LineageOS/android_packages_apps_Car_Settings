@@ -27,11 +27,16 @@ import android.content.Intent;
 import androidx.fragment.app.FragmentManager;
 import androidx.test.rule.ActivityTestRule;
 
+import com.android.car.settings.testutils.SkipOnRobolectric;
+
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.mockito.MockitoAnnotations;
 
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "Inherits failures from BaseEnterpriseTestCase")
 public class ActionDisabledByAdminActivityTest extends BaseEnterpriseTestCase {
 
     private static final String RESTRICTION_STRING = "RESTRICTION_STRING";

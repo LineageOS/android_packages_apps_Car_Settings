@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<!-- Copyright (C) 2025 The Android Open Source Project
+<!-- Copyright (C) 2026 The Android Open Source Project
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
@@ -25,6 +25,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="array" name="config_allowed_bluetooth_scanning_packages"/>
       <item type="array" name="config_debug_support_devices"/>
       <item type="array" name="config_debug_support_devices_exclude_car"/>
+      <item type="array" name="config_extra_settings_blocklist"/>
       <item type="array" name="config_fixed_notification_access_packages"/>
       <item type="array" name="config_ignore_ux_restrictions"/>
       <item type="array" name="config_ringtone_audio_attribute_usages_map_key"/>
@@ -76,6 +77,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="attr" name="profileSwitcherCurrentProfileColor"/>
       <item type="attr" name="profileSwitcherNameTextAppearance"/>
       <item type="attr" name="progress"/>
+      <item type="attr" name="screenType"/>
       <item type="attr" name="searchable"/>
       <item type="attr" name="showChevron"/>
       <item type="attr" name="suggestionsCornerRadius"/>
@@ -114,11 +116,6 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="color" name="aspect_ratio_icon_outline_color"/>
       <item type="color" name="bluetooth_bonded_device_background"/>
       <item type="color" name="bluetooth_bonded_device_foreground"/>
-      <item type="color" name="bluetooth_bonded_device_icon_color_checked"/>
-      <item type="color" name="bluetooth_bonded_device_icon_color_unchecked"/>
-      <item type="color" name="bluetooth_bonded_device_off_background_color"/>
-      <item type="color" name="bluetooth_device_icon_color"/>
-      <item type="color" name="bluetooth_disabled_device_background_color"/>
       <item type="color" name="bluetooth_disabled_device_icon_color"/>
       <item type="color" name="brightness_thumb_inner_ring_color"/>
       <item type="color" name="brightness_thumb_outer_ring_color"/>
@@ -131,10 +128,9 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="color" name="qc_default_icon_color"/>
       <item type="color" name="text_color_accent_with_disable"/>
       <item type="color" name="theme_toggle_button_background"/>
+      <item type="color" name="theme_toggle_button_background_unavailable"/>
       <item type="color" name="theme_toggle_button_foreground"/>
-      <item type="color" name="theme_toggle_button_icon_color_checked"/>
-      <item type="color" name="theme_toggle_button_icon_color_unchecked"/>
-      <item type="color" name="theme_toggle_button_off_background_color"/>
+      <item type="color" name="theme_toggle_button_foreground_unavailable"/>
       <item type="color" name="top_level_accessibility_background"/>
       <item type="color" name="top_level_accessibility_icon"/>
       <item type="color" name="top_level_applications_background"/>
@@ -190,6 +186,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="dimen" name="ap_preference_item_icon_margin_end"/>
       <item type="dimen" name="ap_preference_item_padding_end"/>
       <item type="dimen" name="ap_preference_item_padding_start"/>
+      <item type="dimen" name="aspect_ratio_dialog_width"/>
       <item type="dimen" name="aspect_ratio_icon_height"/>
       <item type="dimen" name="aspect_ratio_icon_width"/>
       <item type="dimen" name="block_by_admin_icon_padding"/>
@@ -317,6 +314,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="dimen" name="user_disclaimer_action_button_top_margin"/>
       <item type="dimen" name="user_disclaimer_text_size"/>
       <item type="dimen" name="wifi_share_page_margin"/>
+      <item type="drawable" name="aspect_ratio_dialog_container_background"/>
       <item type="drawable" name="bluetooth_bonded_device_rotary_background"/>
       <item type="drawable" name="brightness_seekbar_background"/>
       <item type="drawable" name="brightness_seekbar_track"/>
@@ -324,6 +322,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="drawable" name="car_ic_navigation_mute"/>
       <item type="drawable" name="car_ic_phone_volume"/>
       <item type="drawable" name="car_ic_phone_volume_mute"/>
+      <item type="drawable" name="collapsible_seekbar_preference_background"/>
       <item type="drawable" name="color_progress_bar"/>
       <item type="drawable" name="ic_add"/>
       <item type="drawable" name="ic_app_aspect_ratio_16_9"/>
@@ -338,6 +337,9 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="drawable" name="ic_arrow_forward"/>
       <item type="drawable" name="ic_audio_navi"/>
       <item type="drawable" name="ic_audio_sharing"/>
+      <item type="drawable" name="ic_audio_sharing_exit"/>
+      <item type="drawable" name="ic_audio_sharing_join"/>
+      <item type="drawable" name="ic_audio_sharing_primary"/>
       <item type="drawable" name="ic_backspace"/>
       <item type="drawable" name="ic_block"/>
       <item type="drawable" name="ic_blocked_by_admin"/>
@@ -409,6 +411,8 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="drawable" name="ic_qc_wifi_level_3"/>
       <item type="drawable" name="ic_qc_wifi_level_4"/>
       <item type="drawable" name="ic_qr"/>
+      <item type="drawable" name="ic_radio_btn_checked"/>
+      <item type="drawable" name="ic_radio_btn_unchecked"/>
       <item type="drawable" name="ic_remove_circle"/>
       <item type="drawable" name="ic_restore"/>
       <item type="drawable" name="ic_restricted_wifi_signal_0"/>
@@ -494,12 +498,18 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="id" name="button4"/>
       <item type="id" name="button4Icon"/>
       <item type="id" name="button4Text"/>
+      <item type="id" name="button_apply"/>
+      <item type="id" name="button_close"/>
       <item type="id" name="bytes_threshold"/>
       <item type="id" name="bytes_threshold_container"/>
       <item type="id" name="bytes_units"/>
       <item type="id" name="car_settings_activity_wrapper"/>
       <item type="id" name="carrier_info_text"/>
       <item type="id" name="checkbox"/>
+      <item type="id" name="collapsible_seekbar_preference_first_action_container"/>
+      <item type="id" name="collapsible_seekbar_preference_layout"/>
+      <item type="id" name="collapsible_seekbar_preference_second_action_container"/>
+      <item type="id" name="collapsible_seekbar_preference_second_action_item"/>
       <item type="id" name="colored_preference_divider"/>
       <item type="id" name="colored_preference_first_action_container"/>
       <item type="id" name="colored_preference_second_action_container"/>
@@ -509,6 +519,10 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="id" name="cycle_reset_day_of_month"/>
       <item type="id" name="data_usage_edit_text"/>
       <item type="id" name="date_picker"/>
+      <item type="id" name="dialog_message"/>
+      <item type="id" name="dialog_radio_group"/>
+      <item type="id" name="dialog_title"/>
+      <item type="id" name="dialog_view"/>
       <item type="id" name="dismiss_button"/>
       <item type="id" name="down_arrow_container"/>
       <item type="id" name="entity_header"/>
@@ -570,6 +584,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="id" name="regulatory_info"/>
       <item type="id" name="restricted_message"/>
       <item type="id" name="ringtone_picker_selected_id"/>
+      <item type="id" name="seekbar_container"/>
       <item type="id" name="settings_car_ui_focus_area"/>
       <item type="id" name="settings_content_focus_area"/>
       <item type="id" name="settings_focus_parking_view"/>
@@ -622,6 +637,8 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="integer" name="recent_notifications_days_threshold"/>
       <item type="integer" name="user_switcher_num_col"/>
       <item type="layout" name="action_buttons_preference"/>
+      <item type="layout" name="aspect_ratio_dialog_radio_buttons"/>
+      <item type="layout" name="audio_route_preference_group"/>
       <item type="layout" name="audio_sharing_device_selector_preference_group"/>
       <item type="layout" name="audio_stream_qr_preference"/>
       <item type="layout" name="bluetooth_pin_confirm"/>
@@ -630,6 +647,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="layout" name="choose_lock_password"/>
       <item type="layout" name="choose_lock_pattern"/>
       <item type="layout" name="choose_lock_pin"/>
+      <item type="layout" name="collapsible_seekbar_preference"/>
       <item type="layout" name="colored_two_action_switch_preference"/>
       <item type="layout" name="confirm_lock_password"/>
       <item type="layout" name="confirm_lock_pattern"/>
@@ -638,6 +656,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="layout" name="data_usage_summary_preference"/>
       <item type="layout" name="date_picker"/>
       <item type="layout" name="delete_preference_widget"/>
+      <item type="layout" name="display_density_dialog_radio_buttons"/>
       <item type="layout" name="divider_preference"/>
       <item type="layout" name="dropdown_preference_widget"/>
       <item type="layout" name="edit_profile_name_fragment"/>
@@ -666,6 +685,8 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="layout" name="time_picker"/>
       <item type="layout" name="top_level_preference"/>
       <item type="layout" name="top_level_recyclerview"/>
+      <item type="layout" name="two_column_radio_dialog"/>
+      <item type="layout" name="two_column_radio_dialog_activity"/>
       <item type="layout" name="usage_bytes_threshold_picker"/>
       <item type="layout" name="usage_cycle_reset_day_of_month_picker"/>
       <item type="layout" name="usage_indicator_preference"/>
@@ -713,11 +734,16 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="admin_financed_message"/>
       <item type="string" name="admin_profile_owner_message"/>
       <item type="string" name="admin_profile_owner_user_message"/>
+      <item type="string" name="agent_app_function_access_settings_summary"/>
+      <item type="string" name="agent_app_function_access_settings_title"/>
       <item type="string" name="alarm_ringtone_title"/>
       <item type="string" name="alarm_volume_title"/>
       <item type="string" name="alarms_and_reminders_title"/>
       <item type="string" name="all_applications"/>
       <item type="string" name="allow"/>
+      <item type="string" name="allow_bind_app_widget_activity_allow_bind"/>
+      <item type="string" name="allow_bind_app_widget_activity_allow_bind_title"/>
+      <item type="string" name="allow_bind_app_widget_activity_always_allow_bind"/>
       <item type="string" name="app_aspect_ratio_footer"/>
       <item type="string" name="app_data_usage"/>
       <item type="string" name="app_data_usage_allow_data_summary"/>
@@ -762,11 +788,15 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="apps_special_app_access_summary"/>
       <item type="string" name="apps_view_all_apps_title"/>
       <item type="string" name="aspect_ratio_action_button"/>
+      <item type="string" name="aspect_ratio_dialog_app_default_text"/>
+      <item type="string" name="aspect_ratio_dialog_full_screen_text"/>
+      <item type="string" name="aspect_ratio_dialog_half_screen_text"/>
+      <item type="string" name="aspect_ratio_dialog_message"/>
+      <item type="string" name="aspect_ratio_dialog_title"/>
       <item type="string" name="aspect_ratio_label"/>
-      <item type="string" name="assist_access_context_summary"/>
-      <item type="string" name="assist_access_context_title"/>
-      <item type="string" name="assist_access_screenshot_summary"/>
-      <item type="string" name="assist_access_screenshot_title"/>
+      <item type="string" name="aspect_ratio_set_error"/>
+      <item type="string" name="assist_access_screen_context_summary"/>
+      <item type="string" name="assist_access_screen_context_title"/>
       <item type="string" name="assist_and_voice_input_settings"/>
       <item type="string" name="assist_app_settings"/>
       <item type="string" name="assistant_and_voice_assistant_app_title"/>
@@ -777,6 +807,16 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="assistant_and_voice_use_text_from_screen_title"/>
       <item type="string" name="assistant_security_warning"/>
       <item type="string" name="audio_route_dialog_neutral_button_text"/>
+      <item type="string" name="audio_route_preference_available_to_join"/>
+      <item type="string" name="audio_route_preference_connecting_broadcast"/>
+      <item type="string" name="audio_route_preference_connecting_device"/>
+      <item type="string" name="audio_route_preference_connecting_failed"/>
+      <item type="string" name="audio_route_preference_joining_broadcast_failed"/>
+      <item type="string" name="audio_route_preference_leaving_broadcast"/>
+      <item type="string" name="audio_route_preference_leaving_broadcast_failed"/>
+      <item type="string" name="audio_route_preference_listening"/>
+      <item type="string" name="audio_route_preference_starting_broadcast"/>
+      <item type="string" name="audio_route_preference_starting_broadcast_failed"/>
       <item type="string" name="audio_route_selector_title"/>
       <item type="string" name="audio_route_selector_toast"/>
       <item type="string" name="audio_sharing_active_media_devices"/>
@@ -1007,6 +1047,9 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="device_status"/>
       <item type="string" name="device_status_activity_title"/>
       <item type="string" name="device_status_summary"/>
+      <item type="string" name="dialog_apply_button_text"/>
+      <item type="string" name="dialog_close_button_text"/>
+      <item type="string" name="dialog_create_button_text"/>
       <item type="string" name="direct_boot_unaware_dialog_message_car"/>
       <item type="string" name="disable_text"/>
       <item type="string" name="disabled_by_policy_title"/>
@@ -1019,8 +1062,23 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="disabled_by_policy_title_suspend_packages"/>
       <item type="string" name="disconnect"/>
       <item type="string" name="display_brightness"/>
+      <item type="string" name="display_density_dialog_default_text"/>
+      <item type="string" name="display_density_dialog_large_text"/>
+      <item type="string" name="display_density_dialog_larger_text"/>
+      <item type="string" name="display_density_dialog_message"/>
+      <item type="string" name="display_density_dialog_smaller_text"/>
+      <item type="string" name="display_density_dialog_title"/>
+      <item type="string" name="display_density_set_error"/>
       <item type="string" name="display_night_mode_summary"/>
       <item type="string" name="display_settings"/>
+      <item type="string" name="display_settings_screen_brightness_hint"/>
+      <item type="string" name="display_settings_screen_brightness_key"/>
+      <item type="string" name="display_settings_screen_brightness_name"/>
+      <item type="string" name="display_settings_screen_brightness_purpose"/>
+      <item type="string" name="display_settings_screen_brightness_values"/>
+      <item type="string" name="display_settings_screen_hint"/>
+      <item type="string" name="display_settings_screen_id"/>
+      <item type="string" name="display_settings_screen_intent"/>
       <item type="string" name="do_not_allow"/>
       <item type="string" name="domain_url_section_title"/>
       <item type="string" name="domain_urls_summary_none"/>
@@ -1155,6 +1213,15 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="hotspot_settings_title"/>
       <item type="string" name="incoming_call_volume_title"/>
       <item type="string" name="install_apps_permission_title"/>
+      <item type="string" name="invisible_screen_driving_state_driving"/>
+      <item type="string" name="invisible_screen_driving_state_hint"/>
+      <item type="string" name="invisible_screen_driving_state_key"/>
+      <item type="string" name="invisible_screen_driving_state_name"/>
+      <item type="string" name="invisible_screen_driving_state_parked"/>
+      <item type="string" name="invisible_screen_driving_state_purpose"/>
+      <item type="string" name="invisible_screen_driving_state_values"/>
+      <item type="string" name="invisible_screen_hint"/>
+      <item type="string" name="invisible_screen_id"/>
       <item type="string" name="kernel_version"/>
       <item type="string" name="keyboard_settings"/>
       <item type="string" name="keywords_display"/>
@@ -1327,6 +1394,9 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="notifications_recently_sent"/>
       <item type="string" name="number_of_device_admins"/>
       <item type="string" name="number_of_device_admins_none"/>
+      <item type="string" name="numbering_format_arab"/>
+      <item type="string" name="numbering_format_default"/>
+      <item type="string" name="numbering_format_latn"/>
       <item type="string" name="okay"/>
       <item type="string" name="one"/>
       <item type="string" name="opening_links_add_links_summary"/>
@@ -1367,6 +1437,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="qc_ui_mode_title"/>
       <item type="string" name="really_remove_account_message"/>
       <item type="string" name="really_remove_account_title"/>
+      <item type="string" name="regional_numbering_format_title"/>
       <item type="string" name="regulatory_info_text"/>
       <item type="string" name="regulatory_labels"/>
       <item type="string" name="remove_account_error_title"/>
@@ -1433,6 +1504,9 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="security_unlock_profile_summary"/>
       <item type="string" name="set_data_limit"/>
       <item type="string" name="set_data_warning"/>
+      <item type="string" name="set_device_state_controller_not_found"/>
+      <item type="string" name="set_device_state_controller_read_ony"/>
+      <item type="string" name="set_device_state_current_value_unknown"/>
       <item type="string" name="set_screen_lock"/>
       <item type="string" name="settings_label"/>
       <item type="string" name="settings_license_activity_loading"/>
@@ -1450,7 +1524,6 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="share_remote_bugreport_dialog_title"/>
       <item type="string" name="sharing_remote_bugreport_dialog_message"/>
       <item type="string" name="show_captions_toggle_title"/>
-      <item type="string" name="show_customization_overlay_title"/>
       <item type="string" name="show_dev_already"/>
       <item type="string" name="show_dev_countdown"/>
       <item type="string" name="show_dev_on"/>
@@ -1503,6 +1576,8 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="system_advanced_title"/>
       <item type="string" name="system_setting_title"/>
       <item type="string" name="system_update_settings_title"/>
+      <item type="string" name="target_app_function_access_settings_summary"/>
+      <item type="string" name="target_app_function_access_settings_title"/>
       <item type="string" name="terms_title"/>
       <item type="string" name="tether_settings_title_all"/>
       <item type="string" name="text_to_speech_current_engine"/>
@@ -1733,13 +1808,25 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="style" name="ColoredTwoActionSwitchPreferenceStyle"/>
       <item type="style" name="DataUsageSummaryCarrierInfoTextAppearance"/>
       <item type="style" name="DataUsageSummaryCarrierInfoWarningTextAppearance"/>
+      <item type="style" name="DialogActivityContainer"/>
+      <item type="style" name="DialogActivityTheme"/>
+      <item type="style" name="DialogApplyButton"/>
+      <item type="style" name="DialogButton"/>
+      <item type="style" name="DialogCloseButton"/>
+      <item type="style" name="DialogContainer"/>
+      <item type="style" name="DialogMessageAndActionContainer"/>
+      <item type="style" name="DialogMessageTextView"/>
+      <item type="style" name="DialogOptionsContainer"/>
+      <item type="style" name="DialogOptionsRadioButton"/>
+      <item type="style" name="DialogOptionsRadioGroup"/>
+      <item type="style" name="DialogTitle"/>
       <item type="style" name="FallbackHome"/>
       <item type="style" name="FallbackHome.SetupWizard"/>
       <item type="style" name="LockPattern"/>
       <item type="style" name="NumberPickerStyle"/>
       <item type="style" name="PinPadKey"/>
+      <item type="style" name="PreferenceButtonAppearance"/>
       <item type="style" name="PreferenceButtonIconAppearance"/>
-      <item type="style" name="PreferenceButtonTextAppearance"/>
       <item type="style" name="UserDisclaimerActionButtonTextStyle"/>
       <item type="style" name="UserDisclaimerButtonStyle"/>
       <item type="xml" name="about_settings_fragment"/>
@@ -1750,6 +1837,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="xml" name="alarms_and_reminders_fragment"/>
       <item type="xml" name="app_aspect_ratio_fragment"/>
       <item type="xml" name="app_data_usage_fragment"/>
+      <item type="xml" name="app_metadata"/>
       <item type="xml" name="app_specific_data_usage_fragment"/>
       <item type="xml" name="app_storage_settings_details_fragment"/>
       <item type="xml" name="application_details_fragment"/>
@@ -1758,6 +1846,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="xml" name="applications_settings_fragment"/>
       <item type="xml" name="apps_fragment"/>
       <item type="xml" name="assistant_and_voice_fragment"/>
+      <item type="xml" name="audio_route_picker_fragment"/>
       <item type="xml" name="audio_sharing_fragment"/>
       <item type="xml" name="audio_stream_fragment"/>
       <item type="xml" name="bluetooth_device_details_fragment"/>

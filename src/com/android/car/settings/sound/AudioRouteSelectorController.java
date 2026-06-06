@@ -16,112 +16,105 @@
 
 package com.android.car.settings.sound;
 
+import static com.android.car.settings.common.CollapsibleSeekbarPreference.STATE_MULTI_SELECTED;
+
 import android.car.drivingstate.CarUxRestrictions;
-import android.car.feature.Flags;
 import android.content.Context;
 
 import androidx.annotation.VisibleForTesting;
-import androidx.preference.ListPreference;
 
+import com.android.car.settings.Flags;
 import com.android.car.settings.R;
+import com.android.car.settings.common.CollapsibleSeekbarPreference;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.Logger;
 import com.android.car.settings.common.PreferenceController;
+import com.android.car.settings.sound.audiorouting.AudioRoutePreferenceGroup;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Controls the audio destination selection.
  */
-public class AudioRouteSelectorController extends PreferenceController<ListPreference> {
+public class AudioRouteSelectorController extends PreferenceController<AudioRoutePreferenceGroup>
+        implements CollapsibleSeekbarPreference.CollapsibleSeekbarUpdateListener {
     private static final Logger LOG = new Logger(AudioRouteSelectorController.class);
-    private AudioRoutesManager mAudioRoutesManager;
-    private AudioRouteItem mAudioRouteItem;
-    private int mUsage;
-    private AudioRoutesManager.AudioZoneConfigUpdateListener mUpdateListener =
-            () -> updateState(getPreference());
+    private AudioRoutesManager mRouteManager;
+
+    AudioRoutesManager.AudioRoutesUpdateListener mAudioRoutesUpdateListener =
+            audioRouteItems -> {
+                LOG.i("onAudioRoutesUpdated: " + audioRouteItems);
+                updatePreferenceOptions(audioRouteItems);
+            };
 
     public AudioRouteSelectorController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
-        mUsage = context.getResources().getInteger(R.integer.audio_route_selector_usage);
-        mAudioRoutesManager = new AudioRoutesManager(context, mUsage);
-        mAudioRoutesManager.setUpdateListener(mUpdateListener);
-    }
-
-    @Override
-    protected Class<ListPreference> getPreferenceType() {
-        return ListPreference.class;
+        mRouteManager = new AudioRoutesManager(context,
+                context.getResources().getInteger(R.integer.audio_route_selector_usage));
     }
 
     @Override
     protected void onCreateInternal() {
         super.onCreateInternal();
-        updatePreferenceOptions();
-
-    }
-
-    @Override
-    protected boolean handlePreferenceChanged(ListPreference preference,
-            Object newValue) {
-        String newAddress = (String) newValue;
-        String activeDeviceAddress = mAudioRoutesManager.getActiveDeviceAddress();
-        if (newAddress.equals(activeDeviceAddress)) {
-            return true;
-        }
-        mAudioRouteItem = mAudioRoutesManager.updateAudioRoute(newAddress);
-        return true;
+        mRouteManager.setAudioRoutesUpdateListener(mAudioRoutesUpdateListener);
     }
 
     @Override
     protected int getDefaultAvailabilityStatus() {
-        if (!Flags.carAudioDynamicDevices()) {
-            return CONDITIONALLY_UNAVAILABLE;
-        }
-        if (getContext().getResources().getBoolean(R.bool.config_allow_audio_destination_selection)
-                && mAudioRoutesManager.isAudioRoutingEnabled()
-                && mAudioRoutesManager.getAudioRouteList().size() > 1) {
+        if (Flags.newAudioRoutingUi()) {
             return AVAILABLE;
         }
         return CONDITIONALLY_UNAVAILABLE;
     }
 
-    private void updatePreferenceOptions() {
-        if (getAvailabilityStatus() == CONDITIONALLY_UNAVAILABLE) {
-            return;
-        }
-        List<String> entryValues = mAudioRoutesManager.getAudioRouteList();
-        List<String> entries = new ArrayList<>();
-        entryValues.stream().forEach(
-                v -> entries.add(mAudioRoutesManager.getDeviceNameForAddress(v)));
-
-        getPreference().setTitle(getContext().getString(R.string.audio_route_selector_title));
-        getPreference().setEntries(entries.toArray(new CharSequence[entries.size()]));
-        getPreference().setEntryValues(entryValues.toArray(new CharSequence[entries.size()]));
-        String entryValue = mAudioRoutesManager.getActiveDeviceAddress();
-        CharSequence entry = mAudioRoutesManager.getDeviceNameForAddress(
-                mAudioRoutesManager.getActiveDeviceAddress());
-        getPreference().setValue(entryValue);
-        getPreference().setSummary(entry);
+    @Override
+    protected Class<AudioRoutePreferenceGroup> getPreferenceType() {
+        return AudioRoutePreferenceGroup.class;
     }
 
-    @Override
-    protected void updateState(ListPreference preference) {
-        super.updateState(preference);
-        if (mAudioRouteItem != null) {
-            getPreference().setValue(mAudioRouteItem.getAddress());
-            getPreference().setSummary(mAudioRouteItem.getName());
+    private void updatePreferenceOptions(List<AudioRouteItem> audioRouteItems) {
+        if (getAvailabilityStatus() == CONDITIONALLY_UNAVAILABLE
+                || !mRouteManager.isAudioRoutingEnabled()) {
+            return;
+        }
+        LOG.i("Updating preferences options based on updated audio routes");
+        getPreference().removeAll();
+        for (AudioRouteItem item : audioRouteItems) {
+            // Broadcast is not displayed as a possible audio route.
+            if (item.getState().isBroadcastState()) continue;
+            AudioRoutePreference pref = new AudioRoutePreference(getContext(), item);
+            pref.setListener(this);
+            pref.setOnPreferenceChangeListener((preference, newValue) -> {
+                int volume = (Integer) newValue;
+                mRouteManager.setVolume(item.getAddress(), volume);
+                return true;
+            });
+            getPreference().addPreference(pref);
         }
     }
 
     @Override
     protected void onDestroyInternal() {
-        mAudioRoutesManager.tearDown();
+        mRouteManager.tearDown();
+    }
+
+    @Override
+    public void onSelected(String key, int currentState) {
+        mRouteManager.setUnicast(key);
+    }
+
+    @Override
+    public void onMultiSelected(String key, int currentState) {
+        if (currentState == STATE_MULTI_SELECTED) {
+            mRouteManager.leaveBroadcast(/* leavingAddress= */ key);
+        } else {
+            mRouteManager.joinBroadcast(/* joiningAddress= */ key);
+        }
     }
 
     @VisibleForTesting
     void setAudioRoutesManager(AudioRoutesManager audioRoutesManager) {
-        mAudioRoutesManager = audioRoutesManager;
+        mRouteManager = audioRoutesManager;
     }
 }

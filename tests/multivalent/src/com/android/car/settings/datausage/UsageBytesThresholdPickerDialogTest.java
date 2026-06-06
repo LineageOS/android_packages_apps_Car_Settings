@@ -32,6 +32,7 @@ import androidx.test.rule.ActivityTestRule;
 
 import com.android.car.settings.R;
 import com.android.car.settings.testutils.BaseCarSettingsTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -41,6 +42,9 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve BaseCarSettingsTestActivity")
 public class UsageBytesThresholdPickerDialogTest {
 
     private FragmentManager mFragmentManager;

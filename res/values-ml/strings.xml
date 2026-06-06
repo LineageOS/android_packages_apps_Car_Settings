@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"മീഡിയ"</string>
     <string name="language_settings" msgid="2079258598337245546">"ഭാഷകൾ"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"ഭാഷകളും ഇൻപുട്ടും"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"നമ്പറിംഗ് ഫോർമാറ്റ്"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"ഡിഫോൾട്ട്"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"ലാറ്റിൻ"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"അറബിക്"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"നിർദ്ദേശിച്ചത്"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"എല്ലാ ഭാഷകളും"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"കീബോർഡ്"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"മുന്നറിയിപ്പ് ശബ്‌ദങ്ങൾ"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"റിംഗ്‌ടോൺ, അറിയിപ്പുകൾ, അലാറം എന്നിവ"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"ഇനിപ്പറയുന്നതിൽ മീഡിയ പ്ലേ ചെയ്യുക"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"കേൾക്കുന്നു"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"ചേരാൻ ലഭ്യമാണ്"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"കണക്‌റ്റ് ചെയ്യുന്നു..."</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"ബ്രോഡ്‌കാസ്റ്റ് ആരംഭിക്കുന്നു..."</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"കണക്‌റ്റ് ചെയ്യുന്നു..."</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"%1$s എന്നതിലേക്ക് കണക്റ്റ് ചെയ്യാനായില്ല"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"ഓഡിയോ പങ്കിടൽ ആരംഭിക്കാനായില്ല"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"പുറത്തുപോകുന്നു..."</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"%1$s എന്നതിൽ നിന്നുള്ള ബ്രോഡ്‌കാസ്റ്റിൽ ചേരാനായില്ല"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"%1$s എന്നതിൽ നിന്നുള്ള ബ്രോഡ്‌കാസ്റ്റ് വിട്ടുപോകാനായില്ല"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"%1$s എന്നതിലേക്ക് മീഡിയ മാറുന്നു"</string>
     <string name="display_brightness" msgid="5718970880488110840">"തെളിച്ചം"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"കുറഞ്ഞ വെളിച്ചത്തിനനുസരിച്ച് സ്ക്രീൻ ക്രമീകരിക്കുക"</string>
@@ -356,7 +370,7 @@
     <string name="unused_apps" msgid="648471933781010395">"ഉപയോഗിക്കാത്ത ആപ്പുകൾ"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{ഉപയോഗിക്കാത്ത # ആപ്പ്}other{ഉപയോഗിക്കാത്ത # ആപ്പുകൾ}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"അനുമതികൾ നീക്കം ചെയ്‌ത് ഇടം സൃഷ്‌ടിക്കുക"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"വീക്ഷണ അനുപാതം (പരീക്ഷണാത്മകം)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"വീക്ഷണ അനുപാതം"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"തുറക്കുക"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"ആപ്പ് ഡിഫോൾട്ട്"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"പൂർണ്ണ സ്ക്രീൻ"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"കുറിപ്പ്: റീബൂട്ട് ചെയ്‌ത ശേഷം, വാഹനം അൺലോക്ക് ചെയ്യുന്നത് വരെ ഈ ആപ്പിന് പ്രവർത്തനം തുടങ്ങാൻ കഴിയില്ല."</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"അസിസ്‌റ്റും വോയ്‌സ് ഇൻപുട്ടും"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"സഹായ ആപ്പ്"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"സ്ക്രീനിലെ ടെക്‌സ്‌റ്റ് ഉപയോഗിക്കുക"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"ടെക്‌സ്‌റ്റ് ആയി സ്ക്രീൻ ഉള്ളടക്കങ്ങൾ ആക്‌സസ് ചെയ്യാൻ, സഹായ ആപ്പിനെ അനുവദിക്കുക"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"സ്ക്രീൻഷോട്ട് ഉപയോഗിക്കുക"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"സ്ക്രീനിലെ ഒരു ചിത്രം ആക്‌സസ് ചെയ്യാൻ, സഹായ ആപ്പിനെ അനുവദിക്കുക"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"സ്ക്രീൻ, ആപ്പ് ഡാറ്റ ഉപയോഗിക്കുക"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"നിങ്ങളുടെ സ്ക്രീനിൽ തുറന്നിരിക്കുന്ന ആപ്പിൽ നിന്നുള്ള വിവരങ്ങളും ഉള്ളടക്കവും ആക്‌സസ് ചെയ്യാൻ ഈ അസിസ്റ്റന്റിനെ അനുവദിക്കുക"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"വോയ്‌സ് ഇൻപുട്ട്"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"സ്വയമേവ പൂരിപ്പിക്കൽ സേവനം"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"ഒന്നുമില്ല"</string>
@@ -700,8 +712,6 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"ഡ്രൈവ് ചെയ്യാൻ നിങ്ങളെ സഹായിക്കുന്നതിനായി നിങ്ങൾക്ക് വേണമെന്ന് കാർ നിർമ്മാതാവ് ആവശ്യപ്പെടുന്ന ആപ്പുകൾ"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"നയം"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"കാർ നിർമ്മാതാവിന് നിങ്ങളുടെ കാറിന്റെ ക്യാമറയിലേക്ക് തുടർന്നും ആക്‌സസ് ലഭിച്ചേക്കാം"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"മറ്റ് ആപ്പുകളുടെ ഏജന്റ് നിയന്ത്രണം"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"നിങ്ങളുടെ ഉപകരണത്തിലും മറ്റ് ആപ്പുകളിലും പ്രവർത്തനങ്ങൾ നടത്തുക"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"ഇൻഫോറ്റേയിൻമെന്റ് ആപ്പുകൾ"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"ചിത്രങ്ങളെടുക്കാനും വീഡിയോ റെക്കോർഡ് ചെയ്യാനും ഇൻഫോറ്റേയിൻമെന്റ് ആപ്പുകളെ അനുവദിക്കുക"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"അനുവാദമുള്ളവ"</string>
@@ -709,6 +719,12 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"അനുവാദമില്ലാത്തവ"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"ആപ്പ് ഉപയോഗിക്കുമ്പോൾ മാത്രം"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"എല്ലായ്‌പ്പോഴും ചോദിക്കുക"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"മറ്റ് ആപ്പുകളുടെ ഏജന്റ് നിയന്ത്രണം"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"നിങ്ങളുടെ ഉപകരണത്തിലും മറ്റ് ആപ്പുകളിലും പ്രവർത്തനങ്ങൾ നടത്തുക"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"ആപ്പ് ആക്‌സസ്"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"ആപ്പുകളിൽ വിവരങ്ങൾ ആക്‌സസ് ചെയ്യാനോ പ്രവർത്തനങ്ങൾ നടത്താനോ ഈ ഏജന്റിനെ അനുവദിക്കുക"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"ഏജന്റ് ആക്സസ്"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"ഈ ആപ്പിൽ വിവരങ്ങൾ ആക്‌സസ് ചെയ്യാനോ പ്രവർത്തനങ്ങൾ നടത്താനോ കഴിയുന്ന ഏജന്റുകൾ"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"സുരക്ഷ"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"സ്ക്രീൻ ലോക്ക്"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"ഒന്നുമില്ല"</string>
@@ -835,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"ഡ്രൈവ് മോഡ് സജ്ജീകരിക്കുക"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"ലേഔട്ട് ബൗണ്ടുകൾ കാണിക്കുക"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"RTL ലേഔട്ട് ഡയറക്ഷൻ നിർബന്ധമാക്കുക"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"ഇഷ്ടാനുസൃതമാക്കൽ ഓവർലേ"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"ഇൻഫോറ്റേയിൻമെന്റ് സിസ്‌റ്റം അഡ്‌മിൻ"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"സജീവമാക്കിയ ആപ്പുകൾ"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"നിഷ്ക്രിയമാക്കിയ ആപ്പുകൾ"</string>
@@ -972,4 +987,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"പ്ലാനുകൾ കാണുക"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"പൂർത്തിയായി"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"നിങ്ങളുടെ വാഹനം ഈ ഫീച്ചർ പിന്തുണയ്ക്കുന്നില്ല"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"അടയ്ക്കുക"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"ബാധകമാക്കുക"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"സൃഷ്ടിക്കുക"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"വീക്ഷണ അനുപാത ക്രമീകരണം"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"നിങ്ങൾ വീക്ഷണ അനുപാതം മാറ്റുകയാണെങ്കിൽ ആപ്പ് റീസ്റ്റാർട്ട് ചെയ്യും. സംരക്ഷിക്കാത്ത മാറ്റങ്ങൾ നഷ്‌ടമായേക്കാം. ചില ആപ്പുകൾ നിർദ്ദിഷ്ട വീക്ഷണ അനുപാതങ്ങൾക്കായി ഒപ്റ്റിമൈസ് ചെയ്തേക്കില്ല."</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"ആപ്പ് ഡിഫോൾട്ട്"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"പൂർണ്ണ സ്ക്രീൻ"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"പകുതി സ്ക്രീൻ"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"വീക്ഷണ അനുപാതം ക്രമീകരണം അപ്ഡേറ്റ് ചെയ്യാനായില്ല."</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"ഡിസ്പ്ലേ വലുപ്പവും ടെക്‌സ്റ്റും"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"ഓൺസ്ക്രീനിലുള്ള എല്ലാം വലുതോ ചെറുതോ ആയി കാണിക്കുക. നിങ്ങൾ വീക്ഷണ അനുപാതം മാറ്റുകയാണെങ്കിൽ ആപ്പ് റീസ്റ്റാർട്ട് ചെയ്യും. സംരക്ഷിക്കാത്ത മാറ്റങ്ങൾ നഷ്‌ടമായേക്കാം. ചില ആപ്പുകൾ നിർദ്ദിഷ്ട വലുപ്പത്തിനായി ഒപ്‌റ്റിമൈസ് ചെയ്‌തേക്കില്ല."</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"0.85x"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"1x (ഡിഫോൾട്ട്)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"1.25x"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"1.5x"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"ഡിസ്പ്ലേ വലുപ്പവും ടെക്സ്റ്റും അപ്ഡേറ്റ് ചെയ്യാനായില്ല."</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"വിജറ്റ് സൃഷ്ടിച്ച് ആക്‌സസ് അനുവദിക്കണോ?"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"<xliff:g id="WIDGET_LABEL">%2$s</xliff:g> വിജറ്റ് സൃഷ്ടിച്ചതിന് ശേഷം, പ്രദർശിപ്പിച്ചിരിക്കുന്ന എല്ലാം ആക്‌സസ് ചെയ്യാൻ <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> എന്നതിന് കഴിയും."</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"വിജറ്റുകൾ സൃഷ്ടിച്ച് അവയുടെ ഡാറ്റ ആക്‌സസ് ചെയ്യാൻ <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> എന്നതിനെ എല്ലായ്‌പ്പോഴും അനുവദിക്കുക"</string>
 </resources>

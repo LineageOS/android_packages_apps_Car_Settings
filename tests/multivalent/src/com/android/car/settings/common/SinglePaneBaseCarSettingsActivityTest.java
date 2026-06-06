@@ -23,6 +23,7 @@ import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 
 import android.car.drivingstate.CarUxRestrictions;
+import android.content.Intent;
 
 import androidx.preference.Preference;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -31,10 +32,14 @@ import androidx.test.rule.ActivityTestRule;
 import com.android.car.settings.testutils.BaseCarSettingsTestActivity;
 import com.android.car.settings.testutils.BaseTestSettingsFragment;
 import com.android.car.settings.testutils.SinglePaneTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.Rule;
 import org.junit.Test;
 
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve SinglePaneTestActivity")
 public class SinglePaneBaseCarSettingsActivityTest
         extends BaseCarSettingsActivityTestCase<SinglePaneTestActivity> {
 
@@ -78,5 +83,29 @@ public class SinglePaneBaseCarSettingsActivityTest
 
         assertThat(((BaseTestSettingsFragment) getCurrentFragment()).getUxRestrictions()
                 .isSameRestrictions(restrictions)).isTrue();
+    }
+
+    /**
+     * Standard Android practice is to have getIntent() return the most up-to-date Intent
+     * to prevent stale intents on singleTop or singleInstance Activities. If not overwritten, an
+     * Activity could launch a new Fragment with extras from a different Intent.
+     *
+     * <p> Subclasses of {@link BaseCarSettingsActivity} that need a different behavior, for example
+     * caching Intent data during {@link Activity#onCreate}, should do so separately rather than
+     * relying on getIntent() to return the initialization data.
+     */
+    @Test
+    public void onNewIntent_setsIntent() throws Throwable {
+        Intent newIntent = new Intent(
+                androidx.test.core.app.ApplicationProvider.getApplicationContext(),
+                SinglePaneTestActivity.class);
+        newIntent.putExtra("test_extra", "test_value");
+
+        mActivityTestRule.runOnUiThread(() -> {
+            mActivity.onNewIntent(newIntent);
+        });
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+
+        assertThat(mActivity.getIntent().getStringExtra("test_extra")).isEqualTo("test_value");
     }
 }

@@ -175,8 +175,8 @@
     <string name="wifi_error" msgid="3105105447117289410">"ఎర్రర్"</string>
     <string name="network_connection_request_dialog_title" msgid="8449606155059098762">"<xliff:g id="APPNAME">%1$s</xliff:g>తో ఉపయోగించుకునే పరికరం"</string>
     <string name="network_connection_timeout_dialog_message" msgid="2536299451668687586">"పరికరాలు ఏవీ కనుగొనబడలేదు. పరికరాలు ఆన్‌లో ఉన్నాయని మరియు కనెక్ట్ చేయడానికి అందుబాటులో ఉన్నాయని నిర్ధారించుకోండి."</string>
-    <string name="network_connection_timeout_dialog_ok" msgid="2228662561126434792">"మళ్లీ ప్రయత్నించు"</string>
-    <string name="network_connection_errorstate_dialog_message" msgid="4268321315241218483">"ఏదో తప్పు జరిగింది. ఈ అప్లికేషన్ పరికరాన్ని ఎంచుకునే రిక్వెస్ట్‌ను రద్దు చేసింది."</string>
+    <string name="network_connection_timeout_dialog_ok" msgid="2228662561126434792">"మళ్లీ ట్రై చేయండి"</string>
+    <string name="network_connection_errorstate_dialog_message" msgid="4268321315241218483">"ఏదో తప్పు జరిగింది. ఈ అప్లికేషన్ డివైజ్‌ను ఎంచుకునే రిక్వెస్ట్‌ను రద్దు చేసింది."</string>
     <string name="network_connection_connect_successful" msgid="7893957133113302365">"విజయవంతంగా కనెక్ట్ చేయబడింది"</string>
     <string name="network_connection_request_dialog_showall" msgid="776613149566461487">"అన్నింటినీ చూపు"</string>
     <string name="progress_scanning" msgid="7191583064717479795">"సెర్చ్ చేయడం"</string>
@@ -188,9 +188,9 @@
     <string name="bluetooth_toggle_title" msgid="1431803611346881088">"బ్లూటూత్‌ను ఉపయోగించండి"</string>
     <string name="bluetooth_device" msgid="3178478829314083240">"పేరులేని పరికరం"</string>
     <string name="bluetooth_paired_devices" msgid="6463199569164652410">"జత చేయబడిన పరికరాలు"</string>
-    <string name="bluetooth_pair_new_device" msgid="6948753485443263095">"కొత్త పరికరాన్ని పెయిర్ చేయండి"</string>
+    <string name="bluetooth_pair_new_device" msgid="6948753485443263095">"కొత్త డివైజ్‌ను పెయిర్ చేయండి"</string>
     <string name="bluetooth_pair_new_device_summary" msgid="2497221247690369031">"పెయిర్ చేయడం కోసం బ్లూటూత్ ఆన్ చేయబడుతుంది"</string>
-    <string name="bluetooth_disconnect_title" msgid="7675271355910637528">"పరికరాన్ని డిస్‌కనెక్ట్ చేయాలా?"</string>
+    <string name="bluetooth_disconnect_title" msgid="7675271355910637528">"డివైజ్‌ను డిస్‌కనెక్ట్ చేయాలా?"</string>
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"మీ వెహికల్‌ <xliff:g id="DEVICE_NAME">%1$s</xliff:g> నుండి డిస్‌కనెక్ట్ అవుతుంది."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"వాహనం బ్లూటూత్ అడ్రస్‌: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"పరికర బ్లూటూత్ అడ్రస్: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
@@ -242,12 +242,16 @@
     <string name="bluetooth_pin_values_hint" msgid="1561325817559141687">"సాధారణంగా 0000 లేదా 1234"</string>
     <string name="bluetooth_notif_title" msgid="8374602799367803335">"జత చేయడానికి రిక్వెస్ట్‌"</string>
     <string name="bluetooth_notif_message" msgid="1060821000510108726">"<xliff:g id="DEVICE_NAME">%1$s</xliff:g>తో పెయిర్ చేయడానికి ట్యాప్ చేయండి."</string>
-    <string name="bluetooth_device_picker" msgid="673238198452345475">"బ్లూటూత్ పరికరాన్ని ఎంచుకోండి"</string>
+    <string name="bluetooth_device_picker" msgid="673238198452345475">"బ్లూటూత్ డివైజ్‌ను ఎంచుకోండి"</string>
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"బ్లూటూత్"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"ఫోన్"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"మీడియా"</string>
     <string name="language_settings" msgid="2079258598337245546">"భాషలు"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"భాషలు &amp; ఇన్‌పుట్"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"నంబరింగ్ ఫార్మాట్"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"ఆటోమేటిక్ సెట్టింగ్"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"లాటిన్"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"అరబిక్"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"సూచించినవి"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"అన్ని భాషలు"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"కీబోర్డ్"</string>
@@ -273,8 +277,18 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"అలర్ట్ సౌండ్‌లు"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"రింగ్‌టోన్, నోటిఫికేషన్, అలారం"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"ఇందులో మీడియా ప్లే చేయండి"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"వింటోంది"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"చేరడానికి అందుబాటులో ఉంది"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"కనెక్ట్ అవుతోంది..."</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"ప్రసారం ప్రారంభమవుతోంది..."</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"కనెక్ట్ అవుతోంది..."</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"%1$s‌కు కనెక్ట్ చేయడం సాధ్యపడలేదు"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"ఆడియో షేరింగ్‌ను ప్రారంభించడం విఫలమైంది"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"నిష్క్రమిస్తోంది…"</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"%1$s నుండి ప్రసారంలో చేరడం విఫలమైంది"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"%1$s నుండి ప్రసారంలో ఎగ్జిట్ అవ్వడం విఫలమైంది"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"మీడియా %1$sకు మారుతోంది"</string>
-    <string name="display_brightness" msgid="5718970880488110840">"ప్రకాశం"</string>
+    <string name="display_brightness" msgid="5718970880488110840">"బ్రైట్‌నెస్"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"స్క్రీన్‌ను తక్కువ కాంతికి సర్దుబాటు చేయండి"</string>
     <string name="units_settings" msgid="402325305096925886">"యూనిట్‌లు"</string>
     <string name="units_speed_title" msgid="7115143916747108160">"వేగం"</string>
@@ -356,7 +370,7 @@
     <string name="unused_apps" msgid="648471933781010395">"ఉపయోగించని యాప్‌లు"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{# ఉపయోగించని యాప్}other{# ఉపయోగించని యాప్‌లు}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"అనుమతులను తీసివేసి స్పేస్‌ను ఖాళీ చేయండి"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"ఆకార నిష్పత్తి (ప్రయోగాత్మకం)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"ఆకార నిష్పత్తి"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"తెరవండి"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"యాప్ ఆటోమేటిక్ సెట్టింగ్"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"ఫుల్-స్క్రీన్"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"గమనిక: రీబూట్ చేసిన తర్వాత, మీరు మీ వాహనాన్ని అన్‌లాక్ చేసే వరకు ఈ యాప్ ప్రారంభం కాదు."</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"అసిస్టెంట్ &amp; వాయిస్ ఇన్‌పుట్"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"సహాయక యాప్"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"స్క్రీన్‌లోని వచనాన్ని ఉపయోగించండి"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"స్క్రీన్ కంటెంట్‌లను వచన రూపంలో యాక్సెస్ చేయడానికి సహాయక యాప్‌ను అనుమతిస్తుంది"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"స్క్రీన్‌షాట్‌ను ఉపయోగించండి"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"స్క్రీన్ చిత్రాన్ని యాక్సెస్ చేయడానికి సహాయక యాప్‌ను అనుమతిస్తుంది"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"స్క్రీన్ డేటాను, యాప్ డేటాను ఉపయోగించండి"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"మీ స్క్రీన్‌పై తెరిచి ఉన్న యాప్ నుండి సమాచారాన్ని, కంటెంట్‌ను యాక్సెస్ చేయడానికి ఈ అసిస్టెంట్‌ను అనుమతించండి"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"వాయిస్ ఇన్‌పుట్"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"ఆటోమేటిక్ ఫిల్ సర్వీస్"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"ఏదీ కాదు"</string>
@@ -424,7 +436,7 @@
     <string name="apps_settings_title" msgid="3982535942394315336">"యాప్‌లు"</string>
     <string name="apps_recently_opened" msgid="5320377037971195984">"ఇటీవల తెరిచినవి"</string>
     <string name="apps_view_all_apps_title" msgid="2322120325505230530">"అన్ని %1$d యాప్‌లను చూడండి"</string>
-    <string name="apps_permission_manager_title" msgid="8776335943862484131">"అనుమతి మేనేజర్"</string>
+    <string name="apps_permission_manager_title" msgid="8776335943862484131">"అనుమతి (పర్మిషన్) మేనేజర్"</string>
     <string name="apps_permission_manager_summary" msgid="4180424218228141274">"మీ డేటాకు యాప్ యాక్సెస్‌ను కంట్రోల్ చేయండి"</string>
     <string name="apps_default_apps_summary" msgid="2017792579839972926">"Assistant, ఇంకా మరిన్నింటి కోసం"</string>
     <string name="performance_impacting_apps_summary" msgid="7762122057244111162">"{count,plural, =1{# యాప్, పనితీరును ప్రభావితం చేస్తుంది}other{# యాప్, పనితీరును ప్రభావితం చేస్తున్నాయి}}"</string>
@@ -490,7 +502,7 @@
     <string name="microphone_settings_loading_app_permission_stats" msgid="4357161201098081615">"లోడ్ చేస్తోంది…"</string>
     <string name="system_setting_title" msgid="6864599341809463440">"సిస్టమ్"</string>
     <string name="system_update_settings_title" msgid="8448588267784138855">"సిస్టమ్ అప్‌డేట్‌లు"</string>
-    <string name="system_advanced_title" msgid="6303355131691523362">"అధునాతనం"</string>
+    <string name="system_advanced_title" msgid="6303355131691523362">"అడ్వాన్స్‌డ్"</string>
     <string name="system_advanced_summary" msgid="5833643795981791953">"పరిచయం, చట్టపరమైన సమాచారం, రీసెట్, మరిన్ని"</string>
     <string name="restart_infotainment_system_title" msgid="5174129167446756511">"సమాచారంతో కూడిన వినోదం సిస్టమ్‌ను రీస్టార్ట్ చేయండి"</string>
     <string name="restart_infotainment_system_dialog_text" msgid="6395281407323116808">"మీ కారు తాలూకు సమాచారంతో కూడిన వినోదం సిస్టమ్‌ను రీస్టార్ట్ చేయడానికి కొన్ని నిమిషాలు పట్టవచ్చు. మీరు కొనసాగాలనుకుంటున్నారా?"</string>
@@ -521,7 +533,7 @@
     <string name="terms_title" msgid="5201471373602628765">"నిబంధనలు మరియు షరతులు"</string>
     <string name="webview_license_title" msgid="6442372337052056463">"సిస్టమ్ వెబ్ వీక్షణ లైసెన్స్‌లg"</string>
     <string name="wallpaper_attributions" msgid="9201272150014500697">"వాల్‌పేపర్‌లు"</string>
-    <string name="wallpaper_attributions_values" msgid="4292446851583307603">"ఉపగ్రహ ఫోటోలను అందించినవారు:\n©2014 CNES / Astrium, DigitalGlobe, Bluesky"</string>
+    <string name="wallpaper_attributions_values" msgid="4292446851583307603">"శాటిలైట్ ఇమేజ్‌లను ప్రొవైడ్ చేసిన వారు:\n©2014 CNES / Astrium, DigitalGlobe, Bluesky"</string>
     <string name="model_info" msgid="4966408071657934452">"మోడల్"</string>
     <string name="status_serial_number" msgid="9158889113131907656">"సీరియల్ నంబర్"</string>
     <string name="hardware_revision" msgid="5713759927934872874">"హార్డ్‌వేర్ వెర్షన్"</string>
@@ -534,7 +546,7 @@
     <string name="show_dev_already" msgid="1678087328973865736">"అవసరం లేదు, మీరు ఇప్పటికే డెవలపర్‌గా ఉన్నారు."</string>
     <string name="developer_options_settings" msgid="1530739225109118480">"డెవలపర్ ఆప్షన్లు"</string>
     <string name="reset_options_title" msgid="4388902952861833420">"రీసెట్ ఆప్షన్లు"</string>
-    <string name="reset_options_summary" msgid="5508201367420359293">"నెట్‌వర్క్, యాప్‌లు లేదా పరికరాన్ని రీసెట్ చేయండి"</string>
+    <string name="reset_options_summary" msgid="5508201367420359293">"నెట్‌వర్క్, యాప్‌లు లేదా డివైజ్‌ను రీసెట్ చేయండి"</string>
     <string name="reset_network_title" msgid="3077846909739832734">"Wi‑Fi, బ్లూటూత్‌ని రీసెట్ చేయండి"</string>
     <string name="reset_network_desc" msgid="3332203703135823033">"ఇది Wi‑Fi, బ్లూటూత్ సెట్టింగ్‌లను రీసెట్ చేస్తుంది, గతంలో కనెక్ట్ చేయబడిన మెమరీని తీసివేస్తుంది:"</string>
     <string name="reset_network_item_wifi" msgid="2876370861806060314"><li>"Wi‑Fi నెట్‌వర్క్‌లు, పాస్‌వర్డ్‌లు"</li></string>
@@ -607,16 +619,16 @@
     <string name="add_user_error_title" msgid="7589792057846396341">"కొత్త ప్రొఫైల్‌ను‌ క్రియేట్ చేయలేకపోయాము"</string>
     <string name="delete_user_dialog_title" msgid="575517556232943687">"ఈ ప్రొఫైల్‌ను తొలగించాలా?"</string>
     <string name="delete_user_dialog_message" msgid="3916865958419051299">"ఈ ప్రొఫైల్‌లోని మొత్తం యాప్‌లు, డేటా తొలగించబడతాయి"</string>
-    <string name="delete_user_error_title" msgid="287249031795906102">"ప్రొఫైల్ తొలగించబడలేదు. మీరు పరికరాన్ని రీస్టార్ట్ చేసి, మళ్లీ ట్రై చేయవచ్చు."</string>
+    <string name="delete_user_error_title" msgid="287249031795906102">"ప్రొఫైల్ తొలగించబడలేదు. మీరు డివైజ్‌ను రీస్టార్ట్ చేసి, మళ్లీ ట్రై చేయవచ్చు."</string>
     <string name="delete_user_error_set_ephemeral_title" msgid="9062453678745644817">"మీరు ప్రొఫైళ్లను మార్చినప్పుడు లేదా వాహనాన్ని రీస్టార్ట్ చేసినప్పుడు ఈ ప్రొఫైల్ తొలగించబడుతుంది."</string>
     <string name="delete_user_error_dismiss" msgid="429156446763738273">"విస్మరించు"</string>
-    <string name="delete_user_error_retry" msgid="5116434895572670563">"మళ్లీ ప్రయత్నించు"</string>
+    <string name="delete_user_error_retry" msgid="5116434895572670563">"మళ్లీ ట్రై చేయండి"</string>
     <string name="delete_last_user_dialog_title" msgid="3454454005909291260">"చివరి యూజర్ ప్రొఫైల్‌ను తొలగించాలా?"</string>
     <string name="delete_last_user_delete_warning" msgid="7189499586859833988">"మీరు ఈ వాహనం కోసం మిగిలి ఉన్న ఏకైక ప్రొఫైల్‌ను తొలగిస్తే, ఈ ప్రొఫైల్‌తో అనుబంధించబడి ఉన్న మొత్తం డేటా, సెట్టింగ్‌లు, యాప్‌లు ఫ్యాక్టరీ రీసెట్ చేయబడతాయి."</string>
     <string name="delete_last_user_system_setup_required_message" msgid="726196874941282088">"రీసెట్ చేసిన తర్వాత, మీరు కొత్త ప్రొఫైల్‌ను సెటప్ చేయవచ్చు."</string>
-    <string name="choose_new_admin_title" msgid="1915428454917699587">"కొత్త నిర్వాహకుడిని ఎంచుకోండి"</string>
+    <string name="choose_new_admin_title" msgid="1915428454917699587">"కొత్త అడ్మిన్ ను ఎంచుకోండి"</string>
     <string name="choose_new_admin_message" msgid="7468286545352043354">"మీకు కనీసం ఒక నిర్వాహకుడు అవసరం. ఈ నిర్వహకుడిని తొలగించడానికి, ముందుగా ఒక ప్రత్యామ్నాయాన్ని ఎంచుకోండి."</string>
-    <string name="choose_new_admin_label" msgid="5987653639387437939">"నిర్వాహకుడిని ఎంచుకోండి"</string>
+    <string name="choose_new_admin_label" msgid="5987653639387437939">"అడ్మిన్‌ను ఎంచుకోండి"</string>
     <string name="user_switch" msgid="6544839750534690781">"మార్చు"</string>
     <string name="current_user_name" msgid="3813671533249316823">"మీరు (%1$s)"</string>
     <string name="user_name_label" msgid="3210832645046206845">"పేరు"</string>
@@ -652,7 +664,7 @@
     <string name="no_accounts_added" msgid="5148163140691096055">"ఖాతాలు జోడించబడలేదు"</string>
     <string name="account_list_title" msgid="7631588514613843065">"<xliff:g id="CURRENT_USER_NAME">%1$s</xliff:g> యొక్క ఖాతాలు"</string>
     <string name="account_auto_sync_title" msgid="3238816995364191432">"డేటాను ఆటోమేటిక్‌గా సింక్ చేయండి"</string>
-    <string name="account_auto_sync_summary" msgid="6963837893148304128">"డేటాను ఆటోమేటిక్‌గా రిఫ్రెష్ చేసేలా యాప్‌లు అనుమతించబడతాయి"</string>
+    <string name="account_auto_sync_summary" msgid="6963837893148304128">"యాప్‌లు, డేటాను ఆటోమేటిక్‌గా రిఫ్రెష్ చేస్తాయి"</string>
     <string name="data_usage_auto_sync_on_dialog_title" msgid="8068513213445588532">"ఆటోమేటిక్ డేటా సింకింగ్‌ను అనుమతించాలా?"</string>
     <string name="data_usage_auto_sync_on_dialog" msgid="8683935973719807821">"మీరు వెబ్‌లో మీ ఖాతాలకు చేసే ఏవైనా మార్పులు, మీ వెహికల్‌కు ఆటోమేటిక్‌గా కాపీ చేయబడతాయి.\n\nకొన్ని ఖాతాలు మీరు వెహికల్‌లో చేసే ఏవైనా మార్పులను వెబ్‌కు కూడా ఆటోమేటిక్‌గా కాపీ చేయవచ్చు."</string>
     <string name="data_usage_auto_sync_off_dialog_title" msgid="6683011954002351091">"ఆటోమేటిక్ డేటా సింకింగ్‌ను అనుమతించవద్దా?"</string>
@@ -700,8 +712,6 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"డ్రైవింగ్ చేయడంలో మీకు సహాయపడటానికి మీ కారు తయారీదారుకు (మ్యానుఫ్యాక్చరర్‌కు) కావాల్సిన యాప్‌లు"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"పాలసీ"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"మీ కారు తయారీదారుకు ఇప్పటికీ మీ కారు కెమెరా‌కు యాక్సెస్ ఉండవచ్చు"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"ఇతర యాప్‌లకు సంబంధించిన ఏజెంట్ కంట్రోల్"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"మీ డివైజ్‌లో, ఇతర యాప్‌ల్లో చర్యలను అమలు చేయండి"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"సమాచారంతో కూడిన వినోదం అందించే యాప్‌లు"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"ఫోటోలు తీయడానికి, వీడియోను రికార్డ్ చేయడానికి సమాచారంతో కూడిన వినోదం అందించే యాప్‌లను అనుమతించండి"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"అనుమతించినవి"</string>
@@ -709,6 +719,12 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"అనుమతించనివి"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"యాప్‌ను ఉపయోగిస్తున్నప్పుడు మాత్రమే"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"ప్రతిసారీ అడగండి"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"ఇతర యాప్‌లకు సంబంధించిన ఏజెంట్ కంట్రోల్"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"మీ డివైజ్‌లో, ఇతర యాప్‌ల్లో చర్యలను అమలు చేయండి"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"యాప్ యాక్సెస్"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"యాప్‌లలోని సమాచారాన్ని యాక్సెస్ చేయడానికి లేదా వాటిలో చర్యలు తీసుకోవడానికి ఈ ఏజెంట్‌ను అనుమతించండి"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"ఏజెంట్ యాక్సెస్"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"ఈ యాప్‌లోని సమాచారాన్ని యాక్సెస్ చేయగల లేదా దానిలో చర్యలు తీసుకోగల ఏజెంట్‌లు"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"సెక్యూరిటీ"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"స్క్రీన్ లాక్"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"ఏదీ కాదు"</string>
@@ -721,7 +737,7 @@
     <string name="lockpattern_confirm_button_text" msgid="7784925958324484965">"నిర్ధారించు"</string>
     <string name="lockpattern_restart_button_text" msgid="9355771277617537">"మళ్లీ గీయి"</string>
     <string name="continue_button_text" msgid="5129979170426836641">"కొనసాగించండి"</string>
-    <string name="lockscreen_retry_button_text" msgid="5314212350698701242">"మళ్లీ ప్రయత్నించు"</string>
+    <string name="lockscreen_retry_button_text" msgid="5314212350698701242">"మళ్లీ ట్రై చేయండి"</string>
     <string name="lockscreen_skip_button_text" msgid="3755748786396198091">"స్కిప్ చేయండి"</string>
     <string name="set_screen_lock" msgid="5239317292691332780">"స్క్రీన్ లాక్‌ను సెట్ చేయండి"</string>
     <string name="lockscreen_choose_your_pin" msgid="1645229555410061526">"మీ పిన్ ఎంచుకోండి"</string>
@@ -730,13 +746,13 @@
     <string name="choose_lock_pattern_message" msgid="6242765203541309524">"సెక్యూరిటీ కోసం, ఆకృతిని సెట్ చేయండి"</string>
     <string name="lockpattern_retry_button_text" msgid="4655398824001857843">"తీసివేయండి"</string>
     <string name="lockpattern_cancel_button_text" msgid="4068764595622381766">"రద్దు చేయండి"</string>
-    <string name="lockpattern_pattern_confirmed" msgid="5984306638250515385">"మీ కొత్త అన్‌లాక్ ఆకృతి"</string>
+    <string name="lockpattern_pattern_confirmed" msgid="5984306638250515385">"మీ కొత్త అన్‌లాక్ ప్యాటర్న్ (ఆకృతి)"</string>
     <string name="lockpattern_recording_intro_header" msgid="7864149726033694408">"అన్‌లాక్ నమూనాని గీయండి"</string>
     <string name="lockpattern_recording_inprogress" msgid="1575019990484725964">"పూర్తయినప్పుడు వేలును తీసివేయండి"</string>
-    <string name="lockpattern_pattern_entered" msgid="6103071005285320575">"ఆకృతి రికార్డ్ చేయబడింది"</string>
+    <string name="lockpattern_pattern_entered" msgid="6103071005285320575">"ఆకృతి (ప్యాటర్న్) రికార్డ్ అయింది"</string>
     <string name="lockpattern_need_to_confirm" msgid="4648070076022940382">"నిర్ధారించడానికి ఆకృతిని మళ్లీ గీయండి"</string>
     <string name="lockpattern_recording_incorrect_too_short" msgid="2417932185815083082">"కనీసం 4 చుక్కలు కలపండి. మళ్లీ ట్రై చేయండి."</string>
-    <string name="lockpattern_pattern_wrong" msgid="929223969555399363">"ఆకృతి తప్పు"</string>
+    <string name="lockpattern_pattern_wrong" msgid="929223969555399363">"ఆకృతి తప్పు (రాంగ్ ప్యాటర్న్)"</string>
     <string name="lockpattern_settings_help_how_to_record" msgid="4436556875843192284">"అన్‌లాక్ నమూనాను ఎలా గీయాలి"</string>
     <string name="error_saving_lockpattern" msgid="2933512812768570130">"ఆకృతిని సేవ్ చేయడంలో ఎర్రర్ ఏర్పడింది"</string>
     <string name="lockpattern_too_many_failed_confirmation_attempts" msgid="4636307830951251013">"చాలా ఎక్కువ తప్పు ప్రయత్నాలు చేశారు. <xliff:g id="NUMBER">%d</xliff:g> సెకన్లలో మళ్లీ ట్రై చేయండి."</string>
@@ -830,12 +846,11 @@
     <string name="cannot_remove_driver_profile" msgid="4109363161608717969">"ఈ ప్రొఫైల్‌లో ప్రస్తుతం డ్రైవర్‌గా సైన్ ఇన్ చేశారు. ప్రొఫైల్ డ్రైవర్‌గా ఉపయోగించనప్పుడు మళ్లీ ట్రై చేయి."</string>
     <string name="qc_display_brightness" msgid="2939655289816201170">"డిస్‌ప్లే బ్రైట్‌నెస్"</string>
     <string name="qc_bluetooth_off_devices_info" msgid="8420985279976892700">"మీ పరికరాలను చూడటానికి, బ్లూటూత్‌ను ఆన్ చేయండి"</string>
-    <string name="qc_bluetooth_on_no_devices_info" msgid="7573736950041887300">"పరికరాన్ని పెయిర్ చేయడానికి, బ్లూటూత్ సెట్టింగ్‌లను తెరవండి"</string>
+    <string name="qc_bluetooth_on_no_devices_info" msgid="7573736950041887300">"డివైజ్‌ను పెయిర్ చేయడానికి, బ్లూటూత్ సెట్టింగ్‌లను తెరవండి"</string>
     <string name="qc_ui_mode_title" msgid="2425571805732530923">"థీమ్"</string>
     <string name="driving_mode_title" msgid="8103270030335833998">"డ్రైవింగ్‌ను సెట్ చేయండి"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"లేఅవుట్ హద్దులను చూపండి"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"RTL లేఅవుట్ దిశను అమలు చేయండి"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"అనుకూల మార్పు ఓవర్‌లే"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"సమాచారంతో కూడిన వినోదం సిస్టమ్ అడ్మిన్"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"యాక్టివేట్ చేయబడిన యాప్‌లు"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"యాక్టివేట్ చేయబడని యాప్‌లు"</string>
@@ -972,4 +987,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"ప్లాన్‌లను చూడండి"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"పూర్తయింది"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"మీ వాహనం ఈ ఫీచర్‌ను సపోర్ట్ చేయట్లేదు"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"మూసివేయండి"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"వర్తింపజేయండి"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"క్రియేట్ చేయండి"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"ఆకార నిష్పత్తి సెట్టింగ్‌లు"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"మీరు ఆకార నిష్పత్తిని మార్చినప్పుడు యాప్ రీస్టార్ట్ అవుతుంది. మీరు సేవ్ చేయని మార్పులను కోల్పోవచ్చు. కొన్ని యాప్‌లు నిర్దిష్ట ఆకార నిష్పత్తులకు ఆప్టిమైజ్ అవ్వకపోవచ్చు."</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"యాప్ ఆటోమేటిక్ సెట్టింగ్"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"ఫుల్-స్క్రీన్"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"సగం స్క్రీన్"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"ఆకార నిష్పత్తి సెట్టింగ్‌లను అప్‌డేట్ చేయడం విఫలమైంది."</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"డిస్‌ప్లే సైజ్ &amp; టెక్స్ట్ ఆప్షన్‌లు"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"స్క్రీన్‌పై ప్రతిదీ పెద్దగా లేదా చిన్నగా కనిపించేలా చేయండి. మీరు ఆకార నిష్పత్తిని మార్చినప్పుడు యాప్ రీస్టార్ట్ అవుతుంది. మీరు సేవ్ చేయని మార్పులను కోల్పోవచ్చు. కొన్ని యాప్‌లు నిర్దిష్ట సైజ్‌కు ఆప్టిమైజ్ చేయబడకపోవచ్చు."</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"0.85x"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"1x (ఆటోమేటిక్ సెట్టింగ్)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"1.25x"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"1.5x"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"డిస్‌ప్లే సైజ్, టెక్స్ట్‌ను అప్‌డేట్ చేయడం విఫలమైంది."</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"విడ్జెట్‌ను క్రియేట్ చేసి, యాక్సెస్‌ను అనుమతించాలా?"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"మీరు <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> విడ్జెట్‌ను క్రియేట్ చేసిన తర్వాత, డిస్‌ప్లే చేసిన ప్రతి దాన్ని <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> యాక్సెస్ చేయగలరు."</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"విడ్జెట్‌లను క్రియేట్ చేసి, వాటి డేటాను యాక్సెస్ చేయడానికి <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>‌కు ఎల్లవేళలా అనుమతినివ్వండి"</string>
 </resources>

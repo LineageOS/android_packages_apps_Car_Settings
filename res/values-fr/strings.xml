@@ -134,7 +134,7 @@
     <string name="wifi_gateway" msgid="4975799192860431013">"Passerelle"</string>
     <string name="wifi_preferences_title" msgid="772788844257225510">"Préférences Wi-Fi"</string>
     <string name="wifi_wakeup" msgid="7451825226044542000">"Activer automatiquement le Wi‑Fi"</string>
-    <string name="wifi_wakeup_summary" msgid="7237521683331291414">"Le Wi‑Fi se réactive à proximité des réseaux haute qualité enregistrés, comme votre réseau domestique"</string>
+    <string name="wifi_wakeup_summary" msgid="7237521683331291414">"Le Wi‑Fi sera réactivé à proximité des réseaux haute qualité enregistrés, par ex. le réseau de votre domicile"</string>
     <string name="wifi_wakeup_summary_no_location" msgid="2821576525488435259">"Indisponible, car la "<annotation id="link">"localisation"</annotation>" est désactivée. Activez-la."</string>
     <string name="wifi_settings_scanning_required_title" msgid="2726782203331704928">"Activer la recherche de réseaux Wi-Fi ?"</string>
     <string name="wifi_settings_scanning_required_turn_on" msgid="4464931023377210050">"Activer"</string>
@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Médias"</string>
     <string name="language_settings" msgid="2079258598337245546">"Langues"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Langues et saisie"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Format de numérotation"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Par défaut"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Latin"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Arabe"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Suggestions"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Toutes les langues"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Clavier"</string>
@@ -255,7 +259,7 @@
     <string name="text_to_speech_settings" msgid="811985746199507343">"Synthèse vocale"</string>
     <string name="text_to_speech_preferred_engine_settings" msgid="2766782925699132256">"Moteur préféré"</string>
     <string name="text_to_speech_current_engine" msgid="8133107484909612597">"Moteur actuel"</string>
-    <string name="tts_speech_rate" msgid="4512944877291943133">"Débit"</string>
+    <string name="tts_speech_rate" msgid="4512944877291943133">"Vitesse d\'élocution"</string>
     <string name="tts_pitch" msgid="2389171233852604923">"Ton"</string>
     <string name="tts_reset" msgid="6289481549801844709">"Réinitialiser"</string>
     <string name="sound_settings" msgid="3072423952331872246">"Son"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"Alertes sonores"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"Sonnerie, notifications, alarme"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"Lire le contenu multimédia"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"Écoute…"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"Disponible pour participer"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"Connexion…"</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"Démarrage de la diffusion…"</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"Connexion…"</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"Échec de la connexion à %1$s"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"Échec du lancement du partage audio"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"Déconnexion…"</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"Impossible de rejoindre le flux audio depuis %1$s"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"Impossible de quitter le flux audio depuis %1$s"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"Basculement de l\'audio vers %1$s"</string>
     <string name="display_brightness" msgid="5718970880488110840">"Luminosité"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"Adapter l\'affichage en cas de faible luminosité"</string>
@@ -356,7 +370,7 @@
     <string name="unused_apps" msgid="648471933781010395">"Applis inutilisées"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{# appli inutilisée}one{# appli inutilisée}other{# applis inutilisées}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"Supprimer autorisations et libérer espace"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"Format (version expérimentale)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"Format"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"Ouvrir"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"Paramètre par défaut de l\'appli"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"Plein écran"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"Remarque : Après un redémarrage, vous ne pouvez pas lancer cette application tant que vous n\'avez pas déverrouillé votre véhicule."</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"Assistance et saisie vocale"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"Application d\'assistance"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"Utiliser le texte de l\'écran"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"Autoriser l\'appli d\'assistance à accéder au contenu textuel de l\'écran"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"Utiliser une capture d\'écran"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"Autoriser l\'appli d\'assistance à accéder à une image de l\'écran"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"Utiliser les données écran et appli"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"Autoriser cet assistant à accéder aux informations et au contenu de l\'appli ouverte sur votre écran"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"Saisie vocale"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"Service de saisie automatique"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"Aucune"</string>
@@ -454,7 +466,7 @@
     <string name="location_settings_title" msgid="901334356682423679">"Position"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Utiliser la localisation"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Utilisez la position de votre voiture dans toutes les applis que vous avez indiquées."</string>
-    <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Applis d\'infoloisirs"</string>
+    <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Applis d\'infodivertissement"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Autorise les applis à accéder à votre localisation"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Si vous désactivez cela, l\'accès à la position sera supprimé pour toutes les applis, sauf celles requises pour l\'aide à la conduite"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Si vous désactivez cela, les applis d\'aide à la conduite basées sur les informations de localisation seront désactivées"</string>
@@ -492,8 +504,8 @@
     <string name="system_update_settings_title" msgid="8448588267784138855">"Mises à jour du système"</string>
     <string name="system_advanced_title" msgid="6303355131691523362">"Paramètres avancés"</string>
     <string name="system_advanced_summary" msgid="5833643795981791953">"À propos, informations légales, réinitialisation et plus encore"</string>
-    <string name="restart_infotainment_system_title" msgid="5174129167446756511">"Redémarrer le système d\'infoloisirs"</string>
-    <string name="restart_infotainment_system_dialog_text" msgid="6395281407323116808">"Redémarrer le système d\'infoloisirs de votre voiture peut prendre quelques minutes. Voulez-vous continuer ?"</string>
+    <string name="restart_infotainment_system_title" msgid="5174129167446756511">"Redémarrer le système d\'infodivertissement"</string>
+    <string name="restart_infotainment_system_dialog_text" msgid="6395281407323116808">"Redémarrer le système d\'infodivertissement de votre voiture peut prendre quelques minutes. Voulez-vous continuer ?"</string>
     <string name="continue_confirmation" msgid="1598892163951467191">"Continuer"</string>
     <string name="firmware_version" msgid="8491753744549309333">"Version d\'Android"</string>
     <string name="security_patch" msgid="4794276590178386903">"Mise à jour du correctif de sécurité Android"</string>
@@ -555,7 +567,7 @@
     <string name="reset_app_pref_complete_toast" msgid="8709072932243594166">"Les préférences relatives aux applications ont été réinitialisées"</string>
     <string name="factory_reset_title" msgid="4019066569214122052">"Effacer données (rétablir config. d\'usine)"</string>
     <string name="factory_reset_summary" msgid="854815182943504327">"Effacer tous les profils et données du système d\'infoloisirs"</string>
-    <string name="factory_reset_desc" msgid="2774024747279286354">"Cela effacera toutes les données du système d\'infoloisirs du véhicule, y compris :\n\n"<li>"Vos comptes et profils"</li>\n<li>"Les données et paramètres du système et des applis"</li>\n<li>"Les applis téléchargées"</li></string>
+    <string name="factory_reset_desc" msgid="2774024747279286354">"Cela effacera toutes les données du système d\'infodivertissement du véhicule, y compris :\n\n"<li>"Vos comptes et profils"</li>\n<li>"Les données et paramètres du système et des applis"</li>\n<li>"Les applis téléchargées"</li></string>
     <string name="factory_reset_accounts" msgid="5523956654938834209">"Vous êtes actuellement connecté aux comptes suivants :"</string>
     <string name="factory_reset_other_users_present" msgid="3852324375352090570">"D\'autres profils ont été configurés pour ce véhicule."</string>
     <string name="factory_reset_button_text" msgid="2626666247051368256">"Effacer toutes les données"</string>
@@ -692,23 +704,27 @@
     <string name="action_unavailable" msgid="7087119418684417249">"Cette action n\'est pas disponible pour votre profil"</string>
     <string name="microphone_access_settings_title" msgid="6748613084403267254">"Accès aux micros"</string>
     <string name="microphone_access_settings_summary" msgid="3531690421673836538">"Choisir si les applis ont accès aux micros de votre voiture"</string>
-    <string name="microphone_infotainment_apps_toggle_title" msgid="6625559365680936672">"Applis d\'infoloisirs"</string>
-    <string name="microphone_infotainment_apps_toggle_summary" msgid="5967713909533492475">"Autoriser les applis d\'infoloisirs à réaliser des enregistrements audio"</string>
+    <string name="microphone_infotainment_apps_toggle_title" msgid="6625559365680936672">"Applis d\'infodivertissement"</string>
+    <string name="microphone_infotainment_apps_toggle_summary" msgid="5967713909533492475">"Autoriser les applis d\'infodivertissement à réaliser des enregistrements audio"</string>
     <string name="camera_access_settings_title" msgid="1841809323727456945">"Accès à la caméra"</string>
     <string name="camera_access_settings_summary" msgid="8820488359585532496">"Choisir si les applis ont accès aux caméras de votre voiture"</string>
     <string name="required_apps_group_title" msgid="8607608579973985786">"Applis requises"</string>
     <string name="required_apps_group_summary" msgid="5026442309718220831">"Applis requises par votre constructeur automobile pour vous aider à conduire"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Règles"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Votre constructeur automobile a peut-être encore accès à la caméra de votre véhicule"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Contrôle de l\'agent d\'autres applications"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Effectuez des actions sur votre appareil et dans d\'autres applis"</string>
-    <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Applis d\'infoloisirs"</string>
-    <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Autoriser les applis d\'infoloisirs à prendre des photos et à enregistrer des vidéos"</string>
+    <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Applis d\'infodivertissement"</string>
+    <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Autoriser les applis d\'infodivertissement à prendre des photos et à enregistrer des vidéos"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Autorisées"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"Tout le temps"</string>
     <string name="permission_grant_never" msgid="1357441946890127898">"Non autorisées"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"Seulement si l\'appli est en cours d\'utilisation"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"Toujours demander"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Contrôle de l\'agent d\'autres applications"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Effectuez des actions sur votre appareil et dans d\'autres applis"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"Accès à l\'application"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"Autorisez cet agent à accéder aux informations ou à effectuer des actions dans les applis"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"Accès des agents"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"Agents pouvant accéder aux informations ou effectuer des actions dans cette appli"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"Sécurité"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"Verrouillage d\'écran"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"Aucun"</string>
@@ -835,22 +851,21 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"Configurer le mode Voiture"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"Afficher les contours"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"Forcer l\'orientation de droite à gauche"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"Fenêtre de personnalisation"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"Administration du système d\'infoloisirs"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"Applis activées"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"Applis désactivées"</string>
     <string name="device_admin_apps_description" msgid="1371935499168453457">"Les applications disposant de cette autorisation ont accès aux données de ce véhicule"</string>
     <string name="device_admin_apps_list_empty" msgid="7634804595645191123">"Aucune application d\'administration du véhicule"</string>
-    <string name="device_admin_status" msgid="4041772636856135168">"Cette application d\'administration du système d\'infoloisirs est active et permet à l\'appli <xliff:g id="APP_NAME">%1$s</xliff:g> d\'effectuer les opérations suivantes :"</string>
-    <string name="device_admin_warning" msgid="8997805999333600901">"Si vous activez l\'appli d\'administration du système d\'infoloisirs, l\'appli <xliff:g id="APP_NAME">%1$s</xliff:g> pourra effectuer les opérations suivantes :"</string>
-    <string name="add_device_admin_msg" msgid="8188888666879499482">"Activer appli du système d\'infoloisirs ?"</string>
-    <string name="add_device_admin" msgid="7674707256074840333">"Activer l\'appli du système d\'infoloisirs"</string>
+    <string name="device_admin_status" msgid="4041772636856135168">"Cette application d\'administration du système d\'infodivertissement est active et permet à l\'appli <xliff:g id="APP_NAME">%1$s</xliff:g> d\'effectuer les opérations suivantes :"</string>
+    <string name="device_admin_warning" msgid="8997805999333600901">"Si vous activez l\'appli d\'administration du système d\'infodivertissement, l\'appli <xliff:g id="APP_NAME">%1$s</xliff:g> pourra effectuer les opérations suivantes :"</string>
+    <string name="add_device_admin_msg" msgid="8188888666879499482">"Activer appli du système d\'infodivertissement ?"</string>
+    <string name="add_device_admin" msgid="7674707256074840333">"Activer l\'appli du système d\'infodivertissement"</string>
     <string name="deactivate_and_uninstall_device_admin" msgid="596399938769951696">"Désactiver et désinstaller"</string>
     <string name="remove_device_admin" msgid="3595343390502030723">"Désactiver l\'appli du système d\'infoloisirs"</string>
     <string name="admin_profile_owner_message" msgid="8361351256802954556">"Le gestionnaire de l\'organisation peut contrôler et gérer les applis et les données associées à ce profil, y compris les paramètres, les autorisations, l\'accès aux contenus de l\'entreprise, l\'activité réseau et les informations de localisation du véhicule."</string>
     <string name="admin_profile_owner_user_message" msgid="366072696508275753">"Le gestionnaire de l\'organisation peut contrôler et gérer les applis et les données associées à ce profil, y compris les paramètres, les autorisations, l\'accès aux contenus de l\'entreprise, l\'activité réseau et les informations de localisation de l\'appareil."</string>
-    <string name="admin_device_owner_message" msgid="896530502350904835">"Le gestionnaire de l\'organisation peut contrôler et gérer les applis et les données associées au système d\'infoloisirs, y compris les paramètres, les autorisations, l\'accès aux contenus de l\'entreprise, l\'activité réseau et les informations de localisation du véhicule."</string>
-    <string name="admin_financed_message" msgid="7357397436233684082">"Il est possible que le gestionnaire de l\'organisation puisse accéder aux données associées au système d\'infoloisirs, gérer les applis et modifier les paramètres de ce véhicule."</string>
+    <string name="admin_device_owner_message" msgid="896530502350904835">"Le gestionnaire de l\'organisation peut contrôler et gérer les applis et les données associées au système d\'infodivertissement, y compris les paramètres, les autorisations, l\'accès aux contenus de l\'entreprise, l\'activité réseau et les informations de localisation du véhicule."</string>
+    <string name="admin_financed_message" msgid="7357397436233684082">"Il est possible que le gestionnaire de l\'organisation puisse accéder aux données associées au système d\'infodivertissement, gérer les applis et modifier les paramètres de ce véhicule."</string>
     <string name="disabled_by_policy_title" msgid="1121694702115232518">"Paramètre non disponible"</string>
     <string name="disabled_by_policy_title_adjust_volume" msgid="7002865820552702232">"Impossible de modifier le volume dans ce véhicule géré"</string>
     <string name="disabled_by_policy_title_outgoing_calls" msgid="158752542663419500">"Impossible de passer des appels dans ce véhicule géré"</string>
@@ -870,11 +885,11 @@
     <string name="footer_learn_more_content_description" msgid="7749452309729272078">"En savoir plus sur <xliff:g id="SERVICE">%1$s</xliff:g>"</string>
     <string name="enterprise_privacy_settings" msgid="6496900796150572727">"Infos sur le véhicule géré"</string>
     <string name="enterprise_privacy_settings_summary_generic" msgid="5850991363779957797">"Paramètres gérés par l\'administrateur de flotte"</string>
-    <string name="enterprise_privacy_header" msgid="4652489109303330306">"Pour autoriser l\'accès aux données de ce véhicule géré, l\'administrateur de flotte peut modifier les paramètres et installer un logiciel sur le système d\'infoloisirs.\n\nPour plus d\'informations, contactez votre administrateur de flotte."</string>
+    <string name="enterprise_privacy_header" msgid="4652489109303330306">"Pour autoriser l\'accès aux données de ce véhicule géré, l\'administrateur de flotte peut modifier les paramètres et installer un logiciel sur le système d\'infodivertissement.\n\nPour plus d\'informations, contactez votre administrateur de flotte."</string>
     <string name="enterprise_privacy_exposure_category" msgid="4870494030035008520">"Infos auxquelles votre administrateur de flotte a accès"</string>
     <string name="enterprise_privacy_exposure_changes_category" msgid="8837106430193547177">"Modifications effectuées par l\'administrateur de flotte"</string>
     <string name="enterprise_privacy_exposure_desc" msgid="7962571201715956427">" "<li>"Données associées au compte de votre véhicule géré"</li>\n" "<li>"Liste des applis de votre véhicule géré"</li>\n" "<li>"Temps passé et quantité de données utilisée pour chaque appli"</li></string>
-    <string name="enterprise_privacy_device_access_category" msgid="5820180227429886857">"Votre accès au système d\'infoloisirs"</string>
+    <string name="enterprise_privacy_device_access_category" msgid="5820180227429886857">"Votre accès au système d\'infodivertissement"</string>
     <string name="enterprise_privacy_installed_packages" msgid="1069862734971848156">"Liste des applis de votre véhicule"</string>
     <string name="enterprise_privacy_apps_count_estimation_info" msgid="2684195229249659340">"Le nombre d\'applis est une estimation. Il est possible qu\'il n\'inclue pas les applis installées sans passer par le Play Store."</string>
     <plurals name="enterprise_privacy_number_packages_lower_bound" formatted="false" msgid="1628398874478431488">
@@ -898,8 +913,8 @@
     <string name="enterprise_privacy_input_method_name" msgid="2027313786295077607">"Défini sur <xliff:g id="APP_LABEL">%s</xliff:g>"</string>
     <string name="enterprise_privacy_global_http_proxy" msgid="1366593928008294049">"Proxy HTTP global défini"</string>
     <string name="enterprise_privacy_ca_certs_personal" msgid="5677098981429650665">"Identifiants de confiance dans votre profil personnel"</string>
-    <string name="enterprise_privacy_device_access_desc" msgid="3442555102576036038">" "<li>"L\'administrateur peut verrouiller le système d\'infoloisirs et réinitialiser le mot de passe"</li>\n" "<li>"L\'administrateur peut supprimer des données du système d\'infoloisirs"</li></string>
-    <string name="enterprise_privacy_failed_password_wipe_device" msgid="4768743631260876559">"Tentatives de saisie du mot de passe avant la suppression de toutes les données du système d\'infoloisirs"</string>
+    <string name="enterprise_privacy_device_access_desc" msgid="3442555102576036038">" "<li>"L\'administrateur peut verrouiller le système d\'infodivertissement et réinitialiser le mot de passe"</li>\n" "<li>"L\'administrateur peut supprimer des données du système d\'infodivertissement"</li></string>
+    <string name="enterprise_privacy_failed_password_wipe_device" msgid="4768743631260876559">"Tentatives de saisie du mot de passe avant la suppression de toutes les données du système d\'infodivertissement"</string>
     <string name="enterprise_privacy_failed_password_wipe_current_user" msgid="786246192213446835">"Tentatives de saisie du mot de passe avant la suppression des données du profil"</string>
     <plurals name="enterprise_privacy_number_failed_password_wipe" formatted="false" msgid="445847844239023816">
       <item quantity="one"><xliff:g id="COUNT_1">%d</xliff:g> tentative</item>
@@ -972,4 +987,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Afficher les forfaits"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"OK"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Votre véhicule n\'est pas compatible avec cette fonctionnalité."</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"Fermer"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"Appliquer"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"Créer"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Paramètres du format"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"Si vous modifiez le format, l\'application redémarrera. Vous risquez de perdre les modifications non enregistrées. Certaines applis peuvent ne pas être optimisées pour certains formats."</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Paramètre par défaut de l\'appli"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Plein écran"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Moitié de l\'écran"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"Échec de la mise à jour des paramètres de format d\'image."</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"Taille d\'affichage et texte"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"Agrandissez ou réduisez la taille de tous les éléments à l\'écran. Si vous modifiez le format, l\'application redémarrera. Vous risquez de perdre les modifications non enregistrées. Il est possible que certaines applis ne soient pas optimisées pour certaines tailles."</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"x 0,85"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"x 1 (valeur par défaut)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"x 1,25"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"x 1,5"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"Échec de la mise à jour de la taille d\'affichage et du texte."</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Créer un widget et autoriser l\'accès ?"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Une fois le widget <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> créé, <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> peut accéder à tout ce qui est affiché."</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Toujours autoriser <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> à créer des widgets et à accéder à leurs données"</string>
 </resources>

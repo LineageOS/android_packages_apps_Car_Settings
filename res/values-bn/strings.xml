@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"মিডিয়া"</string>
     <string name="language_settings" msgid="2079258598337245546">"ভাষা"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"ভাষা ও ইনপুট"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"নম্বরের ফর্ম্যাট"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"ডিফল্ট"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"লাতিন"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"আরবি"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"সাজেস্ট করা হয়েছে"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"সব ভাষা"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"কীবোর্ড"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"সতর্কতা বিজ্ঞপ্তির সাউন্ড"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"রিংটোন, বিজ্ঞপ্তি, সতর্কতা"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"এই ডিভাইসে মিডিয়া চালান"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"শোনা হচ্ছে"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"যোগ দেওয়ার জন্য উপলভ্য"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"কানেক্ট করা হচ্ছে…"</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"ব্রডকাস্ট শুরু হচ্ছে..."</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"কানেক্ট করা হচ্ছে…"</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"%1$s-এর সাথে কানেক্ট করা যায়নি"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"অডিও শেয়ারিং চালু করা যায়নি"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"ছেড়ে যাওয়া হচ্ছে..."</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"%1$s থেকে ব্রডকাস্টে যোগ দেওয়া যায়নি"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"%1$s থেকে ব্রডকাস্ট ছেড়ে বেরনো যায়নি"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"%1$s-এ মিডিয়া পরিবর্তন করা হচ্ছে"</string>
     <string name="display_brightness" msgid="5718970880488110840">"উজ্জ্বলতা"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"কম আলোর জন্য স্ক্রিন অ্যাডজাস্ট করুন"</string>
@@ -353,10 +367,10 @@
     <string name="application_version_label" msgid="8556889839783311649">"ভার্সন: %1$s"</string>
     <string name="runtime_permissions_summary_no_permissions_granted" msgid="6001439205270250021">"কোনও অনুমতি দেওয়া হয় নি"</string>
     <string name="runtime_permissions_summary_no_permissions_requested" msgid="4074220596273432442">"কোনও অনুমতির অনুরোধ জানানো হয়নি"</string>
-    <string name="unused_apps" msgid="648471933781010395">"ব্যবহার করা হয়নি এমন অ্যাপ"</string>
+    <string name="unused_apps" msgid="648471933781010395">"অব্যবহৃত  অ্যাপ"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{ব্যবহার করা হয়নি এমন #টি অ্যাপ}one{ব্যবহার করা হয়নি এমন #টি অ্যাপ}other{ব্যবহার করা হয়নি এমন #টি অ্যাপ}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"অনুমতি সরান এবং স্পেস খালি করুন"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"অ্যাস্পেক্ট রেশিও (এক্সপেরিমেন্টাল)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"অ্যাস্পেক্ট রেশিও"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"খুলুন"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"অ্যাপ ডিফল্ট"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"ফুল স্ক্রিন"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"দ্রষ্টব্য: রিবুট করার পরে, আপনার গাড়ি আনলক না করা পর্যন্ত আপনি এই অ্যাপটিকে চালু করতে পারবেন না।"</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"অ্যাসিস্ট্যান্ট এবং ভয়েস ইনপুট"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"সহায়তা অ্যাপ"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"স্ক্রিন থেকে টেক্সট ব্যবহার করুন"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"সহায়তা অ্যাপটিকে স্ক্রিনের কন্টেন্টকে টেক্সট হিসেবে অ্যাক্সেস করার অনুমতি দিন"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"স্ক্রিনশট ব্যবহার করুন"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"সহায়তা অ্যাপটিকে স্ক্রিনের একটি ছবি অ্যাক্সেস করার অনুমতি দিন"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"স্ক্রিন ও অ্যাপ ডেটা ব্যবহার করুন"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"এই অ্যাসিস্ট্যান্টকে আপনার স্ক্রিনে খোলা অ্যাপ থেকে তথ্য ও কন্টেন্ট অ্যাক্সেস করার অনুমতি দিন"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"ভয়েস ইনপুট"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"অটোফিল পরিষেবা"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"কোনওটিই নয়"</string>
@@ -700,8 +712,6 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"আপনাকে গাড়ি চালাতে সহায়তা করতে, গাড়ি প্রস্তুতকারকের জন্য প্রয়োজনীয় অ্যাপ"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"নীতি"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"আপনার গাড়ি প্রস্তুতকারীর কাছে এখনও হয়ত গাড়ির ক্যামেরার অ্যাক্সেস আছে"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"অন্যান্য অ্যাপের এজেন্ট কন্ট্রোল"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"আপনার ডিভাইসে ও অন্যান্য অ্যাপে অ্যাকশন পারফর্ম করুন"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"ইনফোটেইনমেন্ট অ্যাপ"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"ইনফোটেইনমেন্ট অ্যাপকে ছবি তোলার ও ভিডিও রেকর্ড করার অনুমতি দিন"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"অনুমোদিত"</string>
@@ -709,6 +719,12 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"অননুমোদিত"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"শুধুমাত্র অ্যাপ ব্যবহারের সময়"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"প্রত্যেকবার জিজ্ঞাসা করো"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"অন্যান্য অ্যাপের এজেন্ট কন্ট্রোল"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"আপনার ডিভাইসে ও অন্যান্য অ্যাপে অ্যাকশন পারফর্ম করুন"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"অ্যাপের অ্যাক্সেস"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"এই এজেন্টকে অ্যাপে তথ্য অ্যাক্সেস করতে বা অ্যাকশন নিতে অনুমতি দিন"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"এজেন্টের অ্যাক্সেস"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"যেসব এজেন্ট, এই অ্যাপে তথ্য অ্যাক্সেস করতে বা অ্যাকশন নিতে পারে"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"নিরাপত্তা"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"স্ক্রিন লক"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"কোনওটিই নয়"</string>
@@ -835,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"ড্রাইভিং মোড সেট করুন"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"লেআউট বাউন্ড দেখুন"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"ডানদিক থেকে বাঁদিকে লেআউট পরিবর্তন করুন"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"কাস্টমাইজেশন ওভারলে"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"ইনফোটেইনমেন্ট সিস্টেম অ্যাডমিন"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"যেসব অ্যাপ চালু আছে"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"যেসব অ্যাপ চালু নেই"</string>
@@ -972,4 +987,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"প্ল্যান দেখুন"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"হয়ে গেছে"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"আপনার ভেইকেলে এই ফিচার সাপোর্ট করে না"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"বন্ধ করুন"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"প্রয়োগ করুন"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"তৈরি করুন"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"অ্যাস্পেক্ট রেশিওর সেটিংস"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"আপনি অ্যাস্পেক্ট রেশিও পরিবর্তন করলে, অ্যাপ রিস্টার্ট হবে। সেভ না করা পরিবর্তন আপনি হারাতে পারেন। নির্দিষ্ট কোনও অ্যাস্পেক্ট রেশিওতে কিছু অ্যাপ অপ্টিমাইজ করা নাও যেতে পারে।"</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"অ্যাপ ডিফল্ট"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"ফুল-স্ক্রিন"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"হাফ স্ক্রিন"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"অ্যাস্পেক্ট রেশিও সেটিংস আপডেট করা যায়নি।"</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"ডিসপ্লে সাইজ ও টেক্সট"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"স্ক্রিনে দেখানো সবকিছু বড় বা ছোট করে দেখুন। আপনি অ্যাস্পেক্ট রেশিও পরিবর্তন করলে, অ্যাপ রিস্টার্ট হবে। সেভ না করা পরিবর্তন আপনি হারাতে পারেন। নির্দিষ্ট কোনও সাইজে কিছু অ্যাপ অপ্টিমাইজ করা নাও যেতে পারে।"</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"০.৮৫x"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"১x (ডিফল্ট)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"১.২৫x"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"১.৫x"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"ডিসপ্লে সাইজ ও টেক্সট আপডেট করা যায়নি।"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"উইজেট তৈরি করে ব্যবহারের অনুমতি দেবেন?"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"আপনি <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> উইজেট তৈরি করার পরে, <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> ডিসপ্লে করা সবকিছু অ্যাক্সেস করতে পারবে।"</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"উইজেট তৈরি করতে এবং তাদের ডেটা অ্যাক্সেস করতে <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> কে সবসময় অনুমতি দিন"</string>
 </resources>

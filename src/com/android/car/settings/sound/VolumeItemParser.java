@@ -93,6 +93,23 @@ public class VolumeItemParser {
     }
 
     /**
+     * Returns the VolumeItem with the lowest rank (highest priority) among the provided usages.
+     */
+    public static VolumeItem getVolumeItemForUsages(
+            android.util.SparseArray<VolumeItem> volumeItems, int[] usages) {
+        int rank = Integer.MAX_VALUE;
+        VolumeItem result = null;
+        for (int usage : usages) {
+            VolumeItem volumeItem = volumeItems.get(usage);
+            if (volumeItem != null && volumeItem.getRank() < rank) {
+                rank = volumeItem.getRank();
+                result = volumeItem;
+            }
+        }
+        return result;
+    }
+
+    /**
      * Wrapper class which contains information to render volume item on UI.
      */
     public static class VolumeItem {

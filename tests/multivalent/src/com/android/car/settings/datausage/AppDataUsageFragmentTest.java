@@ -33,6 +33,7 @@ import androidx.test.rule.ActivityTestRule;
 
 import com.android.car.settings.R;
 import com.android.car.settings.testutils.BaseCarSettingsTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.settingslib.net.DataUsageController;
 import com.android.settingslib.net.NetworkCycleChartData;
 
@@ -49,6 +50,9 @@ import java.util.Map;
 
 /** Unit test for {@link AppDataUsageFragment}. */
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve BaseCarSettingsTestActivity")
 public class AppDataUsageFragmentTest {
     private static final String KEY_START = "start";
     private static final String KEY_END = "end";

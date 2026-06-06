@@ -98,7 +98,7 @@
     <string name="wifi_setup_add_network" msgid="3660498520389954620">"ନେଟ୍‌ୱର୍କ ଯୋଗ କରନ୍ତୁ"</string>
     <string name="wifi_setup_connect" msgid="3512399573397979101">"ସଂଯୋଗ"</string>
     <string name="wifi_connecting" msgid="1930665730621677960">"ସଂଯୋଗ କରାଯାଉଛି…"</string>
-    <string name="wifi_disconnected" msgid="4485699234859368137">"ସଂଯୋଗ ହୋଇନାହିଁ"</string>
+    <string name="wifi_disconnected" msgid="4485699234859368137">"କନେକ୍ଟ ହୋଇନାହିଁ"</string>
     <string name="wifi_not_in_range_message" msgid="2617126307140203787">"ନେଟୱାର୍କ ରେଞ୍ଜ ମଧ୍ୟରେ ନାହିଁ"</string>
     <string name="wifi_password" msgid="5565632142720292397">"ପାସୱର୍ଡ"</string>
     <string name="wifi_show_password" msgid="8423293211933521097">"ପାସୱାର୍ଡ ଦେଖାନ୍ତୁ"</string>
@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"ମିଡିଆ"</string>
     <string name="language_settings" msgid="2079258598337245546">"ଭାଷା"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"ଭାଷା ଓ ଇନ୍‌‌ପୁଟ୍‌"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"ନମ୍ବରିଂ ଫର୍ମାଟ"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"ଡିଫଲ୍ଟ"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"ଲାଟିନ"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"ଆରବିକ"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"ପରାମର୍ଶିତ"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"ସମସ୍ତ ଭାଷା"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"କୀବୋର୍ଡ"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"ଆଲର୍ଟ ସାଉଣ୍ଡ"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"ରିଂଟୋନ୍, ବିଜ୍ଞପ୍ତି, ଆଲାରାମ୍"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"ଏହି ଡିଭାଇସରେ ମିଡିଆ ଚଲାନ୍ତୁ"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"ଶୁଣୁଛି"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"ଯୋଗ ଦେବା ପାଇଁ ଉପଲବ୍ଧ"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"କନେକ୍ଟ କରାଯାଉଛି..."</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"ବ୍ରଡକାଷ୍ଟ ଆରମ୍ଭ କରାଯାଉଛି..."</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"କନେକ୍ଟ କରାଯାଉଛି..."</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"%1$s ସହ କନେକ୍ଟ କରିବାରେ ବିଫଳ ହୋଇଛି"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"ଅଡିଓ ସେୟାରିଂ ଆରମ୍ଭ କରିବାରେ ବିଫଳ ହୋଇଛି"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"ବାହାରି ଯାଉଛନ୍ତି…"</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"%1$sର ବ୍ରଡକାଷ୍ଟରେ ଯୋଗ ଦେବାରେ ବିଫଳ ହୋଇଛି"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"%1$sର ବ୍ରଡକାଷ୍ଟରୁ ବାହାରି ଯିବାରେ ବିଫଳ ହୋଇଛି"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"%1$sକୁ ମିଡିଆ ସୁଇଚ କରାଯାଉଛି"</string>
     <string name="display_brightness" msgid="5718970880488110840">"ଉଜ୍ଜ୍ୱଳତା"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"କମ୍ ଆଲୋକ ପାଇଁ ସ୍କ୍ରିନ୍ ଆଡଜଷ୍ଟ କରନ୍ତୁ"</string>
@@ -356,7 +370,7 @@
     <string name="unused_apps" msgid="648471933781010395">"ଅବ୍ୟବହୃତ ଆପ୍ସ"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{#ଟି ଅବ୍ୟବହୃତ ଆପ}other{#ଟି ଅବ୍ୟବହୃତ ଆପ}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"ଅନୁମତିଗୁଡ଼ିକୁ କାଢ଼ି ସ୍ପେସ୍ ଖାଲି କରନ୍ତୁ"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"ଚଉଡ଼ା ଓ ଉଚ୍ଚତାର ଅନୁପାତ (ପରୀକ୍ଷାମୂଳକ)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"ଚଉଡ଼ା ଓ ଉଚ୍ଚତାର ଅନୁପାତ"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"ଖୋଲନ୍ତୁ"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"ଆପ ଡିଫଲ୍ଟ"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"ପୂର୍ଣ୍ଣ ସ୍କ୍ରିନ"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"ଟିପ୍ପଣୀ: ରିବୁଟ୍ କରିବା ପରେ, ଯେପର୍ଯ୍ୟନ୍ତ ଆପଣ ଆପଣଙ୍କର ବାହାନକୁ ଅନଲକ୍ ନକରିଛନ୍ତି, ସେପର୍ଯ୍ୟନ୍ତ ଏହି ଆପ୍‌ ଆରମ୍ଭ ହୋଇପାରିବ ନାହିଁ।"</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"ଆସିଷ୍ଟାଣ୍ଟ ଓ ଭଏସ୍‌ ଇନପୁଟ୍‌"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"ସହାୟକ ଆପ୍‌"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"ସ୍କ୍ରିନ୍‌ରୁ ଟେକ୍ସଟ୍‌ ବ୍ୟବହାର କରନ୍ତୁ"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"ସ୍କ୍ରିନ୍‌ ବିଷୟବସ୍ତୁଗୁଡ଼ିକୁ ଟେକ୍ସଟ୍‌ ଭଳି ଆକ୍ସେସ୍‌ କରିବା ପାଇଁ ସହାୟକ ଆପ୍‌କୁ ଅନୁମତି ଦିଅନ୍ତୁ"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"ସ୍କ୍ରିନସଟ୍ ବ୍ୟବହାର କରନ୍ତୁ"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"ସ୍କ୍ରିନ୍‌ର ଇମେଜକୁ ଆକ୍ସେସ୍‌ କରିବାକୁ ସହାୟକ ଆପ୍‌କୁ ଅନୁମତି ଦିଅନ୍ତୁ"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"ସ୍କ୍ରିନ ଏବଂ ଆପ ଡାଟା ବ୍ୟବହାର କରନ୍ତୁ"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"ଆପଣଙ୍କ ସ୍କ୍ରିନରେ ଖୋଲା ଥିବା ଆପରୁ ସୂଚନା ଏବଂ ବିଷୟବସ୍ତୁକୁ ଆକ୍ସେସ କରିବା ପାଇଁ ଏହି ଆସିଷ୍ଟାଣ୍ଟକୁ ଅନୁମତି ଦିଅନ୍ତୁ"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"ଭଏସ୍‌ ଇନ୍‌ପୁଟ୍"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"ଅଟୋଫିଲ ସେବା"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"କୌଣସିଟି ନୁହେଁ"</string>
@@ -559,7 +571,7 @@
     <string name="factory_reset_accounts" msgid="5523956654938834209">"ଆପଣ ବର୍ତ୍ତମାନ ନିମ୍ନୋକ୍ତ ଆକାଉଣ୍ଟଗୁଡ଼ିକରେ ସାଇନ୍ ଇନ୍ କରିଛନ୍ତି:"</string>
     <string name="factory_reset_other_users_present" msgid="3852324375352090570">"ଏହି ଗାଡ଼ି ପାଇଁ ଅନ୍ୟ ପ୍ରୋଫାଇଲଗୁଡ଼ିକୁ ସେଟ୍ ଅପ୍ କରାଯାଇଛି।"</string>
     <string name="factory_reset_button_text" msgid="2626666247051368256">"ସମସ୍ତ ଡାଟା ଇରେଜ କରନ୍ତୁ"</string>
-    <string name="factory_reset_confirm_title" msgid="3354542161765761879">"ସମସ୍ତ ଡାଟା ଖାଲି କରିବେ?"</string>
+    <string name="factory_reset_confirm_title" msgid="3354542161765761879">"ସମସ୍ତ ଡାଟା ଇରେଜ କରିବେ?"</string>
     <string name="factory_reset_confirm_desc" msgid="2037199381372030510">"ଏହା ଆପଣଙ୍କର ସମସ୍ତ ବ୍ୟକ୍ତିଗତ ପ୍ରୋଫାଇଲ୍ ଡାଟା, ଆକାଉଣ୍ଟ ଏବଂ ଏହି ଇନଫୋଟେନମେଣ୍ଟ ସିଷ୍ଟମରେ ଡାଉନଲୋଡ୍ କରାଯାଇଥିବା ଆପକୁ ଡିଲିଟ୍ କରିବ।\n\nଆପଣ ଏହି କାର୍ଯ୍ୟକୁ ପୂର୍ବବତ୍ କରିପାରିବେ ନାହିଁ।"</string>
     <string name="factory_reset_confirm_button_text" msgid="1797490544756481809">"ସବୁକିଛି ଖାଲି କରନ୍ତୁ"</string>
     <string name="factory_reset_progress_title" msgid="4580937077054738173">"ଖାଲି କରାଯାଉଛି"</string>
@@ -659,7 +671,7 @@
     <string name="data_usage_auto_sync_off_dialog" msgid="5040873073016183315">"ଏହା ମୋବାଇଲ୍ ଡାଟା କମ୍ ବ୍ୟବହାର ହେବ, କିନ୍ତୁ ତାଜା ସୂଚନା ସଂଗ୍ରହ କରିବା ପାଇଁ ପ୍ରତ୍ୟେକ ଆକାଉଣ୍ଟକୁ ମାନୁଆଲୀ ସିଙ୍କ କରିବାକୁ ପଡ଼ିବ ଏବଂ ଆପଣ ଅପ୍‌ଡେଟ୍‌ ହେଲେ ଆପଣ ବିଜ୍ଞପ୍ତି ପ୍ରାପ୍ତ କରିବେ ନାହିଁ।"</string>
     <string name="account_details_title" msgid="7529571432258448573">"ଆକାଉଣ୍ଟ ସୂଚନା"</string>
     <string name="add_account_title" msgid="5988746086885210040">"ଆକାଉଣ୍ଟ ଯୋଗ କରନ୍ତୁ"</string>
-    <string name="add_an_account" msgid="1072285034300995091">"ଗୋଟିଏ ଆକାଉଣ୍ଟ ଯୋଡ଼ନ୍ତୁ"</string>
+    <string name="add_an_account" msgid="1072285034300995091">"ଗୋଟିଏ ଆକାଉଣ୍ଟ ଯୋଗ କରନ୍ତୁ"</string>
     <string name="user_cannot_add_accounts_message" msgid="6775605884544906797">"ପ୍ରତିବନ୍ଧିତ ପ୍ରୋଫାଇଲ୍‌ଗୁଡ଼ିକ ଆକାଉଣ୍ଟ ଆଡ୍‌ କରିପାରିବ ନାହିଁ"</string>
     <string name="remove_account_title" msgid="8840386525787836381">"ଆକାଉଣ୍ଟ କାଢ଼ିଦିଅନ୍ତୁ"</string>
     <string name="really_remove_account_title" msgid="3555164432587924900">"ଆକାଉଣ୍ଟ କାଢ଼ିଦେବେ?"</string>
@@ -700,8 +712,6 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"ଆପଣଙ୍କୁ ଡ୍ରାଇଭ କରିବାରେ ସାହାଯ୍ୟ କରିବା ପାଇଁ ଆପଣଙ୍କ କାରର ନିର୍ମାତାଙ୍କ ଦ୍ୱାରା ଆବଶ୍ୟକ ହେଉଥିବା ଆପ୍ସ"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"ନୀତି"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"ଆପଣଙ୍କ କାର ନିର୍ମାତାଙ୍କ ପାଖରେ ଏବେ ବି ଆପଣଙ୍କ କାରର କେମେରାକୁ ଆକ୍ସେସ ଥାଇପାରେ"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"ଅନ୍ୟ ଆପ୍ସର ଏଜେଣ୍ଟ ନିୟନ୍ତ୍ରଣ"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"ଆପଣଙ୍କ ଡିଭାଇସ ଏବଂ ଅନ୍ୟ ଆପ୍ସରେ କାର୍ଯ୍ୟ ପରଫର୍ମ କରନ୍ତୁ"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"ଇନଫୋଟେନମେଣ୍ଟ ଆପ୍ସ"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"ଫଟୋ ଉଠାଇବା ଏବଂ ଭିଡିଓ ରେକର୍ଡ କରିବା ପାଇଁ ଇନଫୋଟେନମେଣ୍ଟ ଆପ୍ସକୁ ଅନୁମତି ଦିଅନ୍ତୁ"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"ଅନୁମତି ଦିଆଯାଇଛି"</string>
@@ -709,6 +719,12 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"ଅନୁମତି ଦିଆଯାଇନାହିଁ"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"କେବଳ ଆପ ବ୍ୟବହାର କରିବା ବେଳେ"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"ପ୍ରତ୍ୟେକ ଥର ପଚାରନ୍ତୁ"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"ଅନ୍ୟ ଆପ୍ସର ଏଜେଣ୍ଟ ନିୟନ୍ତ୍ରଣ"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"ଆପଣଙ୍କ ଡିଭାଇସ ଏବଂ ଅନ୍ୟ ଆପ୍ସରେ କାର୍ଯ୍ୟ ପରଫର୍ମ କରନ୍ତୁ"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"ଆପ ଆକ୍ସେସ"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"ଆପ୍ସରେ ସୂଚନାକୁ ଆକ୍ସେସ କରିବା କିମ୍ବା ପଦକ୍ଷେପ ନେବା ପାଇଁ ଏହି ଏଜେଣ୍ଟଙ୍କୁ ଅନୁମତି ଦିଅନ୍ତୁ"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"ଏଜେଣ୍ଟ ଆକ୍ସେସ"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"ଏହି ଆପରେ ସୂଚନାକୁ ଆକ୍ସେସ କରିପାରୁଥିବା କିମ୍ବା ପଦକ୍ଷେପ ନେଇପାରୁଥିବା ଏଜେଣ୍ଟ"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"ସୁରକ୍ଷା"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"ସ୍କ୍ରୀନ୍‌ ଲକ୍‌"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"କିଛି ନାହିଁ"</string>
@@ -835,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"ଡ୍ରାଇଭିଂ ସେଟ କରନ୍ତୁ"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"ଲେଆଉଟ ବାଉଣ୍ଡ ଦେଖାନ୍ତୁ"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"RTL ଲେଆଉଟ ଡିରେକ୍ସନ ଲାଗୁ କରନ୍ତୁ"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"କଷ୍ଟମାଇଜେସନ ଓଭରଲେ"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"ଇନଫୋଟେନମେଣ୍ଟ ସିଷ୍ଟମ ଆଡମିନ୍"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"ସକ୍ରିୟ ଥିବା ଆପଗୁଡ଼ିକ"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"ନିଷ୍କ୍ରିୟ ଥିବା ଆପଗୁଡ଼ିକ"</string>
@@ -972,4 +987,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"ପ୍ଲାନଗୁଡ଼ିକ ଦେଖନ୍ତୁ"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"ହୋଇଗଲା"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"ଆପଣଙ୍କ ଗାଡ଼ି ଏହି ଫିଚରକୁ ସମର୍ଥନ କରେ ନାହିଁ"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"ବନ୍ଦ କରନ୍ତୁ"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"ଲାଗୁ କରନ୍ତୁ"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"ତିଆରି କରନ୍ତୁ"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"ଚଉଡ଼ା ଓ ଉଚ୍ଚତାର ଅନୁପାତ ସେଟିଂସ"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"ଆପଣ ଚଉଡ଼ା ଓ ଉଚ୍ଚତାର ଅନୁପାତ ପରିବର୍ତ୍ତନ କଲେ ଏହି ଆପଟି ରିଷ୍ଟାର୍ଟ ହେବ। ଆପଣ ସେଭ କରାଯାଇନଥିବା ପରିବର୍ତ୍ତନଗୁଡ଼ିକୁ ହରାଇପାରନ୍ତି। ନିର୍ଦ୍ଦିଷ୍ଟ ଚଉଡ଼ା ଓ ଉଚ୍ଚତାର ଅନୁପାତ ପାଇଁ କିଛି ଆପ୍ସ ଅପ୍ଟିମାଇଜ ହୋଇନପାରେ।"</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"ଆପ ଡିଫଲ୍ଟ"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"ପୂର୍ଣ୍ଣ ସ୍କ୍ରିନ"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"ଅଧା ସ୍କ୍ରିନ"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"ଚଉଡ଼ା ଓ ଉଚ୍ଚତାର ଅନୁପାତ ସେଟିଂସକୁ ଅପଡେଟ କରିବାରେ ବିଫଳ ହୋଇଛି।"</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"ଡିସପ୍ଲେ ସାଇଜ ଏବଂ ଟେକ୍ସଟ"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"ସ୍କ୍ରିନରେ ସବୁକିଛି ବଡ଼ କିମ୍ବା ଛୋଟ ଦେଖାନ୍ତୁ। ଆପଣ ଚଉଡ଼ା ଓ ଉଚ୍ଚତାର ଅନୁପାତ ପରିବର୍ତ୍ତନ କଲେ ଏହି ଆପଟି ରିଷ୍ଟାର୍ଟ ହେବ। ଆପଣ ସେଭ କରାଯାଇନଥିବା ପରିବର୍ତ୍ତନଗୁଡ଼ିକୁ ହରାଇପାରନ୍ତି। ନିର୍ଦ୍ଦିଷ୍ଟ ସାଇଜ ପାଇଁ କିଛି ଆପ୍ସ ଅପ୍ଟିମାଇଜ ହୋଇନପାରେ।"</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"0.85x"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"1x (ଡିଫଲ୍ଟ)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"1.25x"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"1.5x"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"ଡିସପ୍ଲେ ସାଇଜ ଏବଂ ଟେକ୍ସଟକୁ ଅପଡେଟ କରିବାରେ ବିଫଳ ହୋଇଛି।"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"ୱିଜେଟ ତିଆରି କରି ଆକ୍ସେସର ଅନୁମତି ଦେବେ?"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"ଆପଣ <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> ୱିଜେଟ ତିଆରି କରିବା ପରେ, <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> ଡିସପ୍ଲେ ହୋଇଥିବା ସବୁକିଛିକୁ ଆକ୍ସେସ କରିପାରିବ।"</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"ୱିଜେଟଗୁଡ଼ିକ ତିଆରି କରି ସେଗୁଡ଼ିକର ଡାଟା ଆକ୍ସେସ କରିବାକୁ <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>କୁ ସର୍ବଦା ଅନୁମତି ଦିଅନ୍ତୁ"</string>
 </resources>

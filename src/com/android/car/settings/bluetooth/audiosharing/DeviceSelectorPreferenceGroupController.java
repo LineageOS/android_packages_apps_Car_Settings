@@ -206,8 +206,7 @@ public class DeviceSelectorPreferenceGroupController extends
 
     @Override
     protected int getDefaultAvailabilityStatus() {
-        if (!Flags.carSettingsMultiCasting()) return CONDITIONALLY_UNAVAILABLE;
-        if (isUserEnabled() && isBroadcastAvailable()) {
+        if (Flags.newAudioRoutingUi() && isUserEnabled() && isBroadcastAvailable()) {
             return AVAILABLE;
         }
         return CONDITIONALLY_UNAVAILABLE;

@@ -15,8 +15,12 @@
  */
 package com.android.car.settings.enterprise;
 
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settingslib.applications.ApplicationFeatureProvider;
 
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "Inherits failures from BaseEnterpriseTestCase")
 public final class AdminGrantedCameraPermissionPreferenceControllerTest extends
         BaseAdminGrantedPermissionsPreferenceControllerTestCase
         <AdminGrantedCameraPermissionPreferenceController> {

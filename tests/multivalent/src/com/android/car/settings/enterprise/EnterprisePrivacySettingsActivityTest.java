@@ -21,8 +21,13 @@ import static com.google.common.truth.Truth.assertWithMessage;
 
 import androidx.fragment.app.Fragment;
 
+import com.android.car.settings.testutils.SkipOnRobolectric;
+
 import org.junit.Test;
 
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "Static mocking: class android.os.UserManager is already mocked")
 public final class EnterprisePrivacySettingsActivityTest extends BaseEnterpriseTestCase {
 
     @Test

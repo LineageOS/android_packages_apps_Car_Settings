@@ -25,6 +25,7 @@ import android.content.Context;
 import android.net.LinkAddress;
 import android.net.LinkProperties;
 
+import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.preference.Preference;
 import androidx.test.core.app.ApplicationProvider;
@@ -32,6 +33,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.wifitrackerlib.WifiEntry;
 
@@ -46,6 +48,9 @@ import java.net.InetAddress;
 import java.util.Collections;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Different failure on different methods")
 public class WifiIpv6AddressPreferenceControllerTest {
 
     private Context mContext = ApplicationProvider.getApplicationContext();
@@ -60,6 +65,8 @@ public class WifiIpv6AddressPreferenceControllerTest {
     private WifiEntry mMockWifiEntry;
     @Mock
     private WifiInfoProvider mMockWifiInfoProvider;
+    @Mock
+    private Lifecycle mMockLifecycle;
     @Mock
     private LinkProperties mMockLinkProperties;
     @Mock
@@ -76,6 +83,7 @@ public class WifiIpv6AddressPreferenceControllerTest {
         mPreference = new Preference(mContext);
         mPreferenceController = new WifiIpv6AddressPreferenceController(mContext,
                 /* preferenceKey= */ "key", mFragmentController, mCarUxRestrictions);
+        when(mFragmentController.getSettingsLifecycle()).thenReturn(mMockLifecycle);
         mPreferenceController.init(mMockWifiEntry, mMockWifiInfoProvider);
         PreferenceControllerTestUtil.assignPreference(mPreferenceController, mPreference);
         when(mMockWifiInfoProvider.getLinkProperties()).thenReturn(mMockLinkProperties);

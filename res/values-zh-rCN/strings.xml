@@ -134,7 +134,7 @@
     <string name="wifi_gateway" msgid="4975799192860431013">"网关"</string>
     <string name="wifi_preferences_title" msgid="772788844257225510">"WLAN 偏好设置"</string>
     <string name="wifi_wakeup" msgid="7451825226044542000">"自动开启 WLAN"</string>
-    <string name="wifi_wakeup_summary" msgid="7237521683331291414">"位于已保存的高品质网络（例如您的家庭网络）附近时自动重新开启 WLAN"</string>
+    <string name="wifi_wakeup_summary" msgid="7237521683331291414">"附近有已保存的高质量网络（如家用网络）时自动重新开启 WLAN"</string>
     <string name="wifi_wakeup_summary_no_location" msgid="2821576525488435259">"无法使用，因为位置信息服务已关闭。请开启"<annotation id="link">"位置信息服务"</annotation>"。"</string>
     <string name="wifi_settings_scanning_required_title" msgid="2726782203331704928">"要开启 WLAN 扫描功能吗？"</string>
     <string name="wifi_settings_scanning_required_turn_on" msgid="4464931023377210050">"开启"</string>
@@ -180,7 +180,7 @@
     <string name="network_connection_connect_successful" msgid="7893957133113302365">"连接成功"</string>
     <string name="network_connection_request_dialog_showall" msgid="776613149566461487">"全部显示"</string>
     <string name="progress_scanning" msgid="7191583064717479795">"正在搜索"</string>
-    <string name="wifi_detail_share" msgid="3765487472190563802">"共享"</string>
+    <string name="wifi_detail_share" msgid="3765487472190563802">"分享"</string>
     <string name="wifi_detail_share_description" msgid="1417559695973326762">"扫描此二维码以连接到 Wi-Fi"</string>
     <string name="wifi_detail_share_toast" msgid="9106513465439393280">"此 Wi‑Fi 不支持 Wi-Fi 共享。"</string>
     <string name="connected_settings_title" msgid="8868738903280658151">"已连接的设备"</string>
@@ -189,7 +189,7 @@
     <string name="bluetooth_device" msgid="3178478829314083240">"未命名的设备"</string>
     <string name="bluetooth_paired_devices" msgid="6463199569164652410">"已配对的设备"</string>
     <string name="bluetooth_pair_new_device" msgid="6948753485443263095">"与新设备配对"</string>
-    <string name="bluetooth_pair_new_device_summary" msgid="2497221247690369031">"系统将开启蓝牙以进行配对"</string>
+    <string name="bluetooth_pair_new_device_summary" msgid="2497221247690369031">"系统将开启蓝牙进行配对"</string>
     <string name="bluetooth_disconnect_title" msgid="7675271355910637528">"要断开该设备的连接吗？"</string>
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"您的车辆将断开与<xliff:g id="DEVICE_NAME">%1$s</xliff:g>的连接。"</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"车辆的蓝牙地址：<xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
@@ -224,11 +224,11 @@
     <string name="share_audio_switch_summary" msgid="5123598607194828495">"收听者需要自备 LE 音频耳机"</string>
     <string name="share_audio_test_sound_title" msgid="7570329148373530884">"播放测试音"</string>
     <string name="share_audio_test_sound_summary" msgid="7071332264787908147">"所有收听者应该都能听到"</string>
-    <string name="audio_sharing_active_media_devices" msgid="3845107517790253262">"使用中的媒体设备"</string>
+    <string name="audio_sharing_active_media_devices" msgid="3845107517790253262">"正在使用的媒体设备"</string>
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"音频流设置"</string>
-    <string name="audio_streaming_title" msgid="174897810502966132">"音频流二维码"</string>
+    <string name="audio_streaming_title" msgid="174897810502966132">"音频共享二维码"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"扫描二维码即可连接"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"若要收听音频流内容，其他人可以将兼容耳机连接到自己的 Android 设备，然后扫描此二维码。"</string>
+    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"若要收听音频内容，其他人可将兼容耳机连接到自己的 Android 设备，然后扫描此二维码。"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"蓝牙配对请求"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"配对和连接"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"蓝牙配对码"</string>
@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"媒体"</string>
     <string name="language_settings" msgid="2079258598337245546">"语言"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"语言和输入法"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"数字格式"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"默认"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"罗马数字"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"阿拉伯数字"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"建议"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"所有语言"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"键盘"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"提示音"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"铃声、通知、闹钟"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"在以下设备上播放媒体内容"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"正在听"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"可加入"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"正在连接…"</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"正在开始广播…"</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"正在连接…"</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"未能连接到“%1$s”"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"未能开始分享音频"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"正在退出…"</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"未能加入“%1$s”的广播"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"未能退出“%1$s”的广播"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"正在将媒体切换到%1$s"</string>
     <string name="display_brightness" msgid="5718970880488110840">"亮度"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"光线较弱时调节屏幕"</string>
@@ -356,7 +370,7 @@
     <string name="unused_apps" msgid="648471933781010395">"闲置应用"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{# 个未使用的应用}other{# 个未使用的应用}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"撤消权限并释放空间"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"宽高比（实验性设置）"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"宽高比"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"打开"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"应用默认设置"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"全屏"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"注意：重新启动后，您必须将车辆解锁，才能运行此应用。"</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"助手和语音输入"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"辅助应用"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"使用屏幕上的文字内容"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"允许辅助应用获取屏幕上的文字内容"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"使用屏幕截图"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"允许辅助应用使用屏幕截图"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"使用屏幕和应用数据"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"允许此助理访问屏幕上打开的应用中的信息和内容"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"语音输入"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"自动填充服务"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"无"</string>
@@ -546,11 +558,11 @@
     <string name="reset_network_select" msgid="2433825874868038739">"选择网络"</string>
     <string name="reset_network_button_text" msgid="8374174455632765033">"重置设置"</string>
     <string name="reset_network_confirm_title" msgid="5255502723840197663">"要重置吗？"</string>
-    <string name="reset_network_confirm_desc" msgid="7721698076856330212">"要重置所有网络设置吗？此操作无法撤消！"</string>
+    <string name="reset_network_confirm_desc" msgid="7721698076856330212">"要重置所有网络设置吗？此操作无法撤销！"</string>
     <string name="reset_network_confirm_button_text" msgid="5246859685069024851">"重置设置"</string>
     <string name="reset_network_complete_toast" msgid="3804108209431416865">"网络设置已重置"</string>
     <string name="reset_app_pref_title" msgid="5855420038951743992">"重置应用偏好设置"</string>
-    <string name="reset_app_pref_desc" msgid="579392665146962149">"此操作将会重置以下所有偏好设置：\n\n"<li>"已停用的应用"</li>\n<li>"已停用的应用通知"</li>\n<li>"执行操作的默认应用"</li>\n<li>"应用的后台流量限制"</li>\n<li>"任何权限限制"</li>\n\n"您将不会丢失任何应用数据。"</string>
+    <string name="reset_app_pref_desc" msgid="579392665146962149">"此操作将重置以下所有项目的偏好设置：\n\n"<li>"已停用的应用"</li>\n<li>"已停用的应用通知"</li>\n<li>"执行操作的默认应用"</li>\n<li>"应用的后台流量限制"</li>\n<li>"任何权限限制"</li>\n\n"您不会丢失任何应用数据。"</string>
     <string name="reset_app_pref_button_text" msgid="6270820447321231609">"重置应用"</string>
     <string name="reset_app_pref_complete_toast" msgid="8709072932243594166">"已重置应用偏好设置"</string>
     <string name="factory_reset_title" msgid="4019066569214122052">"清除所有数据（恢复出厂设置）"</string>
@@ -694,14 +706,12 @@
     <string name="microphone_access_settings_summary" msgid="3531690421673836538">"选择应用能否使用您汽车的麦克风"</string>
     <string name="microphone_infotainment_apps_toggle_title" msgid="6625559365680936672">"信息娱乐应用"</string>
     <string name="microphone_infotainment_apps_toggle_summary" msgid="5967713909533492475">"允许信息娱乐应用录音"</string>
-    <string name="camera_access_settings_title" msgid="1841809323727456945">"摄像头使用权限"</string>
+    <string name="camera_access_settings_title" msgid="1841809323727456945">"相机权限"</string>
     <string name="camera_access_settings_summary" msgid="8820488359585532496">"选择应用能否使用您汽车的摄像头"</string>
     <string name="required_apps_group_title" msgid="8607608579973985786">"必需的应用"</string>
     <string name="required_apps_group_summary" msgid="5026442309718220831">"汽车制造商提供驾驶辅助所需的应用"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"政策"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"您汽车的制造商或许仍可访问汽车摄像头"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"其他应用的代理控制"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"在您的设备和其他应用中执行操作"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"信息娱乐应用"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"允许信息娱乐应用拍照和录视频"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"已允许"</string>
@@ -709,6 +719,12 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"不允许"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"仅限使用该应用时"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"每次都询问"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"其他应用的代理控制"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"在您的设备和其他应用中执行操作"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"应用访问权限"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"允许此智能体在应用中访问信息或执行操作"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"智能体访问权限"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"可在此应用中访问信息或执行操作的智能体"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"安全"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"屏幕锁定"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"无"</string>
@@ -816,7 +832,7 @@
     <string name="default_search_query" msgid="3137420627428857068">"搜索"</string>
     <string name="assistant_and_voice_setting_title" msgid="737733881661819853">"Google 助理和语音"</string>
     <string name="assistant_and_voice_assistant_app_title" msgid="5981647244625171285">"数字助理应用"</string>
-    <string name="assistant_and_voice_use_text_from_screen_title" msgid="5851460943413795599">"使用屏幕上的文字内容"</string>
+    <string name="assistant_and_voice_use_text_from_screen_title" msgid="5851460943413795599">"使用屏幕文字"</string>
     <string name="assistant_and_voice_use_text_from_screen_summary" msgid="4161751708121301541">"允许 Google 助理获取屏幕上的内容"</string>
     <string name="assistant_and_voice_use_screenshot_title" msgid="1930735578425470046">"使用屏幕截图"</string>
     <string name="assistant_and_voice_use_screenshot_summary" msgid="3738474919393817950">"允许 Google 助理获取屏幕截图"</string>
@@ -835,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"设置驾车模式"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"显示布局边界"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"强制使用从右到左的布局方向"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"自定义叠加层"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"信息娱乐系统管理"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"已启用的应用"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"已停用的应用"</string>
@@ -897,7 +912,7 @@
     <string name="enterprise_privacy_input_method" msgid="5062395693747004531">"默认键盘"</string>
     <string name="enterprise_privacy_input_method_name" msgid="2027313786295077607">"已设为<xliff:g id="APP_LABEL">%s</xliff:g>"</string>
     <string name="enterprise_privacy_global_http_proxy" msgid="1366593928008294049">"已设置全局 HTTP 代理"</string>
-    <string name="enterprise_privacy_ca_certs_personal" msgid="5677098981429650665">"您个人资料中的可信凭据"</string>
+    <string name="enterprise_privacy_ca_certs_personal" msgid="5677098981429650665">"您个人资料中的可信凭证"</string>
     <string name="enterprise_privacy_device_access_desc" msgid="3442555102576036038">" "<li>"管理员可以锁定信息娱乐系统并重置密码"</li>\n" "<li>"管理员可以删除信息娱乐系统中的数据"</li></string>
     <string name="enterprise_privacy_failed_password_wipe_device" msgid="4768743631260876559">"输入错误密码的尝试次数上限（如果超过此上限，系统将删除信息娱乐系统中的所有数据）"</string>
     <string name="enterprise_privacy_failed_password_wipe_current_user" msgid="786246192213446835">"输入错误密码的尝试次数上限（如果超过此上限，系统将删除个人资料数据）"</string>
@@ -972,4 +987,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"查看套餐"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"完成"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"您的车辆不支持此功能"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"关闭"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"应用"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"创建"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"宽高比设置"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"更改宽高比后，应用将重启。未保存的更改可能会丢失。某些应用可能无法针对特定宽高比进行优化。"</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"应用默认设置"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"全屏"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"半屏"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"未能更新宽高比设置。"</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"显示大小和文字"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"放大或缩小屏幕上的所有内容。更改宽高比后，应用将重启。未保存的更改可能会丢失。某些应用可能无法针对特定尺寸进行优化。"</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"0.85 倍"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"1 倍（默认）"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"1.25 倍"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"1.5 倍"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"未能更新显示大小和文字。"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"是否允许该应用创建微件并访问其数据？"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"创建“<xliff:g id="WIDGET_LABEL">%2$s</xliff:g>”微件后，“<xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>”就可以访问该微件显示的所有内容。"</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"始终允许“<xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>”创建微件并访问其数据"</string>
 </resources>

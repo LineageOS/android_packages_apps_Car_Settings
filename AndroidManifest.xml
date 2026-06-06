@@ -17,6 +17,7 @@
   -->
 
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          xmlns:tools="http://schemas.android.com/tools"
           package="com.android.car.settings"
           coreApp="true"
           android:sharedUserId="android.uid.system"
@@ -48,6 +49,7 @@
     <uses-permission android:name="android.permission.GET_PACKAGE_SIZE"/>
     <uses-permission android:name="android.permission.HIDE_NON_SYSTEM_OVERLAY_WINDOWS"/>
     <uses-permission android:name="android.permission.INJECT_EVENTS"/>
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS"/>
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.MANAGE_ACCOUNTS"/>
     <uses-permission android:name="android.permission.MANAGE_SENSOR_PRIVACY"/>
@@ -80,6 +82,8 @@
     <uses-permission android:name="android.car.permission.CAR_IDENTIFICATION"/>
     <uses-permission android:name="android.car.permission.CONTROL_APP_BLOCKING"/>
     <uses-permission android:name="android.car.permission.READ_PERSIST_TETHERING_SETTINGS"/>
+    <uses-permission android:name="android.car.permission.MANAGE_DISPLAY_COMPATIBILITY" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
 
     <permission android:name="com.android.car.settings.SET_INITIAL_LOCK"
         android:protectionLevel="signature|setup"/>
@@ -99,6 +103,14 @@
             android:name="android.window.PROPERTY_ACTIVITY_EMBEDDING_SPLITS_ENABLED"
             android:value="true" />
 
+        <property
+            android:name="android.app.appfunctions.app_function_schema_version"
+            android:value="35" />
+
+        <property
+            android:name="android.app.appfunctions.app_metadata"
+            android:resource="@xml/app_metadata" />
+
         <activity android:name=".admin.FactoryResetActivity"
             android:excludeFromRecents="true"
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
@@ -117,6 +129,7 @@
             android:launchMode="singleTask"
             android:finishOnTaskLaunch="true"
             android:windowSoftInputMode="adjustPan"
+            android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize"
             android:exported="true">
             <intent-filter android:priority="1">
                 <action android:name="android.settings.SETTINGS" />
@@ -358,7 +371,7 @@
             android:name=".common.CarSettingActivities$AssistantAndVoiceSettingsActivity"
             android:windowSoftInputMode="adjustPan"
             android:exported="true">
-            <intent-filter>
+            <intent-filter android:priority="3">
                 <action android:name="android.settings.VOICE_INPUT_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
@@ -1087,6 +1100,7 @@
         <activity android:name=".deeplink.DeepLinkHomepageActivity"
                   android:exported="true"
                   android:enabled="false"
+                  android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize"
                   android:excludeFromRecents="true"
                   android:launchMode="singleTask"
                   android:taskAffinity=".deeplink.DeepLinkHomepageActivity"
@@ -1332,10 +1346,22 @@
                  android:exported="true"
                  android:permission="com.android.car.settings.SET_INITIAL_LOCK"/>
 
+
+        <service
+            android:name=".preferenceservice.CarSettingsPreferenceService"
+            android:featureFlag="com.android.car.settings.catalyst_preference_service"
+            android:permission="android.permission.READ_SYSTEM_PREFERENCES"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.settings.preferences.action.PREFERENCE_SERVICE" />
+            </intent-filter>
+        </service>
+
         <receiver android:name=".bluetooth.BluetoothPairingRequest"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.bluetooth.device.action.PAIRING_REQUEST" />
+                <action android:name="android.bluetooth.action.CSIS_SET_MEMBER_AVAILABLE" />
             </intent-filter>
         </receiver>
 
@@ -1385,6 +1411,40 @@
             android:name=".qc.DisabledQCToastBroadcastReceiver"
             android:exported="false">
         </receiver>
+
+        <activity android:name=".displaycompat.CarAspectRatioDialogActivity"
+            android:theme="@style/DialogActivityTheme"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.car.settings.aspectRatio.action.SHOW_DIALOG" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".displaycompat.CarDisplayDensityDialogActivity"
+            android:theme="@style/DialogActivityTheme"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.car.settings.displayDensity.action.SHOW_DIALOG" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".appwidget.AllowBindAppWidgetActivity"
+                android:theme="@style/AlertDialogTheme"
+                android:finishOnCloseSystemDialogs="true"
+                android:exported="true"
+                android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_BIND" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
 
     </application>
 </manifest>

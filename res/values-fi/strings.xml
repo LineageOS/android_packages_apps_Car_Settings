@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Media"</string>
     <string name="language_settings" msgid="2079258598337245546">"Kielet"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Kielet ja syöttötapa"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Numerointimuoto"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Oletus"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"latinalainen"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"arabialainen"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Ehdotettu"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Kaikki kielet"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Näppäimistö"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"Hälytysäänet"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"Soittoääni, ilmoitukset, hälytykset"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"Median ulostulo:"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"Kuunnellaan"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"Liittyminen mahdollista"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"Yhdistetään…"</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"Aloitetaan lähetystä…"</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"Yhdistetään…"</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"Yhdistäminen ei onnistunut: %1$s"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"Audionjaon aloittaminen epäonnistui"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"Poistutaan…"</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"Lähetykseen liittyminen epäonnistui: %1$s"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"Lähetyksestä poistuminen epäonnistui: %1$s"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"Vaihdetaan medialähteeksi %1$s"</string>
     <string name="display_brightness" msgid="5718970880488110840">"Kirkkaus"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"Valitse näytölle himmeää valaistus"</string>
@@ -356,7 +370,7 @@
     <string name="unused_apps" msgid="648471933781010395">"Käyttämättömät sovellukset"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{# käyttämätön sovellus}other{# käyttämätöntä sovellusta}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"Poista lupia ja vapauta tilaa"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"Kuvasuhde (kokeellinen)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"Kuvasuhde"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"Avaa"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"Sovelluksen oletus"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"Koko näyttö"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"Huom. Jotta voit käynnistää tämän sovelluksen uudelleenkäynnistyksen jälkeen, sinun on avattava ajoneuvon lukitus."</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"Assistant ja äänisyöte"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"Avustajasovellus"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"Käytä näytön tekstiä"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"Salli avustajasovellukselle pääsy näytön sisältöön tekstinä"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"Käytä kuvakaappausta"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"Salli avustajasovellukselle pääsy näytön kuvaan"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"Käytä näyttö- ja sovellusdataa"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"Salli avustajalle pääsy näytöllä avoinna olevan sovelluksen tietoihin ja sisältöön"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"Äänisyöte"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"Automaattinen täyttö ‑palvelu"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"Ei mitään"</string>
@@ -533,7 +545,7 @@
     <string name="show_dev_on" msgid="5339077400040834808">"Olet nyt kehittäjä."</string>
     <string name="show_dev_already" msgid="1678087328973865736">"Ei tarvitse jatkaa, olet jo kehittäjä."</string>
     <string name="developer_options_settings" msgid="1530739225109118480">"Kehittäjäasetukset"</string>
-    <string name="reset_options_title" msgid="4388902952861833420">"Palautusvalinnat"</string>
+    <string name="reset_options_title" msgid="4388902952861833420">"Palautusasetukset"</string>
     <string name="reset_options_summary" msgid="5508201367420359293">"Verkon, sovellusten tai laitteen palautus"</string>
     <string name="reset_network_title" msgid="3077846909739832734">"Nollaa Wi-Fi ja Bluetooth"</string>
     <string name="reset_network_desc" msgid="3332203703135823033">"Tämä nollaa Wi-Fi- ja Bluetooth-asetukset ja unohtaa aiemmin liitetyt:"</string>
@@ -550,7 +562,7 @@
     <string name="reset_network_confirm_button_text" msgid="5246859685069024851">"Nollaa asetukset"</string>
     <string name="reset_network_complete_toast" msgid="3804108209431416865">"Verkkoasetukset on nollattu"</string>
     <string name="reset_app_pref_title" msgid="5855420038951743992">"Nollaa sovellusasetukset"</string>
-    <string name="reset_app_pref_desc" msgid="579392665146962149">"Kaikki seuraavien asetukset nollataan:\n\n"<li>"Käytöstä poistetut sovellukset"</li>\n<li>"Käytöstä poistetut sovellusilmoitukset"</li>\n<li>"Toimintojen oletussovellukset"</li>\n<li>"Sovellusten taustadatan käyttörajoitukset"</li>\n<li>"Käyttöoikeusrajoitukset"</li>\n\n"Et menetä mitään sovellusten dataa."</string>
+    <string name="reset_app_pref_desc" msgid="579392665146962149">"Seuraavien kaikki asetukset palautetaan:\n\n"<li>"käytöstä poistetut sovellukset"</li>\n<li>"käytöstä poistetut sovellusilmoitukset"</li>\n<li>"toimintojen oletussovellukset"</li>\n<li>"sovellusten taustadatan käyttörajoitukset"</li>\n<li>"käyttöoikeusrajoitukset"</li>\n\n"Sovellusten dataa ei menetetä."</string>
     <string name="reset_app_pref_button_text" msgid="6270820447321231609">"Nollaa sovellukset"</string>
     <string name="reset_app_pref_complete_toast" msgid="8709072932243594166">"Sovellusasetukset on nollattu"</string>
     <string name="factory_reset_title" msgid="4019066569214122052">"Poista data (tehdasasetusten palautus)"</string>
@@ -700,8 +712,6 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"Auton valmistajan edellyttämät sovellukset, jotka auttavat ajamaan"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Käytäntö"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Autosi valmistajalla saattaa yhä olla pääsy autosi kameraan"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Agenttien hallinta muissa sovelluksissa"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Toimintojen suorittaminen laitteella ja muissa sovelluksissa"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Infotainment-sovellukset"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Salli, että infotainment-sovellukset ottavat kuvia ja kuvaavat videoita"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Sallittu"</string>
@@ -709,6 +719,12 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"Ei sallittu"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"Vain sovelluksen käytön aikana"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"Kysy aina"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Agenttien hallinta muissa sovelluksissa"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Toimintojen suorittaminen laitteella ja muissa sovelluksissa"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"Sovellusten käyttöoikeudet"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"Salli agentille pääsy tietoihin tai toimintojen tekeminen sovelluksissa"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"Agentin pääsyoikeudet"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"Agentit, joilla on pääsy tietoihin ja jotka voivat tehdä toimintoja tässä sovelluksessa"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"Tietoturva"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"Näytön lukitus"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"Ei mitään"</string>
@@ -835,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"Laita ajotila päälle"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"Näytä asettelun rajat"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"Pakota RTL-asettelun suunta"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"Yksilöinti-peitto"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"Infotainment-järjestelmän valvoja"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"Aktivoidut sovellukset"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"Käytöstä poistetut sovellukset"</string>
@@ -972,4 +987,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Katso liittymät"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Valmis"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Ajoneuvosi ei tue tätä ominaisuutta"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"Sulje"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"Käytä"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"Luo"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Kuvasuhdeasetukset"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"Sovellus käynnistyy uudelleen, kun muutat kuvasuhdetta. Voit menettää tallentamattomat muutokset. Kaikkia sovelluksia ei ehkä optimoida tietyille kuvasuhteille."</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Sovelluksen oletus"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Koko näyttö"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Puolikas näyttö"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"Kuvasuhdeasetusten päivittäminen epäonnistui."</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"Näyttökoko ja teksti"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"Suurenna tai pienennä kaikkea näytöllä. Sovellus käynnistyy uudelleen, kun muutat kuvasuhdetta. Voit menettää tallentamattomat muutokset. Joitakin sovelluksia ei ehkä optimoida tietylle koolle."</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"0,85x"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"1x (oletus)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"1,25x"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"1,5x"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"Näyttökokoa ja tekstiä ei voitu päivittää."</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Luo widget ja salli käyttö?"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Kun olet luonut widgetin (<xliff:g id="WIDGET_LABEL">%2$s</xliff:g>), <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> voi käyttää kaikkia näytettäviä tietoja."</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"<xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> saa luoda widgetejä ja käyttää niiden tietoja"</string>
 </resources>

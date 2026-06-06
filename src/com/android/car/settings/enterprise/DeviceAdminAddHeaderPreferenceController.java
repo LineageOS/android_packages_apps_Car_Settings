@@ -17,13 +17,10 @@
 package com.android.car.settings.enterprise;
 
 import android.annotation.Nullable;
-import android.app.AppOpsManager;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.ComponentName;
 import android.content.Context;
 import android.graphics.drawable.Drawable;
-import android.os.Binder;
-import android.os.IBinder;
 import android.text.TextUtils;
 
 import androidx.preference.TwoStatePreference;
@@ -37,19 +34,21 @@ import com.android.internal.annotations.VisibleForTesting;
 public final class DeviceAdminAddHeaderPreferenceController
         extends BaseDeviceAdminAddPreferenceController<TwoStatePreference> {
 
-    private AppOpsManager mAppOps;
-    private final IBinder mToken = new Binder();
     private @Nullable ActivationListener mActivationListener;
+    private boolean mRefreshing;
 
     public DeviceAdminAddHeaderPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
-
-        mAppOps = context.getSystemService(AppOpsManager.class);
     }
 
     DeviceAdminAddHeaderPreferenceController setActivationListener(ActivationListener listener) {
         mActivationListener = listener;
+        return this;
+    }
+
+    DeviceAdminAddHeaderPreferenceController setRefreshing(boolean refreshing) {
+        mRefreshing = refreshing;
         return this;
     }
 
@@ -69,10 +68,6 @@ public final class DeviceAdminAddHeaderPreferenceController
     @VisibleForTesting
     void onResumeInternal(TwoStatePreference preference) {
         setCurrentStatus(preference);
-
-        // As long as we are running, don't let anyone overlay stuff on top of the screen.
-        mAppOps.setUserRestriction(AppOpsManager.OP_SYSTEM_ALERT_WINDOW, true, mToken);
-        mAppOps.setUserRestriction(AppOpsManager.OP_TOAST_WINDOW, true, mToken);
     }
 
     @Override
@@ -87,9 +82,6 @@ public final class DeviceAdminAddHeaderPreferenceController
     void onPauseInternal(TwoStatePreference preference) {
         // Disable the toggle button when paused, to prevent tapjacking.
         preference.setEnabled(false);
-
-        mAppOps.setUserRestriction(AppOpsManager.OP_SYSTEM_ALERT_WINDOW, false, mToken);
-        mAppOps.setUserRestriction(AppOpsManager.OP_TOAST_WINDOW, false, mToken);
     }
 
     @Override
@@ -114,8 +106,7 @@ public final class DeviceAdminAddHeaderPreferenceController
         ComponentName admin = mDeviceAdminInfo.getComponent();
         if (activated) {
             mLogger.i("Activating " + ComponentName.flattenToShortString(admin));
-            // TODO(b/192372143): support refreshing
-            mDpm.setActiveAdmin(admin, /* refreshing= */ false);
+            mDpm.setActiveAdmin(admin, mRefreshing);
         } else {
             mLogger.i("Deactivating " + ComponentName.flattenToShortString(admin));
             mDpm.removeActiveAdmin(admin);
@@ -131,7 +122,6 @@ public final class DeviceAdminAddHeaderPreferenceController
         ComponentName componentName = mDeviceAdminInfo.getComponent();
         preference.setChecked(isActive(componentName));
         if (isProfileOrDeviceOwner(componentName)) {
-            // TODO(b/170332519): once work profiles are supported, they could be removed
             mLogger.d("updateState(): " + ComponentName.flattenToShortString(componentName)
                     + " is PO or DO");
             preference.setEnabled(false);

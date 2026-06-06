@@ -31,6 +31,31 @@ carsettings_srcs = [
 ]
 
 android_library {
+    name: "CarSettings-appfunctions",
+    platform_apis: true,
+    srcs: [
+        "src/com/android/car/settings/appfunctions/**/*.kt",
+        "src/com/android/car/settings/appfunctions/**/*.java",
+    ],
+    static_libs: [
+        "androidx.appfunctions_appfunctions",
+        "androidx.appfunctions_appfunctions-service",
+        "appfunctions-schema",
+        "com.android.extensions.appfunctions.impl",
+    ],
+    libs: [
+        "android.car",
+        "CarSettings-core",
+    ],
+
+    flags_packages: ["com_android_car_settings_flags"],
+
+    enable_ksp: true,
+    plugins: ["androidx.appfunctions_appfunctions-compiler-plugin"],
+    annotation_processor_flags: ["appfunctions\\\\:aggregateAppFunctions=true"],
+}
+
+android_library {
     name: "CarSettings-core",
     platform_apis: true,
     defaults: [
@@ -39,14 +64,18 @@ android_library {
     ],
 
     srcs: carsettings_srcs,
+    exclude_srcs: [ // built in CarSettings-appfunctions
+        "src/com/android/car/settings/appfunctions/**/*.kt",
+        "src/com/android/car/settings/appfunctions/**/*.java",
+    ],
 
     static_libs: [
         "androidx.lifecycle_lifecycle-common-java8",
         "androidx.lifecycle_lifecycle-extensions",
+        "androidx.core_core",
         "androidx.preference_preference",
         "androidx.window_window",
         "androidx-constraintlayout_constraintlayout",
-        "androidx.test.core",
         "car-apps-common",
         "car-setup-wizard-lib-utils",
         "WifiTrackerLib",
@@ -59,15 +88,18 @@ android_library {
         "car-helper-lib",
         "car-qc-lib",
         "com_android_car_settings_flags_lib",
-        "services.core",
         "car-data-subscription-lib",
         "oem-token-lib",
+        "com_android_systemui_car_flags_lib",
+        "androidx.appfunctions_appfunctions",
     ],
 
     libs: [
         "android.car",
         "token-shared-lib-prebuilt",
     ],
+
+    flags_packages: ["com_android_car_settings_flags"],
 
     enforce_uses_libs: false,
 
@@ -79,6 +111,7 @@ android_library {
         warning_checks: [
             "FlaggedApi",
         ],
+        baseline_filename: "lint-baseline.xml",
     },
 }
 
@@ -89,6 +122,7 @@ android_app {
 
     static_libs: [
         "CarSettings-core",
+        "CarSettings-appfunctions",
     ],
 
     libs: [
@@ -138,6 +172,8 @@ android_app {
 
     static_libs: [
         "CarSettings-core",
+        "CarSettings-appfunctions",
+        "androidx.test.core",
     ],
 
     enforce_uses_libs: false,
@@ -167,6 +203,7 @@ android_app {
         warning_checks: [
             "FlaggedApi",
         ],
+        baseline_filename: "lint-baseline.xml",
     },
 }
 
@@ -194,6 +231,8 @@ android_app {
 
     static_libs: [
         "CarSettings-core",
+        "CarSettings-appfunctions",
+        "androidx.test.core",
     ],
 
     // Testing only resources must be applied last so they take precedence.
@@ -221,6 +260,7 @@ android_app {
         warning_checks: [
             "FlaggedApi",
         ],
+        baseline_filename: "lint-baseline.xml",
     },
 }
 
@@ -234,6 +274,10 @@ android_library {
 
     manifest: "tests/multivalent/AndroidManifest.xml",
     srcs: carsettings_srcs,
+    exclude_srcs: [
+        "src/com/android/car/settings/appfunctions/**/*.kt",
+        "src/com/android/car/settings/appfunctions/**/*.java",
+    ],
 
     libs: [
         "android.car",
@@ -241,6 +285,7 @@ android_library {
     ],
 
     static_libs: [
+        "androidx.core_core",
         "androidx.lifecycle_lifecycle-common-java8",
         "androidx.lifecycle_lifecycle-extensions",
         "androidx.preference_preference",
@@ -258,7 +303,11 @@ android_library {
         "com_android_car_settings_flags_lib",
         "car-data-subscription-lib",
         "oem-token-lib",
+        "com_android_systemui_car_flags_lib",
+        "androidx.appfunctions_appfunctions",
     ],
+
+    flags_packages: ["com_android_car_settings_flags"],
 
     enforce_uses_libs: false,
 
@@ -285,6 +334,7 @@ android_library {
         warning_checks: [
             "FlaggedApi",
         ],
+        baseline_filename: "lint-baseline.xml",
     },
 }
 

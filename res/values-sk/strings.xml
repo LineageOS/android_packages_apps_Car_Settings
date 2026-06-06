@@ -217,7 +217,7 @@
     <string name="bluetooth_device_connected_toast" msgid="4614765282582494488">"Zariadenie %1$s je pripojené"</string>
     <string name="bluetooth_device_disconnected_toast" msgid="8889122688851623920">"Zariadenie %1$s je odpojené"</string>
     <string name="device_connections_category_title" msgid="1753729363581927505">"Pripojenia zariadenia k autu"</string>
-    <string name="uwb_toggle_title" msgid="8831695790040626922">"Ultra‑Wideband (UWB)"</string>
+    <string name="uwb_toggle_title" msgid="8831695790040626922">"Ultra‑wideband (UWB)"</string>
     <string name="uwb_toggle_summary" msgid="2206513296288659105">"Pomáha autu rozpoznať umiestnenie zariadení UWB"</string>
     <string name="bluetooth_audio_sharing" msgid="5886869395645761760">"Zdieľanie zvuku"</string>
     <string name="share_audio_switch_title" msgid="8798673733841544186">"Zdieľať zvuk"</string>
@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Médiá"</string>
     <string name="language_settings" msgid="2079258598337245546">"Jazyky"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Jazyky a vstup"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Formát číslovania"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Predvolené"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"latinčina"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"arabčina"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Navrhované"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Všetky jazyky"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Klávesnica"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"Zvuky upozornení"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"Tón zvonenia, upozornenia, budík"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"Prehrávať médiá na"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"Pripojené"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"K dispozícii na pripojenie"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"Pripája sa…"</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"Vysielanie sa začína…"</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"Pripája sa…"</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"K zariadeniu %1$s sa nepodarilo pripojiť"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"Zdieľanie zvuku sa nepodarilo spustiť"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"Končí sa…"</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"Nepodarilo sa pripojiť k vysielaniu od používateľa %1$s"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"Vysielanie od používateľa %1$s sa nepodarilo opustiť"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"Prepínajú sa médiá na %1$s"</string>
     <string name="display_brightness" msgid="5718970880488110840">"Jas"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"Prispôsobujte obrazovku pri slabom svetle"</string>
@@ -356,7 +370,7 @@
     <string name="unused_apps" msgid="648471933781010395">"Nepoužívané aplikácie"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{# nepoužívaná aplikácia}few{# nepoužívané aplikácie}many{# unused apps}other{# nepoužívaných aplikácií}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"Odstraňovať povol. a uvoľňovať priestor"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"Pomer strán (experimentálne)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"Pomer strán"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"Otvoriť"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"Predvolené nastavenie aplikácie"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"Celá obrazovka"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"Poznámka: Po reštartovaní sa táto aplikácia spustí až vtedy, keď odomknete vozidlo."</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"Pomoc a hlasový vstup"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"Asistenčná aplikácia"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"Používať text z obrazovky"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"Povoliť asistenčnej aplikácii prístup k obsahu obrazovky v textovej podobe"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"Používať snímku obrazovky"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"Povoliť asistenčnej aplikácii prístup k snímke obrazovky"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"Používať údaje z obrazovky a aplikácie"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"Povoľte tomuto asistentovi prístup k informáciám a obsahu z aplikácie otvorenej na obrazovke"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"Hlasový vstup"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"Služba automatického dopĺňania"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"Žiadna"</string>
@@ -531,7 +543,7 @@
     <string name="settings_license_activity_loading" msgid="6163263123009681841">"Načítava sa…"</string>
     <string name="show_dev_countdown" msgid="7416958516942072383">"{count,plural, =1{Ešte # krok a bude z vás vývojár.}few{Ešte # kroky a bude z vás vývojár.}many{Ešte # kroku a bude z vás vývojár.}other{Ešte # krokov a bude z vás vývojár.}}"</string>
     <string name="show_dev_on" msgid="5339077400040834808">"Teraz ste vývojár!"</string>
-    <string name="show_dev_already" msgid="1678087328973865736">"Nie je to potrebné, už ste vývojár."</string>
+    <string name="show_dev_already" msgid="1678087328973865736">"ViewerGender=OTHER Stačí, už ste vývojár. ViewerGender=FEMALE Stačí, už ste vývojárka. ViewerGender=MALE Stačí, už ste vývojár."</string>
     <string name="developer_options_settings" msgid="1530739225109118480">"Pre vývojárov"</string>
     <string name="reset_options_title" msgid="4388902952861833420">"Možnosti resetu"</string>
     <string name="reset_options_summary" msgid="5508201367420359293">"Reset siete, aplikácií alebo zariadenia"</string>
@@ -700,15 +712,19 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"Aplikácie na asistenciu pri šoférovaní vyžadované výrobcom auta"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Pravidlá"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Výrobca vášho auta môže mať stále prístup k jeho kamere"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Ovládanie iných aplikácií agentom"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Vykonávať akcie vo svojom zariadení a ďalších aplikáciách"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Aplikácie pre palubný systém"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Povoliť aplikáciám pre palubný systém fotiť a nahrávať videá"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Povolené"</string>
-    <string name="permission_grant_always" msgid="8851460274973784076">"Po celý čas"</string>
+    <string name="permission_grant_always" msgid="8851460274973784076">"Neustále"</string>
     <string name="permission_grant_never" msgid="1357441946890127898">"Nepovolené"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"Iba počas používania aplikácie"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"Vždy sa opýtať"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Ovládanie iných aplikácií agentom"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Vykonávať akcie vo svojom zariadení a ďalších aplikáciách"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"Prístup k aplikáciám"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"Povoľte tomuto agentovi prístup k informáciám alebo vykonávanie akcií v aplikáciách"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"Prístup agenta"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"Agenty, ktoré majú prístup k informáciám alebo môžu vykonávať akcie v tejto aplikácii"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"Zabezpečenie"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"Zámka obrazovky"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"Žiadna zámka"</string>
@@ -835,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"Nastaviť režim jazdy"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"Zobrazovať ohraničenia"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"Rozloženie sprava doľava"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"Prekrytie prispôsobenia"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"správca palubného systému"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"Aktivované aplikácie"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"Deaktivované aplikácie"</string>
@@ -984,4 +999,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Zobraziť tarify"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Hotovo"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Vaše vozidlo túto funkciu nepodporuje"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"Zavrieť"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"Použiť"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"Vytvoriť"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Nastavenia pomeru strán"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"Keď zmeníte pomer strán, aplikácia sa reštartuje. Môžete prísť o neuložené zmeny. Niektoré aplikácie sa nemusia dať optimalizovať na určité pomery strán."</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Predvolené nastavenie aplikácie"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Celá obrazovka"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Polovica obrazovky"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"Nastavenia pomeru strán sa nepodarilo aktualizovať."</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"Veľkosť zobrazenia a text"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"Zväčšite alebo zmenšite celý obsah obrazovky. Keď zmeníte pomer strán, aplikácia sa reštartuje. Môžete prísť o neuložené zmeny. Niektoré aplikácie nemusia byť optimalizované pre určitú veľkosť."</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"0,85 x"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"1 x (predvolené)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"1,25 ×"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"1,5 ×"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"Veľkosť zobrazenia a text sa nepodarilo aktualizovať."</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Vytvoriť miniaplikáciu a povoliť prístup?"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Po vytvorení miniaplikácie <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> bude mať aplikácia <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> prístup k všetkému zobrazenému obsahu."</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Vždy povoliť aplikácii <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> vytvárať miniaplikácie a pristupovať k ich údajom"</string>
 </resources>

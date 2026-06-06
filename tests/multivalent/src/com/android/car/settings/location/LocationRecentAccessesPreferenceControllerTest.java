@@ -50,6 +50,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.settingslib.applications.RecentAppOpsAccess;
 
@@ -71,6 +72,9 @@ import java.util.Collections;
 import java.util.List;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "android.location.LocationManager.getAdasAllowlist() is null")
 public class LocationRecentAccessesPreferenceControllerTest {
     private static final int RECENT_APPS_MAX_COUNT = 2;
 

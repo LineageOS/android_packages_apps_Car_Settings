@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"மீடியா"</string>
     <string name="language_settings" msgid="2079258598337245546">"மொழிகள்"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"மொழிகள் &amp; உள்ளீடு"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"எண் வடிவம்"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"இயல்பு"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"லத்தீன்"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"அரபிக்"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"பரிந்துரைகள்"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"அனைத்து மொழிகளும்"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"கீபோர்டு"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"விழிப்பூட்டல் ஒலிகள்"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"ரிங்டோன், அறிவிப்புகள், அலாரம்"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"மீடியாவை இதில் பிளே செய்:"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"கவனிக்கிறது"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"சேரத் தயாராக உள்ளது"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"இணைக்கிறது..."</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"பிராட்காஸ்ட்டைத் தொடங்குகிறது..."</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"இணைக்கிறது..."</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"%1$s உடன் இணைக்க முடியவில்லை"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"ஆடியோ பகிர்வைத் தொடங்க முடியவில்லை"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"வெளியேறுகிறது..."</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"%1$s மூலமான பிராட்காஸ்ட்டில் சேர முடியவில்லை"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"%1$s மூலமான பிராட்காஸ்ட்டில் இருந்து வெளியேற முடியவில்லை"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"மீடியாவை %1$sக்கு மாற்றுகிறது"</string>
     <string name="display_brightness" msgid="5718970880488110840">"ஒளிர்வு"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"வெளிச்சத்திற்கேற்றவாறு திரை ஒளிர்வைச் சரிசெய்யும்"</string>
@@ -329,7 +343,7 @@
     <string name="default_applications" msgid="1558183275638697087">"இயல்புநிலை ஆப்ஸ்"</string>
     <string name="performance_impacting_apps" msgid="3439260699394720569">"செயல்திறனைப் பாதிக்கும் ஆப்ஸ்"</string>
     <string name="app_permissions" msgid="32799922508313948">"ஆப்ஸ் அனுமதிகள்"</string>
-    <string name="app_permissions_summary" msgid="5402214755935368418">"தரவுக்கான ஆப்ஸ் அணுகலைக் கட்டுப்படுத்தும்"</string>
+    <string name="app_permissions_summary" msgid="5402214755935368418">"தரவுக்கான ஆப்ஸ் அணுகலைக் கட்டுப்படுத்தலாம்"</string>
     <string name="applications_settings" msgid="794261395191035632">"ஆப்ஸ் தகவல்"</string>
     <string name="force_stop" msgid="1616958676171167028">"ஆப்ஸை நிறுத்து"</string>
     <string name="force_stop_dialog_title" msgid="4481858344628934971">"ஆப்ஸை நிறுத்தவா?"</string>
@@ -356,7 +370,7 @@
     <string name="unused_apps" msgid="648471933781010395">"பயன்படுத்தாத ஆப்ஸ்"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{# பயன்படுத்தாத ஆப்ஸ்}other{# பயன்படுத்தாத ஆப்ஸ்}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"அனுமதிகளை அகற்றி இடத்தைக் காலியாக்குதல்"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"தோற்ற விகிதம் (பரிசோதனை நிலை)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"தோற்ற விகிதம்"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"திற"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"ஆப்ஸ் இயல்பு"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"முழுத்திரை"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"கவனத்திற்கு: மறுபடி தொடங்கிய பிறகு நீங்கள் வாகனத்தை அன்லாக் செய்யும் வரை இந்த ஆப்ஸால் செயல்பட இயலாது."</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"அசிஸ்டண்ட் &amp; குரல் உள்ளீடு"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"அசிஸ்ட் ஆப்ஸ்"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"திரையில் உள்ள உரையைப் பயன்படுத்துதல்"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"திரையில் உள்ள உள்ளடக்கத்தை உரையாக அணுகுவதற்கு அசிஸ்ட் ஆப்ஸை அனுமதிக்கும்"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"ஸ்கிரீன்ஷாட்டைப் பயன்படுத்துதல்"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"திரையில் உள்ள படத்தை அணுகுவதற்கு அசிஸ்ட் ஆப்ஸை அனுமதிக்கும்"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"திரை மற்றும் ஆப்ஸ் தரவைப் பயன்படுத்துதல்"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"உங்கள் திரையில் திறந்துள்ள ஆப்ஸில் இருக்கும் தகவல்களையும் உள்ளடக்கத்தையும் அணுக இந்த அசிஸ்டண்ட்டை அனுமதிக்கும்"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"குரல் உள்ளீடு"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"தன்னிரப்பிச் சேவை"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"ஏதுமில்லை"</string>
@@ -425,7 +437,7 @@
     <string name="apps_recently_opened" msgid="5320377037971195984">"சமீபத்தில் திறந்தவை"</string>
     <string name="apps_view_all_apps_title" msgid="2322120325505230530">"எல்லா %1$d ஆப்ஸையும் காட்டு"</string>
     <string name="apps_permission_manager_title" msgid="8776335943862484131">"அனுமதி நிர்வாகம்"</string>
-    <string name="apps_permission_manager_summary" msgid="4180424218228141274">"தரவுக்கான ஆப்ஸ் அணுகலைக் கட்டுப்படுத்தும்"</string>
+    <string name="apps_permission_manager_summary" msgid="4180424218228141274">"தரவுக்கான ஆப்ஸ் அணுகலைக் கட்டுப்படுத்தலாம்"</string>
     <string name="apps_default_apps_summary" msgid="2017792579839972926">"Assistant மற்றும் பலவற்றுக்கு"</string>
     <string name="performance_impacting_apps_summary" msgid="7762122057244111162">"{count,plural, =1{செயல்திறனை # ஆப்ஸ் பாதிக்கிறது}other{செயல்திறனை # ஆப்ஸ் பாதிக்கின்றன}}"</string>
     <string name="apps_special_app_access_summary" msgid="6464767436309742163">"சிஸ்டம் மற்றும் பிற அமைப்புகளுக்கு"</string>
@@ -700,8 +712,6 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"கார் ஓட்ட உங்களுக்கு உதவுவதற்காக உங்கள் கார் உற்பத்தியாளரால் சொல்லப்பட்ட ஆப்ஸ்"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"கொள்கை"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"உங்கள் காரின் கேமராவிற்கான அணுகலை இப்போதும் உங்கள் கார் தயாரிப்பாளர் கொண்டிருக்கக்கூடும்"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"பிற ஆப்ஸின் ஏஜெண்ட் கட்டுப்பாடு"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"உங்கள் சாதனத்திலும் பிற ஆப்ஸிலும் செயல்களை மேற்கொள்ளும்"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"இன்ஃபோடெயின்மென்ட் ஆப்ஸ்"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"படங்களை எடுக்கவும் வீடியோவை ரெக்கார்டு செய்யவும் இன்ஃபோடெயின்மென்ட் ஆப்ஸை அனுமதிக்கலாம்"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"அனுமதிக்கப்பட்டது"</string>
@@ -709,6 +719,12 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"அனுமதிக்கப்படவில்லை"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"ஆப்ஸைப் பயன்படுத்தும்போது மட்டும்"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"ஒவ்வொரு முறையும் கேள்"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"பிற ஆப்ஸின் ஏஜெண்ட் கட்டுப்பாடு"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"உங்கள் சாதனத்திலும் பிற ஆப்ஸிலும் செயல்களை மேற்கொள்ளும்"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"ஆப்ஸ் அணுகல்"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"ஆப்ஸில் தகவல்களை அணுக அல்லது செயல்களைச் செய்ய இந்த ஏஜெண்ட்டை அனுமதியுங்கள்"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"ஏஜெண்ட் அணுகல்"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"இந்த ஆப்ஸில் தகவல்களை அணுக அல்லது செயல்களைச் செய்யக்கூடிய ஏஜெண்ட்டுகள்"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"பாதுகாப்பு"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"திரைப் பூட்டு"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"எதுவுமில்லை"</string>
@@ -788,7 +804,7 @@
     <string name="lockpassword_pin_too_long" msgid="8315542764465856288">"{count,plural, =1{# இலக்கத்தை விடக் குறைவாக இருக்க வேண்டும்}other{# இலக்கங்களை விடக் குறைவாக இருக்க வேண்டும்}}"</string>
     <string name="lockpassword_pin_no_sequential_digits" msgid="6511579896796310956">"இலக்கங்கள் ஏறுவரிசையில், இறங்குவரிசையில் அல்லது ஒரே இலக்கத்தைப் பயன்படுத்துவது அனுமதிக்கப்படவில்லை"</string>
     <string name="setup_lock_settings_options_button_label" msgid="3337845811029780896">"திரைப் பூட்டு விருப்பங்கள்"</string>
-    <string name="credentials_reset" msgid="873900550885788639">"அனுமதிச் சான்றுகளை அழி"</string>
+    <string name="credentials_reset" msgid="873900550885788639">"அனுமதிச் சான்றுகளை அழித்தல்"</string>
     <string name="credentials_reset_summary" msgid="6067911547500459637">"அனைத்து சான்றிதழ்களையும் அகற்றும்"</string>
     <string name="credentials_reset_hint" msgid="3459271621754137661">"அனைத்து உள்ளடக்கத்தையும் அகற்ற வேண்டுமா?"</string>
     <string name="credentials_erased" msgid="2515915439705550379">"அனுமதிச் சான்று சேமிப்பகம் அழிக்கப்பட்டது."</string>
@@ -835,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"வாகனம் ஓட்டும் பயன்முறையை அமை"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"தளவமைப்பு எல்லைகளைக் காட்டுதல்"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"RTL தளவமைப்புத் திசைக்கு மாற்றுதல்"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"பிரத்தியேகமாக்கலுக்கான மேல் அடுக்கு"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"இன்ஃபோடெயின்மென்ட் சிஸ்டம் நிர்வாகி"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"செயல்படுத்தப்பட்ட ஆப்ஸ்"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"முடக்கப்பட்ட ஆப்ஸ்"</string>
@@ -972,4 +987,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"திட்டங்களைக் காட்டு"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"முடிந்தது"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"உங்கள் வாகனம் இந்த அம்சத்தை ஆதரிக்கவில்லை"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"மூடு"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"பயன்படுத்து"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"உருவாக்கு"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"தோற்ற விகித அமைப்புகள்"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"தோற்ற விகிதத்தை நீங்கள் மாற்றும்போது ஆப்ஸ் மீண்டும் தொடங்கும். சேமிக்கப்படாத மாற்றங்களை நீங்கள் இழக்க நேரிடலாம். குறிப்பிட்ட தோற்ற விகிதங்களில் சில ஆப்ஸைப் பயன்படுத்த முடியாமல் போகலாம்."</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"ஆப்ஸ் இயல்பு"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"முழுத்திரை"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"பாதித்திரை"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"தோற்ற விகித அமைப்புகளை மாற்ற முடியவில்லை."</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"டிஸ்ப்ளே அளவும் வார்த்தை அளவும்"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"திரையில் உள்ள அனைத்தையும் பெரியதாகவோ சிறியதாகவோ மாற்றலாம். தோற்ற விகிதத்தை நீங்கள் மாற்றும்போது ஆப்ஸ் மீண்டும் தொடங்கும். சேமிக்கப்படாத மாற்றங்களை நீங்கள் இழக்கலாம். குறிப்பிட்ட அளவுகளில் சில ஆப்ஸைப் பயன்படுத்த முடியாமல் போகலாம்."</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"0.85x"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"1x (இயல்பு)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"1.25x"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"1.5x"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"டிஸ்ப்ளே அளவையும் வார்த்தை அளவையும் மாற்ற முடியவில்லை."</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"விட்ஜெட்டை உருவாக்கி அணுகல் வழங்கவா?"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"<xliff:g id="WIDGET_LABEL">%2$s</xliff:g> விட்ஜெட்டை நீங்கள் உருவாக்கிய பிறகு, திரையில் காட்டப்படும் அனைத்தையும் <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> அணுக முடியும்."</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"விட்ஜெட்களை உருவாக்கவும், அவற்றின் தரவை அணுகவும் <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> ஐ எப்போதும் அனுமதி"</string>
 </resources>

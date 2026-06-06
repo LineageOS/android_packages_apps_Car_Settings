@@ -76,7 +76,7 @@
     <string name="data_usage_limit_dialog_title" msgid="1864716658371721883">"Limitation de l\'util. de données mobiles"</string>
     <string name="data_usage_limit_dialog_mobile" msgid="3633960011913085089">"L\'unité principale de votre véhicule désactivera les données mobiles lorsque la limite que vous définissez sera atteinte.\n\nComme c\'est l\'unité principale qui mesure l\'utilisation de données, et que votre fournisseur de services peut utiliser un système de mesure différent, nous vous conseillons de faire preuve de prudence en définissant votre limite."</string>
     <string name="data_usage_warning_editor_title" msgid="2041517150169038813">"Définir avertissement d\'utilisation des données"</string>
-    <string name="data_usage_limit_editor_title" msgid="133468242379286689">"Définir la limite de consommation des données"</string>
+    <string name="data_usage_limit_editor_title" msgid="133468242379286689">"Définir la limite d\'utilisation des données"</string>
     <string name="data_usage_settings_footer" msgid="681881387909678237">"L\'utilisation de données est mesurée par votre appareil. Cette mesure peut être différente de celle de votre fournisseur de services cellulaires."</string>
     <string name="usage_bytes_threshold_picker_positive_button" msgid="4625479840977965519">"Définir"</string>
     <string name="data_usage_warning_save_title" msgid="2900544287239037695">"Enregistrer"</string>
@@ -222,7 +222,7 @@
     <string name="bluetooth_audio_sharing" msgid="5886869395645761760">"Partage audio"</string>
     <string name="share_audio_switch_title" msgid="8798673733841544186">"Partager l\'audio"</string>
     <string name="share_audio_switch_summary" msgid="5123598607194828495">"Les auditeurs doivent avoir leurs propres écouteurs LE Audio"</string>
-    <string name="share_audio_test_sound_title" msgid="7570329148373530884">"Tester l\'audio"</string>
+    <string name="share_audio_test_sound_title" msgid="7570329148373530884">"Faire jouer un son test"</string>
     <string name="share_audio_test_sound_summary" msgid="7071332264787908147">"Tous les auditeurs devraient l\'entendre"</string>
     <string name="audio_sharing_active_media_devices" msgid="3845107517790253262">"Appareils de stockage multimédia actifs"</string>
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Paramètres du flux audio"</string>
@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Contenu multimédia"</string>
     <string name="language_settings" msgid="2079258598337245546">"Langues"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Langues et modes d\'entrée"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Format de numérotation"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Par défaut"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Latin"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Arabe"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Suggérées"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Toutes les langues"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Clavier"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"Sons d\'alerte"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"Sonnerie, notifications, alarme"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"Faire jouer du contenu multimédia sur"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"Écoute en cours…"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"Disponible pour se joindre à l\'audio"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"Connexion en cours…"</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"Démarrage de la diffusion en cours…"</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"Connexion en cours…"</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"Échec de la connexion à %s"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"Échec du démarrage du partage audio"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"Déconnexion en cours…"</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"Échec de la participation à la diffusion de %1$s"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"Échec de la sortie de la diffusion de %1$s"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"Changement du contenu multimédia vers %1$s"</string>
     <string name="display_brightness" msgid="5718970880488110840">"Luminosité"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"Réglez l\'écran en fonction de la faible luminosité"</string>
@@ -325,12 +339,12 @@
     <string name="units_unit_name_kilometers_per_liter" msgid="8769902235588571155">"Kilomètres par litre"</string>
     <string name="units_unit_name_liter_per_hundred_kilometers" msgid="4867647387452453552">"Litres aux cent kilomètres"</string>
     <string name="apps_and_notifications_settings" msgid="8704585874333781975">"Applis et notifications"</string>
-    <string name="all_applications" msgid="7798210477486822168">"Afficher toutes les applications"</string>
+    <string name="all_applications" msgid="7798210477486822168">"Afficher toutes les applis"</string>
     <string name="default_applications" msgid="1558183275638697087">"Applis par défaut"</string>
     <string name="performance_impacting_apps" msgid="3439260699394720569">"Applications altérant la performance"</string>
     <string name="app_permissions" msgid="32799922508313948">"Autorisations des applis"</string>
     <string name="app_permissions_summary" msgid="5402214755935368418">"Gérez l\'accès des applications à vos données"</string>
-    <string name="applications_settings" msgid="794261395191035632">"Détails de l\'application"</string>
+    <string name="applications_settings" msgid="794261395191035632">"Détails de l\'appli"</string>
     <string name="force_stop" msgid="1616958676171167028">"Arrêter l\'application"</string>
     <string name="force_stop_dialog_title" msgid="4481858344628934971">"Arrêter l\'application?"</string>
     <string name="force_stop_dialog_text" msgid="4354954014318432599">"L\'arrêt forcé d\'une application peut provoquer un fonctionnement instable."</string>
@@ -353,10 +367,10 @@
     <string name="application_version_label" msgid="8556889839783311649">"Version : %1$s"</string>
     <string name="runtime_permissions_summary_no_permissions_granted" msgid="6001439205270250021">"Aucune autorisation accordée"</string>
     <string name="runtime_permissions_summary_no_permissions_requested" msgid="4074220596273432442">"Aucune autorisation demandée"</string>
-    <string name="unused_apps" msgid="648471933781010395">"Applications non utilisées"</string>
+    <string name="unused_apps" msgid="648471933781010395">"Applis non utilisées"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{# application non utilisée}one{# application non utilisée}other{# applications non utilisées}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"Retirer autorisations et libérer espace"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"Proportions (expérimental)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"Proportions"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"Ouvrir"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"Proportions par défaut de l\'appli"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"Plein écran"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"Remarque : Après un redémarrage, vous ne pouvez pas lancer cette application tant que vous n\'avez pas déverrouillé votre véhicule."</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"Assistance et entrée vocale"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"Application d\'assistance"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"Utiliser le texte affiché à l\'écran"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"Autorisez l\'appli d\'assistance à accéder au contenu affiché à l\'écran sous forme de texte"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"Utiliser la capture d\'écran"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"Autorisez l\'appli d\'assistance à accéder au contenu affiché à l\'écran sous forme d\'image"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"Utiliser les données de l\'écran et appli"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"Autorisez cet assistant à accéder aux informations et au contenu de l\'appli ouverte sur votre écran"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"Entrée vocale"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"Service de remplissage automatique"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"Aucune"</string>
@@ -700,8 +712,6 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"Les applis requises par votre constructeur automobile pour vous aider à conduire"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Politique"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Il se peut que le constructeur de votre automobile ait encore accès à la caméra de celle-ci"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Contrôle de l\'agent sur d\'autres applis"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Effectuez des actions sur votre appareil et sur d\'autres applis"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Applis d\'infodivertissement"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Autorisez les applis d\'infodivertissement à prendre des photos et à enregistrer des vidéos"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Autorisées"</string>
@@ -709,6 +719,12 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"Non autorisées"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"Lorsque l\'appli est utilisée seulement"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"Toujours demander"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"Contrôle de l\'agent sur d\'autres applis"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"Effectuez des actions sur votre appareil et sur d\'autres applis"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"Accès des applis"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"Autorisez cet agent à accéder à des informations ou à effectuer des actions dans les applis"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"Accès de l\'agent"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"Les agents qui peuvent accéder à des informations ou effectuer des actions dans cette appli"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"Sécurité"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"Verrouill. de l\'écran"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"Aucun"</string>
@@ -835,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"Activer le mode Voiture"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"Afficher les contours de la mise en page"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"Forcer l\'orientation de droite à gauche"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"Superposition de personnalisation"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"Administrateur du système d\'infodivertissement"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"Applications activées"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"Applications désactivées"</string>
@@ -952,7 +967,7 @@
     <string name="captions_settings_text_style_yellow_on_blue" msgid="5072521958156112239">"Texte jaune sur fond bleu"</string>
     <string name="accessibility_settings_screen_reader_title" msgid="5113265553157624836">"Lecteur d\'écran"</string>
     <string name="screen_reader_settings_off" msgid="6081562047935689764">"Désactivé"</string>
-    <string name="screen_reader_settings_on" msgid="2168217218643349459">"énoncer les éléments à l\'écran"</string>
+    <string name="screen_reader_settings_on" msgid="2168217218643349459">"Énoncer les éléments à l\'écran"</string>
     <string name="enable_screen_reader_toggle_title" msgid="7641307781194619254">"Utiliser <xliff:g id="ACCESSIBILITY_APP_NAME">%1$s</xliff:g>"</string>
     <string name="screen_reader_options_title" msgid="1073640098442831819">"Options"</string>
     <string name="screen_reader_description_title" msgid="8766666406552388012">"Paramètres"</string>
@@ -972,4 +987,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Voir les forfaits"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Terminé"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Votre véhicule ne prend pas en charge cette fonctionnalité"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"Fermer"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"Appliquer"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"Créer"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Paramètres des proportions"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"L\'appli redémarrera lorsque vous aurez modifié les proportions. Vous pourriez perdre les modifications non enregistrées. Il se peut que certaines applis ne soient pas optimisées pour certaines proportions."</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Proportions par défaut de l\'appli"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Plein écran"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Moitié de l\'écran"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"Échec de la mise à jour des paramètres des proportions."</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"Taille de l\'affichage et du texte"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"Agrandissez ou réduisez tout ce qui s\'affiche à l\'écran. L\'appli redémarrera lorsque vous aurez modifié les proportions. Vous pourriez perdre les modifications non enregistrées. Il se peut que certaines applis ne soient pas optimisées pour certaines tailles."</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"0,85x"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"1x (par défaut)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"1,25x"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"1,5x"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"Échec de la mise à jour de la taille de l\'affichage et du texte."</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Créer un widget et autoriser l\'accès?"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Une fois le widget <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> créé, <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> peut accéder à tout ce qui est affiché."</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Toujours autoriser <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> à créer des widgets et accéder à leurs données"</string>
 </resources>

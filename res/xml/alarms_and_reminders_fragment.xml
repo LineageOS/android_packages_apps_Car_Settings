@@ -21,7 +21,7 @@
     android:title="@string/alarms_and_reminders_title"
     android:key="@string/psk_alarms_and_reminders">
     <com.android.car.settings.common.ColoredSwitchPreference
-        android:key="pk_alarms_and_reminders_hide_system_switch"
+        android:key="@string/pk_alarms_and_reminders_hide_system_switch"
         android:title="@string/hide_system_apps"
         style="@style/ColoredSwitchPreferenceStyle"
         settings:controller="com.android.car.settings.applications.HideSystemSwitchPreferenceController"

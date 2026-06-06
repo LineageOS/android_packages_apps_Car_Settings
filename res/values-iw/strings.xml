@@ -222,7 +222,7 @@
     <string name="bluetooth_audio_sharing" msgid="5886869395645761760">"שיתוף האודיו"</string>
     <string name="share_audio_switch_title" msgid="8798673733841544186">"שיתוף האודיו"</string>
     <string name="share_audio_switch_summary" msgid="5123598607194828495">"אנשים שרוצים להאזין צריכים אוזניות LE Audio משלהם"</string>
-    <string name="share_audio_test_sound_title" msgid="7570329148373530884">"השמעת צליל בדיקה"</string>
+    <string name="share_audio_test_sound_title" msgid="7570329148373530884">"השמעת צליל לבדיקה"</string>
     <string name="share_audio_test_sound_summary" msgid="7071332264787908147">"כל המאזינים ישמעו את זה"</string>
     <string name="audio_sharing_active_media_devices" msgid="3845107517790253262">"מכשירים פעילים לאחסון מדיה"</string>
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"הגדרות שידור האודיו"</string>
@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"מדיה"</string>
     <string name="language_settings" msgid="2079258598337245546">"שפות"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"שפות וקלט"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"פורמט המספור"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"ברירת מחדל"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"לטינית"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"ערבית"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"הצעות"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"כל השפות"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"מקלדת"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"צלילי ההתראות"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"רינגטון, התראות, שעון מעורר"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"הפעלה של מדיה ב-"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"בהאזנה"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"אפשר להצטרף"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"בתהליך התחברות…"</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"השידור מתחיל…"</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"בתהליך התחברות…"</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"ההתחברות אל %1$s נכשלה"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"שיתוף האודיו לא התחיל"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"בתהליך יציאה..."</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"ההצטרפות לשידור של %1$s נכשלה"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"היציאה מהשידור של %1$s נכשלה"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"החלפת המדיה ל-%1$s"</string>
     <string name="display_brightness" msgid="5718970880488110840">"בהירות"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"התאמת המסך לתאורה חלשה"</string>
@@ -356,7 +370,7 @@
     <string name="unused_apps" msgid="648471933781010395">"אפליקציות שמזמן לא השתמשת בהן"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{אפליקציה אחת שמזמן לא השתמשת בה}one{# אפליקציות שמזמן לא השתמשת בהן}two{# אפליקציות שמזמן לא השתמשת בהן}other{# אפליקציות שמזמן לא השתמשת בהן}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"הסרת הרשאות ופינוי נפח אחסון"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"יחס גובה-רוחב (ניסיוני)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"יחס גובה-רוחב"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"פתיחה"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"ברירת המחדל של האפליקציה"</string>
     <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"מסך מלא"</string>
@@ -388,10 +402,8 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"הערה: לאחר הפעלה מחדש, ניתן להפעיל את האפליקציה רק לאחר ביטול של נעילת הרכב."</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"קלט אסיסטנט וקלט קולי"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"אפליקציית עזרה"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"שימוש בטקסט המופיע במסך"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"אפליקציית העזרה תוכל לגשת לטקסט במסך"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"שימוש בצילום מסך"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"אפליקציית העזרה תוכל לגשת לצילום של המסך"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"שימוש בנתונים מהמסך ומהאפליקציה"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"מתן הרשאה לעוזר האישי הזה לגשת למידע ולתוכן מהאפליקציה שפתוחה במסך"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"קלט קולי"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"שירות מילוי אוטומטי"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"ללא"</string>
@@ -519,7 +531,7 @@
     <string name="copyright_title" msgid="4220237202917417876">"זכויות יוצרים"</string>
     <string name="license_title" msgid="936705938435249965">"רישיון"</string>
     <string name="terms_title" msgid="5201471373602628765">"תנאים והגבלות"</string>
-    <string name="webview_license_title" msgid="6442372337052056463">"רישיונות WebView של המערכת"</string>
+    <string name="webview_license_title" msgid="6442372337052056463">"רישיונות System WebView"</string>
     <string name="wallpaper_attributions" msgid="9201272150014500697">"טפטים"</string>
     <string name="wallpaper_attributions_values" msgid="4292446851583307603">"ספקים של צילומי לוויין:\n‎©2014 CNES / Astrium, DigitalGlobe, Bluesky"</string>
     <string name="model_info" msgid="4966408071657934452">"דגם"</string>
@@ -569,7 +581,7 @@
     <string name="date_time_auto" msgid="6018635902717385962">"הגדרת הזמן באופן אוטומטי"</string>
     <string name="zone_auto" msgid="4174874778459184605">"הגדרת אזור הזמן באופן אוטומטי"</string>
     <string name="date_time_24hour_title" msgid="3025576547136168692">"פורמט 24 שעות"</string>
-    <string name="date_time_24hour" msgid="1137618702556486913">"פורמט 24 שעות"</string>
+    <string name="date_time_24hour" msgid="1137618702556486913">"פורמט של 24 שעות"</string>
     <string name="date_time_set_time_title" msgid="5884883050656937853">"שעה"</string>
     <string name="date_time_set_time" msgid="3684135432529445165">"הגדרת השעון"</string>
     <string name="date_time_set_timezone_title" msgid="3001779256157093425">"אזור זמן"</string>
@@ -668,7 +680,7 @@
     <string name="account_sync_title" msgid="6541844336300236915">"סנכרון חשבון"</string>
     <string name="account_sync_summary_some_on" msgid="4525960296068027182">"הסנכרון פועל עבור <xliff:g id="ID_1">%1$d</xliff:g> מתוך <xliff:g id="ID_2">%2$d</xliff:g> פריטים"</string>
     <string name="account_sync_summary_all_on" msgid="3652264471870312725">"הסנכרון פועל לכל הפריטים"</string>
-    <string name="account_sync_summary_all_off" msgid="6550959714035312414">"הסנכרון כבוי לכל הפריטים"</string>
+    <string name="account_sync_summary_all_off" msgid="6550959714035312414">"הסנכרון של כל הפריטים כבוי"</string>
     <string name="sync_disabled" msgid="393531064334628258">"הסנכרון כבוי"</string>
     <string name="sync_error" msgid="6698021343089247914">"שגיאת סנכרון"</string>
     <string name="last_synced" msgid="4745124489150101529">"סונכרן לאחרונה ב-<xliff:g id="LAST_SYNC_TIME">%1$s</xliff:g>"</string>
@@ -700,8 +712,6 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"האפליקציות שנדרשות על ידי יצרן הרכב שלך לעזרה בנהיגה"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"מדיניות"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"יכול להיות שליצרן הרכב עדיין יש גישה למצלמה של הרכב"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"שליטה של סוכן באפליקציות אחרות"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"ביצוע פעולות במכשיר ובאפליקציות אחרות"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"אפליקציות מידע ובידור"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"אפליקציות מידע ובידור יכולות לצלם תמונות ולהקליט סרטונים"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"יש הרשאה"</string>
@@ -709,6 +719,12 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"אין הרשאה"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"רק בזמן השימוש באפליקציה"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"אני רוצה לבחור בכל פעם"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"שליטה של סוכן באפליקציות אחרות"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"ביצוע פעולות במכשיר ובאפליקציות אחרות"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"גישה לאפליקציות"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"מתן הרשאה לסוכן הזה לגשת למידע או לבצע פעולות באפליקציות"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"גישת סוכן"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"סוכנים שיכולים לגשת למידע או לבצע פעולות באפליקציה הזו"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"אבטחה"</string>
     <string name="security_settings_subtitle" msgid="2244635550239273229">"נעילת מסך"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"ללא"</string>
@@ -758,7 +774,7 @@
     <string name="lockscreen_wrong_password" msgid="5757087577162231825">"סיסמה שגויה"</string>
     <string name="choose_lock_password_message" msgid="6124341145027370784">"לשיפור האבטחה, מומלץ להגדיר סיסמה"</string>
     <string name="confirm_your_password_header" msgid="7052891840366724938">"יש להזין את הסיסמה שוב"</string>
-    <string name="confirm_passwords_dont_match" msgid="7300229965206501753">"הסיסמאות לא תואמות"</string>
+    <string name="confirm_passwords_dont_match" msgid="7300229965206501753">"הסיסמאות לא זהות"</string>
     <string name="lockpassword_clear_label" msgid="6363680971025188064">"ניקוי"</string>
     <string name="lockpassword_cancel_label" msgid="5791237697404166450">"ביטול"</string>
     <string name="lockpassword_confirm_label" msgid="5918463281546146953">"אישור"</string>
@@ -791,7 +807,7 @@
     <string name="credentials_reset" msgid="873900550885788639">"ניקוי פרטי כניסה"</string>
     <string name="credentials_reset_summary" msgid="6067911547500459637">"הסרת כל האישורים"</string>
     <string name="credentials_reset_hint" msgid="3459271621754137661">"להסיר את כל התכנים?"</string>
-    <string name="credentials_erased" msgid="2515915439705550379">"אחסון פרטי הכניסה נמחק."</string>
+    <string name="credentials_erased" msgid="2515915439705550379">"פרטי הכניסה המאוחסנים נמחקו."</string>
     <string name="credentials_not_erased" msgid="6118567459076742720">"לא ניתן היה למחוק את אחסון פרטי הכניסה."</string>
     <string name="forget" msgid="3971143908183848527">"מחיקה"</string>
     <string name="connect" msgid="5861699594602380150">"חיבור"</string>
@@ -835,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"הגדרת נסיעה"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"הצגת גבולות הפריסה"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"קביעת הפריסה מימין לשמאל"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"שכבת-על עם התאמה אישית"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"המנהל של מערכת המידע והבידור"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"אפליקציות מופעלות"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"אפליקציות מושבתות"</string>
@@ -978,4 +993,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"להצגת חבילות הגלישה"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"סיום"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"המכשיר שלך לא תומך בתכונה הזו"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"סגירה"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"אישור"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"יצירה"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"הגדרות של יחס גובה-רוחב"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"האפליקציה תופעל מחדש לאחר שינוי יחס הגובה-רוחב. יכול להיות ששינויים שלא נשמרו יאבדו. אפליקציות מסוימות לא יעבדו בצורה אופטימלית בחלק מיחסי הגובה-רוחב."</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"ברירת המחדל של האפליקציה"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"מסך מלא"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"חצי מסך"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"לא ניתן לעדכן את ההגדרות של יחס הגובה-רוחב."</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"טקסט וגודל תצוגה"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"אפשר להגדיל או להקטין את כל מה שמוצג במסך. האפליקציה תופעל מחדש לאחר שינוי יחס הגובה-רוחב. יכול להיות ששינויים שלא נשמרו יאבדו. אפליקציות מסוימות לא יעבדו בצורה אופטימלית בגודל מסוים."</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"0.85x"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"1x (ברירת מחדל)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"1.25x"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"1.5x"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"לא ניתן לעדכן את גודל התצוגה והטקסט."</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"ליצור ווידג\'ט ולאפשר גישה?"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"אחרי שיוצרים את הווידג\'ט של <xliff:g id="WIDGET_LABEL">%2$s</xliff:g>, ל-<xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> תהיה גישה לכל מה שמוצג."</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"אני רוצה לאפשר תמיד ל-<xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> ליצור ווידג\'טים ולגשת לנתונים שלהם"</string>
 </resources>

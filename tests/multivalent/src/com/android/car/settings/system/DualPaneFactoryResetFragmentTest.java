@@ -23,7 +23,7 @@ import static com.android.car.settings.system.FactoryResetFragment.CHECK_LOCK_RE
 
 import static com.google.common.truth.Truth.assertThat;
 
-import static org.junit.Assert.assertNotNull;
+
 
 import android.content.Intent;
 
@@ -31,10 +31,14 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.rule.ActivityTestRule;
 
 import com.android.car.settings.testutils.DualPaneTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.Rule;
 import org.junit.Test;
 
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve .testutils.DualPaneTestActivity")
 public class DualPaneFactoryResetFragmentTest
         extends FactoryResetFragmentTestCase<DualPaneTestActivity> {
 
@@ -56,9 +60,9 @@ public class DualPaneFactoryResetFragmentTest
         InstrumentationRegistry.getInstrumentation().waitForIdleSync();
 
         Intent intent = mActivity.getStartActivityListener().getLastValue();
-        assertNotNull(intent);
+        assertThat(intent).isNotNull();
         String fragmentClass = intent.getStringExtra(KEY_SUB_SETTINGS_FRAGMENT);
-        assertNotNull(fragmentClass);
+        assertThat(fragmentClass).isNotNull();
         assertThat(fragmentClass).isEqualTo(FactoryResetConfirmFragment.class.getName());
     }
 }

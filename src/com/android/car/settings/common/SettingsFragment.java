@@ -18,6 +18,7 @@ package com.android.car.settings.common;
 
 import static com.android.car.settings.deeplink.DeepLinkHomepageActivity.EXTRA_TARGET_SECONDARY_CONTAINER;
 
+import android.app.Activity;
 import android.car.drivingstate.CarUxRestrictions;
 import android.car.drivingstate.CarUxRestrictionsManager;
 import android.content.Context;
@@ -56,6 +57,7 @@ import com.android.car.ui.utils.ViewUtils;
 import com.android.settingslib.search.Indexable;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -74,15 +76,17 @@ import java.util.Map;
  */
 public abstract class SettingsFragment extends PreferenceFragment implements
         CarUxRestrictionsManager.OnUxRestrictionsChangedListener, FragmentController, Indexable {
-
+    private static final Logger LOG = new Logger(SettingsFragment.class);
     @VisibleForTesting
     static final String DIALOG_FRAGMENT_TAG =
             "com.android.car.settings.common.SettingsFragment.DIALOG";
 
     private static final int MAX_NUM_PENDING_ACTIVITY_RESULT_CALLBACKS = 0xff - 1;
 
-    private final Map<String, PreferenceController> mPreferenceControllersLookup = new ArrayMap<>();
-    private final List<PreferenceController> mPreferenceControllers = new ArrayList<>();
+    private final Map<String, PreferenceController<? extends Preference>>
+            mPreferenceControllersLookup = new ArrayMap<>();
+    private final List<PreferenceController<? extends Preference>>
+            mPreferenceControllers = new ArrayList<>();
     private final SparseArray<ActivityResultCallback> mActivityResultCallbackMap =
             new SparseArray<>();
 
@@ -95,6 +99,12 @@ public abstract class SettingsFragment extends PreferenceFragment implements
      */
     @XmlRes
     protected abstract int getPreferenceScreenResId();
+
+    public Map<String, PreferenceController<? extends Preference>> getPreferenceControllersLookup(
+    ) {
+        return Collections.unmodifiableMap(
+                mPreferenceControllersLookup);
+    }
 
     protected ToolbarController getToolbar() {
         return getFragmentHost().getToolbar();
@@ -145,26 +155,26 @@ public abstract class SettingsFragment extends PreferenceFragment implements
     }
 
     @Override
-    public void onAttach(Context context) {
+    public void onAttach(@NonNull Context context) {
         super.onAttach(context);
-        if (!(getActivity() instanceof UxRestrictionsProvider)) {
+        if (!(context instanceof UxRestrictionsProvider)) {
             throw new IllegalStateException("Must attach to a UxRestrictionsProvider");
         }
-        if (!(getActivity() instanceof FragmentHost)) {
+        if (!(context instanceof FragmentHost)) {
             throw new IllegalStateException("Must attach to a FragmentHost");
         }
 
         TypedValue tv = new TypedValue();
-        getActivity().getTheme().resolveAttribute(androidx.preference.R.attr.preferenceTheme, tv,
+        context.getTheme().resolveAttribute(androidx.preference.R.attr.preferenceTheme, tv,
                 true);
         int theme = tv.resourceId;
         if (theme == 0) {
             throw new IllegalStateException("Must specify preferenceTheme in theme");
         }
         // Construct a context with the theme as controllers may create new preferences.
-        Context styledContext = new ContextThemeWrapper(getActivity(), theme);
+        Context styledContext = new ContextThemeWrapper(context, theme);
 
-        mUxRestrictions = ((UxRestrictionsProvider) requireActivity()).getCarUxRestrictions();
+        mUxRestrictions = ((UxRestrictionsProvider) context).getCarUxRestrictions();
         mPreferenceControllers.clear();
         mPreferenceControllers.addAll(
                 PreferenceControllerListHelper.getPreferenceControllersFromXml(styledContext,
@@ -227,18 +237,37 @@ public abstract class SettingsFragment extends PreferenceFragment implements
     }
 
     private boolean shouldDisableBackButton() {
-        if (getActivity() == null || getActivity().getIntent() == null) {
+        Activity hostActivity = getActivity();
+        if (hostActivity == null || hostActivity.getIntent() == null) {
+            LOG.d("Keep BACK button. getActivity() or getActivity().getIntent() is null");
             return false;
         }
-        if (getFragmentManager().getBackStackEntryCount() > 1
-                || getActivity().getIntent().getBooleanExtra(EXTRA_TARGET_SECONDARY_CONTAINER,
-                false)) {
+
+        LOG.v("Evaluating whether to disable BACK button for %s(%s)".formatted(
+                hostActivity.getClass().getSimpleName(), this.getClass().getSimpleName()));
+
+        // Secondary container fragments (e.g. SubSettingsActivity in the right pane)
+        // ALWAYS get a back button for stack navigation.
+        if (hostActivity.getIntent().getBooleanExtra(EXTRA_TARGET_SECONDARY_CONTAINER, false)) {
+            LOG.d("Keep BACK button. Activity is target secondary container.");
             return false;
         }
-        boolean startedBySettings = getActivity().getIntent().getAction() == null
+
+        // Fragments with a back stack deeper than 1 ALWAYS need a back button.
+        int backEntryCount = getFragmentManager().getBackStackEntryCount();
+        if (backEntryCount > 1) {
+            LOG.d("Keep BACK button. FragmentManager contains %d stacks".formatted(backEntryCount));
+            return false;
+        }
+
+        boolean startedBySettings = hostActivity.getIntent().getAction() == null
                 || CarSettingsApplication.CAR_SETTINGS_PACKAGE_NAME.equals(
-                        getActivity().getLaunchedFromPackage());
-        return startedBySettings && ActivityEmbeddingUtils.isEmbeddingSplitActivated(getActivity());
+                        hostActivity.getLaunchedFromPackage());
+        boolean result = startedBySettings
+                && ActivityEmbeddingUtils.isEmbeddingSplitActivated(hostActivity);
+        LOG.d("Disable back button ONLY when started by setting AND is embedded. Disabling = %b"
+                .formatted(result));
+        return result;
     }
 
     @Override
@@ -426,6 +455,6 @@ public abstract class SettingsFragment extends PreferenceFragment implements
     }
 
     private FragmentHost getFragmentHost() {
-        return (FragmentHost) requireActivity();
+        return (FragmentHost) requireContext();
     }
 }

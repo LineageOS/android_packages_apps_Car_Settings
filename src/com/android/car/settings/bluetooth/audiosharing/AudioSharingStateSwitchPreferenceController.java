@@ -68,8 +68,7 @@ public class AudioSharingStateSwitchPreferenceController extends
 
     @Override
     protected int getDefaultAvailabilityStatus() {
-        if (!Flags.carSettingsMultiCasting()) return CONDITIONALLY_UNAVAILABLE;
-        if (isBluetoothStateOn() && isBroadcastAvailable()) {
+        if (Flags.newAudioRoutingUi() && isBluetoothStateOn() && isBroadcastAvailable()) {
             return AVAILABLE;
         }
         return AVAILABLE_FOR_VIEWING;

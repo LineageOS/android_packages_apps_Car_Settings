@@ -48,6 +48,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 
 import com.android.car.settings.common.ConfirmationDialogFragment;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -62,6 +63,9 @@ import java.util.Locale;
  * Unit tests for {@link NotificationAccessConfirmationActivity}
  */
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Cannot resolve activity NotificationAccessConfirmationActivityTest$TestActivity")
 public final class NotificationAccessConfirmationActivityTest {
     private static final ComponentName TEMP_COMPONENT_NAME = ComponentName.unflattenFromString(
             "com.temp/com.temp.k");

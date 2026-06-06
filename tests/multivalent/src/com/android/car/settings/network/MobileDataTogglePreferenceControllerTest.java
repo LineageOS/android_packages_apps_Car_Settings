@@ -18,6 +18,7 @@ package com.android.car.settings.network;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import static org.junit.Assert.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.spy;
@@ -47,7 +48,10 @@ import androidx.test.rule.ActivityTestRule;
 import com.android.car.settings.common.ConfirmationDialogFragment;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
+import com.android.car.settings.network.mobile.MobileDataStore;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.testutils.BaseCarSettingsTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
@@ -62,6 +66,9 @@ import org.mockito.MockitoAnnotations;
 import org.mockito.MockitoSession;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve .testutils.BaseCarSettingsTestActivity")
 public class MobileDataTogglePreferenceControllerTest {
 
     private static final int SUB_ID = 1;
@@ -81,6 +88,8 @@ public class MobileDataTogglePreferenceControllerTest {
     private ContentResolver mMockContentResolver;
     @Mock
     private SubscriptionManager mMockSubscriptionManager;
+    @Mock
+    private ExportedPreference mMockExportedPreference;
     @Rule
     public ActivityTestRule<BaseCarSettingsTestActivity> mActivityTestRule =
             new ActivityTestRule<>(BaseCarSettingsTestActivity.class);
@@ -109,9 +118,17 @@ public class MobileDataTogglePreferenceControllerTest {
         mCarUxRestrictions = new CarUxRestrictions.Builder(/* reqOpt= */ true,
                 CarUxRestrictions.UX_RESTRICTIONS_BASELINE, /* timestamp= */ 0).build();
         mPreference = new SwitchPreference(mContext);
+        MobileDataStore mobileDataStore = new MobileDataStore(mContext);
+        when(mMockExportedPreference.getPreferenceStorage()).thenReturn(mobileDataStore);
+
         mPreferenceController = new MobileDataTogglePreferenceController(mContext,
                 "key", mMockFragmentController, mCarUxRestrictions,
-                mMockSubscriptionManager);
+                mMockSubscriptionManager) {
+            @Override
+            public ExportedPreference createExportedPreference() {
+                return mMockExportedPreference;
+            }
+        };
         mPreferenceController.setFields(SUB_ID);
         PreferenceControllerTestUtil.assignPreference(mPreferenceController, mPreference);
 
@@ -380,13 +397,28 @@ public class MobileDataTogglePreferenceControllerTest {
     }
 
     private SubscriptionInfo createSubscriptionInfo(int subId, boolean isOpportunistic) {
-        SubscriptionInfo subInfo = new SubscriptionInfo(subId, /* iccId= */ "",
-                /* simSlotIndex= */ 0, /* displayName= */ "", /* carrierName= */ "",
-                /* nameSource= */ 0, /* iconTint= */ 0, /* number= */ "",
-                /* roaming= */ 0, /* icon= */ null, /* mcc= */ "", /* mnc= */ "",
-                /* countryIso= */ "", /* isEmbedded= */ false,
-                /* accessRules= */ null, /* cardString= */ "", isOpportunistic,
-                /* groupUUID= */ null, /* carrierId= */ 0, /* profileClass= */ 0);
+        SubscriptionInfo subInfo = new SubscriptionInfo.Builder()
+                .setId(subId)
+                .setIccId("")
+                .setSimSlotIndex(0)
+                .setDisplayName("")
+                .setCarrierName("")
+                .setDisplayNameSource(0)
+                .setIconTint(0)
+                .setNumber("")
+                .setDataRoaming(0)
+                .setIcon(null)
+                .setMcc("")
+                .setMnc("")
+                .setCountryIso("")
+                .setEmbedded(false)
+                .setNativeAccessRules(null)
+                .setCardString("")
+                .setOpportunistic(isOpportunistic)
+                .setGroupUuid(null)
+                .setCarrierId(0)
+                .setProfileClass(0)
+                .build();
         return subInfo;
     }
 
@@ -397,5 +429,13 @@ public class MobileDataTogglePreferenceControllerTest {
         });
         InstrumentationRegistry.getInstrumentation().waitForIdleSync();
         return (AlertDialog) dialog.getDialog();
+    }
+
+    @Test
+    public void constructor_unregisteredKey_throwsIllegalStateException() {
+        assertThrows(IllegalStateException.class, () -> {
+            new MobileDataTogglePreferenceController(mContext, "unregistered_key",
+                    mMockFragmentController, mCarUxRestrictions, mMockSubscriptionManager);
+        });
     }
 }

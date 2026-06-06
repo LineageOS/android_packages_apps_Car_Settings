@@ -18,11 +18,6 @@ package com.android.car.settings.network;
 
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
-import android.database.ContentObserver;
-import android.net.Uri;
-import android.os.Handler;
-import android.os.Looper;
-import android.provider.Settings;
 import android.telephony.SubscriptionInfo;
 import android.telephony.SubscriptionManager;
 
@@ -32,14 +27,21 @@ import androidx.preference.TwoStatePreference;
 import com.android.car.settings.R;
 import com.android.car.settings.common.ConfirmationDialogFragment;
 import com.android.car.settings.common.FragmentController;
+import com.android.car.settings.common.Logger;
+import com.android.car.settings.network.mobile.MobileDataStore;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
+import com.android.settingslib.datastore.KeyValueStore;
+import com.android.settingslib.datastore.KeyedObserver;
 
 /**
- * Business logic to control the toggle that enables/disables usage of mobile data. Does not have
- * support for multi-sim.
+ * Business logic to control the toggle that enables/disables usage of mobile data.
  */
 public class MobileDataTogglePreferenceController extends
-        NetworkBasePreferenceController<TwoStatePreference> implements
+        ExportedNetworkBasePreferenceController<Boolean, TwoStatePreference> implements
         MobileNetworkUpdateManager.MobileNetworkUpdateListener {
+
+    private static final Logger LOG = new Logger(MobileDataTogglePreferenceController.class);
 
     @VisibleForTesting
     static final String DISABLE_DIALOG_TAG = ConfirmationDialogFragment.TAG + "_DisableData";
@@ -48,14 +50,13 @@ public class MobileDataTogglePreferenceController extends
             ConfirmationDialogFragment.TAG + "_EnableMultisim";
 
     private final SubscriptionManager mSubscriptionManager;
+    private final ExportedPreference mPreference;
 
-    private final ContentObserver mMobileDataChangeObserver = new ContentObserver(
-            new Handler(Looper.getMainLooper())) {
-        @Override
-        public void onChange(boolean selfChange) {
-            super.onChange(selfChange);
-            refreshUi();
-        }
+
+
+    private final KeyedObserver<String> mObserver = (key, reason) -> {
+        LOG.d("onKeyChanged key=" + key);
+        refreshUi();
     };
 
     private final ConfirmationDialogFragment.ConfirmListener mConfirmDisableListener =
@@ -79,6 +80,21 @@ public class MobileDataTogglePreferenceController extends
             SubscriptionManager subscriptionManager) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
         mSubscriptionManager = subscriptionManager;
+        mPreference = createExportedPreference();
+        if (mPreference == null) {
+            throw new IllegalStateException("Preference with key '" + preferenceKey
+                    + "' is not registered in PreferenceScreenRegistry.");
+        }
+    }
+
+    @Override
+    public void setFields(int subId) {
+        super.setFields(subId);
+
+        KeyValueStore storage = getPreferenceStorage();
+        if (storage instanceof MobileDataStore) {
+            ((MobileDataStore) storage).setSubId(subId);
+        }
     }
 
     @Override
@@ -111,30 +127,26 @@ public class MobileDataTogglePreferenceController extends
 
     @Override
     protected void onStartInternal() {
-        if (getSubId() != SubscriptionManager.INVALID_SUBSCRIPTION_ID) {
-            getContext().getContentResolver().registerContentObserver(getObservableUri(getSubId()),
-                    /* notifyForDescendants= */ false, mMobileDataChangeObserver);
-        }
+        getPreferenceStorage().addObserver(
+                MobileDataStore.KEY, mObserver, getContext().getMainExecutor());
     }
 
     @Override
     protected void onStopInternal() {
-        if (getSubId() != SubscriptionManager.INVALID_SUBSCRIPTION_ID) {
-            getContext().getContentResolver().unregisterContentObserver(mMobileDataChangeObserver);
-        }
+        getPreferenceStorage().removeObserver(MobileDataStore.KEY, mObserver);
     }
 
     @Override
     protected void updateState(TwoStatePreference preference) {
         preference.setEnabled(!isOpportunistic());
-        preference.setChecked(
-                getTelephonyManager() != null ? getTelephonyManager().isDataEnabled() : false);
+        preference.setChecked(Boolean.TRUE.equals(getPreferenceValue()));
     }
 
     @Override
     protected boolean handlePreferenceChanged(TwoStatePreference preference, Object newValue) {
         boolean newToggleValue = (boolean) newValue;
-        boolean isMultiSim = (getTelephonyManager().getSimCount() > 1);
+        boolean isMultiSim = (getTelephonyManager() != null
+                && getTelephonyManager().getSimCount() > 1);
         int defaultSubId = SubscriptionManager.getDefaultDataSubscriptionId();
         boolean needToDisableOthers = mSubscriptionManager.isActiveSubscriptionId(defaultSubId)
                 && getSubId() != defaultSubId;
@@ -157,22 +169,18 @@ public class MobileDataTogglePreferenceController extends
     }
 
     private void setMobileDataEnabled(boolean enabled, boolean disableOtherSubscriptions) {
-        NetworkUtils.setMobileDataEnabled(getContext(), getSubId(), enabled,
-                disableOtherSubscriptions);
+        KeyValueStore storage = getPreferenceStorage();
+        if (storage instanceof MobileDataStore) {
+            ((MobileDataStore) storage).setMobileDataEnabled(enabled, disableOtherSubscriptions);
+        } else {
+            setPreferenceValue(enabled);
+        }
         refreshUi();
     }
 
     private boolean isOpportunistic() {
         SubscriptionInfo info = mSubscriptionManager.getActiveSubscriptionInfo(getSubId());
         return info != null && info.isOpportunistic();
-    }
-
-    private Uri getObservableUri(int subId) {
-        Uri uri = Settings.Global.getUriFor(Settings.Global.MOBILE_DATA);
-        if (getTelephonyManager().getSimCount() != 1) {
-            uri = Settings.Global.getUriFor(Settings.Global.MOBILE_DATA + subId);
-        }
-        return uri;
     }
 
     private ConfirmationDialogFragment getConfirmDataDisableDialog() {
@@ -205,5 +213,27 @@ public class MobileDataTogglePreferenceController extends
                         mConfirmMultiSimListener)
                 .setNegativeButton(android.R.string.cancel, mRejectRefreshListener)
                 .build();
+    }
+
+    protected KeyValueStore getPreferenceStorage() {
+        return mPreference.getPreferenceStorage();
+    }
+
+    @Override
+    public Boolean getPreferenceValue() {
+        return Boolean.TRUE.equals(
+                getPreferenceStorage().getValue(MobileDataStore.KEY, Boolean.class));
+    }
+
+    @Override
+    public boolean setPreferenceValue(Boolean value) {
+        getPreferenceStorage().setValue(MobileDataStore.KEY, Boolean.class, value);
+        return true;
+    }
+
+    /** Self-explanatory */
+    public ExportedPreference createExportedPreference() {
+        return PreferenceScreenRegistry.getInstance(getContext())
+                .getExportedPreference(getPreferenceKey());
     }
 }

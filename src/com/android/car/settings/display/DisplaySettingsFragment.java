@@ -30,6 +30,8 @@ import com.android.settingslib.search.SearchIndexable;
 @SearchIndexable
 public class DisplaySettingsFragment extends SettingsFragment {
 
+    private static final String TAG = "DisplaySettingsFragment";
+
     @Override
     @XmlRes
     protected int getPreferenceScreenResId() {

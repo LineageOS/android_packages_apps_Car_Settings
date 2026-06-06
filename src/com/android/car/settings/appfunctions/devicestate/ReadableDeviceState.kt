@@ -1,0 +1,151 @@
+/*
+ * Copyright 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.android.car.settings.appfunctions.devicestate
+
+import android.content.Context
+import android.util.Log
+import com.android.car.settings.R
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry
+import java.util.Locale
+
+/**
+ * Parent class for internal logic delegates that retrieve device setting values.
+ *
+ * Implementations should override the `fetchStatesInternal` method to return the current state
+ * of settings in their specific category.
+ */
+abstract class ReadableDeviceState(
+    val category: ScreenCategory,
+    context: Context
+) : DeviceStateDelegateBase(context) {
+
+    companion object {
+        private const val TAG = "ReadableDeviceState"
+    }
+
+    /**
+     * Internal method to be implemented by subclasses to retrieve the list of states.
+     */
+    abstract suspend fun provideStates(): List<PerScreenDeviceStates>
+
+    protected open fun discoverDeviceStates(): List<PerScreenDeviceStates> {
+        val statesList = mutableListOf<PerScreenDeviceStates>()
+        val registry = PreferenceScreenRegistry.getInstance(context)
+        val screenKeys = getScreenKeysForCategory(category)
+        for (screenKey in screenKeys) {
+            val exportedScreen = registry.getExportedScreen(screenKey)
+            if (exportedScreen != null) {
+                Log.d(TAG, "Found exported screen for key: $screenKey")
+                val deviceStateItems = exportedScreen.preferenceHierarchy.map { meta ->
+                    val store = exportedScreen.getStore(meta.key)
+                    val value = if (meta.valueType != null) {
+                        store?.getValue(meta.key, meta.valueType)
+                    } else {
+                        null
+                    }
+                    val jsonValue = value?.toString()
+
+                    DeviceStateItem(
+                        key = meta.key,
+                        purpose = context.getString(meta.purpose),
+                        name = toLocalizedString(context.getString(meta.title)),
+                        jsonValue = jsonValue,
+                        hintText = if (meta.hint != 0) context.getString(meta.hint) else ""
+                    )
+                }
+                statesList.add(
+                    PerScreenDeviceStates(
+                        id = screenKey,
+                        description = context.getString(exportedScreen.titleResId),
+                        deviceStateItems = deviceStateItems
+                    )
+                )
+            }
+        }
+        return statesList
+    }
+
+    protected open fun discoverMetadata(): List<PerScreenMetadata> {
+        val metadataList = mutableListOf<PerScreenMetadata>()
+        val registry = PreferenceScreenRegistry.getInstance(context)
+        val screenKeys = getScreenKeysForCategory(category)
+        for (screenKey in screenKeys) {
+            val exportedScreen = registry.getExportedScreen(screenKey)
+            if (exportedScreen != null) {
+                Log.d(TAG, "Found exported screen for key: $screenKey")
+                val deviceStateItemsMetadata = exportedScreen.preferenceHierarchy.map { meta ->
+                    DeviceStateItemMetadata(
+                        key = meta.key,
+                        purpose = context.getString(meta.purpose),
+                        name = toLocalizedString(context.getString(meta.title)),
+                        sensitivity = null,
+                        possibleValues = meta.getPossibleValues(context),
+                        hint = if (meta.hint != 0) context.getString(meta.hint) else ""
+                    )
+                }
+                metadataList.add(
+                    PerScreenMetadata(
+                        id = screenKey,
+                        description = context.getString(exportedScreen.titleResId),
+                        deviceStateItemsMetadata = deviceStateItemsMetadata
+                    )
+                )
+            }
+        }
+        return metadataList
+    }
+
+    private fun getScreenKeysForCategory(category: ScreenCategory): List<String> {
+        return when (category) {
+            ScreenCategory.DISPLAY -> listOf(
+                // Display settings (top-level)
+                context.getString(R.string.pk_display_settings_entry)
+            )
+            ScreenCategory.NETWORK -> listOf(
+                // Network & Internet (top-level)
+                context.getString(R.string.psk_network_and_internet),
+                // WiFi settings (toggle and list of networks)
+                context.getString(R.string.psk_wifi_list),
+                // WiFi tethering (Hotspot)
+                context.getString(R.string.psk_wifi_tether),
+                // Mobile network settings
+                context.getString(R.string.psk_mobile_network),
+            )
+            ScreenCategory.SOUND -> listOf(
+                // Sound settings
+                context.getString(R.string.psk_sound_settings)
+            )
+            else -> emptyList()
+        }
+    }
+
+    /**
+     * Entry point for retrieving the device state response.
+     */
+    suspend fun fetchStates(): DeviceStateResponse {
+        return DeviceStateResponse(
+            perScreenDeviceStates = provideStates(),
+            deviceLocale = Locale.getDefault().toLanguageTag(),
+        )
+    }
+
+    private fun toLocalizedString(value: String): LocalizedString {
+        return LocalizedString(
+            english = value,
+            localized = value,
+        )
+    }
+}

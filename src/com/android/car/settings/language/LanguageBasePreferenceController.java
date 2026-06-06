@@ -24,10 +24,12 @@ import androidx.preference.PreferenceGroup;
 
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceController;
+import com.android.car.settings.R;
 import com.android.internal.app.LocalePicker;
 import com.android.internal.app.LocaleStore;
 
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -114,7 +116,22 @@ public abstract class LanguageBasePreferenceController extends
             localeInfo = subLocales.iterator().next();
         }
 
-        LocalePicker.updateLocale(localeInfo.getLocale());
+        Locale selectedLocale = localeInfo.getLocale();
+        String defaultNum =
+                RegionalNumberingFormatPreferenceController.NUMBERING_FORMAT_DEFAULT;
+        String[] targetLangs = RegionalNumberingFormatPreferenceController.NUMBERING_FORMATS;
+        if (selectedLocale != null && !defaultNum.isEmpty()) {
+            for (String lang : targetLangs) {
+                if (selectedLocale.getLanguage().equals(lang)) {
+                    selectedLocale = new Locale.Builder()
+                            .setLocale(selectedLocale)
+                            .setUnicodeLocaleKeyword("nu", defaultNum)
+                            .build();
+                    break;
+                }
+            }
+        }
+        LocalePicker.updateLocale(selectedLocale);
         if (mLocaleSelectedListener != null) {
             mLocaleSelectedListener.onLocaleSelected(localeInfo);
         }

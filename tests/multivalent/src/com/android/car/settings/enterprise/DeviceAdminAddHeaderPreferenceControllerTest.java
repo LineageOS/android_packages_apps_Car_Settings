@@ -19,18 +19,21 @@ import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 
-import android.app.AppOpsManager;
 
 import androidx.preference.TwoStatePreference;
 
 import com.android.car.settings.common.PreferenceController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.enterprise.DeviceAdminAddHeaderPreferenceController.ActivationListener;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mock;
 
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "Inherits failures from BaseEnterpriseTestCase")
 public final class DeviceAdminAddHeaderPreferenceControllerTest extends
         BaseEnterprisePreferenceControllerTestCase {
 
@@ -127,9 +130,6 @@ public final class DeviceAdminAddHeaderPreferenceControllerTest extends
 
         verifyPreferenceSetChecked(mPreference, false);
         verifyPreferenceEnabled(mPreference);
-        verifyAppOpsMgrSetUserRestriction(AppOpsManager.OP_SYSTEM_ALERT_WINDOW,
-                /* restricted= */ true);
-        verifyAppOpsMgrSetUserRestriction(AppOpsManager.OP_TOAST_WINDOW, /* restricted= */ true);
     }
 
     @Test
@@ -140,9 +140,6 @@ public final class DeviceAdminAddHeaderPreferenceControllerTest extends
 
         verifyPreferenceSetChecked(mPreference, true);
         verifyPreferenceEnabled(mPreference);
-        verifyAppOpsMgrSetUserRestriction(AppOpsManager.OP_SYSTEM_ALERT_WINDOW,
-                /* restricted= */ true);
-        verifyAppOpsMgrSetUserRestriction(AppOpsManager.OP_TOAST_WINDOW, /* restricted= */ true);
     }
 
     @Test
@@ -153,9 +150,6 @@ public final class DeviceAdminAddHeaderPreferenceControllerTest extends
 
         verifyPreferenceSetChecked(mPreference, true);
         verifyPreferenceDisabled(mPreference);
-        verifyAppOpsMgrSetUserRestriction(AppOpsManager.OP_SYSTEM_ALERT_WINDOW,
-                /* restricted= */ true);
-        verifyAppOpsMgrSetUserRestriction(AppOpsManager.OP_TOAST_WINDOW, /* restricted= */ true);
     }
 
     @Test
@@ -163,9 +157,6 @@ public final class DeviceAdminAddHeaderPreferenceControllerTest extends
         mController.onPauseInternal(mPreference);
 
         verifyPreferenceDisabled(mPreference);
-        verifyAppOpsMgrSetUserRestriction(AppOpsManager.OP_SYSTEM_ALERT_WINDOW,
-                /* restricted= */ false);
-        verifyAppOpsMgrSetUserRestriction(AppOpsManager.OP_TOAST_WINDOW, /* restricted= */ false);
     }
 
     @Test
@@ -191,7 +182,7 @@ public final class DeviceAdminAddHeaderPreferenceControllerTest extends
         verifyPreferenceSetChecked(mPreference, true);
         verifyPreferenceEnabled(mPreference);
         verifyPreferenceTitleSet(mPreference, mFancyDeviceAdminInfo.loadLabel(mRealPm));
-        verifyPreferenceSummarySet(mPreference, mFancyDeviceAdminInfo.loadDescription(mRealPm));
+        verifyPreferenceSummarySet(mPreference, mFancyDeviceAdminInfo.loadDescriptionSafe(mRealPm));
         verifyPreferenceIconSet(mPreference);
     }
 

@@ -43,6 +43,7 @@ import androidx.test.rule.ActivityTestRule;
 
 import com.android.car.settings.R;
 import com.android.car.settings.testutils.BaseCarSettingsTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.ui.toolbar.ToolbarController;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.settingslib.NetworkPolicyEditor;
@@ -57,6 +58,9 @@ import org.mockito.MockitoAnnotations;
 import org.mockito.MockitoSession;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve BaseCarSettingsTestActivity")
 public class DataUsageSetThresholdBaseFragmentTest {
 
     private static final int SUB_ID = 11;
@@ -95,13 +99,12 @@ public class DataUsageSetThresholdBaseFragmentTest {
 
     @Test
     @UiThreadTest
-    public void onActivityCreated_noTemplateSet_getsDefaultTemplate() throws Throwable {
+    public void getMobileNetworkTemplate_noTemplateSet_getsDefaultTemplate() throws Throwable {
         when(DataUsageUtils.getDefaultSubscriptionId(any())).thenReturn(SUB_ID);
-        when(DataUsageUtils.getMobileNetworkTemplate(mContext, any(), eq(SUB_ID)))
+        when(DataUsageUtils.getMobileNetworkTemplate(eq(mContext), any(), eq(SUB_ID)))
                 .thenReturn(mMockNetworkTemplate);
         setUpFragment(/* useTemplate= */ false, /* initialBytes= */ MIB_IN_BYTES);
-
-        assertThat(mFragment.mNetworkTemplate).isEqualTo(mMockNetworkTemplate);
+        assertThat(mFragment.getNetworkTemplate(mContext)).isEqualTo(mMockNetworkTemplate);
     }
 
     @Test

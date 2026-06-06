@@ -479,8 +479,9 @@ public class TtsPlaybackPreferenceControllerTest {
         // Some fields are posted to the background handler.
         // Wait to make sure all states have been finalized.
         CountDownLatch latch = new CountDownLatch(1);
-        latch.await(5, TimeUnit.SECONDS);
         mPreferenceController.mBackgroundHandler.post(latch::countDown);
+        latch.await(5, TimeUnit.SECONDS);
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
 
         assertThat(mPreferenceGroup.isEnabled()).isTrue();
         assertThat(mDefaultLanguagePreference.isEnabled()).isTrue();

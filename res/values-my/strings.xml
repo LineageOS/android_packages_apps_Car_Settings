@@ -134,7 +134,7 @@
     <string name="wifi_gateway" msgid="4975799192860431013">"ဂိတ်ဝ"</string>
     <string name="wifi_preferences_title" msgid="772788844257225510">"Wi‑Fi သတ်မှတ်ချက်များ"</string>
     <string name="wifi_wakeup" msgid="7451825226044542000">"Wi-Fi အလိုအလျောက် ဖွင့်ပါ"</string>
-    <string name="wifi_wakeup_summary" msgid="7237521683331291414">"နေအိမ်ကွန်ရက်ကဲ့သို့ သိမ်းထားသည့် အဆင့်မြင့်ကွန်ရက်အနီးတွင် Wi‑Fi ပြန်ဖွင့်မည်"</string>
+    <string name="wifi_wakeup_summary" msgid="7237521683331291414">"သင်၏နေအိမ်ကွန်ရက်ကဲ့သို့သော သိမ်းဆည်းထားသည့် အရည်အသွေးမြင့် ကွန်ရက်များအနီးသို့ ရောက်သည့်အခါ Wi-Fi ပြန်ပွင့်လာမည်"</string>
     <string name="wifi_wakeup_summary_no_location" msgid="2821576525488435259">"တည်နေရာကို ပိတ်ထားသောကြောင့် မရနိုင်ပါ။ "<annotation id="link">"တည်နေရာ"</annotation>" ကို ဖွင့်ပါ။"</string>
     <string name="wifi_settings_scanning_required_title" msgid="2726782203331704928">"Wi‑Fi ရှာဖွေမှု ဖွင့်လိုသလား။"</string>
     <string name="wifi_settings_scanning_required_turn_on" msgid="4464931023377210050">"ဖွင့်ရန်"</string>
@@ -248,6 +248,10 @@
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"မီဒီယာ"</string>
     <string name="language_settings" msgid="2079258598337245546">"ဘာသာစကားများ"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"ဘာသာစကားနှင့် ထည့်သွင်းမှုစနစ်"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"နံပါတ်ပုံစံ"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"မူရင်း"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"လက်တင်"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"အာရဗီ"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"အကြံပြုထားသည်"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"ဘာသာစကားအားလုံး"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"လက်ကွက်"</string>
@@ -273,6 +277,16 @@
     <string name="sound_alert_sounds" msgid="6838044721739163867">"သတိပေးချက် အသံများ"</string>
     <string name="sound_alert_sounds_summary" msgid="816501423095651281">"ဖုန်းမြည်သံ၊ အကြောင်းကြားချက်များ၊ နှိုးစက်"</string>
     <string name="audio_route_selector_title" msgid="9137648859313120159">"မီဒီယာကို ဖွင့်ထားရန်"</string>
+    <string name="audio_route_preference_listening" msgid="2187464983808020936">"နားထောင်နေသည်"</string>
+    <string name="audio_route_preference_available_to_join" msgid="5063798317104044676">"ပါဝင်နိုင်သည်"</string>
+    <string name="audio_route_preference_connecting_device" msgid="2216441962040307488">"ချိတ်ဆက်နေသည်…"</string>
+    <string name="audio_route_preference_starting_broadcast" msgid="5796200319860568291">"ထုတ်လွှင့်မှု စတင်နေသည်…"</string>
+    <string name="audio_route_preference_connecting_broadcast" msgid="3958657387720690648">"ချိတ်ဆက်နေသည်…"</string>
+    <string name="audio_route_preference_connecting_failed" msgid="4567689748332788205">"%1$s သို့ ချိတ်ဆက်၍ မရလိုက်ပါ"</string>
+    <string name="audio_route_preference_starting_broadcast_failed" msgid="2135487623811781977">"အော်ဒီယို မျှဝေခြင်းကို စတင်၍မရလိုက်ပါ"</string>
+    <string name="audio_route_preference_leaving_broadcast" msgid="7222467734305708905">"ထွက်နေသည်…"</string>
+    <string name="audio_route_preference_joining_broadcast_failed" msgid="7861917958337684395">"%1$s ၏ ထုတ်လွှင့်မှုတွင် ပါဝင်၍မရလိုက်ပါ"</string>
+    <string name="audio_route_preference_leaving_broadcast_failed" msgid="4374851662577429042">"%1$s ၏ ထုတ်လွှင့်မှုမှ ထွက်၍မရလိုက်ပါ"</string>
     <string name="audio_route_selector_toast" msgid="338103814096108292">"မီဒီယာကို %1$s သို့ ပြောင်းနေသည်"</string>
     <string name="display_brightness" msgid="5718970880488110840">"တောက်ပမှု"</string>
     <string name="display_night_mode_summary" msgid="4939425286027546230">"အလင်းရောင်နည်းချိန်အတွက် ဖန်သားပြင်ကို ချိန်ညှိနိုင်သည်"</string>
@@ -356,10 +370,10 @@
     <string name="unused_apps" msgid="648471933781010395">"အသုံးမပြုသော အက်ပ်များ"</string>
     <string name="unused_apps_summary" msgid="8257304516038923072">"{count,plural, =1{အသုံးမပြုသောအက်ပ် # ခု}other{အသုံးမပြုသောအက်ပ် # ခု}}"</string>
     <string name="unused_apps_switch" msgid="4433958286200341563">"ခွင့်ပြုချက်ဖယ်ရှားပြီး နေရာလွတ်လုပ်ရန်"</string>
-    <string name="aspect_ratio_label" msgid="5484863076085548807">"အချိုးအစား (စမ်းသပ်ဆဲ)"</string>
+    <string name="aspect_ratio_label" msgid="1852048794381949724">"အချိုးအစား"</string>
     <string name="aspect_ratio_action_button" msgid="5581373962239508271">"ဖွင့်ရန်"</string>
     <string name="user_aspect_ratio_app_default" msgid="283669241296845522">"အက်ပ် မူရင်း"</string>
-    <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"ဖန်သားပြင်အပြည့်"</string>
+    <string name="user_aspect_ratio_fullscreen" msgid="7558176135316113">"စခရင်အပြည့်"</string>
     <string name="user_aspect_ratio_half_screen" msgid="6294133158286722632">"ဖန်သားပြင်တစ်ဝက်"</string>
     <string name="user_aspect_ratio_device_size" msgid="960231007272059744">"စက်၏အချိုးအစား"</string>
     <string name="user_aspect_ratio_16_9" msgid="2419220677608547650">"၁၆ x ၉"</string>
@@ -388,17 +402,14 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"မှတ်ချက်- ပြန်လည်စတင်ပြီးနောက် သင့်ယာဉ်ကို လော့ခ်မဖွင့်မချင်း ဤအက်ပ်ကို အသုံးပြု၍မရပါ။"</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"အကူနှင့် အသံဖြင့်စာရိုက်ခြင်း"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"အကူအညီ အက်ပ်"</string>
-    <string name="assist_access_context_title" msgid="8034851731390785301">"ဖန်သားပြင်မှ စာသားကိုသုံးရန်"</string>
-    <string name="assist_access_context_summary" msgid="2374281280599443774">"ဖန်သားပြင်မှအကြောင်းအရာများကို စာသားအဖြစ်ရယူရန် အကူအညီအက်ပ်ကို ခွင့်ပြုသည်"</string>
-    <string name="assist_access_screenshot_title" msgid="2855956879971465044">"ဖန်သားပြင်ဓာတ်ပုံ သုံးခြင်း"</string>
-    <string name="assist_access_screenshot_summary" msgid="6246496926635145782">"ဖန်သားပြင်၏ပုံ အသုံးပြုရန် အကူအညီအက်ပ်ကို ခွင့်ပြုသည်"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"စခရင်နှင့် အက်ပ်ဒေတာ သုံးခြင်း"</string>
+    <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"ဤအထောက်အကူအား သင့်စခရင်တွင် ဖွင့်ထားသော အက်ပ်မှ အချက်အလက်နှင့် အကြောင်းအရာကို ဝင်ရောက်ကြည့်ရှုခွင့်ပြုပါ"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"အသံဖြင့် ထည့်သွင်းရန်"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"အော်တိုဖြည့် ဝန်ဆောင်မှု"</string>
     <string name="app_list_preference_none" msgid="7753357799926715901">"မရှိ"</string>
     <string name="default_app_selected_app" msgid="5289396663745484773">"ရွေးထားသည်"</string>
     <string name="assistant_security_warning" msgid="1844807956967428012">"ကူညီပေးသူသည် သင်၏ မျက်နှာပြင်ပေါ်တွင် မြင်ရသည့် သို့မဟုတ် အက်ပ်များအထဲတွင် ရယူသုံးနိုင်သည့် အချက်အလက်များအပါအဝင် သင်၏ စနစ်ထဲတွင် သုံးနေသည့် အက်ပ်များအကြောင်း အချက်အလက်များကို ဖတ်ရှုနိုင်မည်။"</string>
-    <!-- syntax error in translation for autofill_confirmation_message (1832984461556991378) org.xmlpull.v1.XmlPullParserException: expected: /string read: xliff:g (position:END_TAG </xliff:g>@1:230 in     <string name="autofill_confirmation_message" msgid="1832984461556991378">"&lt;b&gt;သင်သည် ဤအက်ပ်ကို ယုံကြည်ခြင်း ရှိမရှိ စစ်ဆေးပါ&lt;/b&gt; &lt;br/&gt; &lt;br/&gt; &lt;xliff:g id=app_name example=Google Autofill>%1$s</xliff:g> သည် သင်၏မျက်နှာပြင်ပေါ်ရှိ အရာများကို အသုံးပြု၍ မည်သည့်အရာများကို အော်တိုဖြည့်နိုင်ကြောင်း သတ်မှတ်သည်။"</string>
-)  -->
+    <string name="autofill_confirmation_message" msgid="1832984461556991378">"&lt;b&gt;သင်သည် ဤအက်ပ်ကို ယုံကြည်ခြင်း ရှိမရှိ စစ်ဆေးပါ&lt;/b&gt; &lt;br/&gt; &lt;br/&gt; &lt;xliff:g id=app_name example=Google Autofill&gt;%1$s&lt;/xliff:g&gt; သည် သင်၏စခရင်ပေါ်ရှိ အရာများကို အသုံးပြု၍ မည်သည့်အရာများကို အော်တိုဖြည့်နိုင်ကြောင်း သတ်မှတ်သည်။"</string>
     <string name="autofill_add_service" msgid="6413893366443609951">"ဝန်ဆောင်မှုထည့်ပါ"</string>
     <string name="app_launch_domain_links_title" msgid="774480184927726651">"လင့်ခ်များ ဖွင့်နေသည်"</string>
     <string name="domain_url_section_title" msgid="9070403140947787214">"ထည့်ထားသည့် အက်ပ်များ"</string>
@@ -516,7 +527,7 @@
     <string name="contributors_title" msgid="7698463793409916113">"ပံ့ပိုးသူများ"</string>
     <string name="manual" msgid="4819839169843240804">"ကိုယ်တိုင်ထည့်သွင်းရန်"</string>
     <string name="regulatory_labels" msgid="3165587388499646779">"စည်းမျဉ်း အညွှန်းများ"</string>
-    <string name="safety_and_regulatory_info" msgid="1204127697132067734">"လုံခြုံရေးနှင့် ထိန်းသိမ်းမှုလမ်းညွှန်"</string>
+    <string name="safety_and_regulatory_info" msgid="1204127697132067734">"လုံခြုံမှုနှင့်စည်းမျဉ်း လမ်းညွှန်"</string>
     <string name="copyright_title" msgid="4220237202917417876">"မူပိုင်ခွင့်"</string>
     <string name="license_title" msgid="936705938435249965">"လိုင်စင်"</string>
     <string name="terms_title" msgid="5201471373602628765">"ဝန်ဆောင်မှုစည်းမျဉ်းများ"</string>
@@ -701,8 +712,6 @@
     <string name="required_apps_group_summary" msgid="5026442309718220831">"ကားမောင်းရာတွင် ကူညီရန် သင့်ကားထုတ်လုပ်သူက သတ်မှတ်ထားသော အက်ပ်များ"</string>
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"မူဝါဒ"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"သင်၏ ကားထုတ်လုပ်သူက ကားကင်မရာကို သုံးခွင့်ရှိနိုင်သေးသည်"</string>
-    <string name="app_function_access_settings_title" msgid="7029660854535229000">"အခြားအက်ပ်များ၏ အေးဂျင့်ထိန်းချုပ်မှု"</string>
-    <string name="app_function_access_settings_summary" msgid="404048231298577346">"သင့်စက်နှင့် အခြားအက်ပ်များတွင် လုပ်ဆောင်ချက်များ ဆောင်ရွက်နိုင်သည်"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"သတင်းနှင့် ဖျော်ဖြေရေးအက်ပ်များ"</string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"သတင်းနှင့် ဖျော်ဖြေရေးအက်ပ်များအား ဓာတ်ပုံရိုက်ခွင့်နှင့် ဗီဒီယိုမှတ်တမ်းတင်ခွင့်ပေးသည်"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"ခွင့်ပြုထားသည်"</string>
@@ -710,8 +719,14 @@
     <string name="permission_grant_never" msgid="1357441946890127898">"ခွင့်မပြုပါ"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"အက်ပ်သုံးနေစဉ်တွင်သာ"</string>
     <string name="permission_grant_ask" msgid="1613256400438907973">"အကြိမ်တိုင်း မေးရန်"</string>
+    <string name="app_function_access_settings_title" msgid="7029660854535229000">"အခြားအက်ပ်များ၏ အေးဂျင့်ထိန်းချုပ်မှု"</string>
+    <string name="app_function_access_settings_summary" msgid="404048231298577346">"သင့်စက်နှင့် အခြားအက်ပ်များတွင် လုပ်ဆောင်ချက်များ ဆောင်ရွက်နိုင်သည်"</string>
+    <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"အက်ပ်သုံးခွင့်"</string>
+    <string name="agent_app_function_access_settings_summary" msgid="693092645147911992">"ဤအေးဂျင့်ကို အက်ပ်များတွင် အချက်အလက်သုံးရန် (သို့) လုပ်ဆောင်ရန် ခွင့်ပြုပါ"</string>
+    <string name="target_app_function_access_settings_title" msgid="7685771153243303475">"အေးဂျင့်သုံးခွင့်"</string>
+    <string name="target_app_function_access_settings_summary" msgid="2533432320530009749">"ဤအက်ပ်တွင် အချက်အလက်များ သုံးနိုင်သော (သို့) လုပ်ဆောင်နိုင်သော အေးဂျင့်များ"</string>
     <string name="security_settings_title" msgid="6955331714774709746">"လုံခြုံရေး"</string>
-    <string name="security_settings_subtitle" msgid="2244635550239273229">"ဖန်သားပြင်လော့ခ်"</string>
+    <string name="security_settings_subtitle" msgid="2244635550239273229">"စခရင်လော့ခ်"</string>
     <string name="security_lock_none" msgid="1054645093754839638">"မရှိ"</string>
     <string name="security_lock_pattern" msgid="1174352995619563104">"ပုံစံ"</string>
     <string name="security_lock_pin" msgid="4891899974369503200">"ပင်နံပါတ်"</string>
@@ -724,10 +739,10 @@
     <string name="continue_button_text" msgid="5129979170426836641">"ဆက်လုပ်ရန်"</string>
     <string name="lockscreen_retry_button_text" msgid="5314212350698701242">"ထပ်လုပ်ရန်"</string>
     <string name="lockscreen_skip_button_text" msgid="3755748786396198091">"ကျော်ရန်"</string>
-    <string name="set_screen_lock" msgid="5239317292691332780">"မျက်နှာပြင်လော့ခ် သတ်မှတ်ခြင်း"</string>
+    <string name="set_screen_lock" msgid="5239317292691332780">"စခရင်လော့ခ် သတ်မှတ်ရန်"</string>
     <string name="lockscreen_choose_your_pin" msgid="1645229555410061526">"သင့် PIN နံပါတ် ရွေးချယ်ခြင်း"</string>
     <string name="lockscreen_choose_your_password" msgid="4487577710136014069">"သင့်စကားဝှက်ကိုရွေးချယ်ပါ"</string>
-    <string name="current_screen_lock" msgid="637651611145979587">"လက်ရှိဖန်သားပြင်လော့ခ်"</string>
+    <string name="current_screen_lock" msgid="637651611145979587">"လက်ရှိစခရင်လော့ခ်"</string>
     <string name="choose_lock_pattern_message" msgid="6242765203541309524">"လုံခြုံရေးအတွက် ပုံစံတစ်ခု သတ်မှတ်ပါ"</string>
     <string name="lockpattern_retry_button_text" msgid="4655398824001857843">"ရှင်းရန်"</string>
     <string name="lockpattern_cancel_button_text" msgid="4068764595622381766">"မလုပ်တော့"</string>
@@ -788,12 +803,12 @@
     <string name="lockpassword_password_too_long" msgid="1709616257350671045">"{count,plural, =1{အက္ခရာ # လုံးထက် နည်းရမည်}other{အက္ခရာ # လုံးထက် နည်းရမည်}}"</string>
     <string name="lockpassword_pin_too_long" msgid="8315542764465856288">"{count,plural, =1{ဂဏန်း # လုံးထက် နည်းရမည်}other{ဂဏန်း # လုံးထက် နည်းရမည်}}"</string>
     <string name="lockpassword_pin_no_sequential_digits" msgid="6511579896796310956">"ငယ်စဉ်ကြီးလိုက်၊ ကြီးစဉ်ငယ်လိုက် သို့မဟုတ် ထပ်နေသည့် နံပါတ်စဉ်များကို ခွင့်မပြုပါ"</string>
-    <string name="setup_lock_settings_options_button_label" msgid="3337845811029780896">"မျက်နှာပြင်လော့ခ်ချခြင်း ရွေးချယ်စရာများ"</string>
+    <string name="setup_lock_settings_options_button_label" msgid="3337845811029780896">"စခရင်လော့ခ်ချခြင်း ရွေးချယ်စရာများ"</string>
     <string name="credentials_reset" msgid="873900550885788639">"အထောက်အထားများကို ရှင်းလင်းခြင်း"</string>
     <string name="credentials_reset_summary" msgid="6067911547500459637">"အသိအမှတ်ပြုလက်မှတ်အားလုံးကို ဖယ်ရှားသည်"</string>
     <string name="credentials_reset_hint" msgid="3459271621754137661">"အကြောင်းအရာအားလုံးကို ဖယ်ရှားမလား။"</string>
-    <string name="credentials_erased" msgid="2515915439705550379">"ယုံကြည်စိတ်ချရသောသိုလှောင်ရာနေရာအား ဖျက်လိုက်ပါပြီ။"</string>
-    <string name="credentials_not_erased" msgid="6118567459076742720">"သိုလှောင်ရာနေရာအား ဖျက်၍မရပါ။"</string>
+    <string name="credentials_erased" msgid="2515915439705550379">"သိုလှောင်ခန်းကို ဖျက်လိုက်သည်။"</string>
+    <string name="credentials_not_erased" msgid="6118567459076742720">"သိုလှောင်ခန်းကို ဖျက်၍မရပါ။"</string>
     <string name="forget" msgid="3971143908183848527">"မေ့ပစ်ရန်"</string>
     <string name="connect" msgid="5861699594602380150">"ချိတ်ရန်"</string>
     <string name="disconnect" msgid="6140789953324820336">"ချိတ်ဆက်မှု ဖြုတ်ရန်"</string>
@@ -819,7 +834,7 @@
     <string name="assistant_and_voice_assistant_app_title" msgid="5981647244625171285">"ဒစ်ဂျစ်တယ်အထောက်အကူ အက်ပ်"</string>
     <string name="assistant_and_voice_use_text_from_screen_title" msgid="5851460943413795599">"ဖန်သားပြင်မှ စာသားကိုသုံးရန်"</string>
     <string name="assistant_and_voice_use_text_from_screen_summary" msgid="4161751708121301541">"ဖန်သားပြင်အကြောင်းအရာများ သုံးရန် assistant ကို ခွင့်ပြုပါ"</string>
-    <string name="assistant_and_voice_use_screenshot_title" msgid="1930735578425470046">"ဖန်သားပြင်ဓာတ်ပုံ သုံးရန်"</string>
+    <string name="assistant_and_voice_use_screenshot_title" msgid="1930735578425470046">"ဖန်သားပြင်ပုံ သုံးရန်"</string>
     <string name="assistant_and_voice_use_screenshot_summary" msgid="3738474919393817950">"ဖန်သားပြင်ပုံ သုံးရန် assistant ကို ခွင့်ပြုပါ"</string>
     <string name="notifications_recently_sent" msgid="9051696542615302799">"လတ်တလော ပို့ထားသည်များ"</string>
     <string name="notifications_all_apps" msgid="3557079551048958846">"အက်ပ်အားလုံး"</string>
@@ -836,7 +851,6 @@
     <string name="driving_mode_title" msgid="8103270030335833998">"မောင်းနှင်မှု သတ်မှတ်ခြင်း"</string>
     <string name="show_layout_bounds_title" msgid="8590148405645027755">"အပြင်အဆင်ဘောင်များ ပြပါ"</string>
     <string name="show_force_rtl_title" msgid="8240732919603115320">"RTL အပြင်အဆင်အတိုင်း ဖြစ်စေရန်"</string>
-    <string name="show_customization_overlay_title" msgid="2543804846629965883">"စိတ်ကြိုက်ပြင်ဆင်ခြင်း ထပ်ပိုးလွှာ"</string>
     <string name="device_admin_add_title" msgid="1294399588284546811">"သတင်းနှင့်ဖျော်ဖြေရေး စနစ် စီမံခန့်ခွဲသူ"</string>
     <string name="device_admin_activated_apps" msgid="568075063362271751">"ဖွင့်ထားသောအက်ပ်များ"</string>
     <string name="device_admin_deactivated_apps" msgid="3797263682500122872">"ပိတ်ထားသောအက်ပ်များ"</string>
@@ -857,7 +871,7 @@
     <string name="disabled_by_policy_title_outgoing_calls" msgid="158752542663419500">"ဤစီမံခန့်ခွဲထားသော ယာဉ်တွင် ဖုန်းဆက်၍မရနိုင်ပါ"</string>
     <string name="disabled_by_policy_title_sms" msgid="3044491214572494290">"ဤစီမံခန့်ခွဲထားသော ယာဉ်တွင် SMS စာတိုစနစ်ကို ခွင့်ပြုမထားပါ"</string>
     <string name="disabled_by_policy_title_camera" msgid="8929782627587059121">"ဤစီမံခန့်ခွဲထားသော ယာဉ်တွင် ကင်မရာကို အသုံးပြု၍မရနိုင်ပါ"</string>
-    <string name="disabled_by_policy_title_screen_capture" msgid="4059715943558852466">"ဤစီမံခန့်ခွဲထားသော ယာဉ်တွင် ဖန်သားပြင်ဓာတ်ပုံ မရိုက်နိုင်ပါ"</string>
+    <string name="disabled_by_policy_title_screen_capture" msgid="4059715943558852466">"ဤစီမံခန့်ခွဲထားသော ယာဉ်တွင် ဖန်သားပြင်ပုံ မရိုက်နိုင်ပါ"</string>
     <string name="disabled_by_policy_title_suspend_packages" msgid="7505332012990359725">"ဤစီမံခန့်ခွဲထားသော ယာဉ်တွင် ဤအက်ပ်ကို ဖွင့်၍မရနိုင်ပါ"</string>
     <string name="disabled_by_policy_title_financed_device" msgid="6005343494788285981">"သင်၏ ခရက်ဒစ်ဝန်ဆောင်မှုပေးသူက ပိတ်ထားသည်"</string>
     <string name="default_admin_support_msg" msgid="2986598061733013282">"အချို့ဝန်ဆောင်မှုများ သုံးခွင့်ကို အဖွဲ့အစည်းက ကန့်သတ်ထားသည်။\n\nမေးမြန်းလိုပါက အဖွဲ့အစည်းမန်နေဂျာထံ ဆက်သွယ်ပါ။"</string>
@@ -973,4 +987,23 @@
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"အစီအစဉ်များ ကြည့်ရန်"</string>
     <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"ပြီးပြီ"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"ဤလုပ်ဆောင်ချက်ကို သင့်ယာဉ်တွင် မရနိုင်ပါ"</string>
+    <string name="dialog_close_button_text" msgid="5969322308259876044">"ပိတ်ရန်"</string>
+    <string name="dialog_apply_button_text" msgid="1103069196934735553">"သုံးရန်"</string>
+    <string name="dialog_create_button_text" msgid="706194032067632007">"ပြုလုပ်ရန်"</string>
+    <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"အချိုးအစား ဆက်တင်များ"</string>
+    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"အချိုးအစား ပြောင်းလိုက်သောအခါ အက်ပ်ပြန်စပါမည်။ သိမ်းမထားသော အပြောင်းအလဲများ ဆုံးရှုံးနိုင်သည်။ အချို့အက်ပ်များသည် အချို့သောအချိုးအစားတွင် ကောင်းစွာအလုပ်မလုပ်ပါ။"</string>
+    <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"အက်ပ် မူရင်း"</string>
+    <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"စခရင်အပြည့်"</string>
+    <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"ဖန်သားပြင်တစ်ဝက်"</string>
+    <string name="aspect_ratio_set_error" msgid="591159290370230132">"အချိုးအစားဆက်တင်များကို အပ်ဒိတ်လုပ်၍မရလိုက်ပါ။"</string>
+    <string name="display_density_dialog_title" msgid="3782055592374414189">"ပြကွက်အရွယ်အစားနှင့် စာသား"</string>
+    <string name="display_density_dialog_message" msgid="1114355604684446232">"စခရင်ရှိ အရာအားလုံးကို ပိုကြီး (သို့) ပိုသေးအောင် လုပ်နိုင်သည်။ အချိုးအစား ပြောင်းလိုက်သောအခါ အက်ပ်ပြန်စပါမည်။ သိမ်းမထားသော အပြောင်းအလဲများ ဆုံးရှုံးနိုင်သည်။ အက်ပ်အချို့သည် အချို့သောအရွယ်အစားတွင် ကောင်းစွာအလုပ်မလုပ်ပါ။"</string>
+    <string name="display_density_dialog_smaller_text" msgid="3700434974750324075">"0.85 ဆ"</string>
+    <string name="display_density_dialog_default_text" msgid="1694704017691017287">"၁ ဆ (မူရင်း)"</string>
+    <string name="display_density_dialog_large_text" msgid="3321980326255623059">"၁.၂၅ ဆ"</string>
+    <string name="display_density_dialog_larger_text" msgid="4123744946718483040">"၁.၅ ဆ"</string>
+    <string name="display_density_set_error" msgid="1044767285363807884">"ပြကွက်အရွယ်အစားနှင့် စာသားကို အပ်ဒိတ်လုပ်၍မရလိုက်ပါ။"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"ဝိဂျက် ပြုလုပ်ပြီး ဝင်ကြည့်ခွင့်ပြုမလား"</string>
+    <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"<xliff:g id="WIDGET_LABEL">%2$s</xliff:g> ဝိဂျက်ကို သင်ပြုလုပ်ပြီးနောက် <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> သည် ပြထားသမျှကို ဝင်ကြည့်နိုင်သည်။"</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"ဝိဂျက်များ ပြုလုပ်ပြီး ၎င်း၏ဒေတာဝင်ကြည့်ခွင့်ကို <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> အား အမြဲခွင့်ပြုရန်"</string>
 </resources>

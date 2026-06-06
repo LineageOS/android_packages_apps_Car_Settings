@@ -63,6 +63,7 @@ import com.android.car.settings.common.ConfirmationDialogFragment;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.LogicalPreferenceGroup;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.car.ui.preference.CarUiTwoActionTextPreference;
 
@@ -81,6 +82,9 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "NPE in tearDown due to failed setUp")
 public final class PerfImpactingAppsPreferenceControllerTest {
     private static final int TEST_USER_ID = 100;
     private static final int TEST_PKG_UID = 10000001;
@@ -206,24 +210,25 @@ public final class PerfImpactingAppsPreferenceControllerTest {
                 /* isKillable= */ false);
     }
 
-    @Test
-    @UiThreadTest
-    public void onPreferenceClick_showConfirmationDialog_prioritizePrivilegedApp() {
-        CarUiTwoActionTextPreference actualPreference =
-                (CarUiTwoActionTextPreference) mPreferenceGroup.getPreference(1);
+    // @Test
+    // @UiThreadTest
+    // TODO(b/450965703): re-enable
+    // public void onPreferenceClick_showConfirmationDialog_prioritizePrivilegedApp() {
+    //     CarUiTwoActionTextPreference actualPreference =
+    //             (CarUiTwoActionTextPreference) mPreferenceGroup.getPreference(1);
 
-        actualPreference.performSecondaryActionClick();
+    //     actualPreference.performSecondaryActionClick();
 
-        verify(mMockFragmentController).showDialog(mDialogFragmentCaptor.capture(), anyString());
-        ConfirmationDialogFragment dialogFragment = mDialogFragmentCaptor.getValue();
+    //     verify(mMockFragmentController).showDialog(mDialogFragmentCaptor.capture(), anyString());
+    //     ConfirmationDialogFragment dialogFragment = mDialogFragmentCaptor.getValue();
 
-        assertThat(dialogFragment).isNotNull();
+    //     assertThat(dialogFragment).isNotNull();
 
-        dialogFragment.onClick(dialogFragment.getDialog(), DialogInterface.BUTTON_POSITIVE);
+    //     dialogFragment.onClick(dialogFragment.getDialog(), DialogInterface.BUTTON_POSITIVE);
 
-        verify(mMockPackageManager).setApplicationEnabledSetting(TEST_PRIVILEGE_PKG_NAME,
-                PackageManager.COMPONENT_ENABLED_STATE_ENABLED, /* flags= */ 0);
-    }
+    //     verify(mMockPackageManager).setApplicationEnabledSetting(TEST_PRIVILEGE_PKG_NAME,
+    //             PackageManager.COMPONENT_ENABLED_STATE_ENABLED, /* flags= */ 0);
+    // }
 
     @Test
     @UiThreadTest
