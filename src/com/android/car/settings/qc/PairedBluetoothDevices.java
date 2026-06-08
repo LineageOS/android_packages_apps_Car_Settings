@@ -27,6 +27,7 @@ import static com.android.car.settings.qc.QCUtils.getAvailabilityStatusForZoneFr
 import android.app.PendingIntent;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothClass;
+import android.bluetooth.BluetoothManager;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothProfile;
 import android.content.Context;
@@ -100,7 +101,8 @@ public class PairedBluetoothDevices extends SettingsQCItem {
 
         QCList.Builder listBuilder = new QCList.Builder();
 
-        if (!BluetoothAdapter.getDefaultAdapter().isEnabled()) {
+        BluetoothAdapter adapter = BluetoothUtils.getAdapter(getContext());
+        if (adapter == null || !adapter.isEnabled()) {
             listBuilder.addRow(new QCRow.Builder()
                     .setIcon(Icon.createWithResource(getContext(),
                             R.drawable.ic_settings_bluetooth_disabled))

@@ -24,6 +24,8 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.withSettings;
 
+import android.bluetooth.BluetoothAdapter;
+
 import androidx.fragment.app.FragmentManager;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -76,6 +78,8 @@ public class BluetoothDevicePickerFragmentTest {
                 BluetoothUtils.class, withSettings().lenient()).startMocking();
         when(BluetoothUtils.getLocalBtManager(any())).thenReturn(
                 mMockManager);
+        BluetoothAdapter mockAdapter = mock(BluetoothAdapter.class);
+        when(BluetoothUtils.getAdapter(any())).thenReturn(mockAdapter);
         when(mMockManager.getEventManager()).thenReturn(mMockEventManager);
         CachedBluetoothDeviceManager cbdm = mock(CachedBluetoothDeviceManager.class);
         when(mMockManager.getCachedDeviceManager()).thenReturn(cbdm);

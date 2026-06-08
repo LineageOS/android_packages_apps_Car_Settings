@@ -29,6 +29,7 @@ import static org.mockito.Mockito.verify;
 import static org.testng.Assert.assertThrows;
 
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
 import android.os.UserHandle;
@@ -73,7 +74,7 @@ public class BluetoothDevicePreferenceControllerTest {
         // Make sure controller is available.
         Shadows.shadowOf(mContext.getPackageManager()).setSystemFeature(
                 FEATURE_BLUETOOTH, /* supported= */ true);
-        BluetoothAdapter.getDefaultAdapter().enable();
+        mContext.getSystemService(BluetoothManager.class).getAdapter().enable();
         getShadowBluetoothAdapter().setState(BluetoothAdapter.STATE_ON);
 
         mControllerHelper = new PreferenceControllerTestHelper<>(mContext,
@@ -169,7 +170,8 @@ public class BluetoothDevicePreferenceControllerTest {
     }
 
     private ShadowBluetoothAdapter getShadowBluetoothAdapter() {
-        return (ShadowBluetoothAdapter) Shadow.extract(BluetoothAdapter.getDefaultAdapter());
+        return (ShadowBluetoothAdapter) Shadow.extract(mContext.getSystemService(
+                BluetoothManager.class).getAdapter());
     }
 
     private ShadowUserManager getShadowUserManager() {

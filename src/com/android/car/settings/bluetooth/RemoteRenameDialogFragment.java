@@ -18,6 +18,7 @@ package com.android.car.settings.bluetooth;
 
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothManager;
 import android.content.Context;
 import android.os.Bundle;
 
@@ -51,9 +52,8 @@ public class RemoteRenameDialogFragment extends BluetoothRenameDialogFragment {
         super.onAttach(context);
         String deviceAddress = getArguments().getString(KEY_CACHED_DEVICE_ADDRESS);
         LocalBluetoothManager manager = BluetoothUtils.getLocalBtManager(context);
-        BluetoothDevice device = BluetoothAdapter.getDefaultAdapter().getRemoteDevice(
-                deviceAddress);
-        mCachedDevice = manager.getCachedDeviceManager().findDevice(device);
+        BluetoothDevice device = BluetoothUtils.getRemoteDevice(context, deviceAddress);
+        mCachedDevice = device != null ? manager.getCachedDeviceManager().findDevice(device) : null;
     }
 
     @Override

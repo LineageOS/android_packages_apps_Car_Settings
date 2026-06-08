@@ -20,6 +20,7 @@ import static android.bluetooth.BluetoothAdapter.SCAN_MODE_NONE;
 import static android.bluetooth.BluetoothAdapter.STATE_ON;
 
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
 import android.bluetooth.BluetoothStatusCodes;
 import android.os.ParcelUuid;
 
@@ -101,5 +102,20 @@ public class ShadowBluetoothAdapter extends org.robolectric.shadows.ShadowBlueto
     @Resetter
     public static void reset() {
         sResetCalledCount = 0;
+    }
+
+    /**
+     * Helper method to enable bluetooth adapter and mock its state.
+     */
+    public static void enableBluetoothAdapter(BluetoothManager bluetoothManager) {
+        if (bluetoothManager != null && bluetoothManager.getAdapter() != null) {
+            bluetoothManager.getAdapter().enable();
+            try {
+                ShadowBluetoothAdapter shadow = Shadow.extract(bluetoothManager.getAdapter());
+                shadow.setState(BluetoothAdapter.STATE_ON);
+            } catch (ClassCastException e) {
+                // Ignore if it's not the exact shadow type
+            }
+        }
     }
 }

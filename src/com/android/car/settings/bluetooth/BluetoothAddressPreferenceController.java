@@ -17,8 +17,11 @@
 package com.android.car.settings.bluetooth;
 
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
+
+import java.util.Optional;
 
 import androidx.annotation.VisibleForTesting;
 import androidx.preference.Preference;
@@ -37,7 +40,7 @@ public class BluetoothAddressPreferenceController extends
     public BluetoothAddressPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
         this(context, preferenceKey, fragmentController, uxRestrictions,
-                BluetoothAdapter.getDefaultAdapter());
+                BluetoothUtils.getAdapter(context));
     }
 
     @VisibleForTesting

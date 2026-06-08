@@ -21,10 +21,14 @@ import static com.android.car.settings.common.PreferenceController.UNSUPPORTED_O
 
 import static com.google.common.truth.Truth.assertThat;
 
+import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
 import android.content.pm.PackageManager;
@@ -62,11 +66,17 @@ public class UwbTogglePreferenceControllerTest {
 
     @Before
     public void setUp() {
+        BluetoothAdapter mockBluetoothAdapter = mock(BluetoothAdapter.class);
+        when(mockBluetoothAdapter.isEnabled()).thenReturn(true);
+        BluetoothManager mockBluetoothManager = mock(BluetoothManager.class);
+        when(mockBluetoothManager.getAdapter()).thenReturn(mockBluetoothAdapter);
+        doReturn(mockBluetoothManager).when(mContext).getSystemService(BluetoothManager.class);
+
         MockitoAnnotations.initMocks(this);
         mLifecycleOwner = new TestLifecycleOwner();
 
-        when(mContext.getSystemService(UwbManager.class)).thenReturn(mMockUwbManager);
-        when(mContext.getPackageManager()).thenReturn(mMockPackageManager);
+        doReturn(mMockUwbManager).when(mContext).getSystemService(UwbManager.class);
+        doReturn(mMockPackageManager).when(mContext).getPackageManager();
 
         mCarUxRestrictions = new CarUxRestrictions.Builder(/* reqOpt= */ true,
                 CarUxRestrictions.UX_RESTRICTIONS_BASELINE, /* timestamp= */ 0).build();

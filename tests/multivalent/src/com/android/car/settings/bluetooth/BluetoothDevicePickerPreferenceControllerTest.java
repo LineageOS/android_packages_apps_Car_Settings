@@ -139,6 +139,8 @@ public class BluetoothDevicePickerPreferenceControllerTest {
                 .startMocking();
         when(BluetoothUtils.getLocalBtManager(mContext)).thenReturn(mLocalBluetoothManager);
         when(BluetoothUtils.shouldEnableBTScanning(eq(mContext), any())).thenReturn(true);
+        when(BluetoothUtils.getAdapter(any())).thenReturn(mMockBluetoothAdapter);
+        when(mMockBluetoothAdapter.isEnabled()).thenReturn(true);
         BluetoothManager bluetoothManager = mock(BluetoothManager.class);
         when(bluetoothManager.getAdapter()).thenReturn(mMockBluetoothAdapter);
         when(mContext.getSystemService(BluetoothManager.class)).thenReturn(bluetoothManager);

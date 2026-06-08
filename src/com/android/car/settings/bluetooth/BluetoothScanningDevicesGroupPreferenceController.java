@@ -58,7 +58,7 @@ public abstract class BluetoothScanningDevicesGroupPreferenceController extends
     public BluetoothScanningDevicesGroupPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
-        mBluetoothAdapter = getContext().getSystemService(BluetoothManager.class).getAdapter();
+        mBluetoothAdapter = BluetoothUtils.getAdapter(getContext());
         mAlwaysDiscoverable = new AlwaysDiscoverable(context, mBluetoothAdapter);
         mCallingAppPackageName = getCallingAppPackageName(getContext().getActivityToken());
     }

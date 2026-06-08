@@ -24,6 +24,7 @@ import static org.mockito.Mockito.when;
 import android.app.AlertDialog;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothManager;
 import android.content.DialogInterface;
 import android.view.LayoutInflater;
 import android.widget.EditText;
@@ -46,6 +47,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.robolectric.Robolectric;
 import org.robolectric.RuntimeEnvironment;
+import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowDialog;
 import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.util.ReflectionHelpers;
@@ -77,11 +79,14 @@ public class RemoteRenameDialogFragmentTest {
                 mLocalBluetoothManager, "mCachedDeviceManager", mCachedDeviceManager);
 
         String address = "00:11:22:33:AA:BB";
-        BluetoothDevice device = BluetoothAdapter.getDefaultAdapter().getRemoteDevice(address);
+        BluetoothDevice device = RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().getRemoteDevice(address);
         when(mCachedDeviceManager.findDevice(device)).thenReturn(mCachedDevice);
         when(mCachedDevice.getAddress()).thenReturn(address);
 
         mFragment = RemoteRenameDialogFragment.newInstance(mCachedDevice);
+        ShadowBluetoothAdapter.enableBluetoothAdapter(
+                RuntimeEnvironment.application.getSystemService(BluetoothManager.class));
     }
 
     @After
