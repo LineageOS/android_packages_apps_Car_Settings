@@ -20,6 +20,7 @@ import android.content.Context;
 
 import androidx.annotation.Nullable;
 
+import com.android.car.settings.bluetooth.togglestate.BluetoothSettingsScreen;
 import com.android.car.settings.display.DisplaySettingsScreen;
 import com.android.car.settings.network.mobile.MobileNetworkScreen;
 import com.android.car.settings.network.networkandinternet.NetworkAndInternetScreen;
@@ -67,6 +68,10 @@ public class PreferenceScreenRegistry {
         // Register the MobileNetworkScreen
         MobileNetworkScreen mobileNetworkScreen = new MobileNetworkScreen(context);
         mScreens.put(mobileNetworkScreen.getScreenKey(), mobileNetworkScreen);
+
+        // Register the BluetoothSettingsScreen
+        BluetoothSettingsScreen bluetoothSettingsScreen = new BluetoothSettingsScreen(context);
+        mScreens.put(bluetoothSettingsScreen.getScreenKey(), bluetoothSettingsScreen);
     }
 
     /** Returns the singleton instance. */
