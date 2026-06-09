@@ -426,9 +426,42 @@ public class StorageApplicationActionButtonsPreferenceControllerTest {
         setupAndAssignPreference();
 
         mPreferenceController.onCreate(mLifecycleOwner);
-        mPreferenceController.onDataLoaded(null, false, false);
+
+        // Set mock storage sizes such that dataSize (dataBytes - cacheBytes) > 0.
+        // This ensures the size check in the controller passes, allowing us to
+        // isolate and test the flag-based enablement logic.
+        StorageStats stats = new StorageStats();
+        stats.codeBytes = 100;
+        stats.dataBytes = 50;
+        stats.cacheBytes = 10;
+        StorageStatsSource.AppStorageStats storageStats =
+                new StorageStatsSource.AppStorageStatsImpl(stats);
+
+        mPreferenceController.onDataLoaded(storageStats, false, false);
 
         assertThat(getClearStorageButton().isEnabled()).isFalse();
+    }
+
+    @Test
+    public void onDataLoaded_clearUserDataNotAllowed_notSystemApp_doesNotDisableStorageButton() {
+        mAppEntry.info.flags = 0;
+        setupAndAssignPreference();
+
+        mPreferenceController.onCreate(mLifecycleOwner);
+
+        // Set mock storage sizes such that dataSize (dataBytes - cacheBytes) > 0.
+        // This ensures the size check in the controller passes, allowing us to
+        // isolate and test the flag-based enablement logic.
+        StorageStats stats = new StorageStats();
+        stats.codeBytes = 100;
+        stats.dataBytes = 50;
+        stats.cacheBytes = 10;
+        StorageStatsSource.AppStorageStats storageStats =
+                new StorageStatsSource.AppStorageStatsImpl(stats);
+
+        mPreferenceController.onDataLoaded(storageStats, false, false);
+
+        assertThat(getClearStorageButton().isEnabled()).isTrue();
     }
 
     private void setupAndAssignPreference() {
