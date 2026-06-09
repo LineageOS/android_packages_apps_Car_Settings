@@ -19,6 +19,7 @@ import android.content.Context
 import android.util.Log
 import com.android.car.settings.R
 import com.android.car.settings.preferenceservice.PreferenceScreenRegistry
+import com.android.car.settings.preferenceservice.preference.ExportedPreference
 import java.util.Locale
 
 /**
@@ -123,6 +124,8 @@ abstract class ReadableDeviceState(
                 context.getString(R.string.psk_wifi_tether),
                 // Mobile network settings
                 context.getString(R.string.psk_mobile_network),
+                // Bluetooth settings
+                context.getString(R.string.psk_bluetooth_settings),
             )
             ScreenCategory.SOUND -> listOf(
                 // Sound settings
@@ -147,5 +150,13 @@ abstract class ReadableDeviceState(
             english = value,
             localized = value,
         )
+    }
+
+    open fun handlesKey(key: String): Boolean =
+        getExportedPreference(key) != null
+
+    protected fun getExportedPreference(key: String): ExportedPreference? {
+        val registry = PreferenceScreenRegistry.getInstance(context)
+        return registry.getExportedPreference(key)
     }
 }
