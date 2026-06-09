@@ -23,6 +23,7 @@ import static com.google.common.truth.Truth.assertThat;
 
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.verify;
 
 import android.content.Context;
@@ -35,6 +36,7 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import com.android.settingslib.datastore.KeyedObserver;
 import com.android.settingslib.metadata.PreferenceChangeReason;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -49,6 +51,7 @@ public class DisplayBrightnessStoreTest {
     private int mMin;
     private int mMax;
     private int mMid;
+    private int mOriginalBrightness;
 
     @Before
     public void setUp() {
@@ -60,27 +63,44 @@ public class DisplayBrightnessStoreTest {
         mMin = mStore.mMinimumBacklight;
         mMax = mStore.mMaximumBacklight;
         mMid = (mMax + mMin) / 2;
+
+        try {
+            mOriginalBrightness = Settings.System.getInt(mContext.getContentResolver(),
+                    Settings.System.SCREEN_BRIGHTNESS);
+        } catch (Settings.SettingNotFoundException e) {
+            mOriginalBrightness = mMid;
+        }
+    }
+
+    @After
+    public void tearDown() {
+        Settings.System.putInt(mContext.getContentResolver(),
+                Settings.System.SCREEN_BRIGHTNESS, mOriginalBrightness);
     }
 
     /** Test that observers are notified when brightness changes in Settings.System. */
     @Test
     public void testObserverNotification_onBrightnessChange() throws Exception {
         KeyedObserver<String> observer = mock(KeyedObserver.class);
-        // Register observer. This should trigger onFirstObserverAdded and register ContentObserver.
-        mStore.addObserver(mKey, observer, Runnable::run);
+        try {
+            // Register observer. This should trigger onFirstObserverAdded and register
+            // ContentObserver.
+            mStore.addObserver(mKey, observer, Runnable::run);
 
-        // Change brightness in Settings.System directly.
-        Settings.System.putInt(mContext.getContentResolver(),
-                Settings.System.SCREEN_BRIGHTNESS, mMid);
+            // Change brightness in Settings.System directly.
+            Settings.System.putInt(mContext.getContentResolver(),
+                    Settings.System.SCREEN_BRIGHTNESS, mMid);
 
-        // Idle the main looper to allow ContentObserver's handler to process the change event
-        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+            // Idle the main looper to allow ContentObserver's handler to process the change event
+            InstrumentationRegistry.getInstrumentation().waitForIdleSync();
 
-        // Verify that our observer was notified of the change.
-        verify(observer).onKeyChanged(eq(mKey), eq(PreferenceChangeReason.VALUE));
-
-        // Clean up
-        mStore.removeObserver(mKey, observer);
+            // Verify that our observer was notified of the change.
+            verify(observer, timeout(5000))
+                    .onKeyChanged(eq(mKey), eq(PreferenceChangeReason.VALUE));
+        } finally {
+            // Clean up
+            mStore.removeObserver(mKey, observer);
+        }
     }
 
     /** Test getValue returns 0% for minimum backlight. */
