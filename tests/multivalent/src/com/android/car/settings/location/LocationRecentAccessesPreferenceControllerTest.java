@@ -23,6 +23,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -100,7 +101,7 @@ public class LocationRecentAccessesPreferenceControllerTest {
                 .spyStatic(ActivityManager.class)
                 .startMocking();
 
-        when(mContext.getSystemService(LocationManager.class)).thenReturn(mLocationManager);
+        doReturn(mLocationManager).when(mContext).getSystemService(LocationManager.class);
 
         CarUxRestrictions carUxRestrictions =
                 new CarUxRestrictions.Builder(
@@ -390,14 +391,14 @@ public class LocationRecentAccessesPreferenceControllerTest {
         int currentUser = UserHandle.myUserId();
         when(ActivityManager.getCurrentUser()).thenReturn(currentUser);
         PackageTagsList list = new PackageTagsList.Builder().add("testApp1").build();
-        when(mLocationManager.getAdasAllowlist()).thenReturn(list);
+        doReturn(list).when(mLocationManager).getAdasAllowlist();
     }
 
     private void setUserToDriverWithNoAdas() {
         int currentUser = UserHandle.myUserId();
         when(ActivityManager.getCurrentUser()).thenReturn(currentUser);
         PackageTagsList list = new PackageTagsList.Builder().build();
-        when(mLocationManager.getAdasAllowlist()).thenReturn(list);
+        doReturn(list).when(mLocationManager).getAdasAllowlist();
     }
 
     private void setUserToPassenger() {
@@ -406,10 +407,10 @@ public class LocationRecentAccessesPreferenceControllerTest {
     }
 
     private void setIsLocationEnabled(boolean isEnabled) {
-        when(mLocationManager.isLocationEnabled()).thenReturn(isEnabled);
+        doReturn(isEnabled).when(mLocationManager).isLocationEnabled();
     }
 
     private void setIsAdasGnssLocationEnabled(boolean isEnabled) {
-        when(mLocationManager.isAdasGnssLocationEnabled()).thenReturn(isEnabled);
+        doReturn(isEnabled).when(mLocationManager).isAdasGnssLocationEnabled();
     }
 }
