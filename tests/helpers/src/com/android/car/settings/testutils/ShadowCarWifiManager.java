@@ -23,6 +23,8 @@ import android.net.wifi.WifiManager;
 import com.android.car.settings.wifi.CarWifiManager;
 import com.android.wifitrackerlib.WifiEntry;
 
+import androidx.lifecycle.Lifecycle;
+
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 import org.robolectric.annotation.Resetter;
@@ -59,7 +61,7 @@ public class ShadowCarWifiManager {
     }
 
     @Implementation
-    public void __constructor__(Context context) {
+    public void __constructor__(Context context, Lifecycle lifecycle) {
     }
 
     @Implementation
