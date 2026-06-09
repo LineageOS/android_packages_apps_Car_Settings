@@ -24,6 +24,7 @@ import com.android.car.settings.applications.ApplicationDetailsScreen;
 import com.android.car.settings.bluetooth.togglestate.BluetoothDeviceDetailsScreen;
 import com.android.car.settings.bluetooth.togglestate.BluetoothSettingsScreen;
 import com.android.car.settings.display.DisplaySettingsScreen;
+import com.android.car.settings.location.togglestate.LocationAccessScreen;
 import com.android.car.settings.network.mobile.MobileNetworkScreen;
 import com.android.car.settings.network.networkandinternet.NetworkAndInternetScreen;
 import com.android.car.settings.preferenceservice.preference.ExportedPreference;
@@ -84,6 +85,10 @@ public class PreferenceScreenRegistry {
         ApplicationDetailsScreen applicationDetailsScreen =
                 new ApplicationDetailsScreen(context);
         mScreens.put(applicationDetailsScreen.getScreenKey(), applicationDetailsScreen);
+
+        // Register the LocationAccessScreen
+        LocationAccessScreen locationAccessScreen = new LocationAccessScreen(context);
+        mScreens.put(locationAccessScreen.getScreenKey(), locationAccessScreen);
     }
 
     /** Returns the singleton instance. */
