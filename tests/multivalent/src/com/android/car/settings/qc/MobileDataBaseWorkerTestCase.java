@@ -17,7 +17,9 @@
 package com.android.car.settings.qc;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -28,6 +30,7 @@ import android.content.ContentResolver;
 import android.content.Context;
 import android.database.ContentObserver;
 import android.net.Uri;
+import android.provider.Settings;
 import android.telephony.SubscriptionManager;
 
 import androidx.test.core.app.ApplicationProvider;
@@ -44,6 +47,8 @@ import org.mockito.MockitoSession;
 
 public abstract class MobileDataBaseWorkerTestCase<E extends MobileDataBaseWorker> {
     private static final int DEFAULT_SUB_ID = 1;
+    private static final Uri MOBILE_DATA_URI =
+            Settings.Global.getUriFor(Settings.Global.MOBILE_DATA);
 
     protected final Context mContext = spy(ApplicationProvider.getApplicationContext());
     private E mWorker;
@@ -75,8 +80,7 @@ public abstract class MobileDataBaseWorkerTestCase<E extends MobileDataBaseWorke
     public void onSubscribe_validSubId_registerObserver() {
         createWorker(DEFAULT_SUB_ID);
         mWorker.onQCItemSubscribe();
-        // There will be an additional observer for data subscription
-        verify(mContentResolver, (times(2))).registerContentObserver(any(Uri.class), eq(false),
+        verify(mContentResolver, times(1)).registerContentObserver(eq(MOBILE_DATA_URI), eq(false),
                 any(ContentObserver.class));
     }
 
@@ -84,8 +88,7 @@ public abstract class MobileDataBaseWorkerTestCase<E extends MobileDataBaseWorke
     public void onSubscribe_invalidSubId_doesNotRegisterObserver() {
         createWorker(SubscriptionManager.INVALID_SUBSCRIPTION_ID);
         mWorker.onQCItemSubscribe();
-        // There will be an additional observer for data subscription
-        verify(mContentResolver).registerContentObserver(any(Uri.class), eq(false),
+        verify(mContentResolver, never()).registerContentObserver(eq(MOBILE_DATA_URI), anyBoolean(),
                 any(ContentObserver.class));
     }
 
@@ -94,8 +97,7 @@ public abstract class MobileDataBaseWorkerTestCase<E extends MobileDataBaseWorke
         createWorker(DEFAULT_SUB_ID);
         ArgumentCaptor<ContentObserver> captor = ArgumentCaptor.forClass(ContentObserver.class);
         mWorker.onQCItemSubscribe();
-        // There will be an additional observer for data subscription
-        verify(mContentResolver, times(2)).registerContentObserver(any(Uri.class), eq(false),
+        verify(mContentResolver, times(1)).registerContentObserver(eq(MOBILE_DATA_URI), eq(false),
                 captor.capture());
         mWorker.onQCItemUnsubscribe();
         verify(mContentResolver).unregisterContentObserver(captor.getValue());
