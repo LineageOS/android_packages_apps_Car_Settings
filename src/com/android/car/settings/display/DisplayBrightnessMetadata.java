@@ -21,12 +21,12 @@ import android.content.Context;
 import androidx.annotation.NonNull;
 
 import com.android.car.settings.R;
-import com.android.car.settings.preferenceservice.preference.BasePreferenceMetadata;
+import com.android.car.settings.preferenceservice.preference.BaseRangePreferenceMetadata;
 
 /**
  * Metadata for Display Brightness preference.
  */
-public class DisplayBrightnessMetadata implements BasePreferenceMetadata {
+public class DisplayBrightnessMetadata implements BaseRangePreferenceMetadata {
     private final String mKey;
 
     public DisplayBrightnessMetadata(Context context) {
@@ -54,14 +54,18 @@ public class DisplayBrightnessMetadata implements BasePreferenceMetadata {
         return R.string.display_settings_screen_brightness_name;
     }
 
-    @NonNull
     @Override
-    public Class<Integer> getValueType() {
-        return Integer.class;
+    public int getMin() {
+        return 0;
     }
 
     @Override
-    public String getPossibleValues(Context context) {
-        return context.getString(R.string.display_settings_screen_brightness_values, 0, 100, 1);
+    public int getMax() {
+        return 100;
+    }
+
+    @Override
+    public int getStep() {
+        return 1;
     }
 }
