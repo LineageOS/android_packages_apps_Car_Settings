@@ -41,6 +41,28 @@ public abstract class PreferenceScreen {
     }
 
     /**
+     * Return the associated Fragment class containing the UI presenting the business logic.
+     *
+     * Returning {@code null} indicates that the PreferenceScreen does not have a dedicated
+     * Fragment (i.e Activity only), or this PreferenceScreen is a background only screen
+     * without a dedicated UI.
+     */
+    @Nullable
+    public abstract Class<?> getFragmentClass();
+
+    /**
+     * Return the Intent URI representing the entry point for this screen. It should either
+     * point to a Setting Intent exposed as Public API, or a trampoline activity in Settings
+     * that is securely permission gated.
+     *
+     * Returning {@code null} indicates that either the screen should not be accessible via
+     * a launchable Intent (e.g certain Security screens), or PreferenceScreen is a background
+     * only screen without a dedicated UI.
+     */
+    @Nullable
+    public abstract String getIntentUri();
+
+    /**
      * Return the unique preference screen key.
      */
     public abstract String getScreenKey();

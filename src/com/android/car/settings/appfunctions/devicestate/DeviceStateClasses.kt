@@ -56,7 +56,9 @@ data class PerScreenDeviceStates(
     /** A description of the screen's content or category. */
     val description: String,
     /** The list of individual device state items on this screen. */
-    val deviceStateItems: List<DeviceStateItem>
+    val deviceStateItems: List<DeviceStateItem>,
+    /** The Intent URI entry point for this screen (optional). */
+    val intentUri: String? = null
 )
 
 /**
