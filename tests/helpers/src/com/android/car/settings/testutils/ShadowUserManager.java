@@ -19,7 +19,6 @@ package com.android.car.settings.testutils;
 import android.annotation.UserIdInt;
 import android.content.pm.UserInfo;
 import android.graphics.Bitmap;
-import android.os.UserHandle;
 import android.os.UserManager;
 import android.util.ArrayMap;
 

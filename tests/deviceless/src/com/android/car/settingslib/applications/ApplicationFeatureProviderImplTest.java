@@ -17,6 +17,7 @@
 package com.android.car.settingslib.applications;
 
 import static com.google.common.truth.Truth.assertThat;
+
 import static org.mockito.Mockito.mock;
 
 import android.app.admin.DevicePolicyManager;
@@ -25,7 +26,6 @@ import android.content.Context;
 import android.content.pm.IPackageManager;
 import android.content.pm.PackageManager;
 import android.os.Process;
-import android.os.UserHandle;
 
 import androidx.test.runner.AndroidJUnit4;
 
@@ -37,7 +37,6 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
-import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowRoleManager;
 
 import java.util.Set;
