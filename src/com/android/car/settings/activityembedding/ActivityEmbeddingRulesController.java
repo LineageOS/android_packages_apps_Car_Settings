@@ -86,8 +86,7 @@ public class ActivityEmbeddingRulesController {
         filters.add(new SplitPairFilter(primaryComponent, secondaryComponent,
                 secondaryIntentAction));
         SplitAttributes attributes = new SplitAttributes.Builder()
-                .setSplitType(SplitAttributes.SplitType.ratio(
-                        ActivityEmbeddingUtils.getSplitRatio(context)))
+                .setSplitType(getValidSplitType(context))
                 .setLayoutDirection(SplitAttributes.LayoutDirection.LOCALE)
                 .build();
         SplitPairRule splitPairRule = new SplitPairRule.Builder(filters)
@@ -103,6 +102,22 @@ public class ActivityEmbeddingRulesController {
                 .build();
         RuleController.getInstance(context).addRule(splitPairRule);
     }
+
+    /**
+     * Gets a valid split type based on the split ratio defined in the resources.
+     * If the split ratio is invalid (not strictly between 0.0 and 1.0), it falls back to
+     * SPLIT_TYPE_EXPAND.
+     */
+    private static SplitAttributes.SplitType getValidSplitType(Context context) {
+        float splitRatio = ActivityEmbeddingUtils.getSplitRatio(context);
+        if (splitRatio > 0.0f && splitRatio < 1.0f) {
+            return SplitAttributes.SplitType.ratio(splitRatio);
+        }
+        LOG.w("Invalid split ratio from RRO: " + splitRatio
+                + ". Falling back to expandContainers.");
+        return SplitAttributes.SplitType.SPLIT_TYPE_EXPAND;
+    }
+
     /**
      * Registers a new dual pane split rule for all instances of Homepage Activity.
      */
@@ -182,8 +197,7 @@ public class ActivityEmbeddingRulesController {
 
         final Intent startUpIntent = ActivityEmbeddingUtils.getPlaceholderIntent(mContext);
         SplitAttributes attributes = new SplitAttributes.Builder()
-                .setSplitType(SplitAttributes.SplitType.ratio(
-                        ActivityEmbeddingUtils.getSplitRatio(mContext)))
+                .setSplitType(getValidSplitType(mContext))
                 .build();
         final SplitPlaceholderRule placeholderRule = new SplitPlaceholderRule.Builder(
                 activityFilters, startUpIntent)
