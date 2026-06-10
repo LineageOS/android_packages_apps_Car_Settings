@@ -944,6 +944,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="choose_new_admin_label"/>
       <item type="string" name="choose_new_admin_message"/>
       <item type="string" name="choose_new_admin_title"/>
+      <item type="string" name="computer_control_automation_page_title"/>
       <item type="string" name="computing_size"/>
       <item type="string" name="condition_night_display_title"/>
       <item type="string" name="config_default_screen_reader"/>
@@ -1860,6 +1861,9 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="xml" name="choose_account_fragment"/>
       <item type="xml" name="choose_lock_type_fragment"/>
       <item type="xml" name="choose_new_admin_fragment"/>
+      <item type="xml" name="computer_control_agent_fragment"/>
+      <item type="xml" name="computer_control_special_access_fragment"/>
+      <item type="xml" name="computer_control_target_fragment"/>
       <item type="xml" name="data_usage_set_threshold_fragment"/>
       <item type="xml" name="data_warning_and_limit_fragment"/>
       <item type="xml" name="datetime_settings_fragment_v2"/>
