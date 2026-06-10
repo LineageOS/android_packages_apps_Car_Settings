@@ -19,6 +19,7 @@ package com.android.car.settings.bluetooth;
 import static android.os.UserManager.DISALLOW_BLUETOOTH;
 
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
 import android.content.pm.PackageManager;
@@ -88,7 +89,8 @@ public abstract class BluetoothPreferenceController<V extends Preference> extend
         if (mUserManager.hasUserRestriction(DISALLOW_BLUETOOTH)) {
             return DISABLED_FOR_PROFILE;
         }
-        return BluetoothAdapter.getDefaultAdapter().isEnabled() ? AVAILABLE
+        BluetoothAdapter adapter = BluetoothUtils.getAdapter(getContext());
+        return adapter != null && adapter.isEnabled() ? AVAILABLE
                 : CONDITIONALLY_UNAVAILABLE;
     }
 

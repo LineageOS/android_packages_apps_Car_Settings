@@ -19,9 +19,13 @@ package com.android.car.settings.bluetooth;
 import static com.google.common.truth.Truth.assertThat;
 
 import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.when;
 
+import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
 import android.content.Context;
 import android.content.res.Resources;
 import android.os.UserManager;
@@ -50,10 +54,16 @@ public final class BluetoothUtilsTest {
 
     @Before
     public void setUp() {
+        BluetoothAdapter mockBluetoothAdapter = mock(BluetoothAdapter.class);
+        when(mockBluetoothAdapter.isEnabled()).thenReturn(true);
+        BluetoothManager mockBluetoothManager = mock(BluetoothManager.class);
+        when(mockBluetoothManager.getAdapter()).thenReturn(mockBluetoothAdapter);
+        doReturn(mockBluetoothManager).when(mContext).getSystemService(BluetoothManager.class);
+
         MockitoAnnotations.initMocks(this);
 
-        when(mContext.getSystemService(UserManager.class)).thenReturn(mMockUserManager);
-        when(mContext.getResources()).thenReturn(mMockResources);
+        doReturn(mMockUserManager).when(mContext).getSystemService(UserManager.class);
+        doReturn(mMockResources).when(mContext).getResources();
         when(mMockResources.getString(anyInt())).thenReturn(SYSTEM_UI_COMPONENT_NAME);
 
         String[] allowedPackages = new String[1];

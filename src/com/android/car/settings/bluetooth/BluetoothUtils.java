@@ -16,6 +16,9 @@
 
 package com.android.car.settings.bluetooth;
 
+import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -23,6 +26,8 @@ import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.text.TextUtils;
 import android.widget.Toast;
+
+import androidx.annotation.Nullable;
 
 import com.android.car.settings.R;
 import com.android.car.settings.common.Logger;
@@ -186,6 +191,20 @@ public final class BluetoothUtils {
 
     public static LocalBluetoothManager getLocalBtManager(Context context) {
         return LocalBluetoothManager.getInstance(context, mOnInitCallback);
+    }
+
+    /** Returns the {@link BluetoothAdapter} for the device. */
+    @Nullable
+    public static BluetoothAdapter getAdapter(Context context) {
+        BluetoothManager bluetoothManager = context.getSystemService(BluetoothManager.class);
+        return bluetoothManager != null ? bluetoothManager.getAdapter() : null;
+    }
+
+    /** Returns the {@link BluetoothDevice} by its MAC address. */
+    @Nullable
+    public static BluetoothDevice getRemoteDevice(Context context, String deviceAddress) {
+        BluetoothAdapter adapter = getAdapter(context);
+        return adapter != null ? adapter.getRemoteDevice(deviceAddress) : null;
     }
 
     /**

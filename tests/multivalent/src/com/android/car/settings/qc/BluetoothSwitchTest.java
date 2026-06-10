@@ -25,6 +25,8 @@ import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.withSettings;
 
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
+import android.content.Context;
 import android.content.Intent;
 import android.os.UserManager;
 
@@ -56,13 +58,16 @@ public class BluetoothSwitchTest extends BaseSettingsQCItemTestCase {
 
     @Mock
     private BluetoothAdapter mBluetoothAdapter;
+    @Mock
+    private BluetoothManager mBluetoothManager;
 
     @Before
     public void setUp() {
         MockitoAnnotations.initMocks(this);
         mSession = ExtendedMockito.mockitoSession().mockStatic(
                 BluetoothAdapter.class, withSettings().lenient()).startMocking();
-        when(BluetoothAdapter.getDefaultAdapter()).thenReturn(mBluetoothAdapter);
+        when(mContext.getSystemService(BluetoothManager.class)).thenReturn(mBluetoothManager);
+        when(mBluetoothManager.getAdapter()).thenReturn(mBluetoothAdapter);
         when(mBluetoothAdapter.getState()).thenReturn(BluetoothAdapter.STATE_ON);
         mBluetoothSwitch = new BluetoothSwitch(mContext);
     }

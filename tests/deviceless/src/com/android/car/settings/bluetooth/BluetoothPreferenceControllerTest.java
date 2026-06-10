@@ -30,6 +30,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static org.mockito.Mockito.verify;
 
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
 import android.os.UserHandle;
@@ -169,7 +170,8 @@ public class BluetoothPreferenceControllerTest {
     public void getAvailabilityStatus_adapterDisabled_conditionallyUnavailable() {
         Shadows.shadowOf(RuntimeEnvironment.application.getPackageManager()).setSystemFeature(
                 FEATURE_BLUETOOTH, /* supported= */ true);
-        BluetoothAdapter.getDefaultAdapter().disable();
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().disable();
         getShadowBluetoothAdapter().setState(BluetoothAdapter.STATE_OFF);
 
         assertThat(mController.getAvailabilityStatus()).isEqualTo(CONDITIONALLY_UNAVAILABLE);
@@ -180,7 +182,8 @@ public class BluetoothPreferenceControllerTest {
         mController.setAvailabilityStatusForZone("write");
         Shadows.shadowOf(RuntimeEnvironment.application.getPackageManager()).setSystemFeature(
                 FEATURE_BLUETOOTH, /* supported= */ true);
-        BluetoothAdapter.getDefaultAdapter().disable();
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().disable();
         getShadowBluetoothAdapter().setState(BluetoothAdapter.STATE_OFF);
 
         assertThat(mController.getAvailabilityStatus()).isEqualTo(CONDITIONALLY_UNAVAILABLE);
@@ -191,7 +194,8 @@ public class BluetoothPreferenceControllerTest {
         mController.setAvailabilityStatusForZone("read");
         Shadows.shadowOf(RuntimeEnvironment.application.getPackageManager()).setSystemFeature(
                 FEATURE_BLUETOOTH, /* supported= */ true);
-        BluetoothAdapter.getDefaultAdapter().disable();
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().disable();
         getShadowBluetoothAdapter().setState(BluetoothAdapter.STATE_OFF);
 
         assertThat(mController.getAvailabilityStatus()).isEqualTo(CONDITIONALLY_UNAVAILABLE);
@@ -202,7 +206,8 @@ public class BluetoothPreferenceControllerTest {
         mController.setAvailabilityStatusForZone("hidden");
         Shadows.shadowOf(RuntimeEnvironment.application.getPackageManager()).setSystemFeature(
                 FEATURE_BLUETOOTH, /* supported= */ true);
-        BluetoothAdapter.getDefaultAdapter().disable();
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().disable();
         getShadowBluetoothAdapter().setState(BluetoothAdapter.STATE_OFF);
 
         assertThat(mController.getAvailabilityStatus()).isEqualTo(CONDITIONALLY_UNAVAILABLE);
@@ -212,7 +217,8 @@ public class BluetoothPreferenceControllerTest {
     public void getAvailabilityStatus_available() {
         Shadows.shadowOf(RuntimeEnvironment.application.getPackageManager()).setSystemFeature(
                 FEATURE_BLUETOOTH, /* supported= */ true);
-        BluetoothAdapter.getDefaultAdapter().enable();
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().enable();
         getShadowBluetoothAdapter().setState(BluetoothAdapter.STATE_ON);
         // No user restrictions.
 
@@ -224,7 +230,8 @@ public class BluetoothPreferenceControllerTest {
         mController.setAvailabilityStatusForZone("write");
         Shadows.shadowOf(RuntimeEnvironment.application.getPackageManager()).setSystemFeature(
                 FEATURE_BLUETOOTH, /* supported= */ true);
-        BluetoothAdapter.getDefaultAdapter().enable();
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().enable();
         getShadowBluetoothAdapter().setState(BluetoothAdapter.STATE_ON);
         // No user restrictions.
 
@@ -236,7 +243,8 @@ public class BluetoothPreferenceControllerTest {
         mController.setAvailabilityStatusForZone("read");
         Shadows.shadowOf(RuntimeEnvironment.application.getPackageManager()).setSystemFeature(
                 FEATURE_BLUETOOTH, /* supported= */ true);
-        BluetoothAdapter.getDefaultAdapter().enable();
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().enable();
         getShadowBluetoothAdapter().setState(BluetoothAdapter.STATE_ON);
         // No user restrictions.
 
@@ -248,7 +256,8 @@ public class BluetoothPreferenceControllerTest {
         mController.setAvailabilityStatusForZone("hidden");
         Shadows.shadowOf(RuntimeEnvironment.application.getPackageManager()).setSystemFeature(
                 FEATURE_BLUETOOTH, /* supported= */ true);
-        BluetoothAdapter.getDefaultAdapter().enable();
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().enable();
         getShadowBluetoothAdapter().setState(BluetoothAdapter.STATE_ON);
         // No user restrictions.
 
@@ -259,7 +268,8 @@ public class BluetoothPreferenceControllerTest {
     public void onStart_registersEventListener() {
         Shadows.shadowOf(RuntimeEnvironment.application.getPackageManager()).setSystemFeature(
                 FEATURE_BLUETOOTH, /* supported= */ true);
-        BluetoothAdapter.getDefaultAdapter().enable();
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().enable();
         getShadowBluetoothAdapter().setState(BluetoothAdapter.STATE_ON);
         mControllerHelper.sendLifecycleEvent(Lifecycle.Event.ON_START);
 
@@ -270,7 +280,8 @@ public class BluetoothPreferenceControllerTest {
     public void onStop_unregistersEventListener() {
         Shadows.shadowOf(RuntimeEnvironment.application.getPackageManager()).setSystemFeature(
                 FEATURE_BLUETOOTH, /* supported= */ true);
-        BluetoothAdapter.getDefaultAdapter().enable();
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().enable();
         getShadowBluetoothAdapter().setState(BluetoothAdapter.STATE_ON);
         mControllerHelper.markState(Lifecycle.State.STARTED);
         mControllerHelper.sendLifecycleEvent(Lifecycle.Event.ON_STOP);
@@ -279,7 +290,9 @@ public class BluetoothPreferenceControllerTest {
     }
 
     private ShadowBluetoothAdapter getShadowBluetoothAdapter() {
-        return (ShadowBluetoothAdapter) Shadow.extract(BluetoothAdapter.getDefaultAdapter());
+        return (ShadowBluetoothAdapter) Shadow.extract(
+                RuntimeEnvironment.application.getSystemService(
+                        BluetoothManager.class).getAdapter());
     }
 
     private ShadowUserManager getShadowUserManager() {

@@ -28,6 +28,7 @@ import static com.android.car.settings.enterprise.ActionDisabledByAdminDialogFra
 import static com.google.common.truth.Truth.assertThat;
 
 import static org.mockito.Mockito.any;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.eq;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
@@ -98,11 +99,11 @@ public class BluetoothStateSwitchPreferenceControllerTest {
         mCarUxRestrictions = new CarUxRestrictions.Builder(/* reqOpt= */ true,
                 CarUxRestrictions.UX_RESTRICTIONS_BASELINE, /* timestamp= */ 0).build();
 
-        when(mContext.getPackageManager()).thenReturn(mPackageManager);
+        doReturn(mPackageManager).when(mContext).getPackageManager();
         when(mPackageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH)).thenReturn(true);
-        when(mContext.getSystemService(BluetoothManager.class)).thenReturn(mMockBluetoothManager);
+        doReturn(mMockBluetoothManager).when(mContext).getSystemService(BluetoothManager.class);
         when(mMockBluetoothManager.getAdapter()).thenReturn(mMockBluetoothAdapter);
-        when(mContext.getSystemService(UserManager.class)).thenReturn(mUserManager);
+        doReturn(mUserManager).when(mContext).getSystemService(UserManager.class);
 
         mSwitchPreference = new ColoredSwitchPreference(mContext);
         mPreferenceController = new BluetoothStateSwitchPreferenceController(

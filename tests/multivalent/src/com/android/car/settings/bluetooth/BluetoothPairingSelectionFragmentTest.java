@@ -80,6 +80,8 @@ public class BluetoothPairingSelectionFragmentTest {
                 BluetoothUtils.class, withSettings().lenient()).startMocking();
         when(BluetoothUtils.getLocalBtManager(any())).thenReturn(
                 mMockManager);
+        BluetoothAdapter mockAdapter = mock(BluetoothAdapter.class);
+        when(BluetoothUtils.getAdapter(any())).thenReturn(mockAdapter);
         when(mMockManager.getEventManager()).thenReturn(mMockEventManager);
         CachedBluetoothDeviceManager cbdm = mock(CachedBluetoothDeviceManager.class);
         when(mMockManager.getCachedDeviceManager()).thenReturn(cbdm);

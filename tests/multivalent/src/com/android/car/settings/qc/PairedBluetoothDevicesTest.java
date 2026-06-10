@@ -36,6 +36,7 @@ import static org.mockito.Mockito.when;
 
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothClass;
+import android.bluetooth.BluetoothManager;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothProfile;
 import android.content.Intent;
@@ -99,7 +100,9 @@ public class PairedBluetoothDevicesTest extends BaseSettingsQCItemTestCase {
                 .mockStatic(BluetoothAdapter.class)
                 .mockStatic(LocalBluetoothManager.class)
                 .startMocking();
-        when(BluetoothAdapter.getDefaultAdapter()).thenReturn(mBluetoothAdapter);
+        BluetoothManager bluetoothManager = mock(BluetoothManager.class);
+        when(mContext.getSystemService(BluetoothManager.class)).thenReturn(bluetoothManager);
+        when(bluetoothManager.getAdapter()).thenReturn(mBluetoothAdapter);
         when(mBluetoothAdapter.isEnabled()).thenReturn(true);
         when(LocalBluetoothManager.getInstance(any(), any())).thenReturn(mBluetoothManager);
         when(mBluetoothManager.getBluetoothAdapter()).thenReturn(mLocalBluetoothAdapter);

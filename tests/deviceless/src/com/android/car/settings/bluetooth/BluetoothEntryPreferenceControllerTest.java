@@ -27,6 +27,8 @@ import static com.android.car.settings.common.PreferenceController.UNSUPPORTED_O
 
 import static com.google.common.truth.Truth.assertThat;
 
+import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
 import android.content.Context;
 import android.os.UserHandle;
 import android.os.UserManager;
@@ -34,6 +36,7 @@ import android.os.UserManager;
 import androidx.test.runner.AndroidJUnit4;
 
 import com.android.car.settings.common.PreferenceControllerTestHelper;
+import com.android.car.settings.testutils.ShadowBluetoothAdapter;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -54,6 +57,9 @@ public class BluetoothEntryPreferenceControllerTest {
     @Before
     public void setUp() {
         mContext = RuntimeEnvironment.application;
+        ShadowBluetoothAdapter.enableBluetoothAdapter(
+                mContext.getSystemService(BluetoothManager.class));
+
         mMyUserHandle = UserHandle.of(UserHandle.myUserId());
         mController = new PreferenceControllerTestHelper<>(RuntimeEnvironment.application,
                 BluetoothEntryPreferenceController.class).getController();

@@ -18,6 +18,7 @@ package com.android.car.settings.bluetooth;
 
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothManager;
 import android.content.Context;
 import android.os.Bundle;
 
@@ -64,9 +65,9 @@ public class BluetoothDeviceDetailsFragment extends SettingsFragment {
             return;
         }
         String deviceAddress = getArguments().getString(KEY_DEVICE_ADDRESS);
-        BluetoothDevice remoteDevice = BluetoothAdapter.getDefaultAdapter().getRemoteDevice(
-                deviceAddress);
-        mCachedDevice = manager.getCachedDeviceManager().findDevice(remoteDevice);
+        BluetoothDevice remoteDevice = BluetoothUtils.getRemoteDevice(context, deviceAddress);
+        mCachedDevice = remoteDevice != null ? manager.getCachedDeviceManager().findDevice(
+                remoteDevice) : null;
         if (mCachedDevice == null) {
             goBack();
             return;

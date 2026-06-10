@@ -25,12 +25,15 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothManager;
 import android.bluetooth.BluetoothProfile;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
@@ -148,7 +151,13 @@ public class BluetoothBondedDevicesPreferenceControllerTest {
         when(mLocalBluetoothManager.getBluetoothAdapter()).thenReturn(mLocalBluetoothAdapter);
         when(mLocalBluetoothAdapter.getBondedDevices()).thenReturn(Set.of(mBondedDevice));
 
-        when(mSpiedContext.getSystemService(UserManager.class)).thenReturn(mUserManager);
+        doReturn(mUserManager).when(mSpiedContext).getSystemService(UserManager.class);
+
+        BluetoothAdapter mockBluetoothAdapter = mock(BluetoothAdapter.class);
+        when(mockBluetoothAdapter.isEnabled()).thenReturn(true);
+        BluetoothManager mockBluetoothManager = mock(BluetoothManager.class);
+        when(mockBluetoothManager.getAdapter()).thenReturn(mockBluetoothAdapter);
+        doReturn(mockBluetoothManager).when(mSpiedContext).getSystemService(BluetoothManager.class);
 
         PreferenceManager preferenceManager = new PreferenceManager(mSpiedContext);
         PreferenceScreen screen = preferenceManager.createPreferenceScreen(mSpiedContext);
