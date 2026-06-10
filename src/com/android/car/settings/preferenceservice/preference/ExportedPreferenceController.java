@@ -32,7 +32,7 @@ import com.android.car.settings.common.PreferenceController;
  * @param <P> the type of the Preference
  */
 public abstract class ExportedPreferenceController<T, P extends Preference>
-        extends PreferenceController<P> {
+        extends PreferenceController<P> implements PreferenceValueExporter<T> {
 
     public ExportedPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
@@ -40,8 +40,10 @@ public abstract class ExportedPreferenceController<T, P extends Preference>
     }
 
     /** Returns the current value of the preference. */
+    @Override
     public abstract T getPreferenceValue();
 
     /** Sets the value of the preference. */
+    @Override
     public abstract boolean setPreferenceValue(T value);
 }
