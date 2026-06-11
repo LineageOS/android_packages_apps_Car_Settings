@@ -15,7 +15,7 @@
  */
 package com.android.car.settings.applications.appinfo
 
-import android.app.appfunctions.AppFunctionManager
+import android.app.AppInteractionManager
 import android.car.drivingstate.CarUxRestrictions
 import android.content.Context
 import android.content.Intent
@@ -47,7 +47,7 @@ class BaseAppFunctionAccessPreferenceControllerTest {
     private lateinit var preferenceController: TestAppFunctionAccessPreferenceController
     private val context = spy(ApplicationProvider.getApplicationContext<Context>())
     private val mockFragmentController = mock<FragmentController>()
-    private val mockAppFunctionManager = mock<AppFunctionManager>()
+    private val mockAppInteractionManager = mock<AppInteractionManager>()
     private val mockPreference = mock<Preference>()
     private val testPackageName = "com.android.car.test.package"
     private val testIntentAction = "com.android.car.test.ACTION"
@@ -64,7 +64,7 @@ class BaseAppFunctionAccessPreferenceControllerTest {
         ).build()
         preferenceController = TestAppFunctionAccessPreferenceController(
             context, "preferenceKey", mockFragmentController, carUxRestrictions,
-            mockAppFunctionManager
+            mockAppInteractionManager
         ).apply {
             setApplicationInfo(ApplicationInfo().apply {
                 packageName = testPackageName
@@ -78,7 +78,7 @@ class BaseAppFunctionAccessPreferenceControllerTest {
 
     @Test
     @EnableFlags(
-        android.permission.flags.Flags.FLAG_APP_FUNCTION_ACCESS_UI_ENABLED,
+        android.permission.flags.Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED,
         com.android.car.settings.Flags.FLAG_APP_FUNCTION_ACCESS_PERMISSIONS_UI
     )
     fun getAvailabilityStatus_isAvailable() {
@@ -89,7 +89,7 @@ class BaseAppFunctionAccessPreferenceControllerTest {
 
     @Test
     @EnableFlags(
-        android.permission.flags.Flags.FLAG_APP_FUNCTION_ACCESS_UI_ENABLED,
+        android.permission.flags.Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED,
         com.android.car.settings.Flags.FLAG_APP_FUNCTION_ACCESS_PERMISSIONS_UI
     )
     fun getAvailabilityStatus_isConditionallyUnavailable_whenPackageIsInvalid() {
@@ -99,7 +99,7 @@ class BaseAppFunctionAccessPreferenceControllerTest {
     }
 
     @Test
-    @DisableFlags(android.permission.flags.Flags.FLAG_APP_FUNCTION_ACCESS_UI_ENABLED)
+    @DisableFlags(android.permission.flags.Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
     fun getAvailabilityStatus_isConditionallyUnavailable_whenMissingCoreFlag() {
         preferenceController.isValidPackageResult = true
         assertThat(preferenceController.availabilityStatus)
@@ -136,13 +136,13 @@ class BaseAppFunctionAccessPreferenceControllerTest {
         preferenceKey: String,
         fragmentController: FragmentController,
         uxRestrictions: CarUxRestrictions,
-        appFunctionManager: AppFunctionManager?
+        appInteractionManager: AppInteractionManager?
     ) : BaseAppFunctionAccessPreferenceController(
         context,
         preferenceKey,
         fragmentController,
         uxRestrictions,
-        appFunctionManager
+        appInteractionManager
     ) {
         // make protected variable public for testing
         public override var action: String = ""
