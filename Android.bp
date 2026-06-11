@@ -16,18 +16,17 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-genrule {
-    name: "statslog-carsettings-java-gen",
-    tools: ["stats-log-api-gen"],
-    cmd: "$(location stats-log-api-gen) --java $(out) --module carsettings" +
-        " --javaPackage com.android.car.settings --javaClass CarSettingsStatsLog",
-    out: ["com/android/car/settings/CarSettingsStatsLog.java"],
+java_stats_log_library {
+    name: "statslog-carsettings",
+    module_name: "carsettings",
+    package_name: "com.android.car.settings",
+    class_name: "CarSettingsStatsLog",
+    sdk_version: "system_current",
 }
 
 carsettings_srcs = [
     "src/**/*.kt",
     "src/**/*.java",
-    ":statslog-carsettings-java-gen",
 ]
 
 android_library {
@@ -82,6 +81,7 @@ android_library {
         "SettingsLib",
         "SettingsLib-search",
         "androidx-constraintlayout_constraintlayout-solver",
+        "statslog-carsettings",
         "jsr305",
         "car-ui-lib",
         "car-admin-ui-lib",
@@ -301,6 +301,7 @@ android_library {
         "SettingsLib",
         "SettingsLib-search",
         "androidx-constraintlayout_constraintlayout-solver",
+        "statslog-carsettings",
         "jsr305",
         "car-admin-ui-lib",
         "car-helper-lib",
