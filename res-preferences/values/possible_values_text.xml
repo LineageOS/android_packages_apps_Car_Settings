@@ -23,4 +23,8 @@
     <string name="base_toggle_values" translatable="false">
         {"type":"Enum", "values": ["true", "false"]}
     </string>
+
+    <string name="base_selection_values" translatable="false">
+        {"type":"Enum", "values": %1$s}
+    </string>
 </resources>

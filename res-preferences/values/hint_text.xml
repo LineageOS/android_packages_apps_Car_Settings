@@ -15,17 +15,16 @@
     limitations under the License.
 -->
 <resources>
-    <!-- General and default -->
+    <!--
+        Hints for preferences that use the generic Base*PreferenceMetadata classes.
+        These classes handle preferences with simple input requirements.
+    -->
+    <!-- Toggles / Switches -->
     <string name="base_toggle_switch_hint" translatable="false">
         This is a toggle switch with an associated jsonValue boolean. True indicate it the property is toggled on and false off. Setting a boolean value will update the toggle state.
     </string>
 
-    <!-- Display Brightness -->
-    <string name="display_settings_screen_brightness_hint" translatable="false">
-        Use this property to read and write the brightness of the display. Make sure the integer values are inside the supported range.
-    </string>
-
-    <!-- Generic Range Hint -->
+    <!-- Range / Seekbar / Sliders -->
     <string name="base_range_hint" translatable="false">
         This is a seekbar/slider that supports integer values within the defined range. Setting an integer value will update the slider position.
     </string>
@@ -33,5 +32,18 @@
     <!-- Read-only Preference Hint -->
     <string name="base_read_only_hint" translatable="false">
         This is a read-only setting that can only be viewed and not directly modified.
+    </string>
+
+    <!-- Single Selection Menus, Radio Buttons, Dropdowns, or "Multi-Action" buttons -->
+    <string name="base_selection_hint" translatable="false">
+        This is a selection preference that supports integer values within the defined list of possible values. Setting an integer value will update the selection state.
+    </string>
+
+    <!-- ScreenCategory: DISPLAY -->
+    <string name="display_settings_screen_brightness_hint" translatable="false">
+        Use this property to read and write the brightness of the display. Make sure the integer values are inside the supported range.
+    </string>
+    <string name="display_theme_selection_hint" translatable="false">
+        Use this property to read and set the display theme mode. Set to 0 for Auto/Sensor mode (dynamic adjustment), 1 for Day mode, and 2 for Night mode.
     </string>
 </resources>

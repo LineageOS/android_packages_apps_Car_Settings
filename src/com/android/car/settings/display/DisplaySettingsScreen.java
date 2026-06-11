@@ -20,6 +20,7 @@ import android.content.Context;
 
 import com.android.car.settings.R;
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.trampoline.SettingsLaunchpadActivity;
 
 /**
  * PreferenceScreen implementation for Display Settings.
@@ -33,16 +34,19 @@ public class DisplaySettingsScreen extends PreferenceScreen {
 
         // Register the display brightness preference
         registerPreference(new DisplayBrightnessPreference(context));
+
+        // Register the theme toggle preference
+        registerPreference(new ThemeTogglePreference(context));
     }
 
     @Override
     public Class<?> getFragmentClass() {
-        return null;
+        return DisplaySettingsFragment.class;
     }
 
     @Override
     public String getIntentUri() {
-        return null;
+        return SettingsLaunchpadActivity.createIntentUri(getScreenKey());
     }
 
     @Override
