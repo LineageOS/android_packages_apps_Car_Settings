@@ -139,6 +139,10 @@ abstract class ReadableDeviceState(
                 // Sound settings
                 context.getString(R.string.psk_sound_settings)
             )
+            ScreenCategory.NOTIFICATIONS -> listOf(
+                // Application details
+                context.getString(R.string.psk_application_details)
+            )
             else -> emptyList()
         }
     }
