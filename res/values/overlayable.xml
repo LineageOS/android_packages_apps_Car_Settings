@@ -1071,11 +1071,8 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="display_density_set_error"/>
       <item type="string" name="display_night_mode_summary"/>
       <item type="string" name="display_settings"/>
-      <item type="string" name="display_settings_screen_brightness_hint"/>
       <item type="string" name="display_settings_screen_brightness_key"/>
       <item type="string" name="display_settings_screen_brightness_name"/>
-      <item type="string" name="display_settings_screen_brightness_purpose"/>
-      <item type="string" name="display_settings_screen_brightness_values"/>
       <item type="string" name="display_settings_screen_hint"/>
       <item type="string" name="display_settings_screen_id"/>
       <item type="string" name="display_settings_screen_intent"/>

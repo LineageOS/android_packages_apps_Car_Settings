@@ -18,15 +18,13 @@ package com.android.car.settings.network.mobile
 
 import android.content.Context
 import com.android.car.settings.R
-import com.android.car.settings.preferenceservice.preference.BasePreferenceMetadata
+import com.android.car.settings.preferenceservice.preference.BaseTogglePreferenceMetadata
 
 /**
  * Metadata for mobile data toggle preference.
  */
-class MobileDataToggleMetadata(context: Context) : BasePreferenceMetadata {
+class MobileDataToggleMetadata(context: Context) : BaseTogglePreferenceMetadata {
     override val key: String = context.getString(R.string.pk_mobile_data_toggle)
-    override val purpose: Int = R.string.mobile_network_toggle_summary
+    override val purpose: Int = R.string.mobile_data_toggle_purpose
     override val title: Int = R.string.mobile_network_toggle_title
-
-    override fun getValueType(): Class<Boolean> = Boolean::class.javaObjectType
 }

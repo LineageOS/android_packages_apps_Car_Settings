@@ -17,7 +17,10 @@
 package com.android.car.settings.sound
 
 import android.content.Context
-import com.android.car.settings.preferenceservice.preference.BasePreferenceMetadata
+import android.media.AudioAttributes
+import com.android.car.settings.CarSettingsApplication
+import com.android.car.settings.R
+import com.android.car.settings.preferenceservice.preference.BaseRangePreferenceMetadata
 import com.android.car.settings.sound.VolumeItemParser.VolumeItem
 
 /**
@@ -26,7 +29,27 @@ import com.android.car.settings.sound.VolumeItemParser.VolumeItem
 class VolumeMetadata(
     private val context: Context,
     val volumeItem: VolumeItem
-) : BasePreferenceMetadata {
+) : BaseRangePreferenceMetadata {
+
+    private val carAudioManager by lazy {
+        (context.applicationContext as? CarSettingsApplication)?.carAudioManager
+    }
+
+    private val zoneId by lazy {
+        (context.applicationContext as? CarSettingsApplication)?.myAudioZoneId ?: 0
+    }
+
+    private val groupId: Int? by lazy {
+        val am = carAudioManager ?: return@lazy null
+        val count = am.getVolumeGroupCount(zoneId)
+        for (i in 0 until count) {
+            val usages = am.getUsagesForVolumeGroupId(zoneId, i)
+            if (usages.contains(volumeItem.usage)) {
+                return@lazy i
+            }
+        }
+        null
+    }
 
     override val key: String
         get() {
@@ -38,11 +61,38 @@ class VolumeMetadata(
     override val title: Int
         get() = volumeItem.title
 
-    // TODO: explore if a new field is needed that has a more descriptive purpose
     override val purpose: Int
-        get() = volumeItem.title
+        get() = when (volumeItem.usage) {
+            AudioAttributes.USAGE_MEDIA -> R.string.volume_media_purpose
+            AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE ->
+                R.string.volume_assistance_navigation_guidance_purpose
+            AudioAttributes.USAGE_VOICE_COMMUNICATION ->
+                R.string.volume_voice_communication_purpose
+            AudioAttributes.USAGE_ALARM -> R.string.volume_alarm_purpose
+            else -> volumeItem.title
+        }
 
-    override fun getValueType(): Class<*> {
-        return Int::class.javaObjectType // Volume is an integer
-    }
+    /**
+     * Minimum volume index. If the CarAudioManager is not connected or available, defaults to 0.
+     */
+    override val min: Int
+        get() {
+            val am = carAudioManager ?: return 0
+            val gid = groupId ?: return 0
+            return am.getGroupMinVolume(zoneId, gid)
+        }
+
+    /**
+     * Maximum volume index. If the CarAudioManager is not connected or available, defaults to 100,
+     * which is intentionally above typical values like 38 or 50 to rely on service clamping.
+     */
+    override val max: Int
+        get() {
+            val am = carAudioManager ?: return 100
+            val gid = groupId ?: return 100
+            return am.getGroupMaxVolume(zoneId, gid)
+        }
+
+    override val step: Int
+        get() = 1
 }
