@@ -22,11 +22,9 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.provider.Settings;
 
 import androidx.preference.Preference;
 
-import com.android.car.settings.Flags;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceController;
 import com.android.settingslib.datetime.ZoneGetter;
@@ -96,10 +94,6 @@ public class TimeZonePickerPreferenceController extends PreferenceController<Pre
     }
 
     private boolean autoTimezoneIsEnabled() {
-        if (!Flags.updateDateAndTimePage()) {
-            return Settings.Global.getInt(getContext().getContentResolver(),
-                    Settings.Global.AUTO_TIME_ZONE, 0) > 0;
-        }
         return DatetimeUtils.isAutoLocalTimeDetectionEnabled(mTimeManager);
     }
 }
