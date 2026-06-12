@@ -86,11 +86,11 @@ android_test {
         "android.test.base.stubs.system",
         "android.test.mock.stubs.system",
         "token-shared-lib-prebuilt",
+        "android.car",
     ],
     enforce_uses_libs: false,
     static_libs: [
         "CarSettingsLibForDeviceTesting",
-        "android.car",
         "android.car.test.utils",
         "androidx.test.core",
         "androidx.test.rules",
