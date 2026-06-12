@@ -362,6 +362,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="drawable" name="ic_corp_icon"/>
       <item type="drawable" name="ic_date_time"/>
       <item type="drawable" name="ic_delete"/>
+      <item type="drawable" name="ic_directions_car"/>
       <item type="drawable" name="ic_edit"/>
       <item type="drawable" name="ic_find_device_disabled"/>
       <item type="drawable" name="ic_find_device_enabled"/>
@@ -1314,6 +1315,8 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="manage_keyboard"/>
       <item type="string" name="manage_other_profiles_button_text"/>
       <item type="string" name="manual"/>
+      <item type="string" name="media_car_speakers"/>
+      <item type="string" name="media_title"/>
       <item type="string" name="media_volume_summary"/>
       <item type="string" name="media_volume_title"/>
       <item type="string" name="memory_calculating_size"/>
