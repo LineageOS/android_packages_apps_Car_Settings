@@ -21,11 +21,11 @@ import android.content.Context;
 import androidx.annotation.NonNull;
 
 import com.android.car.settings.R;
-import com.android.car.settings.preferenceservice.preference.BasePreferenceMetadata;
+import com.android.car.settings.preferenceservice.preference.BaseTogglePreferenceMetadata;
 /**
  * Metadata for Wi-Fi hotspot preferences.
  */
-public class WifiHotspotMetadata implements BasePreferenceMetadata {
+public class WifiHotspotMetadata implements BaseTogglePreferenceMetadata {
     private final String mKey;
     public WifiHotspotMetadata(Context context) {
         mKey = context.getString(R.string.pk_wifi_tether_state_switch);
@@ -39,17 +39,11 @@ public class WifiHotspotMetadata implements BasePreferenceMetadata {
 
     @Override
     public int getPurpose() {
-        return R.string.wifi_hotspot_state_switch_content_description;
+        return R.string.wifi_hotspot_switch_purpose;
     }
 
     @Override
     public int getTitle() {
         return R.string.wifi_hotspot_switch_title;
-    }
-
-    @NonNull
-    @Override
-    public Class<Boolean> getValueType() {
-        return Boolean.class;
     }
 }

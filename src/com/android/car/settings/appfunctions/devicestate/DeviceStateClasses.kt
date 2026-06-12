@@ -60,7 +60,7 @@ data class PerScreenDeviceStates(
 )
 
 /**
- * Core metadata for a setting returned by the [getSettersList] function.
+ * Core metadata for a setting returned by the [getDeviceStateMetadata] function.
  */
 @AppFunctionSerializable(isDescribedByKDoc = true)
 data class SettingMetadata(
@@ -79,15 +79,24 @@ data class SettingMetadata(
 )
 
 /**
- * Metadata for a screen returned by the [getSettersList] function.
+ * Represents the request parameters for getting device state metadata.
  */
 @AppFunctionSerializable(isDescribedByKDoc = true)
-data class ScreenMetadata(
+data class GetDeviceStateMetadataParams(
+    /** Indicates if the request was initiated while unlocked. */
+    val requestInitiatedWhileUnlocked: Boolean? = null
+)
+
+/**
+ * Metadata for a logical Settings screen or section.
+ */
+@AppFunctionSerializable(isDescribedByKDoc = true)
+data class PerScreenMetadata(
     /** A description of the screen's content or category. */
     val description: String,
     /** The type of itemization for this screen, if applicable. */
     val type: String?,
-    /** The metadata for the individual settings available on this screen. */
+    /** The metadata for individual settings available on this screen. */
     val settingMetadata: List<SettingMetadata>
 )
 
@@ -114,14 +123,16 @@ data class ItemizationType(
 )
 
 /**
- * The result type of the [getSettersList] function, outlining all modifiable settings.
+ * The top-level response containing device state metadata across multiple screens.
  */
 @AppFunctionSerializable(isDescribedByKDoc = true)
-data class SettersListResult(
-    /** A list of screens and their associated setting metadata. */
-    val screenMetadata: List<ScreenMetadata>,
+data class DeviceStateMetadataResponse(
+    /** A list of setting metadata grouped by logical screens. */
+    val perScreenMetadata: List<PerScreenMetadata>,
     /** A list of itemization types available for modifying settings. */
-    val itemizations: List<ItemizationType>
+    val itemizationTypes: List<ItemizationType>,
+    /** The BCP 47 language tag of the active device locale. */
+    val deviceLocale: String
 )
 
 /**

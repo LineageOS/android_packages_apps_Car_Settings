@@ -20,6 +20,7 @@ import android.content.Context;
 
 import androidx.annotation.Nullable;
 
+import com.android.settingslib.metadata.KeyParametersSchema;
 import com.android.settingslib.metadata.PreferenceMetadata;
 /**
  * Base metadata for a preference base on SettingsLib's {@link PreferenceMetadata}. Returns stubbed
@@ -52,6 +53,12 @@ public interface BasePreferenceMetadata extends PreferenceMetadata {
 
     /** Returns the value type if the preference holds a value, otherwise null. */
     default Class<?> getValueType() {
+        return null;
+    }
+
+    /** Returns the schema for key parameters, or null if not parameterized. */
+    @Nullable
+    default KeyParametersSchema getKeyParametersSchema() {
         return null;
     }
 }

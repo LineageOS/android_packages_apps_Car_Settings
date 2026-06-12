@@ -20,18 +20,18 @@ package com.android.car.settings.appfunctions.devicestate
  * Extension functions to map internal device state models to public AppFunction models.
  */
 
-fun DeviceStateMetadataResponse.toSettersListResult(): SettersListResult {
-    return SettersListResult(
-        screenMetadata = this.perScreenMetadata.map { it.toPublicModel() },
-        // TODO(b/507367237): Support itemization in DeviceState
-        itemizations = emptyList()
+fun InternalDeviceStateMetadataResponse.toPublicModel(): DeviceStateMetadataResponse {
+    return DeviceStateMetadataResponse(
+        perScreenMetadata = this.perScreenMetadata.map { it.toPublicModel() },
+        itemizationTypes = this.itemizations,
+        deviceLocale = this.deviceLocale
     )
 }
 
-fun PerScreenMetadata.toPublicModel(): ScreenMetadata {
-    return ScreenMetadata(
+fun InternalPerScreenMetadata.toPublicModel(): PerScreenMetadata {
+    return PerScreenMetadata(
         description = this.description,
-        type = null,
+        type = this.type,
         settingMetadata = this.deviceStateItemsMetadata.map { it.toPublicModel() }
     )
 }

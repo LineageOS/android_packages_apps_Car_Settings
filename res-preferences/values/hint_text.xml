@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 The Android Open Source Project
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+         http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+<resources>
+    <!-- General and default -->
+    <string name="base_toggle_switch_hint" translatable="false">
+        This is a toggle switch with an associated jsonValue boolean. True indicate it the property is toggled on and false off. Setting a boolean value will update the toggle state.
+    </string>
+
+    <!-- Display Brightness -->
+    <string name="display_settings_screen_brightness_hint" translatable="false">
+        Use this property to read and write the brightness of the display. Make sure the integer values are inside the supported range.
+    </string>
+
+    <!-- Generic Range Hint -->
+    <string name="base_range_hint" translatable="false">
+        This is a seekbar/slider that supports integer values within the defined range. Setting an integer value will update the slider position.
+    </string>
+</resources>

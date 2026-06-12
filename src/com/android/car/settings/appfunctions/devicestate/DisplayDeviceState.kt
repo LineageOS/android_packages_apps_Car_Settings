@@ -30,7 +30,7 @@ class DisplayDeviceState(context: Context) :
         return discoverDeviceStates()
     }
 
-    override suspend fun provideMetadata(): List<PerScreenMetadata> {
+    override suspend fun provideMetadata(): List<InternalPerScreenMetadata> {
         return discoverMetadata()
     }
 }

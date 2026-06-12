@@ -24,7 +24,6 @@ import androidx.preference.PreferenceGroup;
 
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceController;
-import com.android.car.settings.R;
 import com.android.internal.app.LocalePicker;
 import com.android.internal.app.LocaleStore;
 

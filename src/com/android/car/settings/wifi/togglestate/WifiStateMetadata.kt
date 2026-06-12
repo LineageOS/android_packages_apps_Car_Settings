@@ -18,7 +18,7 @@ package com.android.car.settings.wifi.togglestate
 
 import android.content.Context
 import com.android.car.settings.R
-import com.android.car.settings.preferenceservice.preference.BasePreferenceMetadata
+import com.android.car.settings.preferenceservice.preference.BaseTogglePreferenceMetadata
 
 /**
  * Metadata for Wi-Fi state preferences.
@@ -26,13 +26,11 @@ import com.android.car.settings.preferenceservice.preference.BasePreferenceMetad
 class WifiStateMetadata @JvmOverloads constructor(
     context: Context,
     override val key: String = context.getString(R.string.pk_wifi_state_switch)
-) : BasePreferenceMetadata {
+) : BaseTogglePreferenceMetadata {
 
     override val purpose: Int
-        get() = R.string.wifi_state_switch_content_description
+        get() = R.string.wifi_state_switch_purpose
 
     override val title: Int
         get() = R.string.wifi_settings
-
-    override fun getValueType(): Class<*> = Boolean::class.javaObjectType
 }

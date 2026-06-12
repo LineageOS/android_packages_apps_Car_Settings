@@ -58,18 +58,6 @@
         intent:#Intent;action=android.settings.DISPLAY_SETTINGS;end
     </string>
 
-
     <string name="display_settings_screen_brightness_name" translatable="false">Brightness</string>
     <string name="display_settings_screen_brightness_key" translatable="false">brightness_level</string>
-    <string name="display_settings_screen_brightness_purpose" translatable="false">
-        Property to control the brightness of the display .
-    </string>
-    <string name="display_settings_screen_brightness_hint" translatable="false">
-        Use this property to read and write the brightness of the display. Make sure the integer
-        values are inside the supported range.
-    </string>
-    <string name="display_settings_screen_brightness_values" translatable="false">
-        {"type":"Range", "valueType": "INTEGER", "start": "%1$d", "end": "%2$d", "step": "%3$d"}
-    </string>
-
 </resources>

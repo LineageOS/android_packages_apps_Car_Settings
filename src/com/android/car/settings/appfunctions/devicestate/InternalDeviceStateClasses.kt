@@ -47,21 +47,25 @@ data class DeviceStateItemMetadata(
 /**
  * Metadata describing a collection of setting metadata grouped by a logical screen.
  */
-data class PerScreenMetadata(
+data class InternalPerScreenMetadata(
     /** The unique identifier for this screen. */
     val id: String,
     /** A description of the screen's content or category. */
     val description: String,
     /** The list of metadata for individual device state items on this screen. */
-    val deviceStateItemsMetadata: List<DeviceStateItemMetadata>
+    val deviceStateItemsMetadata: List<DeviceStateItemMetadata>,
+    /** The type of itemization for this screen, if applicable. */
+    val type: String? = null
 )
 
 /**
  * The response containing the setting metadata across multiple screens.
  */
-data class DeviceStateMetadataResponse(
+data class InternalDeviceStateMetadataResponse(
     /** A list of setting metadata grouped by screen. */
-    val perScreenMetadata: List<PerScreenMetadata>,
+    val perScreenMetadata: List<InternalPerScreenMetadata>,
+    /** A list of itemization types available for modifying settings. */
+    val itemizations: List<ItemizationType>,
     /** The current locale of the device. */
     val deviceLocale: String
 )

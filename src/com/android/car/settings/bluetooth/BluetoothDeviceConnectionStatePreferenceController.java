@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2020 The Android Open Source Project
+ * Copyright (C) 2026 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,12 +27,13 @@ import com.android.car.settings.common.ActionButtonsPreference;
 import com.android.car.settings.common.FragmentController;
 
 /**
- * Displays the action buttons (connect/disconnect and forget) a remote Bluetooth device.
+ * Preference controller that binds remote Bluetooth device connection status to interactive
+ * action buttons (Connect/Disconnect and Forget) and routes user click interaction events.
  */
-public class BluetoothDeviceActionButtonsPreferenceController extends
+public class BluetoothDeviceConnectionStatePreferenceController extends
         BluetoothDevicePreferenceController<ActionButtonsPreference> {
 
-    public BluetoothDeviceActionButtonsPreferenceController(Context context,
+    public BluetoothDeviceConnectionStatePreferenceController(Context context,
             String preferenceKey, FragmentController fragmentController,
             CarUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);

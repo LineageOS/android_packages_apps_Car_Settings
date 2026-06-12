@@ -43,7 +43,21 @@ abstract class DeviceStateDelegateBase(val context: Context) {
     /**
      * Internal method to be implemented by subclasses to retrieve the list of metadata.
      */
-    abstract suspend fun provideMetadata(): List<PerScreenMetadata>
+    abstract suspend fun provideMetadata(): List<InternalPerScreenMetadata>
+
+    /**
+     * Retrieves top-level itemization metadata (e.g., available Bluetooth device MAC addresses)
+     * during multivalent discovery passes. Meant to be invoked by metadata AppFunctions.
+     */
+    open fun getGlobalItemizations(): List<ItemizationType> = emptyList()
+
+    /**
+     * Resolves the granular itemization type identifier for a specific target screen.
+     * Used during per-screen AppFunction execution passes to validate item keys.
+     *
+     * @param screenKey The target screen identifier.
+     */
+    open fun getScreenItemizationType(screenKey: String): String? = null
 
     /**
      * A lazily initialized Context explicitly configured to the English locale.

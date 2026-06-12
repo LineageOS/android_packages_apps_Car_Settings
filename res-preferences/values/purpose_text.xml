@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 The Android Open Source Project
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+         http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+<resources>
+    <!-- Screen Category: NETWORK -->
+    <string name="wifi_state_switch_purpose" translatable="false">
+        Turning on and off overall Wi\u2011Fi usage. Change will enable or disable all Wi-Fi connections in the car.
+    </string>
+
+    <string name="wifi_hotspot_switch_purpose" translatable="false">
+        Turning on and off the hotspot (wifi tethering) to share the car\'s internet connection with other devices.
+    </string>
+
+    <string name="mobile_data_toggle_purpose" translatable="false">
+        Turning on and off overall data access using mobile network, such as data plans provided by the OEMs or other carriers.
+    </string>
+
+    <string name="bluetooth_state_switch_purpose" translatable="false">
+        Turning on and off overall bluetooth. Turning this off will disconnect all paired devices.
+    </string>
+
+    <!-- Screen Category: SOUND -->
+    <string name="volume_media_purpose" translatable="false">
+        Controls the volume of media playback, such as music, videos, and podcasts.
+    </string>
+
+    <string name="volume_assistance_navigation_guidance_purpose" translatable="false">
+        Controls the volume of navigation voice announcements and guidance instructions.
+    </string>
+
+    <string name="volume_voice_communication_purpose" translatable="false">
+        Controls the volume of voice calls and active phone conversations.
+    </string>
+
+    <string name="volume_alarm_purpose" translatable="false">
+        Controls the volume of clock alarms.
+    </string>
+
+    <!-- Screen Category: DISPLAY -->
+    <string name="display_settings_screen_brightness_purpose" translatable="false">
+        Property to control the brightness of the display.
+    </string>
+</resources>

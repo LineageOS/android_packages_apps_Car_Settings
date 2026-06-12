@@ -854,7 +854,9 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="bluetooth_bonded_bluetooth_toggle_content_description"/>
       <item type="string" name="bluetooth_bonded_media_toggle_content_description"/>
       <item type="string" name="bluetooth_bonded_phone_toggle_content_description"/>
+      <item type="string" name="bluetooth_connection_state_content_description"/>
       <item type="string" name="bluetooth_device"/>
+      <item type="string" name="bluetooth_device_address_purpose"/>
       <item type="string" name="bluetooth_device_connected_toast"/>
       <item type="string" name="bluetooth_device_context_pair_connect"/>
       <item type="string" name="bluetooth_device_disconnected_toast"/>
@@ -1071,11 +1073,8 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="display_density_set_error"/>
       <item type="string" name="display_night_mode_summary"/>
       <item type="string" name="display_settings"/>
-      <item type="string" name="display_settings_screen_brightness_hint"/>
       <item type="string" name="display_settings_screen_brightness_key"/>
       <item type="string" name="display_settings_screen_brightness_name"/>
-      <item type="string" name="display_settings_screen_brightness_purpose"/>
-      <item type="string" name="display_settings_screen_brightness_values"/>
       <item type="string" name="display_settings_screen_hint"/>
       <item type="string" name="display_settings_screen_id"/>
       <item type="string" name="display_settings_screen_intent"/>
@@ -1863,7 +1862,6 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="xml" name="choose_new_admin_fragment"/>
       <item type="xml" name="data_usage_set_threshold_fragment"/>
       <item type="xml" name="data_warning_and_limit_fragment"/>
-      <item type="xml" name="datetime_settings_fragment"/>
       <item type="xml" name="datetime_settings_fragment_v2"/>
       <item type="xml" name="default_autofill_picker_fragment"/>
       <item type="xml" name="default_voice_input_picker_fragment"/>

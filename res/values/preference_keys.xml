@@ -159,9 +159,7 @@
     </string>
     <string name="pk_bluetooth_device_picker" translatable="false">bluetooth_device_picker</string>
     <string name="pk_bluetooth_state_switch" translatable="false">bluetooth_state_switch</string>
-    <string name="pk_bluetooth_device_action_buttons" translatable="false">
-        bluetooth_device_action_buttons
-    </string>
+    <string name="pk_bluetooth_device_connection_state" translatable="false">bluetooth_device_connection_state</string>
 
     <!-- Notifications Settings -->
     <string name="pk_notifications_settings_recently_sent" translatable="false">
@@ -454,7 +452,6 @@
     <string name="pk_display_extra_settings" translatable="false">display_extra_settings</string>
     <!-- DateTime Settings -->
     <string name="pk_auto_datetime_switch" translatable="false">auto_datetime_switch</string>
-    <string name="pk_auto_timezone_switch" translatable="false">auto_timezone_switch</string>
     <string name="pk_date_picker_entry" translatable="false">date_picker_entry</string>
     <string name="pk_time_picker_entry" translatable="false">time_picker_entry</string>
     <string name="pk_timezone_picker_screen_entry" translatable="false">

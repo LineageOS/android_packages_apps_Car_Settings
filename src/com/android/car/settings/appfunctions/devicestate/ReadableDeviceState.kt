@@ -18,8 +18,11 @@ package com.android.car.settings.appfunctions.devicestate
 import android.content.Context
 import android.util.Log
 import com.android.car.settings.R
+import com.android.car.settings.preferenceservice.ItemizableStore
 import com.android.car.settings.preferenceservice.PreferenceScreenRegistry
+import com.android.car.settings.preferenceservice.preference.BasePreferenceMetadata
 import com.android.car.settings.preferenceservice.preference.ExportedPreference
+import com.android.settingslib.datastore.KeyValueStore
 import java.util.Locale
 
 /**
@@ -79,8 +82,8 @@ abstract class ReadableDeviceState(
         return statesList
     }
 
-    protected open fun discoverMetadata(): List<PerScreenMetadata> {
-        val metadataList = mutableListOf<PerScreenMetadata>()
+    protected open fun discoverMetadata(): List<InternalPerScreenMetadata> {
+        val metadataList = mutableListOf<InternalPerScreenMetadata>()
         val registry = PreferenceScreenRegistry.getInstance(context)
         val screenKeys = getScreenKeysForCategory(category)
         for (screenKey in screenKeys) {
@@ -98,9 +101,10 @@ abstract class ReadableDeviceState(
                     )
                 }
                 metadataList.add(
-                    PerScreenMetadata(
+                    InternalPerScreenMetadata(
                         id = screenKey,
                         description = context.getString(exportedScreen.titleResId),
+                        type = getScreenItemizationType(screenKey),
                         deviceStateItemsMetadata = deviceStateItemsMetadata
                     )
                 )
@@ -126,6 +130,8 @@ abstract class ReadableDeviceState(
                 context.getString(R.string.psk_mobile_network),
                 // Bluetooth settings
                 context.getString(R.string.psk_bluetooth_settings),
+                // Bluetooth device details
+                context.getString(R.string.psk_bluetooth_device_details),
             )
             ScreenCategory.SOUND -> listOf(
                 // Sound settings
@@ -149,6 +155,51 @@ abstract class ReadableDeviceState(
         return LocalizedString(
             english = value,
             localized = value,
+        )
+    }
+
+    protected fun resolveKey(
+        store: KeyValueStore,
+        key: String,
+        itemizationKeys: List<String>?
+    ): String {
+        return if (store is ItemizableStore && itemizationKeys != null) {
+            store.getKeyCoder().encode(itemizationKeys)
+        } else {
+            key
+        }
+    }
+
+    protected fun getValueFromStore(
+        store: KeyValueStore,
+        meta: BasePreferenceMetadata,
+        key: String,
+        itemizationKeys: List<String>?
+    ): Any? {
+        val valueType = meta.valueType ?: return null
+        val resolvedKey = resolveKey(store, key, itemizationKeys)
+        return store.getValue(resolvedKey, valueType)
+    }
+
+    open suspend fun getSettingValue(
+        key: String,
+        itemizationKeys: List<String>?
+    ): DeviceStateItem {
+        val exportedPref = getExportedPreference(key)
+            ?: throw IllegalArgumentException("Setting $key is not supported")
+
+        val store = exportedPref.preferenceStorage
+        val meta = exportedPref.metadata
+
+        val value = getValueFromStore(store, meta, key, itemizationKeys)
+        val jsonValue = value?.toString()
+
+        return DeviceStateItem(
+            key = key,
+            purpose = context.getString(meta.purpose),
+            name = localizedString(meta.title),
+            jsonValue = jsonValue,
+            hintText = if (meta.hint != 0) context.getString(meta.hint) else ""
         )
     }
 

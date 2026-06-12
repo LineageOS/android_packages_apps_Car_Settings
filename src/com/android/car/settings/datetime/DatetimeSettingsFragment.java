@@ -20,7 +20,6 @@ import android.provider.Settings;
 
 import androidx.annotation.XmlRes;
 
-import com.android.car.settings.Flags;
 import com.android.car.settings.R;
 import com.android.car.settings.common.SettingsFragment;
 import com.android.car.settings.search.CarBaseSearchIndexProvider;
@@ -35,13 +34,10 @@ public class DatetimeSettingsFragment extends SettingsFragment {
     @Override
     @XmlRes
     protected int getPreferenceScreenResId() {
-        if (!Flags.updateDateAndTimePage()) {
-            return R.xml.datetime_settings_fragment;
-        }
         return R.xml.datetime_settings_fragment_v2;
     }
 
     public static final CarBaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
-            new CarBaseSearchIndexProvider(R.xml.datetime_settings_fragment,
+            new CarBaseSearchIndexProvider(R.xml.datetime_settings_fragment_v2,
                     Settings.ACTION_DATE_SETTINGS);
 }

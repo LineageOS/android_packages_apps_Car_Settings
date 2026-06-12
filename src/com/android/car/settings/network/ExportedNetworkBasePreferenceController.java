@@ -22,6 +22,7 @@ import android.content.Context;
 import androidx.preference.Preference;
 
 import com.android.car.settings.common.FragmentController;
+import com.android.car.settings.preferenceservice.preference.PreferenceValueExporter;
 
 /**
  * Base class for network-related preference controllers that are able to export their get() and
@@ -31,7 +32,7 @@ import com.android.car.settings.common.FragmentController;
  * @param <P> the type of the Preference
  */
 public abstract class ExportedNetworkBasePreferenceController<T, P extends Preference>
-        extends NetworkBasePreferenceController<P> {
+        extends NetworkBasePreferenceController<P> implements PreferenceValueExporter<T> {
 
     public ExportedNetworkBasePreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
@@ -39,8 +40,10 @@ public abstract class ExportedNetworkBasePreferenceController<T, P extends Prefe
     }
 
     /** Returns the current value of the preference. */
+    @Override
     public abstract T getPreferenceValue();
 
     /** Sets the value of the preference. */
+    @Override
     public abstract boolean setPreferenceValue(T value);
 }

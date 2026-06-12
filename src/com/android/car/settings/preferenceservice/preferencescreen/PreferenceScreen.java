@@ -20,6 +20,8 @@ import android.content.Context;
 
 import androidx.annotation.Nullable;
 
+import com.android.car.settings.preferenceservice.ItemizableStore;
+import com.android.car.settings.preferenceservice.OpaqueKeyCoder;
 import com.android.car.settings.preferenceservice.preference.BasePreferenceMetadata;
 import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.settingslib.datastore.KeyValueStore;
@@ -72,9 +74,20 @@ public abstract class PreferenceScreen {
      */
     @Nullable
     public ExportedPreference getPreference(String preferenceKey) {
+        // Try exact match first
         for (ExportedPreference record : mPreferenceHierarchy) {
             if (record.getKey().equals(preferenceKey)) {
                 return record;
+            }
+        }
+        // Delegate opaque decoding to itemized domain stores
+        for (ExportedPreference record : mPreferenceHierarchy) {
+            KeyValueStore store = record.getPreferenceStorage();
+            if (store instanceof ItemizableStore) {
+                OpaqueKeyCoder coder = ((ItemizableStore) store).getKeyCoder();
+                if (coder != null && coder.decode(preferenceKey) != null) {
+                    return record;
+                }
             }
         }
         return null;
@@ -88,12 +101,8 @@ public abstract class PreferenceScreen {
      */
     @Nullable
     public KeyValueStore getStore(String preferenceKey) {
-        for (ExportedPreference record : mPreferenceHierarchy) {
-            if (record.getKey().equals(preferenceKey)) {
-                return record.getPreferenceStorage();
-            }
-        }
-        return null;
+        ExportedPreference record = getPreference(preferenceKey);
+        return record != null ? record.getPreferenceStorage() : null;
     }
 
     /**
@@ -104,11 +113,7 @@ public abstract class PreferenceScreen {
      */
     @Nullable
     public BasePreferenceMetadata getMetadata(String preferenceKey) {
-        for (ExportedPreference record : mPreferenceHierarchy) {
-            if (record.getKey().equals(preferenceKey)) {
-                return record.getMetadata();
-            }
-        }
-        return null;
+        ExportedPreference record = getPreference(preferenceKey);
+        return record != null ? record.getMetadata() : null;
     }
 }
