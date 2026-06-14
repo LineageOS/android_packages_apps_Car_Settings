@@ -61,4 +61,9 @@ public interface BasePreferenceMetadata extends PreferenceMetadata {
     default KeyParametersSchema getKeyParametersSchema() {
         return null;
     }
+
+    /** Returns whether the preference is read-only. */
+    default boolean isReadOnly() {
+        return false;
+    }
 }

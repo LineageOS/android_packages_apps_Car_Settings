@@ -20,32 +20,27 @@ import android.annotation.WorkerThread;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
 import android.media.AudioAttributes;
-import android.media.Ringtone;
 import android.media.RingtoneManager;
-import android.net.Uri;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
 
 import com.android.car.settings.common.FragmentController;
-import com.android.car.settings.common.PreferenceController;
+import com.android.car.settings.preferenceservice.preference.ExportedPreferenceController;
 import com.android.settingslib.utils.ThreadUtils;
 
-/** Business logic for changing the default ringtone. */
-public class RingtonePreferenceController extends PreferenceController<RingtonePreference> {
+/**
+ * Modernized business logic for changing the default ringtone (read-only architecture).
+ */
+public class RingtonePreferenceController
+        extends ExportedPreferenceController<String, RingtonePreference> {
 
-    private RingtoneManager mRingtoneManager;
+    private final RingtoneStore mRingtoneStore;
 
     public RingtonePreferenceController(Context context, String preferenceKey,
-            FragmentController fragmentController,
-            CarUxRestrictions uxRestrictions) {
+            FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
-        mRingtoneManager = new RingtoneManager(context);
-    }
-
-    @Override
-    protected void onCreateInternal() {
-        mRingtoneManager.setType(getPreference().getRingtoneType());
+        mRingtoneStore = new RingtoneStore(context);
     }
 
     @Override
@@ -67,17 +62,10 @@ public class RingtonePreferenceController extends PreferenceController<RingtoneP
 
     @WorkerThread
     private void updateSummary(RingtonePreference preference) {
-        Uri ringtoneUri = RingtoneManager.getActualDefaultRingtoneUri(getContext(),
-                preference.getRingtoneType());
-        String summary = Ringtone.getTitle(getContext(), ringtoneUri,
-                /* followSettingsUri= */ false, /* allowRemote= */ true);
+        String summary = mRingtoneStore.getValue(getPreferenceKey(), String.class);
         ThreadUtils.postOnMainThread(() -> preference.setSummary(summary));
     }
 
-    /**
-     * Prepares the fragment to launch the ringtone picker. This can be modified
-     * to adjust the parameters of the ringtone picker.
-     */
     private Fragment createRingtonePickerFragment(RingtonePreference ringtonePreference) {
         Fragment fragment = new RingtonePickerFragment();
         Bundle args = fragment.getArguments();
@@ -89,11 +77,19 @@ public class RingtonePreferenceController extends PreferenceController<RingtoneP
         args.putInt(RingtoneManager.EXTRA_RINGTONE_TYPE, ringtonePreference.getRingtoneType());
         args.putBoolean(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT,
                 ringtonePreference.getShowSilent());
-
-        // Allow playback in external activity.
         args.putInt(RingtoneManager.EXTRA_RINGTONE_AUDIO_ATTRIBUTES_FLAGS,
                 AudioAttributes.FLAG_BYPASS_INTERRUPTION_POLICY);
-
         return fragment;
+    }
+
+    @Override
+    public String getPreferenceValue() {
+        return mRingtoneStore.getValue(getPreferenceKey(), String.class);
+    }
+
+    @Override
+    public boolean setPreferenceValue(String value) {
+        // Preference is read-only.
+        return false;
     }
 }

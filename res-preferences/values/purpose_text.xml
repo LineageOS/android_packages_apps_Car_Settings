@@ -66,6 +66,10 @@
         Controls the volume of clock alarms.
     </string>
 
+    <string name="ringtone_purpose" translatable="false">
+        Controls the default phone ringtone for incoming calls. When selected, the title of the active ringtone such as Chirp, Jingle, or Girtab will be displayed.
+    </string>
+
     <!-- Screen Category: DISPLAY -->
     <string name="display_settings_screen_brightness_purpose" translatable="false">
         Property to control the brightness of the display.
