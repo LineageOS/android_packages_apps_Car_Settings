@@ -38,7 +38,6 @@ android_library {
     ],
     static_libs: [
         "androidx.appfunctions_appfunctions",
-        "androidx.appfunctions_appfunctions-service",
         "appfunctions-schema",
         "com.android.extensions.appfunctions.impl",
     ],
@@ -51,7 +50,6 @@ android_library {
 
     enable_ksp: true,
     plugins: ["androidx.appfunctions_appfunctions-compiler-plugin"],
-    annotation_processor_flags: ["appfunctions\\\\:aggregateAppFunctions=true"],
 }
 
 android_library {
