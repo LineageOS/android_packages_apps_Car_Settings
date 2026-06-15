@@ -87,4 +87,15 @@ public class ComputerControlTargetAppInfoPreferenceController
 
         return false;
     }
+
+    @Override
+    protected boolean handlePreferenceClicked(Preference preference) {
+        if (mAppInfo != null) {
+            int userId = UserHandle.getUserId(mAppInfo.uid);
+            getFragmentController().launchFragment(
+                    ComputerControlTargetFragment.getInstance(mAppInfo.packageName, userId));
+            return true;
+        }
+        return false;
+    }
 }
