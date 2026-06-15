@@ -194,6 +194,8 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"तपाईंको यन्त्र <xliff:g id="DEVICE_NAME">%1$s</xliff:g> बाट विच्छेद हुने छ।"</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"सवारी साधनको ब्लुटुथ एड्रेस: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"यन्त्रको ब्लुटुथ एड्रेस: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <!-- no translation found for bluetooth_device_address_purpose (4380633641752944936) -->
+    <skip />
     <string name="bluetooth_name" msgid="2609869978821094114">"गाडीको नाम"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"यो सवारी साधनको नाम बदल्नुहोस्"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"डिभाइसको नाम बदल्नुहोस्"</string>
@@ -423,7 +425,7 @@
     <string name="auto_launch_reset_text" msgid="590439611312092392">"डिफल्ट मानहरू हटाउनुहोस्"</string>
     <string name="app_launch_open_domain_urls_title" msgid="4705344946367759393">"खोल्न मिल्ने लिंक खोल्न सकियोस्"</string>
     <string name="app_link_open_always" msgid="5783167184335545230">"यो एपमा खोल्नुहोस्"</string>
-    <string name="app_link_open_ask" msgid="7242075065136237456">"प्रत्येक पटक सोध्नुहोस्"</string>
+    <string name="app_link_open_ask" msgid="7242075065136237456">"हरेक पटक सोध्नुहोस्"</string>
     <string name="app_link_open_never" msgid="2173174327831792316">"यो एपमा नखोल्नुहोस्"</string>
     <string name="app_launch_supported_domain_urls_title" msgid="7345116365785981158">"समर्थित लिंकहरू"</string>
     <string name="opening_links_verified_links_title" msgid="6781351697264180708">"पुष्टि गरिएका लिंक"</string>

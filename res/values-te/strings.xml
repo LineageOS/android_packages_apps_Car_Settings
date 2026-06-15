@@ -194,6 +194,8 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"మీ వెహికల్‌ <xliff:g id="DEVICE_NAME">%1$s</xliff:g> నుండి డిస్‌కనెక్ట్ అవుతుంది."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"వాహనం బ్లూటూత్ అడ్రస్‌: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"పరికర బ్లూటూత్ అడ్రస్: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <!-- no translation found for bluetooth_device_address_purpose (4380633641752944936) -->
+    <skip />
     <string name="bluetooth_name" msgid="2609869978821094114">"వాహనం పేరు"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"ఈ వాహనం పేరు మార్చండి"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"పరికరం పేరు మార్చండి"</string>
@@ -661,7 +663,7 @@
     <string name="storage_unmount_failure" msgid="4591934911541762883">"<xliff:g id="NAME">%1$s</xliff:g>ని సురక్షితంగా తొలగించలేకపోయింది"</string>
     <string name="accounts_settings_title" msgid="436190037084293471">"ఖాతాలు"</string>
     <string name="user_add_account_menu" msgid="6625351983590713721">"ఖాతాను జోడించండి"</string>
-    <string name="no_accounts_added" msgid="5148163140691096055">"ఖాతాలు జోడించబడలేదు"</string>
+    <string name="no_accounts_added" msgid="5148163140691096055">"ఖాతాలు యాడ్ కాలేదు"</string>
     <string name="account_list_title" msgid="7631588514613843065">"<xliff:g id="CURRENT_USER_NAME">%1$s</xliff:g> యొక్క ఖాతాలు"</string>
     <string name="account_auto_sync_title" msgid="3238816995364191432">"డేటాను ఆటోమేటిక్‌గా సింక్ చేయండి"</string>
     <string name="account_auto_sync_summary" msgid="6963837893148304128">"యాప్‌లు, డేటాను ఆటోమేటిక్‌గా రిఫ్రెష్ చేస్తాయి"</string>
