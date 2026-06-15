@@ -16,8 +16,6 @@
 
 package com.android.car.settings.security;
 
-import static android.car.feature.Flags.FLAG_SUPPORTS_SECURE_PASSENGER_USERS;
-
 import static com.android.car.settings.common.PreferenceController.AVAILABLE;
 import static com.android.car.settings.common.PreferenceController.AVAILABLE_FOR_VIEWING;
 import static com.android.car.settings.common.PreferenceController.CONDITIONALLY_UNAVAILABLE;
@@ -198,29 +196,16 @@ public class LockTypeBasePreferenceControllerTest {
 
     @Test
     public void testGetAvailabilityStatus_driverUser_isAvailable() {
-        mPreferenceController.setIsSecureLockType(true);
         PreferenceControllerTestUtil.assertAvailability(
                 mPreferenceController.getAvailabilityStatus(), AVAILABLE);
     }
 
     @Test
     public void testGetAvailabilityStatus_passengerUser_secureLockSupported_isAvailable() {
-        mPreferenceController.setIsSecureLockType(true);
         when(mCarSettingsApplication.getMyOccupantZoneType()).thenReturn(
                 CarOccupantZoneManager.OCCUPANT_TYPE_FRONT_PASSENGER);
-        mSetFlagsRule.enableFlags(FLAG_SUPPORTS_SECURE_PASSENGER_USERS);
         PreferenceControllerTestUtil.assertAvailability(
                 mPreferenceController.getAvailabilityStatus(), AVAILABLE);
-    }
-
-    @Test
-    public void testGetAvailabilityStatus_passengerUser_secureLockUnSupported_isNotAvailable() {
-        mPreferenceController.setIsSecureLockType(true);
-        when(mCarSettingsApplication.getMyOccupantZoneType()).thenReturn(
-                CarOccupantZoneManager.OCCUPANT_TYPE_FRONT_PASSENGER);
-        mSetFlagsRule.disableFlags(FLAG_SUPPORTS_SECURE_PASSENGER_USERS);
-        PreferenceControllerTestUtil.assertAvailability(
-                mPreferenceController.getAvailabilityStatus(), CONDITIONALLY_UNAVAILABLE);
     }
 
     @Test
@@ -238,8 +223,6 @@ public class LockTypeBasePreferenceControllerTest {
     }
 
     private class TestLockTypeBasePreferenceController extends LockTypeBasePreferenceController {
-        private boolean mIsSecureLockType = false;
-
         TestLockTypeBasePreferenceController(Context context, String preferenceKey,
                 FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
             super(context, preferenceKey, fragmentController, uxRestrictions);
@@ -254,15 +237,6 @@ public class LockTypeBasePreferenceControllerTest {
         @Override
         protected int[] allowedPasswordQualities() {
             return new int[]{MATCHING_PASSWORD_QUALITY};
-        }
-
-        @Override
-        protected boolean isSecureLockType() {
-            return mIsSecureLockType;
-        }
-
-        void setIsSecureLockType(boolean secure) {
-            mIsSecureLockType = secure;
         }
     }
 }
