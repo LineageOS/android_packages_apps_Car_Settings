@@ -944,7 +944,25 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="choose_new_admin_label"/>
       <item type="string" name="choose_new_admin_message"/>
       <item type="string" name="choose_new_admin_title"/>
+      <item type="string" name="computer_control_automation_agent_list_of_target_empty_title"/>
+      <item type="string" name="computer_control_automation_automatable_all_apps_removed"/>
+      <item type="string" name="computer_control_automation_automatable_app_list_header"/>
+      <item type="string" name="computer_control_automation_banner_to_change_assistant_text"/>
+      <item type="string" name="computer_control_automation_banner_to_change_assistant_title"/>
+      <item type="string" name="computer_control_automation_default_digital_assistant"/>
+      <item type="string" name="computer_control_automation_digital_assistants"/>
+      <item type="string" name="computer_control_automation_footer_requirement"/>
+      <item type="string" name="computer_control_automation_footer_summary"/>
+      <item type="string" name="computer_control_automation_other_digital_assistants"/>
       <item type="string" name="computer_control_automation_page_title"/>
+      <item type="string" name="computer_control_automation_sub_heading"/>
+      <item type="string" name="computer_control_automation_sub_heading_non_default_assistant"/>
+      <item type="string" name="computer_control_automation_target_list_header"/>
+      <item type="string" name="computer_control_automation_target_list_of_agent_empty_title"/>
+      <item type="string" name="computer_control_consent_allowed"/>
+      <item type="string" name="computer_control_consent_ask"/>
+      <item type="string" name="computer_control_consent_not_allowed"/>
+      <item type="string" name="computer_control_remove_all_title"/>
       <item type="string" name="computing_size"/>
       <item type="string" name="condition_night_display_title"/>
       <item type="string" name="config_default_screen_reader"/>
