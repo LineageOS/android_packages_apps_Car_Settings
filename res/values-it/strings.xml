@@ -194,6 +194,8 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"Il veicolo verrà disconnesso da <xliff:g id="DEVICE_NAME">%1$s</xliff:g>."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"Indirizzo Bluetooth del veicolo: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"Indirizzo Bluetooth del dispositivo: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <!-- no translation found for bluetooth_device_address_purpose (4380633641752944936) -->
+    <skip />
     <string name="bluetooth_name" msgid="2609869978821094114">"Nome del veicolo"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"Rinomina questo veicolo"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"Rinomina dispositivo"</string>
@@ -652,7 +654,7 @@
     <string name="storage_data_size_label" msgid="7986110464268960652">"Dati del profilo"</string>
     <string name="storage_cache_size_label" msgid="6361308766707419555">"Cache"</string>
     <string name="storage_total_size_label" msgid="3892138268243791912">"Totale"</string>
-    <string name="storage_clear_user_data_text" msgid="8787615136779130680">"Cancella dati archiviati"</string>
+    <string name="storage_clear_user_data_text" msgid="8787615136779130680">"Cancella spazio di archiviazione"</string>
     <string name="storage_clear_cache_btn_text" msgid="8449547925966775612">"Svuota cache"</string>
     <string name="storage_clear_data_dlg_title" msgid="5863775997588969879">"Eliminare i dati dell\'app?"</string>
     <string name="storage_clear_data_dlg_text" msgid="3255314337644212283">"I dati di questa app verranno eliminati definitivamente, inclusi file, impostazioni, database e altri dati dell\'app."</string>
