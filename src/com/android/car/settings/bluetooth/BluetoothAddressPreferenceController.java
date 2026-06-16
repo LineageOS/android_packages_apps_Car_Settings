@@ -17,11 +17,8 @@
 package com.android.car.settings.bluetooth;
 
 import android.bluetooth.BluetoothAdapter;
-import android.bluetooth.BluetoothManager;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
-
-import java.util.Optional;
 
 import androidx.annotation.VisibleForTesting;
 import androidx.preference.Preference;

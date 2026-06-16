@@ -58,14 +58,14 @@ public final class EnterpriseUtils {
     // TODO: same as for DISABLED_INPUT_METHOD
     public static final String BLOCKED_UNINSTALL_APP = "blocked-uninstall-app";
 
-    static final String[] CAMERA_PERMISSIONS = new String[] {
+    static final String[] CAMERA_PERMISSIONS = {
             Manifest.permission.CAMERA
     };
-    static final String[] LOCATION_PERMISSIONS = new String[] {
+    static final String[] LOCATION_PERMISSIONS = {
             Manifest.permission.ACCESS_COARSE_LOCATION,
             Manifest.permission.ACCESS_FINE_LOCATION
     };
-    static final String[] MICROPHONE_PERMISSIONS = new String[] {
+    static final String[] MICROPHONE_PERMISSIONS = {
             Manifest.permission.RECORD_AUDIO
     };
 
