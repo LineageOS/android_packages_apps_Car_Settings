@@ -79,12 +79,6 @@ public abstract class LockTypeBasePreferenceController extends PreferenceControl
      */
     protected abstract int[] allowedPasswordQualities();
 
-    /**
-     * If the return value is true, this lock type should be considered a secure lock type.
-     * TODO: remove when Flags.supportsSecurePassengerUsers() is cleaned up
-     */
-    protected abstract boolean isSecureLockType();
-
     /** Sets the quality of the current password. */
     public void setCurrentPasswordQuality(int currentPasswordQuality) {
         mCurrentPasswordQuality = currentPasswordQuality;
@@ -159,10 +153,6 @@ public abstract class LockTypeBasePreferenceController extends PreferenceControl
 
     @Override
     public int getDefaultAvailabilityStatus() {
-        if (isSecureLockType() && isPassengerUser() && !Flags.supportsSecurePassengerUsers()) {
-            return CONDITIONALLY_UNAVAILABLE;
-        }
-
         return mUserManager.isGuestUser() ? DISABLED_FOR_PROFILE : AVAILABLE;
     }
 
