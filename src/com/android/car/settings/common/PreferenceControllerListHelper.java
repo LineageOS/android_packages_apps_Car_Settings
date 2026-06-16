@@ -112,7 +112,7 @@ class PreferenceControllerListHelper {
             Class<?> clazz = Class.forName(controllerName);
             Constructor<?> preferenceConstructor = clazz.getConstructor(Context.class, String.class,
                     FragmentController.class, CarUxRestrictions.class);
-            Object[] params = new Object[]{context, key, fragmentController, restrictionInfo};
+            Object[] params = {context, key, fragmentController, restrictionInfo};
             PreferenceController preferenceController =
                     (PreferenceController) preferenceConstructor.newInstance(params);
             preferenceController.setAvailabilityStatusForZone(availabilityStatusForZone);

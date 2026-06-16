@@ -133,7 +133,7 @@ public class NotificationAccessPreferenceControllerTest {
     @Test
     public void onStart_loadsFixedPackage_preferenceDisabled()
             throws PackageManager.NameNotFoundException {
-        String[] fixedPackages = new String[] {PACKAGE_NAME};
+        String[] fixedPackages = {PACKAGE_NAME};
         Resources spyResources = spy(mContext.getResources());
         when(mContext.getResources()).thenReturn(spyResources);
         doReturn(fixedPackages).when(spyResources).getStringArray(anyInt());
