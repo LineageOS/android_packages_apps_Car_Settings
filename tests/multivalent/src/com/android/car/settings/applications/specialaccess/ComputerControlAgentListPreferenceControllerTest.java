@@ -25,6 +25,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.spy;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import android.car.drivingstate.CarUxRestrictions;
@@ -205,6 +206,30 @@ public class ComputerControlAgentListPreferenceControllerTest {
                 mContext.getString(
                         R.string.computer_control_automation_target_list_of_agent_empty_title,
                         "agent.package"));
+    }
+    @Test
+    public void preferenceClicked_launchesConsentDetailsFragment() throws Exception {
+        Map<String, Integer> consents = new HashMap<>();
+        consents.put(TARGET_PACKAGE_1, ComputerControlConsentManager.ALLOWED);
+        when(mMockConsentManager.getUserConsents(eq(mAppInfo.uid), eq(AGENT_PACKAGE)))
+                .thenReturn(consents);
+
+        ApplicationInfo targetAppInfo1 = new ApplicationInfo();
+        targetAppInfo1.packageName = TARGET_PACKAGE_1;
+        when(mMockPackageManager.getApplicationInfoAsUser(
+                eq(TARGET_PACKAGE_1), anyInt(), any(UserHandle.class)))
+                .thenReturn(targetAppInfo1);
+
+        setUpPreferenceController();
+        mPreferenceController.setApplicationInfo(mAppInfo);
+        mPreferenceController.updateState(mPreferenceGroup);
+
+        Preference pref = mPreferenceGroup.getPreference(0);
+        assertThat(pref.isSelectable()).isTrue();
+        pref.performClick();
+
+        verify(mMockFragmentController).launchFragment(
+                any(ComputerControlConsentDetailsFragment.class));
     }
 
     private void setUpPreferenceController() {
