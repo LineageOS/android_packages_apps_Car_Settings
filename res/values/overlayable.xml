@@ -884,6 +884,12 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="bluetooth_pin_values_hint"/>
       <item type="string" name="bluetooth_pin_values_hint_16_digits"/>
       <item type="string" name="bluetooth_previously_connected"/>
+      <item type="string" name="bluetooth_profile_internet_access"/>
+      <item type="string" name="bluetooth_profile_internet_access_content_description"/>
+      <item type="string" name="bluetooth_profile_media_audio"/>
+      <item type="string" name="bluetooth_profile_media_audio_content_description"/>
+      <item type="string" name="bluetooth_profile_phone_calls"/>
+      <item type="string" name="bluetooth_profile_phone_calls_content_description"/>
       <item type="string" name="bluetooth_profiles"/>
       <item type="string" name="bluetooth_rename_button"/>
       <item type="string" name="bluetooth_rename_device"/>

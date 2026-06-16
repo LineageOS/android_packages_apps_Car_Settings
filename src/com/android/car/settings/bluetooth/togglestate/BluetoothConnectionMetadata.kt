@@ -18,7 +18,7 @@ package com.android.car.settings.bluetooth.togglestate
 
 import android.content.Context
 import com.android.car.settings.R
-import com.android.car.settings.preferenceservice.preference.BasePreferenceMetadata
+import com.android.car.settings.preferenceservice.preference.BaseTogglePreferenceMetadata
 import com.android.settingslib.metadata.KeyParametersSchema
 import com.android.settingslib.metadata.preferencesapi.types.AnyString
 
@@ -28,15 +28,13 @@ import com.android.settingslib.metadata.preferencesapi.types.AnyString
 class BluetoothConnectionMetadata @JvmOverloads constructor(
     context: Context,
     override val key: String = context.getString(R.string.pk_bluetooth_device_connection_state)
-) : BasePreferenceMetadata {
+) : BaseTogglePreferenceMetadata {
 
     override val purpose: Int
-        get() = R.string.bluetooth_connection_state_content_description
+        get() = R.string.bluetooth_connection_state_purpose
 
     override val title: Int
         get() = R.string.connect
-
-    override fun getValueType(): Class<*> = Boolean::class.javaObjectType
 
     override fun getKeyParametersSchema(): KeyParametersSchema {
         return KEY_PARAMETERS_SCHEMA

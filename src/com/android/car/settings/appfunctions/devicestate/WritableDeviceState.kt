@@ -44,6 +44,8 @@ abstract class WritableDeviceState(
     ) {
         val valueType = meta.valueType ?: return
         val resolvedKey = resolveKey(store, key, itemizationKeys)
+        // Safe cast to write value of unknown runtime type to generic KeyValueStore.
+        @Suppress("UNCHECKED_CAST")
         store.setValue(resolvedKey, valueType as Class<Any>, value)
     }
 

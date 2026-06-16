@@ -26,9 +26,15 @@ import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScr
 class BluetoothDeviceDetailsScreen(context: Context) : PreferenceScreen(context) {
     private val screenKey = context.getString(R.string.psk_bluetooth_device_details)
     private val connectionPreference = BluetoothConnectionPreference(context)
+    private val phoneCallsPreference = BluetoothProfilePhoneCallsPreference(context)
+    private val mediaAudioPreference = BluetoothProfileMediaAudioPreference(context)
+    private val internetAccessPreference = BluetoothProfileInternetAccessPreference(context)
 
     init {
         registerPreference(connectionPreference)
+        registerPreference(phoneCallsPreference)
+        registerPreference(mediaAudioPreference)
+        registerPreference(internetAccessPreference)
     }
 
     override fun getScreenKey(): String = screenKey

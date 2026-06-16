@@ -53,4 +53,21 @@
     <string name="display_settings_screen_brightness_purpose" translatable="false">
         Property to control the brightness of the display.
     </string>
+
+    <!-- Bluetooth Connection & Profiles -->
+    <string name="bluetooth_connection_state_purpose" translatable="false">
+        Bluetooth connection state
+    </string>
+
+    <string name="bluetooth_profile_internet_access_purpose" translatable="false">
+        Internet access profile toggle
+    </string>
+
+    <string name="bluetooth_profile_media_audio_purpose" translatable="false">
+        Media audio profile toggle
+    </string>
+
+    <string name="bluetooth_profile_phone_calls_purpose" translatable="false">
+        Phone calls profile toggle
+    </string>
 </resources>
