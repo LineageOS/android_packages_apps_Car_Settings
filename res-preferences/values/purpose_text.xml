@@ -88,4 +88,9 @@
     <string name="location_state_switch_purpose" translatable="false">
         Turning on and off overall location access in the car. This will enable or disable the ability for apps to access the device\'s geographic location.
     </string>
+
+    <!-- Screen Category: PRIVACY -->
+    <string name="microphone_state_switch_purpose" translatable="false">
+        Turning on and off overall microphone access in the car. This will enable or disable the ability for infotainment apps to record audio.
+    </string>
 </resources>

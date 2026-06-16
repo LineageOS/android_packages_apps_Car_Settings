@@ -25,17 +25,27 @@ import android.content.Context;
 import android.hardware.SensorPrivacyManager;
 import android.os.UserManager;
 
+import com.android.car.settings.R;
 import com.android.car.settings.common.ColoredSwitchPreference;
 import com.android.car.settings.common.FragmentController;
-import com.android.car.settings.common.PreferenceController;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
+import com.android.car.settings.preferenceservice.preference.ExportedPreferenceController;
+import com.android.car.settings.privacy.microphone.MicrophoneStateStore;
 import com.android.internal.annotations.VisibleForTesting;
+import com.android.settingslib.datastore.KeyValueStore;
+import com.android.settingslib.datastore.KeyedObserver;
 
 /** Business logic for controlling the mute mic toggle. */
-public class MicTogglePreferenceController extends PreferenceController<ColoredSwitchPreference> {
+public class MicTogglePreferenceController extends
+        ExportedPreferenceController<Boolean, ColoredSwitchPreference> {
 
     private final SensorPrivacyManager mSensorPrivacyManager;
+    private final ExportedPreference mPreference;
     private final SensorPrivacyManager.OnSensorPrivacyChangedListener mListener =
             (sensor, enabled) -> refreshUi();
+
+    private final KeyedObserver<String> mObserver = (key, reason) -> refreshUi();
 
     public MicTogglePreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController,
@@ -50,6 +60,7 @@ public class MicTogglePreferenceController extends PreferenceController<ColoredS
             SensorPrivacyManager sensorPrivacyManager) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
         mSensorPrivacyManager = sensorPrivacyManager;
+        mPreference = createExportedPreference();
     }
 
     @Override
@@ -59,31 +70,59 @@ public class MicTogglePreferenceController extends PreferenceController<ColoredS
 
     @Override
     protected void onStartInternal() {
-        mSensorPrivacyManager.addSensorPrivacyListener(
-                SensorPrivacyManager.Sensors.MICROPHONE, mListener);
+        KeyValueStore storage = getPreferenceStorage();
+        if (storage != null) {
+            storage.addObserver(
+                    MicrophoneStateStore.KEY, mObserver, getContext().getMainExecutor());
+        } else {
+            mSensorPrivacyManager.addSensorPrivacyListener(
+                    SensorPrivacyManager.Sensors.MICROPHONE, mListener);
+        }
     }
 
     @Override
     protected void onStopInternal() {
-        mSensorPrivacyManager.removeSensorPrivacyListener(SensorPrivacyManager.Sensors.MICROPHONE,
-                mListener);
+        KeyValueStore storage = getPreferenceStorage();
+        if (storage != null) {
+            storage.removeObserver(MicrophoneStateStore.KEY, mObserver);
+        } else {
+            mSensorPrivacyManager.removeSensorPrivacyListener(
+                    SensorPrivacyManager.Sensors.MICROPHONE, mListener);
+        }
     }
 
     @Override
     protected boolean handlePreferenceChanged(ColoredSwitchPreference preference,
             Object newValue) {
         boolean isChecked = (Boolean) newValue;
-        // Settings UX currently shows "checked means mic is enabled", but the underlying API is
-        // inversely written around "is mic muted?" So we must be careful when doing
-        // comparisons.
+        setPreferenceValue(isChecked);
+        return true;
+    }
+
+    @Override
+    public Boolean getPreferenceValue() {
+        KeyValueStore storage = getPreferenceStorage();
+        if (storage != null) {
+            return storage.getValue(MicrophoneStateStore.KEY, Boolean.class);
+        }
+        return !mSensorPrivacyManager.isSensorPrivacyEnabled(
+                SensorPrivacyManager.Sensors.MICROPHONE);
+    }
+
+    @Override
+    public boolean setPreferenceValue(Boolean value) {
+        KeyValueStore storage = getPreferenceStorage();
+        if (storage != null) {
+            storage.setValue(MicrophoneStateStore.KEY, Boolean.class, value);
+            return true;
+        }
         boolean isMicMuted = mSensorPrivacyManager.isSensorPrivacyEnabled(
                 SensorPrivacyManager.Sensors.MICROPHONE);
-        if (isChecked == isMicMuted) {
-            // UX and underlying API state for mic do not match, so update sensor privacy
+        if (value == isMicMuted) {
             mSensorPrivacyManager.setSensorPrivacyForProfileGroup(
                     SensorPrivacyManager.Sources.SETTINGS,
                     SensorPrivacyManager.Sensors.MICROPHONE,
-                    !isChecked);
+                    !value);
         }
         return true;
     }
@@ -100,12 +139,27 @@ public class MicTogglePreferenceController extends PreferenceController<ColoredS
 
     @Override
     protected void updateState(ColoredSwitchPreference preference) {
-        preference.setChecked(!mSensorPrivacyManager.isSensorPrivacyEnabled(
-                SensorPrivacyManager.Sensors.MICROPHONE));
+        preference.setChecked(Boolean.TRUE.equals(getPreferenceValue()));
         if (hasUserRestrictionByDpm(getContext(), UserManager.DISALLOW_MICROPHONE_TOGGLE)) {
             setClickableWhileDisabled(preference, /* clickable= */ true, p ->
                     onClickWhileDisabled(getContext(), getFragmentController(),
                             UserManager.DISALLOW_MICROPHONE_TOGGLE));
         }
+    }
+
+    private KeyValueStore getPreferenceStorage() {
+        return mPreference != null ? mPreference.getPreferenceStorage() : null;
+    }
+
+    private ExportedPreference createExportedPreference() {
+        String infotainmentAppsSwitchKey = getContext().getString(
+                R.string.pk_microphone_infotainment_apps_switch);
+        if (infotainmentAppsSwitchKey.equals(getPreferenceKey())) {
+            return PreferenceScreenRegistry.getInstance(getContext())
+                    .getExportedPreference(
+                            getContext().getString(R.string.psk_microphone_access),
+                            getPreferenceKey());
+        }
+        return null;
     }
 }

@@ -29,6 +29,7 @@ import com.android.car.settings.network.mobile.MobileNetworkScreen;
 import com.android.car.settings.network.networkandinternet.NetworkAndInternetScreen;
 import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.privacy.microphone.MicrophoneAccessScreen;
 import com.android.car.settings.sound.SoundSettingsScreen;
 import com.android.car.settings.wifi.hotspot.WifiHotspotScreen;
 import com.android.car.settings.wifi.togglestate.WifiSettingsScreen;
@@ -89,6 +90,10 @@ public class PreferenceScreenRegistry {
         // Register the LocationAccessScreen
         LocationAccessScreen locationAccessScreen = new LocationAccessScreen(context);
         mScreens.put(locationAccessScreen.getScreenKey(), locationAccessScreen);
+
+        // Register the MicrophoneAccessScreen
+        MicrophoneAccessScreen microphoneAccessScreen = new MicrophoneAccessScreen(context);
+        mScreens.put(microphoneAccessScreen.getScreenKey(), microphoneAccessScreen);
     }
 
     /** Returns the singleton instance. */
