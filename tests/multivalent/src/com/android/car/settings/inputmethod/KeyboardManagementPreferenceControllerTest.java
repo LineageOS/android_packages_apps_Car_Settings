@@ -1192,13 +1192,13 @@ public class KeyboardManagementPreferenceControllerTest {
 
     private void setInputMethodList(List<InputMethodInfo> list) {
         when(mInputMethodManager.getInputMethodList()).thenReturn(list);
-        if (list != null && list.size() > 0) {
+        if (list != null && !list.isEmpty()) {
             addInputMethodInfosToMap(list);
         }
     }
 
     private void setEnabledInputMethodList(List<InputMethodInfo> list) {
-        if (list == null || list.size() == 0) {
+        if (list == null || list.isEmpty()) {
             Settings.Secure.putString(mContext.getContentResolver(),
                     Settings.Secure.ENABLED_INPUT_METHODS, "");
             return;
@@ -1249,7 +1249,7 @@ public class KeyboardManagementPreferenceControllerTest {
     }
 
     private void addInputMethodInfosToMap(List<InputMethodInfo> inputMethodInfos) {
-        if (mInputMethodMap == null || mInputMethodMap.size() == 0) {
+        if (mInputMethodMap == null || mInputMethodMap.isEmpty()) {
             mInputMethodMap = inputMethodInfos.stream().collect(Collectors.toMap(
                     InputMethodInfo::getId, imi -> imi));
             return;

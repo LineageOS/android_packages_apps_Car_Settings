@@ -118,7 +118,7 @@ public class KeyboardManagementPreferenceController extends
         preferenceGroup.removeAll();
 
         List<InputMethodInfo> inputMethodInfos = mInputMethodManager.getInputMethodList();
-        if (inputMethodInfos == null || inputMethodInfos.size() == 0) {
+        if (inputMethodInfos == null || inputMethodInfos.isEmpty()) {
             return;
         }
 
