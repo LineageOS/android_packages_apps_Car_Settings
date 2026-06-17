@@ -443,8 +443,6 @@ public class NetworkRequestDialogFragment extends ObservableDialogFragment imple
         if (mFilterWifiTracker == null) {
             return;
         }
-
-        // TODO(b/119846365): Checks if we could escalate the converting effort.
         // Updates keys of scanResults into FilterWifiTracker for updating matched WifiEntries.
         if (scanResults != null) {
             mFilterWifiTracker.updateKeys(scanResults);
