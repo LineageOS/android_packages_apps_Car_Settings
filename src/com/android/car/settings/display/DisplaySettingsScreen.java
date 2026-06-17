@@ -36,6 +36,16 @@ public class DisplaySettingsScreen extends PreferenceScreen {
     }
 
     @Override
+    public Class<?> getFragmentClass() {
+        return null;
+    }
+
+    @Override
+    public String getIntentUri() {
+        return null;
+    }
+
+    @Override
     public String getScreenKey() {
         return mKey;
     }
