@@ -15,41 +15,41 @@
  */
 package com.android.car.settings.applications.appinfo
 
-import android.app.appfunctions.AppFunctionManager
+import android.app.AppInteractionManager
 import android.car.drivingstate.CarUxRestrictions
 import android.content.Context
 import com.android.car.settings.common.FragmentController
 
 /**
- * Manages a preference that links to the app function access screen for a specific agent app.
+ * Manages a preference that links to the app interaction access screen for a specific agent app.
  *
  * The preference's visibility is conditional. It will only be shown if the necessary feature
  * flags are enabled and the target application is recognized as a valid agent by the
- * [AppFunctionManager].
+ * [AppInteractionManager].
  *
  * @param context The context to use for system services and launching activities.
  * @param preferenceKey The key of the preference this controller manages.
  * @param fragmentController The controller for the parent fragment.
  * @param uxRestrictions Determines if the preference is actionable based on driving state.
- * @param appFunctionManager The system service used to validate agent applications.
+ * @param appInteractionManager The system service used to validate agent applications.
  */
 class AgentAppFunctionAccessPreferenceController @JvmOverloads constructor(
     context: Context,
     preferenceKey: String,
     fragmentController: FragmentController,
     uxRestrictions: CarUxRestrictions,
-    appFunctionManager: AppFunctionManager? =
-        context.getSystemService(AppFunctionManager::class.java)
+    appInteractionManager: AppInteractionManager? =
+        context.getSystemService(AppInteractionManager::class.java)
 ) : BaseAppFunctionAccessPreferenceController(
     context,
     preferenceKey,
     fragmentController,
     uxRestrictions,
-    appFunctionManager
+    appInteractionManager
 ) {
-    override val action: String = AppFunctionManager.ACTION_MANAGE_AGENT_APP_FUNCTION_ACCESS
+    override val action: String = AppInteractionManager.ACTION_MANAGE_AGENT_APP_INTERACTION_ACCESS
 
     override fun isValidPackage(packageName: String): Boolean {
-        return appFunctionManager?.validAgents?.contains(packageName) ?: false
+        return appInteractionManager?.validAgents?.contains(packageName) ?: false
     }
 }

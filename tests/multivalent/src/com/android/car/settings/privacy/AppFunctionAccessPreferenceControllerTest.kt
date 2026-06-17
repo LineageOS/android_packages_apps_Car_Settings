@@ -16,7 +16,7 @@
 
 package com.android.car.settings.privacy
 
-import android.app.appfunctions.AppFunctionManager
+import android.app.AppInteractionManager
 import android.car.drivingstate.CarUxRestrictions
 import android.content.Context
 import android.content.Intent
@@ -52,7 +52,7 @@ class AppFunctionAccessPreferenceControllerTest {
     private val mockFragmentController = mock<FragmentController>()
     private val mockPreference = mock<Preference>()
     private val mockPackageManager = mock<PackageManager>()
-    private val mockAppFunctionManager = mock<AppFunctionManager>()
+    private val mockAppInteractionManager = mock<AppInteractionManager>()
     private val testPermissionControllerPackage = "com.android.permissioncontroller"
 
     @get:Rule
@@ -75,7 +75,7 @@ class AppFunctionAccessPreferenceControllerTest {
             "preferenceKey",
             mockFragmentController,
             carUxRestrictions,
-            mockAppFunctionManager
+            mockAppInteractionManager
         )
         PreferenceControllerTestUtil.assignPreference(preferenceController, mockPreference)
         doNothing().whenever(context).startActivity(any())
@@ -83,7 +83,7 @@ class AppFunctionAccessPreferenceControllerTest {
 
     @Test
     @EnableFlags(
-        android.permission.flags.Flags.FLAG_APP_FUNCTION_ACCESS_UI_ENABLED,
+        android.permission.flags.Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED,
         com.android.car.settings.Flags.FLAG_APP_FUNCTION_ACCESS_PERMISSIONS_UI
     )
     fun getAvailabilityStatus_isAvailable() {
@@ -93,7 +93,7 @@ class AppFunctionAccessPreferenceControllerTest {
 
     @Test
     @EnableFlags(
-        android.permission.flags.Flags.FLAG_APP_FUNCTION_ACCESS_UI_ENABLED,
+        android.permission.flags.Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED,
         com.android.car.settings.Flags.FLAG_APP_FUNCTION_ACCESS_PERMISSIONS_UI
     )
     fun getAvailabilityStatus_isConditionallyUnavailable_whenManagerIsNull() {
@@ -102,7 +102,7 @@ class AppFunctionAccessPreferenceControllerTest {
             "preferenceKey",
             mockFragmentController,
             CarUxRestrictions.Builder(true, CarUxRestrictions.UX_RESTRICTIONS_BASELINE, 0).build(),
-            /* appFunctionManager= */
+            /* appInteractionManager= */
             null
         )
         assertThat(controllerWithNullManager.availabilityStatus)
@@ -110,7 +110,7 @@ class AppFunctionAccessPreferenceControllerTest {
     }
 
     @Test
-    @DisableFlags(android.permission.flags.Flags.FLAG_APP_FUNCTION_ACCESS_UI_ENABLED)
+    @DisableFlags(android.permission.flags.Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
     fun getAvailabilityStatus_isConditionallyUnavailable_whenMissingCoreFlag() {
         assertThat(preferenceController.availabilityStatus)
             .isEqualTo(PreferenceController.CONDITIONALLY_UNAVAILABLE)
@@ -144,7 +144,9 @@ class AppFunctionAccessPreferenceControllerTest {
         verify(context).startActivity(intentCaptor.capture())
 
         val intent = intentCaptor.value
-        assertThat(intent.action).isEqualTo(AppFunctionManager.ACTION_MANAGE_APP_FUNCTION_ACCESS)
+        assertThat(
+            intent.action
+        ).isEqualTo(AppInteractionManager.ACTION_MANAGE_APP_INTERACTION_ACCESS)
         assertThat(intent.getPackage()).isEqualTo(testPermissionControllerPackage)
     }
 }
