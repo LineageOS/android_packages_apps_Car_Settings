@@ -153,7 +153,7 @@ public abstract class SettingsQCItem {
         try {
             Constructor<? extends SettingsQCItem> constructor =
                     qcItem.getConstructor(Context.class);
-            Object[] params = new Object[]{context.getApplicationContext()};
+            Object[] params = {context.getApplicationContext()};
             return constructor.newInstance(params);
         } catch (NoSuchMethodException | InstantiationException | IllegalArgumentException
                 | InvocationTargetException | IllegalAccessException e) {

@@ -26,7 +26,7 @@ import com.android.car.settings.common.FragmentController;
 /** Business logic for the lock pin picker preference. */
 public class PinLockPreferenceController extends LockTypeBasePreferenceController {
 
-    private static final int[] ALLOWED_PASSWORD_QUALITIES = new int[]{
+    private static final int[] ALLOWED_PASSWORD_QUALITIES = {
             DevicePolicyManager.PASSWORD_QUALITY_NUMERIC,
             DevicePolicyManager.PASSWORD_QUALITY_NUMERIC_COMPLEX
     };

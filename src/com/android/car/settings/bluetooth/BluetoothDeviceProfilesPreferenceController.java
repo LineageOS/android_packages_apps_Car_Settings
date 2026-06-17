@@ -29,7 +29,11 @@ import androidx.annotation.VisibleForTesting;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
 
+import com.android.car.settings.R;
+import com.android.car.settings.bluetooth.togglestate.BluetoothProfileStore;
 import com.android.car.settings.common.FragmentController;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.settingslib.bluetooth.LocalBluetoothManager;
 import com.android.settingslib.bluetooth.LocalBluetoothProfile;
 
@@ -47,9 +51,29 @@ public class BluetoothDeviceProfilesPreferenceController extends
                 BluetoothDeviceProfilePreference profilePref =
                         (BluetoothDeviceProfilePreference) preference;
                 LocalBluetoothProfile profile = profilePref.getProfile();
-                profile.setEnabled(profilePref.getCachedDevice().getDevice(), isChecked);
+                ExportedPreference exportedPref = getExportedPreference(profile);
+                if (exportedPref != null) {
+                    String dynamicKey = BluetoothProfileStore.getKeyForDevice(
+                            exportedPref.getKey(), profilePref.getCachedDevice().getAddress());
+                    exportedPref.getPreferenceStorage().setValue(
+                            dynamicKey, Boolean.class, isChecked);
+                } else {
+                    profile.setEnabled(profilePref.getCachedDevice().getDevice(), isChecked);
+                }
                 return true;
             };
+
+    private ExportedPreference getExportedPreference(LocalBluetoothProfile profile) {
+        String baseKey = getBaseKeyForProfile(profile);
+        if (baseKey == null) return null;
+        String screenKey = getContext().getString(R.string.psk_bluetooth_device_details);
+        return PreferenceScreenRegistry.getInstance(getContext())
+                .getExportedPreference(screenKey, baseKey);
+    }
+
+    private String getBaseKeyForProfile(LocalBluetoothProfile profile) {
+        return BluetoothProfileStore.getBaseKeyForProfileId(profile.getProfileId());
+    }
 
     public BluetoothDeviceProfilesPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {

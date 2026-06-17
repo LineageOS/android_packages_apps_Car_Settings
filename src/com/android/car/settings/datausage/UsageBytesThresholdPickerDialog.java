@@ -94,7 +94,7 @@ public class UsageBytesThresholdPickerDialog extends CarUiDialogFragment {
         MeasureFormat formatter = MeasureFormat.getInstance(
                 getContext().getResources().getConfiguration().locale,
                 MeasureFormat.FormatWidth.SHORT);
-        String[] units = new String[] {
+        String[] units = {
             formatter.getUnitDisplayName(MeasureUnit.MEGABYTE),
             formatter.getUnitDisplayName(MeasureUnit.GIGABYTE)
         };

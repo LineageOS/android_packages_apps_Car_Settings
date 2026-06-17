@@ -18,10 +18,12 @@ package com.android.car.settings.bluetooth.togglestate
 
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
+import android.bluetooth.BluetoothManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import androidx.core.content.IntentCompat
 import com.android.car.settings.bluetooth.BluetoothUtils
 import com.android.car.settings.common.Logger
 import com.android.car.settings.preferenceservice.ItemizableStore
@@ -43,7 +45,7 @@ class BluetoothConnectionStore @JvmOverloads constructor(
 
     private val logger = Logger(BluetoothConnectionStore::class.java)
     private val bluetoothAdapter: BluetoothAdapter? by lazy {
-        BluetoothAdapter.getDefaultAdapter()
+        context.getSystemService(BluetoothManager::class.java)?.adapter
     }
 
     private val keyCoder =
@@ -52,7 +54,11 @@ class BluetoothConnectionStore @JvmOverloads constructor(
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val action = intent.action
-            val device = intent.getParcelableExtra<BluetoothDevice>(BluetoothDevice.EXTRA_DEVICE)
+            val device = IntentCompat.getParcelableExtra(
+                intent,
+                BluetoothDevice.EXTRA_DEVICE,
+                BluetoothDevice::class.java
+            )
             if (device != null && (BluetoothDevice.ACTION_ACL_CONNECTED == action ||
                         BluetoothDevice.ACTION_ACL_DISCONNECTED == action)) {
                 logger.d("onReceive action=$action, device=${device.address}")
@@ -79,10 +85,14 @@ class BluetoothConnectionStore @JvmOverloads constructor(
         }
         val validatedParams = keyCoder.decode(key) ?: return null
         val address = validatedParams.getRequired("device_address")
-        val device = getDeviceForAddress(address) ?: return false as? T
+        // Safe cast as we've validated that T is Boolean above.
+        @Suppress("UNCHECKED_CAST")
+        val device = getDeviceForAddress(address) ?: return false as T
         val isConnected = device.isConnected
         logger.d("getValue key=$key, address=$address, isConnected=$isConnected")
-        return isConnected as? T
+        // Safe cast as we've validated that T is Boolean above.
+        @Suppress("UNCHECKED_CAST")
+        return isConnected as T
     }
 
     override fun contains(key: String): Boolean {

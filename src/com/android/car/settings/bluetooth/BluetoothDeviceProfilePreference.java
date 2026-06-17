@@ -22,6 +22,10 @@ import android.content.Context;
 
 import androidx.annotation.VisibleForTesting;
 
+import com.android.car.settings.R;
+import com.android.car.settings.bluetooth.togglestate.BluetoothProfileStore;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.ui.preference.CarUiSwitchPreference;
 import com.android.settingslib.bluetooth.CachedBluetoothDevice;
 import com.android.settingslib.bluetooth.LocalBluetoothProfile;
@@ -75,11 +79,31 @@ public class BluetoothDeviceProfilePreference extends CarUiSwitchPreference {
     @VisibleForTesting
     void refreshUi() {
         setEnabled(!mCachedDevice.isBusy());
-        if (mProfile instanceof PanProfile) {
-            setChecked(
-                    mProfile.getConnectionStatus(mCachedDevice.getDevice()) == STATE_CONNECTED);
+        ExportedPreference exportedPref = getExportedPreference();
+        if (exportedPref != null) {
+            String dynamicKey = BluetoothProfileStore.getKeyForDevice(
+                    exportedPref.getKey(), mCachedDevice.getAddress());
+            setChecked(Boolean.TRUE.equals(
+                    exportedPref.getPreferenceStorage().getValue(dynamicKey, Boolean.class)));
         } else {
-            setChecked(mProfile.isEnabled(mCachedDevice.getDevice()));
+            if (mProfile instanceof PanProfile) {
+                setChecked(
+                        mProfile.getConnectionStatus(mCachedDevice.getDevice()) == STATE_CONNECTED);
+            } else {
+                setChecked(mProfile.isEnabled(mCachedDevice.getDevice()));
+            }
         }
+    }
+
+    private ExportedPreference getExportedPreference() {
+        String baseKey = getBaseKeyForProfile(mProfile);
+        if (baseKey == null) return null;
+        String screenKey = getContext().getString(R.string.psk_bluetooth_device_details);
+        return PreferenceScreenRegistry.getInstance(getContext())
+                .getExportedPreference(screenKey, baseKey);
+    }
+
+    private String getBaseKeyForProfile(LocalBluetoothProfile profile) {
+        return BluetoothProfileStore.getBaseKeyForProfileId(profile.getProfileId());
     }
 }

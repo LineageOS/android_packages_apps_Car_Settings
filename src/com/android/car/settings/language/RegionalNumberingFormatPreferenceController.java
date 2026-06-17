@@ -40,11 +40,11 @@ public class RegionalNumberingFormatPreferenceController
     public static final String NUMBERING_FORMAT_DEFAULT = "default";
     public static final String NUMBERING_FORMAT_LATIN = "latn";
     public static final String NUMBERING_FORMAT_ARABIC = "arab";
-    public static final String[] NUMBERING_FORMATS = new String[] {
+    public static final String[] NUMBERING_FORMATS = {
             NUMBERING_FORMAT_DEFAULT,
             NUMBERING_FORMAT_LATIN,
             NUMBERING_FORMAT_ARABIC};
-    public static final String[] DEFAULT_NUMBERING_SYSTEM_LANGUAGES = new String[] {"ar"};
+    public static final String[] DEFAULT_NUMBERING_SYSTEM_LANGUAGES = {"ar"};
 
     public RegionalNumberingFormatPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {

@@ -160,6 +160,9 @@
     <string name="pk_bluetooth_device_picker" translatable="false">bluetooth_device_picker</string>
     <string name="pk_bluetooth_state_switch" translatable="false">bluetooth_state_switch</string>
     <string name="pk_bluetooth_device_connection_state" translatable="false">bluetooth_device_connection_state</string>
+    <string name="pk_bluetooth_profile_phone_calls" translatable="false">bluetooth_profile_phone_calls</string>
+    <string name="pk_bluetooth_profile_media_audio" translatable="false">bluetooth_profile_media_audio</string>
+    <string name="pk_bluetooth_profile_internet_access" translatable="false">bluetooth_profile_internet_access</string>
 
     <!-- Notifications Settings -->
     <string name="pk_notifications_settings_recently_sent" translatable="false">
