@@ -29,4 +29,9 @@
     <string name="base_range_hint" translatable="false">
         This is a seekbar/slider that supports integer values within the defined range. Setting an integer value will update the slider position.
     </string>
+
+    <!-- Read-only Preference Hint -->
+    <string name="base_read_only_hint" translatable="false">
+        This is a read-only setting that can only be viewed and not directly modified.
+    </string>
 </resources>

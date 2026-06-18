@@ -62,6 +62,12 @@ abstract class WritableDeviceState(
         try {
             val store = exportedPref.preferenceStorage
             val meta = exportedPref.metadata
+            if (meta.isReadOnly()) {
+                return ActionSummary(
+                    id = key,
+                    result = "Failed to set $key: Setting is read-only"
+                )
+            }
             val valueType = meta.valueType
             if (valueType == null) {
                 return ActionSummary(
@@ -100,6 +106,12 @@ abstract class WritableDeviceState(
         try {
             val store = exportedPref.preferenceStorage
             val meta = exportedPref.metadata
+            if (meta.isReadOnly()) {
+                return ActionSummary(
+                    id = key,
+                    result = "Failed to offset $key: Setting is read-only"
+                )
+            }
             val valueType = meta.valueType
             if (valueType == null) {
                 return ActionSummary(
@@ -149,6 +161,12 @@ abstract class WritableDeviceState(
         try {
             val store = exportedPref.preferenceStorage
             val meta = exportedPref.metadata
+            if (meta.isReadOnly()) {
+                return ActionSummary(
+                    id = key,
+                    result = "Failed to adjust $key: Setting is read-only"
+                )
+            }
             val valueType = meta.valueType
             if (valueType == null) {
                 return ActionSummary(
