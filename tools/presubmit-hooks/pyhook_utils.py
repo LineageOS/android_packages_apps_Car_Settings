@@ -2,13 +2,14 @@ import os
 import re
 import subprocess
 import sys
+from typing import List, Set
 
 EXIT_CODE_SUCCESS = 0
 EXIT_CODE_BLOCKING = 1
 EXIT_CODE_WARNING = 77
 
 
-def get_git_modified_files(commit):
+def get_git_modified_files(commit: str) -> List[str]:
     """Returns a list of files modified in the given commit.
 
     Args:
@@ -38,7 +39,7 @@ def get_git_modified_files(commit):
         return []
 
 
-def get_git_modified_lines(file_path, commit):
+def get_git_modified_lines(file_path: str, commit: str) -> Set[int]:
     """Returns a set of modified line numbers in the given commit.
 
     Args:
@@ -86,7 +87,9 @@ def get_git_modified_lines(file_path, commit):
         return set()
 
 
-def check_string_inclusion(file_path, line_num, search_string):
+def check_string_inclusion(
+    file_path: str, line_num: int, search_string: str
+) -> bool:
     """Checks if a specific line in a file contains a given search string.
 
     Args:
@@ -116,7 +119,9 @@ def check_string_inclusion(file_path, line_num, search_string):
     return False
 
 
-def run_checks_in_directory(dir_path, commit, is_blocking):
+def run_checks_in_directory(
+    dir_path: str, commit: str, is_blocking: bool
+) -> int:
     """Discovers and runs check scripts in a directory.
 
     Args:
@@ -165,3 +170,80 @@ def run_checks_in_directory(dir_path, commit, is_blocking):
     if has_issues:
         return EXIT_CODE_BLOCKING if is_blocking else EXIT_CODE_WARNING
     return EXIT_CODE_SUCCESS
+
+
+def strip_comments(content: str) -> str:
+    """Strips block (/* ... */) and line (// ...) comments from code content.
+
+    Args:
+        content: The code content string.
+
+    Returns:
+        The content string with comments removed.
+
+    Examples:
+        >>> strip_comments("int x = 4; /* block comment */")
+        'int x = 4; '
+        >>> strip_comments("/** Javadoc */\\nclass MyClass")
+        '\\nclass MyClass'
+        >>> strip_comments("val y = 5 // Kotlin line comment")
+        'val y = 5 '
+    """
+    content = re.sub(r"/\*.*?\*/", "", content, flags=re.DOTALL)
+    content = re.sub(r"//.*", "", content)
+    return content
+
+
+def is_subclass_of(content: str, parent_class: str) -> bool:
+    """Checks if content defines a class extending or subclassing parent_class.
+
+    Args:
+        content: The code content string (ideally with comments stripped).
+        parent_class: The name of the parent class.
+
+    Returns:
+        True if the content subclasses the parent_class, False otherwise.
+
+    Examples:
+        >>> is_subclass_of(
+        ...     "class MyScreen : PreferenceScreen", "PreferenceScreen"
+        ... )
+        True
+        >>> is_subclass_of(
+        ...     "class MyScreen extends PreferenceScreen",
+        ...     "PreferenceScreen",
+        ... )
+        True
+    """
+    return (
+        f"extends {parent_class}" in content
+        or re.search(rf':\s*{parent_class}', content) is not None
+    )
+
+
+def is_returning_null(content: str, method_name: str) -> bool:
+    """Checks if a method in the content is overridden to return null.
+
+    Args:
+        content: The code content string (ideally with comments stripped).
+        method_name: The name of the method to check.
+
+    Returns:
+        True if the method is overridden to return null, False otherwise.
+
+    Examples:
+        >>> is_returning_null(
+        ...     "fun getFragmentClass() = null", "getFragmentClass"
+        ... )
+        True
+        >>> is_returning_null(
+        ...     "Class<?> getFragmentClass() { return null; }",
+        ...     "getFragmentClass",
+        ... )
+        True
+    """
+    pattern = (
+        rf"{method_name}\s*\(\s*\)[^{{=]*?"
+        rf"(?:=\s*null|{{\s*return\s+null\s*;?\s*}})"
+    )
+    return re.search(pattern, content, re.DOTALL) is not None
