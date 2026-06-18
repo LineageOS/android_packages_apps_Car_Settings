@@ -209,7 +209,7 @@ public class StorageAsyncLoaderTest {
         when(mMockSource.getStatsForPackage(any(), anyString(), any(UserHandle.class)))
                 .thenThrow(new PackageManager.NameNotFoundException());
 
-        SparseArray<StorageAsyncLoader.AppsStorageResult> result = mLoader.loadInBackground();
+        mLoader.loadInBackground();
 
         // Should not crash.
     }
