@@ -955,6 +955,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="computer_control_automation_agent_list_empty_title"/>
       <item type="string" name="computer_control_automation_agent_list_header"/>
       <item type="string" name="computer_control_automation_agent_list_of_target_empty_title"/>
+      <item type="string" name="computer_control_automation_agents_allowed"/>
       <item type="string" name="computer_control_automation_always_allow"/>
       <item type="string" name="computer_control_automation_apps_allowed"/>
       <item type="string" name="computer_control_automation_ask_every_time"/>
@@ -967,8 +968,10 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="computer_control_automation_dont_allow"/>
       <item type="string" name="computer_control_automation_footer_requirement"/>
       <item type="string" name="computer_control_automation_footer_summary"/>
+      <item type="string" name="computer_control_automation_no_agents_allowed"/>
       <item type="string" name="computer_control_automation_no_apps_allowed"/>
       <item type="string" name="computer_control_automation_other_digital_assistants"/>
+      <item type="string" name="computer_control_automation_page_summary"/>
       <item type="string" name="computer_control_automation_page_title"/>
       <item type="string" name="computer_control_automation_sub_heading"/>
       <item type="string" name="computer_control_automation_sub_heading_non_default_assistant"/>

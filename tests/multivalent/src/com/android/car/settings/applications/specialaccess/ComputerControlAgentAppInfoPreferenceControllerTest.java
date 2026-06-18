@@ -28,6 +28,7 @@ import static org.mockito.Mockito.when;
 
 import android.car.drivingstate.CarUxRestrictions;
 import android.companion.virtual.VirtualDeviceManager;
+import android.companion.virtual.computercontrol.ComputerControlConsentManager;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
@@ -40,6 +41,7 @@ import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.android.car.settings.Flags;
+import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.testutils.TestLifecycleOwner;
@@ -50,6 +52,9 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @RunWith(AndroidJUnit4.class)
 public class ComputerControlAgentAppInfoPreferenceControllerTest {
@@ -72,6 +77,8 @@ public class ComputerControlAgentAppInfoPreferenceControllerTest {
     private PackageManager mMockPackageManager;
     @Mock
     private VirtualDeviceManager mMockVirtualDeviceManager;
+    @Mock
+    private ComputerControlConsentManager mMockConsentManager;
 
     @Before
     public void setUp() {
@@ -79,6 +86,8 @@ public class ComputerControlAgentAppInfoPreferenceControllerTest {
         mSetFlagsRule.enableFlags(Flags.FLAG_COMPUTER_CONTROL_PERMISSIONS);
         mLifecycleOwner = new TestLifecycleOwner();
         when(mContext.getPackageManager()).thenReturn(mMockPackageManager);
+        when(mMockVirtualDeviceManager.getComputerControlConsentManager())
+                .thenReturn(mMockConsentManager);
 
         mCarUxRestrictions = new CarUxRestrictions.Builder(
                 /* reqOpt= */ true,
@@ -132,6 +141,34 @@ public class ComputerControlAgentAppInfoPreferenceControllerTest {
         mPreferenceController.setApplicationInfo(mAppInfo);
 
         assertThat(mPreferenceController.getAvailabilityStatus()).isEqualTo(AVAILABLE);
+    }
+
+    @Test
+    public void updateState_noConsents_setsFallbackSummary() {
+        when(mMockConsentManager.getUserConsents(eq(mAppInfo.uid), eq(PACKAGE_NAME)))
+                .thenReturn(new HashMap<>());
+
+        setUpPreferenceController();
+        mPreferenceController.setApplicationInfo(mAppInfo);
+        mPreferenceController.updateState(mPreference);
+
+        assertThat(mPreference.getSummary()).isEqualTo(
+                mContext.getString(R.string.computer_control_automation_no_apps_allowed));
+    }
+
+    @Test
+    public void updateState_hasConsents_setsPluralSummary() {
+        Map<String, Integer> consents = new HashMap<>();
+        consents.put("target1", ComputerControlConsentManager.ALLOWED);
+        when(mMockConsentManager.getUserConsents(eq(mAppInfo.uid), eq(PACKAGE_NAME)))
+                .thenReturn(consents);
+
+        setUpPreferenceController();
+        mPreferenceController.setApplicationInfo(mAppInfo);
+        mPreferenceController.updateState(mPreference);
+
+        assertThat(mPreference.getSummary()).isNotNull();
+        assertThat(mPreference.getSummary().toString()).contains("allowed");
     }
 
     private void setUpPreferenceController() {

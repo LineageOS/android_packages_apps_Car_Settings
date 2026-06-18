@@ -2465,6 +2465,12 @@
     <!-- Computer Control automation settings screen, all apps removed toast [CHAR LIMIT=50] -->
     <string name="computer_control_automation_automatable_all_apps_removed">Apps removed</string>
     <string name="computer_control_automation_ask_every_time">Ask every time</string>
+    <string name="computer_control_automation_page_summary">Allow digital assistants to see and interact with screen content to help you complete tasks</string>
+    <string name="computer_control_automation_no_agents_allowed">No digital assistants</string>
+    <string name="computer_control_automation_agents_allowed">{count, plural,
+        =1      {1 digital assistant}
+        other   {# digital assistants}
+        }</string>
     <string name="computer_control_automation_always_allow">Always allow</string>
     <string name="computer_control_automation_dont_allow">Don\u2019t allow</string>
     <string name="computer_control_automation_target_app_sub_heading">Using screen automation on <xliff:g id="target_app_name" example="Target App">%1$s</xliff:g></string>
