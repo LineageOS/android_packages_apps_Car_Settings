@@ -18,7 +18,9 @@ package com.android.car.settings.network.mobile
 
 import android.content.Context
 import com.android.car.settings.R
+import com.android.car.settings.network.MobileNetworkFragment
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen
+import com.android.car.settings.trampoline.SettingsLaunchpadActivity
 
 /**
  * PreferenceScreen implementation for Mobile Network.
@@ -30,9 +32,9 @@ class MobileNetworkScreen(context: Context) : PreferenceScreen(context) {
         registerPreference(MobileDataTogglePreference(context))
     }
 
-    override fun getFragmentClass(): Class<*>? = null
+    override fun getFragmentClass(): Class<*> = MobileNetworkFragment::class.java
 
-    override fun getIntentUri(): String? = null
+    override fun getIntentUri(): String = SettingsLaunchpadActivity.createIntentUri(screenKey)
 
     override fun getScreenKey(): String = screenKey
 

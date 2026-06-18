@@ -18,7 +18,9 @@ package com.android.car.settings.bluetooth.togglestate
 
 import android.content.Context
 import com.android.car.settings.R
+import com.android.car.settings.bluetooth.BluetoothSettingsFragment
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen
+import com.android.car.settings.trampoline.SettingsLaunchpadActivity
 
 /**
  * PreferenceScreen implementation for Bluetooth settings.
@@ -30,9 +32,9 @@ class BluetoothSettingsScreen(context: Context) : PreferenceScreen(context) {
         registerPreference(BluetoothStateSwitchPreference(context))
     }
 
-    override fun getFragmentClass(): Class<*>? = null
+    override fun getFragmentClass(): Class<*> = BluetoothSettingsFragment::class.java
 
-    override fun getIntentUri(): String? = null
+    override fun getIntentUri(): String = SettingsLaunchpadActivity.createIntentUri(screenKey)
 
     override fun getScreenKey(): String = screenKey
 

@@ -20,6 +20,7 @@ import android.content.Context;
 
 import com.android.car.settings.R;
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.trampoline.SettingsLaunchpadActivity;
 
 /**
  * PreferenceScreen implementation for Display Settings.
@@ -37,12 +38,12 @@ public class DisplaySettingsScreen extends PreferenceScreen {
 
     @Override
     public Class<?> getFragmentClass() {
-        return null;
+        return DisplaySettingsFragment.class;
     }
 
     @Override
     public String getIntentUri() {
-        return null;
+        return SettingsLaunchpadActivity.createIntentUri(getScreenKey());
     }
 
     @Override
