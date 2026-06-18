@@ -16,20 +16,27 @@
 
 package com.android.car.settings.appfunctions.devicestate
 
-import androidx.appfunctions.AppFunctionContext
-import androidx.appfunctions.service.AppFunction
+import android.content.Context
+import androidx.annotation.RequiresApi
+import androidx.appfunctions.AppFunction
+import androidx.appfunctions.AppFunctionService
+import androidx.appfunctions.AppFunctionServiceEntryPoint
 import java.util.Locale
 
 /**
  * Entry point for the device_assistance AppFunctions.
  * This class maps high-level agent requests to internal logic delegates using a shared [HeadlessFragmentHost].
  */
-class DeviceStateAppFunctions {
+@RequiresApi(36)
+@AppFunctionServiceEntryPoint(
+    serviceName = "CarSettingsAppFunctionService",
+    appFunctionXmlFileName = "app_functions"
+)
+abstract class DeviceStateAppFunctions : AppFunctionService() {
 
     private var registry: DeviceStateRegistry? = null
 
-    private fun getRegistry(appFunctionContext: AppFunctionContext): DeviceStateRegistry {
-        val context = appFunctionContext.context
+    private fun getRegistry(context: Context): DeviceStateRegistry {
         return registry ?: DeviceStateRegistry(context).also { registry = it }
     }
 
@@ -49,11 +56,10 @@ class DeviceStateAppFunctions {
      */
     @AppFunction(isEnabled = true, isDescribedByKDoc = true)
     suspend fun getSettingsInfo(
-        appFunctionContext: AppFunctionContext,
         categories: List<String>
     ): List<PerScreenDeviceStates> {
         val results = mutableListOf<PerScreenDeviceStates>()
-        val registry = getRegistry(appFunctionContext)
+        val registry = getRegistry(this)
 
         for (category in categories) {
             val response = registry.getDelegateForCategory(category)?.fetchStates()
@@ -74,11 +80,10 @@ class DeviceStateAppFunctions {
      */
     @AppFunction(isEnabled = true, isDescribedByKDoc = true)
     suspend fun getSettingValue(
-        appFunctionContext: AppFunctionContext,
         key: String,
         itemizationKeys: List<String>? = null
     ): DeviceStateItem {
-        val registry = getRegistry(appFunctionContext)
+        val registry = getRegistry(this)
         val reader = findReaderForKey(registry, key)
             ?: throw IllegalArgumentException("Setting $key is not readable")
         return reader.getSettingValue(key, itemizationKeys)
@@ -93,10 +98,8 @@ class DeviceStateAppFunctions {
      * For example key may reference an audio channel to adjust volume or a Bluetooth device to connect to.
      */
     @AppFunction(isEnabled = true, isDescribedByKDoc = true)
-    suspend fun getDeviceStateMetadata(
-        appFunctionContext: AppFunctionContext
-    ): DeviceStateMetadataResponse {
-        val registry = getRegistry(appFunctionContext)
+    suspend fun getDeviceStateMetadata(): DeviceStateMetadataResponse {
+        val registry = getRegistry(this)
         val metadataResponse = fetchMetadata(registry)
 
         return metadataResponse.toPublicModel()
@@ -126,12 +129,11 @@ class DeviceStateAppFunctions {
      */
     @AppFunction(isEnabled = true, isDescribedByKDoc = true)
     suspend fun setToValue(
-        appFunctionContext: AppFunctionContext,
         key: String,
         value: String,
         itemizationKeys: List<String>? = null
     ): ActionSummary {
-        val registry = getRegistry(appFunctionContext)
+        val registry = getRegistry(this)
         val modifier = findModifierForKey(registry, key)
         return modifier?.setToValue(key, value, itemizationKeys)
             ?: ActionSummary(id = key, result = "Setting $key to $value is not supported")
@@ -146,12 +148,11 @@ class DeviceStateAppFunctions {
      */
     @AppFunction(isEnabled = false, isDescribedByKDoc = true)
     suspend fun offsetByValue(
-        appFunctionContext: AppFunctionContext,
         key: String,
         offset: Double,
         itemizationKeys: List<String>? = null
     ): ActionSummary {
-        val registry = getRegistry(appFunctionContext)
+        val registry = getRegistry(this)
         val modifier = findModifierForKey(registry, key)
         return modifier?.offsetByValue(key, offset, itemizationKeys)
             ?: ActionSummary(id = key, result = "Offsetting $key by $offset is not supported")
@@ -166,12 +167,11 @@ class DeviceStateAppFunctions {
      */
     @AppFunction(isEnabled = false, isDescribedByKDoc = true)
     suspend fun adjustByPercentage(
-        appFunctionContext: AppFunctionContext,
         key: String,
         percentage: Int,
         itemizationKeys: List<String>? = null
     ): ActionSummary {
-        val registry = getRegistry(appFunctionContext)
+        val registry = getRegistry(this)
         val modifier = findModifierForKey(registry, key)
         return modifier?.adjustByPercentage(key, percentage, itemizationKeys)
             ?: ActionSummary(

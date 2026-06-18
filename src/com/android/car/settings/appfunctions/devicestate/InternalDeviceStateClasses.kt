@@ -55,7 +55,9 @@ data class InternalPerScreenMetadata(
     /** The list of metadata for individual device state items on this screen. */
     val deviceStateItemsMetadata: List<DeviceStateItemMetadata>,
     /** The type of itemization for this screen, if applicable. */
-    val type: String? = null
+    val type: String? = null,
+    /** The Intent URI entry point for this screen (optional). */
+    val intentUri: String? = null
 )
 
 /**

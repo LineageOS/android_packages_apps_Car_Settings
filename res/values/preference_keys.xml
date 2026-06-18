@@ -355,6 +355,12 @@
         wifi_control_hide_system_switch
     </string>
     <string name="pk_more_special_access" translatable="false">more_special_access</string>
+    <string name="pk_computer_control_special_access_entry" translatable="false">computer_control_special_access_entry</string>
+    <string name="pk_app_details_target_computer_control" translatable="false">app_details_target_computer_control</string>
+    <string name="pk_app_details_agent_computer_control" translatable="false">app_details_agent_computer_control</string>
+    <string name="psk_computer_control_special_access_fragment" translatable="false">computer_control_special_access_fragment</string>
+    <string name="psk_computer_control_agent_fragment" translatable="false">computer_control_agent_fragment</string>
+    <string name="psk_computer_control_target_fragment" translatable="false">computer_control_target_fragment</string>
 
     <!-- Accounts -->
     <string name="pk_account_list" translatable="false">account_list</string>

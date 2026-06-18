@@ -37,6 +37,10 @@ class BluetoothDeviceDetailsScreen(context: Context) : PreferenceScreen(context)
         registerPreference(internetAccessPreference)
     }
 
+    override fun getFragmentClass(): Class<*>? = null
+
+    override fun getIntentUri(): String? = null
+
     override fun getScreenKey(): String = screenKey
 
     override fun getTitleResId(): Int = R.string.bluetooth_settings_title

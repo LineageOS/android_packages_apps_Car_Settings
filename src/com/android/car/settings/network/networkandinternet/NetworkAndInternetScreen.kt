@@ -36,6 +36,10 @@ class NetworkAndInternetScreen(context: Context) : PreferenceScreen(context) {
         )
     }
 
+    override fun getFragmentClass(): Class<*>? = null
+
+    override fun getIntentUri(): String? = null
+
     override fun getScreenKey(): String = screenKey
 
     override fun getTitleResId(): Int = R.string.network_and_internet

@@ -20,7 +20,9 @@ import android.content.Context;
 
 import com.android.car.settings.R;
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.trampoline.SettingsLaunchpadActivity;
 import com.android.car.settings.wifi.WifiHotspotStateSwitchPreference;
+import com.android.car.settings.wifi.WifiTetherFragment;
 
 /**
  * PreferenceScreen implementation for Wi-Fi Hotspot.
@@ -34,6 +36,16 @@ public class WifiHotspotScreen extends PreferenceScreen {
 
         // Register the preference using the standalone definition class
         registerPreference(new WifiHotspotStateSwitchPreference(context));
+    }
+
+    @Override
+    public Class<?> getFragmentClass() {
+        return WifiTetherFragment.class;
+    }
+
+    @Override
+    public String getIntentUri() {
+        return SettingsLaunchpadActivity.createIntentUri(mKey);
     }
 
     @Override

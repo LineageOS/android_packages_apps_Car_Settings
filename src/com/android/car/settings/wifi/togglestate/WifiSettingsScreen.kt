@@ -30,6 +30,10 @@ class WifiSettingsScreen(context: Context) : PreferenceScreen(context) {
         registerPreference(WifiStateSwitchPreference(context))
     }
 
+    override fun getFragmentClass(): Class<*>? = null
+
+    override fun getIntentUri(): String? = null
+
     override fun getScreenKey(): String = screenKey
 
     override fun getTitleResId(): Int = R.string.wifi_settings
