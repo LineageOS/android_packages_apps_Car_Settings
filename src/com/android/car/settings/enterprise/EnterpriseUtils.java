@@ -265,7 +265,6 @@ public final class EnterpriseUtils {
 
         Bundle adminDetails = null;
         if (admin.component == null) {
-            DevicePolicyManager devicePolicyManager = getDevicePolicyManager(context);
             admin.component = adminDetails.getParcelable(DevicePolicyManager.EXTRA_DEVICE_ADMIN);
         }
 
