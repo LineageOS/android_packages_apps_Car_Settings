@@ -16,21 +16,18 @@
 
 package com.android.car.settings.privacy;
 
-import android.annotation.FlaggedApi;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
 import android.hardware.SensorPrivacyManager;
 
 import androidx.preference.Preference;
 
-import com.android.car.settings.Flags;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceController;
 
 /**
  * Controller for displaying microphone access page.
  */
-@FlaggedApi(Flags.FLAG_MICROPHONE_PRIVACY_UPDATES)
 public class MicrophoneAccessPreferenceController extends PreferenceController<Preference> {
     private final SensorPrivacyManager mSensorPrivacyManager;
 
@@ -47,9 +44,6 @@ public class MicrophoneAccessPreferenceController extends PreferenceController<P
 
     @Override
     protected int getDefaultAvailabilityStatus() {
-        if (!Flags.microphonePrivacyUpdates()) {
-            return CONDITIONALLY_UNAVAILABLE;
-        }
         boolean hasFeatureMicrophoneToggle = mSensorPrivacyManager.supportsSensorToggle(
                 SensorPrivacyManager.Sensors.MICROPHONE);
         return hasFeatureMicrophoneToggle ? AVAILABLE : CONDITIONALLY_UNAVAILABLE;

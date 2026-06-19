@@ -17,7 +17,6 @@
 package com.android.car.settings.privacy;
 
 import android.Manifest;
-import android.annotation.FlaggedApi;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
 import android.content.pm.PackageInfo;
@@ -26,7 +25,6 @@ import android.hardware.SensorPrivacyManager;
 import android.os.Process;
 import android.os.UserHandle;
 
-import com.android.car.settings.Flags;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.Logger;
 import com.android.car.settings.common.LogicalPreferenceGroup;
@@ -35,7 +33,6 @@ import com.android.internal.annotations.VisibleForTesting;
 
 import java.util.List;
 
-@FlaggedApi(Flags.FLAG_MICROPHONE_PRIVACY_UPDATES)
 public class MicrophoneInfotainmentAppsPreferenceController extends
         PrivacyBasePreferenceController<LogicalPreferenceGroup> {
     private static final Logger LOG =
