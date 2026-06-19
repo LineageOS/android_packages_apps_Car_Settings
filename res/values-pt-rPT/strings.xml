@@ -247,6 +247,12 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Telemóvel"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Multimédia"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Chamadas telefónicas"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Áudio de multimédia"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Acesso à Internet"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Botão do perfil de chamadas telefónicas"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Botão do perfil de áudio de multimédia"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"Botão do perfil de acesso à Internet"</string>
     <string name="language_settings" msgid="2079258598337245546">"Idiomas"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Idiomas e introdução"</string>
     <string name="regional_numbering_format_title" msgid="3061584872654291093">"Formato de numeração"</string>
@@ -464,6 +470,8 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Controlo de Wi-Fi"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"O controlo de Wi-Fi permite a uma aplicação ativar ou desativar o Wi-Fi, procurar e estabelecer ligação a redes Wi-Fi, adicionar ou remover redes, assim como iniciar uma zona Wi-Fi apenas local."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"Mais"</string>
+    <!-- no translation found for computer_control_automation_page_title (7130855045651812548) -->
+    <skip />
     <string name="location_settings_title" msgid="901334356682423679">"Localização"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Usar localização"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Use a localização do carro com qualquer app que tenha especificado."</string>

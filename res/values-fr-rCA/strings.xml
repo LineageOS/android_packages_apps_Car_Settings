@@ -194,8 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"Votre véhicule se déconnectera de <xliff:g id="DEVICE_NAME">%1$s</xliff:g>."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"Adresse Bluetooth du véhicule : <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"Adresse Bluetooth de l\'appareil : <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
-    <!-- no translation found for bluetooth_device_address_purpose (4380633641752944936) -->
-    <skip />
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"L\'adresse MAC de l\'appareil Bluetooth."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"Nom du véhicule"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"Renommer ce véhicule"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"Renommer l\'appareil"</string>
@@ -248,6 +247,12 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Téléphone"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Contenu multimédia"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Appels téléphoniques"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Paramètres audio du contenu multimédia"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Accès Internet"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Commutateur de profil relatif aux appels téléphoniques"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Commutateur de profil relatif aux paramètres audio du contenu multimédia"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"Commutateur de profil relatif à l\'accès Internet"</string>
     <string name="language_settings" msgid="2079258598337245546">"Langues"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Langues et modes d\'entrée"</string>
     <string name="regional_numbering_format_title" msgid="3061584872654291093">"Format de numérotation"</string>
@@ -465,6 +470,8 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Gestion du Wi-Fi"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Le contrôle Wi-Fi permet d\'autoriser une application à activer ou à désactiver le Wi-Fi, à rechercher les réseaux Wi-Fi et à s\'y connecter, à ajouter ou retirer des réseaux, ou à lancer un point d\'accès local uniquement."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"Plus"</string>
+    <!-- no translation found for computer_control_automation_page_title (7130855045651812548) -->
+    <skip />
     <string name="location_settings_title" msgid="901334356682423679">"Lieu"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Utiliser ma position"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Utilisez la localisation de votre voiture avec n\'importe quelle application que vous avez spécifiée."</string>

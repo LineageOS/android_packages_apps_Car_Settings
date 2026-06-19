@@ -194,8 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"Kjøretøyet ditt kobles fra <xliff:g id="DEVICE_NAME">%1$s</xliff:g>."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"Kjøretøyets Bluetooth-adresse: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"Enhetens Bluetooth-adresse: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
-    <!-- no translation found for bluetooth_device_address_purpose (4380633641752944936) -->
-    <skip />
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"MAC-adressen til Bluetooth-enheten."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"Kjøretøynavn"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"Gi kjøretøyet nytt navn"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"Gi enheten nytt navn"</string>
@@ -248,6 +247,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Telefon"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Media"</string>
+    <!-- no translation found for bluetooth_profile_phone_calls (4960127322149537263) -->
+    <skip />
+    <!-- no translation found for bluetooth_profile_media_audio (127525344339823637) -->
+    <skip />
+    <!-- no translation found for bluetooth_profile_internet_access (6054744179093443812) -->
+    <skip />
+    <!-- no translation found for bluetooth_profile_phone_calls_content_description (527166448486305510) -->
+    <skip />
+    <!-- no translation found for bluetooth_profile_media_audio_content_description (2491161896905878845) -->
+    <skip />
+    <!-- no translation found for bluetooth_profile_internet_access_content_description (7535141248169658440) -->
+    <skip />
     <string name="language_settings" msgid="2079258598337245546">"Språk"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Språk og inndata"</string>
     <string name="regional_numbering_format_title" msgid="3061584872654291093">"Nummereringsformat"</string>
@@ -465,6 +476,8 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Wifi-kontroll"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Med wifi-kontroll kan en app slå wifi på eller av, søke etter og koble til wifi-nettverk, legge til eller fjerne nettverk eller starte en lokal wifi-sone"</string>
     <string name="more_special_access_title" msgid="166115485446645971">"Mer"</string>
+    <!-- no translation found for computer_control_automation_page_title (7130855045651812548) -->
+    <skip />
     <string name="location_settings_title" msgid="901334356682423679">"Posisjon"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Bruk posisjon"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Bruk bilens posisjon med apper du har spesifisert."</string>

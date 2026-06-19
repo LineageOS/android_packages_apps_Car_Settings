@@ -247,6 +247,12 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"スマートフォン"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"メディア"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"通話"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"メディアの音声"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"インターネット アクセス"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"通話プロファイルの切り替え"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"メディアの音声プロファイルの切り替え"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"インターネット アクセス プロファイルの切り替え"</string>
     <string name="language_settings" msgid="2079258598337245546">"言語"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"言語と入力"</string>
     <string name="regional_numbering_format_title" msgid="3061584872654291093">"ナンバリング形式"</string>
@@ -464,6 +470,8 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Wi-Fi の管理"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"「Wi-Fi の管理」により、アプリは Wi-Fi のオン / オフ切り替え、Wi-Fi ネットワークのスキャンと接続、ネットワークの追加と削除、ローカル専用アクセス ポイントの起動を行えるようになります。"</string>
     <string name="more_special_access_title" msgid="166115485446645971">"その他"</string>
+    <!-- no translation found for computer_control_automation_page_title (7130855045651812548) -->
+    <skip />
     <string name="location_settings_title" msgid="901334356682423679">"位置情報"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"位置情報の使用"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"指定したアプリで車の位置情報を使用します。"</string>

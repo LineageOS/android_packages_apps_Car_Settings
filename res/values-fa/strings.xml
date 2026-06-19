@@ -194,8 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"ارتباط خودرو از <xliff:g id="DEVICE_NAME">%1$s</xliff:g> قطع می‌شود."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"نشانی بلوتوث خودرو: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"نشانی بلوتوث دستگاه: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
-    <!-- no translation found for bluetooth_device_address_purpose (4380633641752944936) -->
-    <skip />
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"مک آدرس دستگاه بلوتوث."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"نام خودرو"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"تغییر نام این خودرو"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"تغییر نام دستگاه"</string>
@@ -248,6 +247,12 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"بلوتوث"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"تلفن"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"رسانه"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"تماس‌های تلفنی"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"صوت رسانه‌ای"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"دسترسی به اینترنت"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"روشن/خاموش کردن نمایه تماس‌های تلفنی"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"روشن/خاموش کردن نمایه صوت رسانه‌ای"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"روشن/خاموش کردن نمایه دسترسی به اینترنت"</string>
     <string name="language_settings" msgid="2079258598337245546">"زبان‌ها"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"زبان‌ها و ورودی"</string>
     <string name="regional_numbering_format_title" msgid="3061584872654291093">"قالب شماره‌گذاری"</string>
@@ -465,6 +470,8 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"کنترل Wi-Fi"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"کنترل Wi-Fi به برنامه‌ اجازه می‌دهد Wi-Fi را روشن یا خاموش کند، شبکه‌های Wi-Fi را اسکن کند و به آن‌ها متصل شود، شبکه‌ها را اضافه یا حذف کند یا نقطه اتصالی فقط محلی راه‌اندازی کند."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"بیشتر"</string>
+    <!-- no translation found for computer_control_automation_page_title (7130855045651812548) -->
+    <skip />
     <string name="location_settings_title" msgid="901334356682423679">"مکان"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"استفاده از مکان"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"در هر برنامه‌ای که مشخص کرده‌اید از مکان خودروتان استفاده می‌شود."</string>

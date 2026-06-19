@@ -247,6 +247,12 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"ტელეფონი"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"მედია"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"სატელეფონო ზარები"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"მედიის აუდიო"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"ინტერნეტზე წვდომა"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"სატელეფონო ზარების პროფილის გადამრთველი"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"მედიის აუდიოს პროფილის გადამრთველი"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"ინტერნეტზე წვდომის პროფილის გადამრთველი"</string>
     <string name="language_settings" msgid="2079258598337245546">"ენები"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"ენები და შეყვანა"</string>
     <string name="regional_numbering_format_title" msgid="3061584872654291093">"დანომვრის ფორმატი"</string>
@@ -464,6 +470,8 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Wi-Fi-ს მართვა"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Wi-Fi-ს მართვა საშუალებას აძლევს აპს, ჩართოს ან გამორთოს Wi-Fi, მოახდინოს სკანირება Wi-Fi ქსელების აღმოსაჩენად და მათთან დასაკავშირებლად, დაამატოს ან ამოშალოს ქსელები, ან გაუშვას მხოლოდ ადგილობრივი მოხმარების უსადენო ქსელი."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"მეტი"</string>
+    <!-- no translation found for computer_control_automation_page_title (7130855045651812548) -->
+    <skip />
     <string name="location_settings_title" msgid="901334356682423679">"მდებარეობა"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"მდებარეობის გამოყენება"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"გამოიყენეთ თქვენი მანქანის მდებარეობა თქვენ მიერ მითითებულ ნებისმიერ აპთან."</string>
