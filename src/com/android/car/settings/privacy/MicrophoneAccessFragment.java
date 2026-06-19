@@ -16,16 +16,12 @@
 
 package com.android.car.settings.privacy;
 
-import android.annotation.FlaggedApi;
-
-import com.android.car.settings.Flags;
 import com.android.car.settings.R;
 import com.android.car.settings.common.SettingsFragment;
 
 /**
  * Microphone access page.
  */
-@FlaggedApi(Flags.FLAG_MICROPHONE_PRIVACY_UPDATES)
 public class MicrophoneAccessFragment  extends SettingsFragment {
 
     @Override
