@@ -194,8 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"तपाईंको यन्त्र <xliff:g id="DEVICE_NAME">%1$s</xliff:g> बाट विच्छेद हुने छ।"</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"सवारी साधनको ब्लुटुथ एड्रेस: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"यन्त्रको ब्लुटुथ एड्रेस: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
-    <!-- no translation found for bluetooth_device_address_purpose (4380633641752944936) -->
-    <skip />
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"ब्लुटुथ डिभाइसको MAC एड्रेस।"</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"गाडीको नाम"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"यो सवारी साधनको नाम बदल्नुहोस्"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"डिभाइसको नाम बदल्नुहोस्"</string>
@@ -248,6 +247,12 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"ब्लुटुथ"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"फोन"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"मिडिया"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"फोन कल"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"मिडिया अडियो"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"इन्टरनेट एक्सेस"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"फोन कल प्रोफाइलको टगल"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"मिडिया अडियो प्रोफाइलको टगल"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"इन्टरनेट एक्सेस प्रोफाइलको टगल"</string>
     <string name="language_settings" msgid="2079258598337245546">"भाषाहरू"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"भाषा र इनपुट"</string>
     <string name="regional_numbering_format_title" msgid="3061584872654291093">"नम्बरको फर्म्याट"</string>
@@ -465,6 +470,8 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Wi-Fi कन्ट्रोल"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Wi-Fi नियन्त्रकले एपलाई Wi-Fi सक्रिय गर्ने वा निष्क्रिय पार्ने, स्क्यान गरी Wi-Fi नेटवर्कमा जडान गर्ने, नेटवर्कहरू थप्ने वा हटाउने, वा स्थानीय रूपमा मात्र प्रयोग गर्न मिल्ने हटस्पट सुरु गर्ने अनुमति दिन्छ।"</string>
     <string name="more_special_access_title" msgid="166115485446645971">"थप"</string>
+    <!-- no translation found for computer_control_automation_page_title (7130855045651812548) -->
+    <skip />
     <string name="location_settings_title" msgid="901334356682423679">"स्थान"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"लोकेसन प्रयोग गर्नुहोस्"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"तपाईंले तोकेको जुनसुकै एपका सहायताले आफ्नो कारको लोकेसन प्रयोग गर्नुहोस्।"</string>

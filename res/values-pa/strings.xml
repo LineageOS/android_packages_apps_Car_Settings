@@ -194,8 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"ਤੁਹਾਡਾ ਵਾਹਨ <xliff:g id="DEVICE_NAME">%1$s</xliff:g> ਤੋਂ ਡਿਸਕਨੈਕਟ ਹੋ ਜਾਵੇਗਾ।"</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"ਵਾਹਨ ਦਾ ਬਲੂਟੁੱਥ ਪਤਾ: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"ਡੀਵਾਈਸ ਦਾ ਬਲੂਟੁੱਥ ਪਤਾ: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
-    <!-- no translation found for bluetooth_device_address_purpose (4380633641752944936) -->
-    <skip />
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"ਬਲੂਟੁੱਥ ਡੀਵਾਈਸ ਦਾ MAC ਪਤਾ।"</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"ਵਾਹਨ ਦਾ ਨਾਮ"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"ਇਸ ਵਾਹਨ ਦਾ ਨਾਮ ਬਦਲੋ"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"ਡੀਵਾਈਸ ਦਾ ਨਾਮ ਬਦਲੋ"</string>
@@ -248,6 +247,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"ਬਲੂਟੁੱਥ"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"ਫ਼ੋਨ"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"ਮੀਡੀਆ"</string>
+    <!-- no translation found for bluetooth_profile_phone_calls (4960127322149537263) -->
+    <skip />
+    <!-- no translation found for bluetooth_profile_media_audio (127525344339823637) -->
+    <skip />
+    <!-- no translation found for bluetooth_profile_internet_access (6054744179093443812) -->
+    <skip />
+    <!-- no translation found for bluetooth_profile_phone_calls_content_description (527166448486305510) -->
+    <skip />
+    <!-- no translation found for bluetooth_profile_media_audio_content_description (2491161896905878845) -->
+    <skip />
+    <!-- no translation found for bluetooth_profile_internet_access_content_description (7535141248169658440) -->
+    <skip />
     <string name="language_settings" msgid="2079258598337245546">"ਭਾਸ਼ਾਵਾਂ"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"ਭਾਸ਼ਾਵਾਂ ਅਤੇ ਇਨਪੁੱਟ"</string>
     <string name="regional_numbering_format_title" msgid="3061584872654291093">"ਨੰਬਰਿੰਗ ਫਾਰਮੈਟ"</string>
@@ -465,6 +476,8 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"ਵਾਈ‑ਫਾਈ ਕੰਟਰੋਲ"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"ਵਾਈ-ਫਾਈ ਕੰਟਰੋਲ ਰਾਹੀਂ ਕੋਈ ਐਪ ਵਾਈ-ਫਾਈ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰ ਸਕਦੀ ਹੈ, ਵਾਈ-ਫਾਈ ਨੈੱਟਵਰਕਾਂ ਨੂੰ ਸਕੈਨ ਅਤੇ ਉਹਨਾਂ ਨਾਲ ਕਨੈਕਟ ਕਰ ਸਕਦੀ ਹੈ, ਨੈੱਟਵਰਕਾਂ ਨੂੰ ਸ਼ਾਮਲ ਕਰ ਜਾਂ ਹਟਾ ਸਕਦੀ ਹੈ, ਜਾਂ ਸਿਰਫ਼-ਸਥਾਨਕ ਹੌਟਸਪੌਟ ਸ਼ੁਰੂ ਕਰ ਸਕਦੀ ਹੈ।"</string>
     <string name="more_special_access_title" msgid="166115485446645971">"ਹੋਰ"</string>
+    <!-- no translation found for computer_control_automation_page_title (7130855045651812548) -->
+    <skip />
     <string name="location_settings_title" msgid="901334356682423679">"ਟਿਕਾਣਾ"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"ਟਿਕਾਣਾ ਵਰਤੋ"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"ਤੁਹਾਡੇ ਵੱਲੋਂ ਨਿਰਧਾਰਿਤ ਕੀਤੀ ਗਈ ਐਪ ਨਾਲ ਆਪਣੀ ਕਾਰ ਦੇ ਟਿਕਾਣੇ ਦੀ ਵਰਤੋਂ ਕਰੋ।"</string>

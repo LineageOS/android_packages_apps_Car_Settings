@@ -194,8 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"Көлігіңіз <xliff:g id="DEVICE_NAME">%1$s</xliff:g> құрылғысынан ажыратылады."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"Көліктің Bluetooth мекенжайы: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"Құрылғының Bluetooth мекенжайы: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
-    <!-- no translation found for bluetooth_device_address_purpose (4380633641752944936) -->
-    <skip />
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"Bluetooth құрылғысының MAC мекенжайы."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"Көлік атауы"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"Осы көліктің атауын өзгерту"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"Құрылғы атауын өзгерту"</string>
@@ -248,6 +247,12 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Телефон"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Meдиа"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Телефон қоңыраулары"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Mультимeдиа аудиосы"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Интернетке қосылу"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Телефон қоңыраулары профилін ауыстыру"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Мультимедиа аудио профилін ауыстыру"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"Интернетке қосылу профилін ауыстыру"</string>
     <string name="language_settings" msgid="2079258598337245546">"Тілдер"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Тілдер және енгізу"</string>
     <string name="regional_numbering_format_title" msgid="3061584872654291093">"Нөмірлеу форматы"</string>
@@ -465,6 +470,8 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Wi-Fi желісін басқару"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Wi-Fi желісін басқару функциясы қолданбаға Wi-Fi желісін қосуға немесе өшіруге, Wi-Fi желілерін іздеуге және оларға жалғануға, желілерді енгізуге не өшіруге немесе тек жергілікті хотспотты іске қосуға рұқсат етеді."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"Тағы"</string>
+    <!-- no translation found for computer_control_automation_page_title (7130855045651812548) -->
+    <skip />
     <string name="location_settings_title" msgid="901334356682423679">"Локация"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Локацияны пайдалану"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Көрсетілген кез келген қолданбаның көмегімен көлігіңіздің локациясын пайдаланыңыз."</string>

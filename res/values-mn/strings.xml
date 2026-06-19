@@ -194,8 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"Таны тээврийн хэрэгсэл <xliff:g id="DEVICE_NAME">%1$s</xliff:g>-с сална."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"Тээврийн хэрэгслийн Bluetooth хаяг: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"Төхөөрөмжийн Bluetooth хаяг: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
-    <!-- no translation found for bluetooth_device_address_purpose (4380633641752944936) -->
-    <skip />
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"Bluetooth төхөөрөмжийн MAC хаяг."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"Тээврийн хэрэгслийн нэр"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"Энэ тээврийн хэрэгслийн нэрийг өөрчлөх"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"Төхөөрөмжийн нэрийг өөрчлөх"</string>
@@ -248,6 +247,12 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Утас"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Медиа"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Утасны дуудлага"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Медиа аудио"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Интернэт орох"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Утасны дуудлагын профайлыг асаах/унтраах"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Медиа аудио профайлыг асаах/унтраах"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"Интернэт орох профайлыг асаах/унтраах"</string>
     <string name="language_settings" msgid="2079258598337245546">"Хэл"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Хэл, оролт"</string>
     <string name="regional_numbering_format_title" msgid="3061584872654291093">"Тооны формат"</string>
@@ -465,6 +470,8 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Wi-Fi хяналт"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Wi-Fi хяналт нь аппад Wi-Fi-г унтраах эсвэл асаах, Wi-Fi сүлжээнд скан хийх болон холбогдох, сүлжээ нэмэх эсвэл хасах, эсвэл зөвхөн дотоодод ашиглах сүлжээний цэгийг эхлүүлэхийг зөвшөөрдөг."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"Бусад"</string>
+    <!-- no translation found for computer_control_automation_page_title (7130855045651812548) -->
+    <skip />
     <string name="location_settings_title" msgid="901334356682423679">"Байршил"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Байршлыг ашиглах"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Та заасан дурын апптайгаа автомашины байршлаа ашиглаарай."</string>

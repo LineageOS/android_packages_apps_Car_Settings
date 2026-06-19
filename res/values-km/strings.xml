@@ -194,8 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"យានជំនិះរបស់អ្នក​នឹងផ្ដាច់ពី <xliff:g id="DEVICE_NAME">%1$s</xliff:g> ។"</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"អាសយដ្ឋានប៊្លូធូស​របស់យានជំនិះ៖ <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"អាសយដ្ឋាន​ប៊្លូធូស​របស់ឧបករណ៍៖ <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
-    <!-- no translation found for bluetooth_device_address_purpose (4380633641752944936) -->
-    <skip />
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"អាសយដ្ឋាន MAC របស់ឧបករណ៍ប៊្លូធូស។"</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"ឈ្មោះយានជំនិះ"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"ប្ដូរឈ្មោះ​យានជំនិះនេះ"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"ប្ដូរឈ្មោះឧបករណ៍"</string>
@@ -248,6 +247,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"ប៊្លូធូស"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"ទូរសព្ទ"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"មេឌៀ"</string>
+    <!-- no translation found for bluetooth_profile_phone_calls (4960127322149537263) -->
+    <skip />
+    <!-- no translation found for bluetooth_profile_media_audio (127525344339823637) -->
+    <skip />
+    <!-- no translation found for bluetooth_profile_internet_access (6054744179093443812) -->
+    <skip />
+    <!-- no translation found for bluetooth_profile_phone_calls_content_description (527166448486305510) -->
+    <skip />
+    <!-- no translation found for bluetooth_profile_media_audio_content_description (2491161896905878845) -->
+    <skip />
+    <!-- no translation found for bluetooth_profile_internet_access_content_description (7535141248169658440) -->
+    <skip />
     <string name="language_settings" msgid="2079258598337245546">"ភាសា"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"ភាសា និងការបញ្ចូល"</string>
     <string name="regional_numbering_format_title" msgid="3061584872654291093">"ទម្រង់លេខរៀង"</string>
@@ -465,6 +476,8 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"ការ​គ្រប់គ្រង Wi-Fi"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"ការ​គ្រប់គ្រង Wi-Fi អនុញ្ញាតឱ្យ​កម្មវិធីបើក ឬបិទ Wi-Fi ស្កេន និងភ្ជាប់បណ្តាញ Wi-Fi បញ្ចូល ឬលុប​បណ្តាញ ឬចាប់ផ្តើម​តែហតស្ប៉ត​មូលដ្ឋាន​ប៉ុណ្ណោះ។"</string>
     <string name="more_special_access_title" msgid="166115485446645971">"ច្រើន​ទៀត"</string>
+    <!-- no translation found for computer_control_automation_page_title (7130855045651812548) -->
+    <skip />
     <string name="location_settings_title" msgid="901334356682423679">"ទីតាំង"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"ប្រើទីតាំង"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"ប្រើទីតាំងរថយន្តរបស់អ្នកតាមរយៈកម្មវិធីណាមួយដែលអ្នកបានបញ្ជាក់។"</string>
