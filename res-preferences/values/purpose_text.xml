@@ -75,4 +75,12 @@
         Property to control the brightness of the display.
     </string>
 
+    <!-- App Notifications -->
+    <string name="app_notification_purpose" translatable="false">
+        Enable or disable showing notifications for an application.
+    </string>
+
+    <string name="app_notification_package_name_purpose" translatable="false">
+        The package name of the application.
+    </string>
 </resources>

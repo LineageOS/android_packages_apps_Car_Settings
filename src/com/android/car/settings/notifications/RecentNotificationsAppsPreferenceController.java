@@ -30,12 +30,17 @@ import androidx.collection.ArrayMap;
 import androidx.preference.PreferenceCategory;
 
 import com.android.car.settings.R;
+import com.android.car.settings.applications.AppNotificationStore;
 import com.android.car.settings.applications.ApplicationDetailsFragment;
 import com.android.car.settings.applications.ApplicationListItemManager;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.Logger;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
 import com.android.car.ui.preference.CarUiTwoActionSwitchPreference;
 import com.android.settingslib.applications.ApplicationsState;
+import com.android.settingslib.datastore.KeyValueStore;
+import com.android.settingslib.datastore.KeyedObserver;
 import com.android.settingslib.utils.ThreadUtils;
 
 import java.util.ArrayList;
@@ -54,7 +59,7 @@ public class RecentNotificationsAppsPreferenceController extends
 
     private static final Logger LOG = new Logger(RecentNotificationsAppsPreferenceController.class);
 
-    private static final String KEY_PLACEHOLDER = "app";
+
 
     @VisibleForTesting
     IUsageStatsManager mUsageStatsManager;
@@ -62,9 +67,26 @@ public class RecentNotificationsAppsPreferenceController extends
     private final Integer mUserId;
     private final int mRecentAppsMaxCount;
     private final int mDaysThreshold;
+    private final List<String> mObservedKeys = new ArrayList<>();
+    private KeyValueStore mStorage;
     private List<NotifyingApp> mApps;
     private ApplicationsState mApplicationsState;
     private NotificationsFragment.NotificationSwitchListener mNotificationSwitchListener;
+    private boolean mIsStarted = false;
+
+    private final KeyedObserver<String> mObserver = (key, reason) -> {
+        PreferenceCategory category = getPreference();
+        if (category == null || mStorage == null) {
+            return;
+        }
+        CarUiTwoActionSwitchPreference pref = category.findPreference(key);
+        if (pref != null) {
+            getContext().getMainExecutor().execute(() -> {
+                pref.setSecondaryActionChecked(
+                        Boolean.TRUE.equals(mStorage.getValue(key, Boolean.class)));
+            });
+        }
+    };
 
     public RecentNotificationsAppsPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
@@ -76,6 +98,41 @@ public class RecentNotificationsAppsPreferenceController extends
                 .getInteger(R.integer.recent_notifications_apps_list_count);
         mDaysThreshold = context.getResources()
                 .getInteger(R.integer.recent_notifications_days_threshold);
+
+        PreferenceScreen screen = PreferenceScreenRegistry.getInstance(getContext())
+                .getExportedScreen(getContext().getString(R.string.psk_application_details));
+        if (screen != null) {
+            mStorage = screen.getStore(
+                    getContext().getString(R.string.pk_application_details_notifications));
+        }
+    }
+
+    @Override
+    protected void onStartInternal() {
+        super.onStartInternal();
+        mIsStarted = true;
+        registerObservers();
+    }
+
+    @Override
+    protected void onStopInternal() {
+        super.onStopInternal();
+        mIsStarted = false;
+        unregisterObservers();
+    }
+
+    private void registerObservers() {
+        if (!mIsStarted || mStorage == null) return;
+        for (String key : mObservedKeys) {
+            mStorage.addObserver(key, mObserver, getContext().getMainExecutor());
+        }
+    }
+
+    private void unregisterObservers() {
+        if (!mIsStarted || mStorage == null) return;
+        for (String key : mObservedKeys) {
+            mStorage.removeObserver(key, mObserver);
+        }
     }
 
     public void setApplicationsState(ApplicationsState applicationsState) {
@@ -180,11 +237,12 @@ public class RecentNotificationsAppsPreferenceController extends
     }
 
     private void displayRecentApps(List<NotifyingApp> recentApps) {
-        int keyIndex = 1;
+        unregisterObservers();
+        mObservedKeys.clear();
+        getPreference().removeAll();
         int recentAppsCount = recentApps.size();
-        for (int i = 0; i < recentAppsCount; i++, keyIndex++) {
+        for (int i = 0; i < recentAppsCount; i++) {
             NotifyingApp app = recentApps.get(i);
-            // Bind recent apps to existing prefs if possible, or create a new pref.
             String pkgName = app.getPackage();
             ApplicationsState.AppEntry appEntry =
                     mApplicationsState.getEntry(app.getPackage(), app.getUserId());
@@ -192,13 +250,10 @@ public class RecentNotificationsAppsPreferenceController extends
                 continue;
             }
 
-            CarUiTwoActionSwitchPreference pref = getPreference()
-                    .findPreference(KEY_PLACEHOLDER + keyIndex);
-            if (pref == null) {
-                pref = new CarUiTwoActionSwitchPreference(getContext());
-                pref.setKey(KEY_PLACEHOLDER + keyIndex);
-                getPreference().addPreference(pref);
-            }
+            String encodedKey = AppNotificationStore.getKeyForPackage(getBaseKey(), pkgName);
+            CarUiTwoActionSwitchPreference pref = new CarUiTwoActionSwitchPreference(getContext());
+            pref.setKey(encodedKey);
+            getPreference().addPreference(pref);
             pref.setTitle(appEntry.label);
             pref.setIcon(appEntry.icon);
             pref.setSummary(DateUtils.getRelativeTimeSpanString(app.getLastNotified(),
@@ -210,17 +265,27 @@ public class RecentNotificationsAppsPreferenceController extends
             });
 
             pref.setOnSecondaryActionClickListener((newValue) -> {
-                toggleNotificationsSetting(pkgName, appEntry.info.uid, newValue);
+                if (mStorage != null) {
+                    try {
+                        mStorage.setValue(encodedKey, Boolean.class, newValue);
+                    } catch (Exception e) {
+                        LOG.e("Error toggling notification setting for package: " + pkgName, e);
+                    }
+                } else {
+                    toggleNotificationsSetting(pkgName, appEntry.info.uid, newValue);
+                }
                 if (mNotificationSwitchListener != null) {
                     mNotificationSwitchListener.onSwitchChanged();
                 }
             });
-            pref.setSecondaryActionChecked(areNotificationsEnabled(pkgName, appEntry.info.uid));
+
+            mObservedKeys.add(encodedKey);
+            boolean isEnabled = mStorage != null
+                    ? Boolean.TRUE.equals(mStorage.getValue(encodedKey, Boolean.class))
+                    : areNotificationsEnabled(pkgName, appEntry.info.uid);
+            pref.setSecondaryActionChecked(isEnabled);
         }
-        // If there are less than SHOW_RECENT_APP_COUNT recent apps, remove placeholders
-        for (int i = keyIndex; i <= mRecentAppsMaxCount; i++) {
-            getPreference().removePreferenceRecursively(KEY_PLACEHOLDER + i);
-        }
+        registerObservers();
     }
 
     private String getKey(int userId, String pkg) {
@@ -230,5 +295,9 @@ public class RecentNotificationsAppsPreferenceController extends
     /** Returns true if the app for the given package name is a system app for this device */
     private boolean isSystemApp(ApplicationsState.AppEntry appEntry) {
         return !ApplicationsState.FILTER_DOWNLOADED_AND_LAUNCHER_AND_INSTANT.filterApp(appEntry);
+    }
+
+    private String getBaseKey() {
+        return getContext().getString(R.string.pk_application_details_notifications);
     }
 }

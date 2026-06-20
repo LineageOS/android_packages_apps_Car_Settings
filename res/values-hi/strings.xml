@@ -247,6 +247,12 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"ब्लूटूथ"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"फ़ोन"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"मीडिया"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"फ़ोन कॉल"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"मीडिया का ऑडियो"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"इंटरनेट का ऐक्सेस"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"फ़ोन कॉल की प्रोफ़ाइल के लिए टॉगल"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"मीडिया के ऑडियो की प्रोफ़ाइल के लिए टॉगल"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"इंटरनेट के ऐक्सेस की प्रोफ़ाइल के लिए टॉगल"</string>
     <string name="language_settings" msgid="2079258598337245546">"भाषाएं"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"भाषाएं और इनपुट"</string>
     <string name="regional_numbering_format_title" msgid="3061584872654291093">"नंबर का फ़ॉर्मैट"</string>
@@ -464,6 +470,8 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"वाई-फ़ाई नियंत्रण"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"वाई-फ़ाई का नियंत्रण किसी ऐप्लिकेशन को वाई-फ़ाई चालू या बंद करने, वाई-फ़ाई नेटवर्क ढूंढने और उससे जुड़ने की अनुमति देता है. साथ ही, नेटवर्क जोड़ने या हटाने या सिर्फ़ सीमित दायरे में इस्तेमाल होने वाला हॉटस्पॉट चालू करने की अनुमति देता है."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"ज़्यादा सेटिंग"</string>
+    <!-- no translation found for computer_control_automation_page_title (7130855045651812548) -->
+    <skip />
     <string name="location_settings_title" msgid="901334356682423679">"जगह की जानकारी"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"जगह की जानकारी का इस्तेमाल करें"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"अपने चुने हुए किसी ऐप्लिकेशन के साथ कार की जगह की जानकारी का इस्तेमाल करें."</string>

@@ -25,13 +25,21 @@ import androidx.annotation.VisibleForTesting;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 
+import com.android.car.settings.R;
+import com.android.car.settings.applications.AppNotificationStore;
 import com.android.car.settings.applications.ApplicationDetailsFragment;
 import com.android.car.settings.applications.ApplicationListItemManager;
 import com.android.car.settings.common.FragmentController;
+import com.android.car.settings.common.Logger;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
 import com.android.car.ui.preference.CarUiTwoActionSwitchPreference;
 import com.android.settingslib.applications.ApplicationsState;
+import com.android.settingslib.datastore.KeyValueStore;
+import com.android.settingslib.datastore.KeyedObserver;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Controller for of list of preferences that enable / disable showing notifications for an
@@ -41,11 +49,83 @@ public class NotificationsAppListPreferenceController extends
         BaseNotificationsPreferenceController<PreferenceCategory> implements
         ApplicationListItemManager.AppListItemListener {
 
+    private static final Logger LOG = new Logger(NotificationsAppListPreferenceController.class);
+
+    private final List<String> mObservedKeys = new ArrayList<>();
+    private KeyValueStore mStorage;
     private NotificationsFragment.NotificationSwitchListener mNotificationSwitchListener;
+    private boolean mIsStarted = false;
+
+    private final KeyedObserver<String> mObserver = (key, reason) -> {
+        LOG.d("mObserver triggered for key=" + key + ", reason=" + reason);
+        PreferenceCategory category = getPreference();
+        if (category == null || mStorage == null) {
+            LOG.d("mObserver: category or mStorage is null");
+            return;
+        }
+        for (int i = 0; i < category.getPreferenceCount(); i++) {
+            Preference preference = category.getPreference(i);
+            if (preference instanceof CarUiTwoActionSwitchPreference) {
+                String packageName = preference.getKey();
+                String encodedKey =
+                        AppNotificationStore.getKeyForPackage(getBaseKey(), packageName);
+                if (key.equals(encodedKey)) {
+                    LOG.d("mObserver: updating preference for package=" + packageName + " to "
+                            + mStorage.getValue(key, Boolean.class));
+                    getContext().getMainExecutor().execute(() -> {
+                        ((CarUiTwoActionSwitchPreference) preference)
+                                .setSecondaryActionChecked(
+                                        Boolean.TRUE.equals(mStorage.getValue(key, Boolean.class)));
+                    });
+                    break;
+                }
+            }
+        }
+    };
 
     public NotificationsAppListPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
+        PreferenceScreen screen = PreferenceScreenRegistry.getInstance(getContext())
+                .getExportedScreen(getContext().getString(R.string.psk_application_details));
+        if (screen != null) {
+            mStorage = screen.getStore(
+                    getContext().getString(R.string.pk_application_details_notifications));
+        }
+        LOG.d("Constructor: mStorage initialized=" + (mStorage != null));
+    }
+
+    @Override
+    protected void onStartInternal() {
+        super.onStartInternal();
+        LOG.d("onStartInternal: registering observers");
+        mIsStarted = true;
+        registerObservers();
+    }
+
+    @Override
+    protected void onStopInternal() {
+        super.onStopInternal();
+        LOG.d("onStopInternal: unregistering observers");
+        mIsStarted = false;
+        unregisterObservers();
+    }
+
+    private void registerObservers() {
+        if (!mIsStarted || mStorage == null) return;
+        LOG.d("registerObservers: count=" + mObservedKeys.size());
+        for (String key : mObservedKeys) {
+            LOG.d("registerObservers: key=" + key);
+            mStorage.addObserver(key, mObserver, getContext().getMainExecutor());
+        }
+    }
+
+    private void unregisterObservers() {
+        if (!mIsStarted || mStorage == null) return;
+        LOG.d("unregisterObservers: count=" + mObservedKeys.size());
+        for (String key : mObservedKeys) {
+            mStorage.removeObserver(key, mObserver);
+        }
     }
 
     public void setNotificationSwitchListener(
@@ -60,11 +140,17 @@ public class NotificationsAppListPreferenceController extends
 
     @Override
     public void onDataLoaded(ArrayList<ApplicationsState.AppEntry> apps) {
+        unregisterObservers();
+        mObservedKeys.clear();
         getPreference().removeAll();
         for (ApplicationsState.AppEntry appEntry : apps) {
             getPreference().addPreference(
                     createPreference(appEntry.label, appEntry.icon, appEntry.info));
+            String encodedKey = AppNotificationStore.getKeyForPackage(
+                    getBaseKey(), appEntry.info.packageName);
+            mObservedKeys.add(encodedKey);
         }
+        registerObservers();
     }
 
     private Preference createPreference(String title, Drawable icon, ApplicationInfo appInfo) {
@@ -80,7 +166,12 @@ public class NotificationsAppListPreferenceController extends
         preference.setOnSecondaryActionClickListener((newValue) -> {
             onSecondaryActionClick(packageName, uid, newValue);
         });
-        preference.setSecondaryActionChecked(areNotificationsEnabled(packageName, uid));
+
+        String encodedKey = AppNotificationStore.getKeyForPackage(getBaseKey(), packageName);
+        boolean isEnabled = mStorage != null
+                ? Boolean.TRUE.equals(mStorage.getValue(encodedKey, Boolean.class))
+                : areNotificationsEnabled(packageName, uid);
+        preference.setSecondaryActionChecked(isEnabled);
         preference.setSecondaryActionEnabled(areNotificationsChangeable(appInfo));
 
         return preference;
@@ -97,11 +188,25 @@ public class NotificationsAppListPreferenceController extends
                 ApplicationDetailsFragment.getInstance(packageName));
         return true;
     }
+
     @VisibleForTesting
     void onSecondaryActionClick(String packageName, int uid, boolean newValue) {
-        toggleNotificationsSetting(packageName, uid, newValue);
+        if (mStorage != null) {
+            String encodedKey = AppNotificationStore.getKeyForPackage(getBaseKey(), packageName);
+            try {
+                mStorage.setValue(encodedKey, Boolean.class, newValue);
+            } catch (Exception e) {
+                LOG.e("Error toggling notification setting for package: " + packageName, e);
+            }
+        } else {
+            toggleNotificationsSetting(packageName, uid, newValue);
+        }
         if (mNotificationSwitchListener != null) {
             mNotificationSwitchListener.onSwitchChanged();
         }
+    }
+
+    private String getBaseKey() {
+        return getContext().getString(R.string.pk_application_details_notifications);
     }
 }

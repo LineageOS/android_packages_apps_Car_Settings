@@ -194,8 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"Возило ће прекинути везу са уређајем <xliff:g id="DEVICE_NAME">%1$s</xliff:g>."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"Bluetooth адреса возила: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"Bluetooth адреса уређаја: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
-    <!-- no translation found for bluetooth_device_address_purpose (4380633641752944936) -->
-    <skip />
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"MAC адреса Bluetooth уређаја."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"Назив возила"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"Преименујте ово возило"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"Преименујте уређај"</string>
@@ -248,6 +247,12 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Телефон"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Медији"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Телефонски позиви"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Звук медија"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Приступ интернету"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Прекидач за профил телефонских позива"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Прекидач за аудио профил медијског садржаја"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"Прекидач за профил за приступ интернету"</string>
     <string name="language_settings" msgid="2079258598337245546">"Језици"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Језици и унос"</string>
     <string name="regional_numbering_format_title" msgid="3061584872654291093">"Формат нумерисања"</string>
@@ -465,6 +470,8 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Контрола WiFi мреже"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Контрола WiFi мреже омогућава апликацији да укључи или искључи WiFi, тражи и повезује се на WiFi мреже, додаје или уклања мреже или покреће само локални хотспот."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"Још"</string>
+    <!-- no translation found for computer_control_automation_page_title (7130855045651812548) -->
+    <skip />
     <string name="location_settings_title" msgid="901334356682423679">"Локација"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Користи локацију"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Локација аутомобила се користи на свим апликацијама које сте навели."</string>

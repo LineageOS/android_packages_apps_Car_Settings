@@ -22,7 +22,8 @@ enum class ScreenCategory(val value: Int) {
     UNCATEGORIZED(1),
     DISPLAY(2),
     NETWORK(3),
-    SOUND(4);
+    SOUND(4),
+    NOTIFICATIONS(5);
 
     companion object {
         @JvmStatic

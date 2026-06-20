@@ -247,6 +247,12 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Phone"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Media"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Phone calls"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Media audio"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Internet access"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Phone calls profile toggle"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Media audio profile toggle"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"Internet access profile toggle"</string>
     <string name="language_settings" msgid="2079258598337245546">"Languages"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Languages &amp; input"</string>
     <string name="regional_numbering_format_title" msgid="3061584872654291093">"Numbering format"</string>
@@ -464,6 +470,7 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Wi-Fi control"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Wi-Fi control allows an app to turn Wi-Fi on or off, scan and connect to Wi-Fi networks, add or remove networks, or start a local-only hotspot."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"More"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"Screen automation"</string>
     <string name="location_settings_title" msgid="901334356682423679">"Location"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Use location"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Use your car’s location with any app you’ve specified."</string>

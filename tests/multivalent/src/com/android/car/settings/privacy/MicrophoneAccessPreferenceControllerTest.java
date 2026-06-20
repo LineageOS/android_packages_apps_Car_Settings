@@ -22,14 +22,11 @@ import static org.mockito.Mockito.withSettings;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
 import android.hardware.SensorPrivacyManager;
-import android.platform.test.flag.junit.SetFlagsRule;
-
 import androidx.lifecycle.LifecycleOwner;
 import androidx.preference.Preference;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
-import com.android.car.settings.Flags;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
@@ -62,13 +59,9 @@ public class MicrophoneAccessPreferenceControllerTest {
     @Mock
     private SensorPrivacyManager mMockSensorPrivacyManager;
 
-    @Rule
-    public final SetFlagsRule mSetFlagsRule = new SetFlagsRule();
-
     @Before
     public void setUp() {
         MockitoAnnotations.initMocks(this);
-        mSetFlagsRule.enableFlags(Flags.FLAG_MICROPHONE_PRIVACY_UPDATES);
         mLifecycleOwner = new TestLifecycleOwner();
         mSession = ExtendedMockito.mockitoSession()
                 .mockStatic(SensorPrivacyManager.class, withSettings().lenient())
