@@ -34,6 +34,7 @@ import com.android.car.settings.privacy.camera.CameraAccessScreen;
 import com.android.car.settings.privacy.microphone.MicrophoneAccessScreen;
 import com.android.car.settings.profiles.ProfileManagementScreen;
 import com.android.car.settings.sound.SoundSettingsScreen;
+import com.android.car.settings.wifi.details.togglestate.WifiDetailsScreen;
 import com.android.car.settings.wifi.hotspot.WifiHotspotScreen;
 import com.android.car.settings.wifi.togglestate.WifiSettingsScreen;
 
@@ -63,6 +64,10 @@ public class PreferenceScreenRegistry {
         // Register the WifiSettingsScreen
         WifiSettingsScreen wifiSettingsScreen = new WifiSettingsScreen(context);
         mScreens.put(wifiSettingsScreen.getScreenKey(), wifiSettingsScreen);
+
+        // Register the WifiDetailsScreen
+        WifiDetailsScreen wifiDetailsScreen = new WifiDetailsScreen(context);
+        mScreens.put(wifiDetailsScreen.getScreenKey(), wifiDetailsScreen);
 
         // Register the NetworkAndInternetScreen
         NetworkAndInternetScreen networkAndInternetScreen = new NetworkAndInternetScreen(context);
