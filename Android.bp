@@ -213,7 +213,6 @@ android_app {
 // This is an app and not a library due to resource processing differences.
 android_app {
     name: "CarSettingsAppForMultivalentTesting",
-    manifest: "tests/multivalent/AndroidManifest.xml",
     platform_apis: true,
     defaults: [
         "SettingsLibDefaults",
