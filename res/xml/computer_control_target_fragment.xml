@@ -4,4 +4,20 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/computer_control_automation_page_title"
     android:key="@string/psk_computer_control_target_fragment">
+
+    <com.android.car.settings.common.EntityHeaderPreference
+        android:key="@string/pk_computer_control_target_header"
+        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlHeaderPreferenceController"
+        settings:searchable="false"/>
+
+    <com.android.car.settings.common.LogicalPreferenceGroup
+        android:key="@string/pk_computer_control_target_list"
+        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlTargetListPreferenceController"/>
+
+    <Preference
+        android:key="@string/pk_computer_control_target_footer"
+        android:selectable="false"
+        android:summary="@string/computer_control_automation_footer_requirement"
+        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlTargetFooterPreferenceController"
+        settings:searchable="false"/>
 </PreferenceScreen>
