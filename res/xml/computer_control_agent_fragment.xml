@@ -4,4 +4,30 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/computer_control_automation_page_title"
     android:key="@string/psk_computer_control_agent_fragment">
+
+    <com.android.car.settings.common.EntityHeaderPreference
+        android:key="@string/pk_computer_control_agent_header"
+        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlHeaderPreferenceController"
+        settings:searchable="false"/>
+
+    <com.android.car.ui.preference.CarUiPreference
+        android:key="@string/pk_computer_control_agent_description"
+        android:selectable="false"
+        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlAgentDescriptionPreferenceController"
+        settings:searchable="false"/>
+
+    <com.android.car.ui.preference.CarUiPreference
+        android:key="@string/pk_computer_control_agent_assistant_warning"
+        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlAgentAssistantWarningPreferenceController"
+        settings:searchable="false"/>
+
+    <com.android.car.settings.common.LogicalPreferenceGroup
+        android:key="@string/pk_computer_control_agent_list"
+        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlAgentListPreferenceController"/>
+
+    <com.android.car.ui.preference.CarUiPreference
+        android:key="@string/pk_computer_control_agent_footer"
+        android:selectable="false"
+        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlAgentFooterPreferenceController"
+        settings:searchable="false"/>
 </PreferenceScreen>

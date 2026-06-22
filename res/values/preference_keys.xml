@@ -718,4 +718,13 @@
     <string name="pk_enterprise_privacy_exposure_changes_category" translatable="false">enterprise_privacy_exposure_changes_category</string>
     <string name="pk_enterprise_privacy_device_access_category" translatable="false">enterprise_privacy_device_access_category</string>
     <string name="pk_legal_terms" translatable="false">terms</string>
+    <string name="pk_computer_control_agent_header" translatable="false">computer_control_agent_header</string>
+    <string name="pk_computer_control_agent_description" translatable="false">computer_control_agent_description</string>
+    <string name="pk_computer_control_agent_assistant_warning" translatable="false">computer_control_agent_assistant_warning</string>
+    <string name="pk_computer_control_agent_footer" translatable="false">computer_control_agent_footer</string>
+    <string name="pk_computer_control_target_header" translatable="false">computer_control_target_header</string>
+    <string name="pk_computer_control_target_footer" translatable="false">computer_control_target_footer</string>
+
+    <string name="pk_computer_control_agent_list" translatable="false">computer_control_agent_list</string>
+    <string name="pk_computer_control_target_list" translatable="false">computer_control_target_list</string>
 </resources>
