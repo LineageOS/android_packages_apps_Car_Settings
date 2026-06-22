@@ -382,7 +382,7 @@ public class NotificationsAppListPreferenceControllerTest {
 
         TestNotificationsAppListPreferenceController(Context context, String preferenceKey,
                 FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
-            super(context, preferenceKey, fragmentController, uxRestrictions);
+            super(context, preferenceKey, fragmentController, uxRestrictions, /* storage= */ null);
         }
 
         @Override

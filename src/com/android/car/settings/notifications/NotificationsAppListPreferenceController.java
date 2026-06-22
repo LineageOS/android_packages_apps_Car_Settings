@@ -21,6 +21,7 @@ import android.content.Context;
 import android.content.pm.ApplicationInfo;
 import android.graphics.drawable.Drawable;
 
+import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
@@ -85,14 +86,24 @@ public class NotificationsAppListPreferenceController extends
 
     public NotificationsAppListPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
+        this(context, preferenceKey, fragmentController, uxRestrictions,
+                getStorageFromRegistry(context));
+    }
+
+    @VisibleForTesting
+    NotificationsAppListPreferenceController(Context context, String preferenceKey,
+            FragmentController fragmentController, CarUxRestrictions uxRestrictions,
+            @Nullable KeyValueStore storage) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
-        PreferenceScreen screen = PreferenceScreenRegistry.getInstance(getContext())
-                .getExportedScreen(getContext().getString(R.string.psk_application_details));
-        if (screen != null) {
-            mStorage = screen.getStore(
-                    getContext().getString(R.string.pk_application_details_notifications));
-        }
+        mStorage = storage;
         LOG.d("Constructor: mStorage initialized=" + (mStorage != null));
+    }
+
+    private static KeyValueStore getStorageFromRegistry(Context context) {
+        PreferenceScreen screen = PreferenceScreenRegistry.getInstance(context)
+                .getExportedScreen(context.getString(R.string.psk_application_details));
+        return screen != null ? screen.getStore(
+                context.getString(R.string.pk_application_details_notifications)) : null;
     }
 
     @Override
