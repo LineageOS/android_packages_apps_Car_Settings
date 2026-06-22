@@ -20,6 +20,7 @@ import android.content.Context;
 
 import androidx.annotation.Nullable;
 
+import com.android.car.settings.accessibility.CaptionsSettingsScreen;
 import com.android.car.settings.applications.ApplicationDetailsScreen;
 import com.android.car.settings.bluetooth.togglestate.BluetoothDeviceDetailsScreen;
 import com.android.car.settings.bluetooth.togglestate.BluetoothSettingsScreen;
@@ -94,6 +95,10 @@ public class PreferenceScreenRegistry {
         // Register the MicrophoneAccessScreen
         MicrophoneAccessScreen microphoneAccessScreen = new MicrophoneAccessScreen(context);
         mScreens.put(microphoneAccessScreen.getScreenKey(), microphoneAccessScreen);
+
+        // Register the CaptionsSettingsScreen
+        CaptionsSettingsScreen captionsSettingsScreen = new CaptionsSettingsScreen(context);
+        mScreens.put(captionsSettingsScreen.getScreenKey(), captionsSettingsScreen);
     }
 
     /** Returns the singleton instance. */
