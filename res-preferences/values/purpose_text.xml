@@ -74,6 +74,9 @@
     <string name="display_settings_screen_brightness_purpose" translatable="false">
         Property to control the brightness of the display.
     </string>
+    <string name="display_theme_toggle_purpose" translatable="false">
+        Controls the display theme mode by switching between Auto/Sensor (0), Day (1), or Night (2) modes.
+    </string>
 
     <!-- App Notifications -->
     <string name="app_notification_purpose" translatable="false">

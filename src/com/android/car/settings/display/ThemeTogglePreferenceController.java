@@ -16,17 +16,9 @@
 
 package com.android.car.settings.display;
 
-import static android.car.settings.CarSettings.Global.FORCED_DAY_NIGHT_MODE;
-
 import android.car.drivingstate.CarUxRestrictions;
-import android.car.settings.CarSettings;
 import android.content.Context;
-import android.database.ContentObserver;
 import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.os.Handler;
-import android.os.Looper;
-import android.provider.Settings;
 
 import androidx.annotation.VisibleForTesting;
 
@@ -34,32 +26,43 @@ import com.android.car.settings.Flags;
 import com.android.car.settings.R;
 import com.android.car.settings.common.BaseActionItem;
 import com.android.car.settings.common.FragmentController;
+import com.android.car.settings.common.Logger;
 import com.android.car.settings.common.MultiActionPreference;
-import com.android.car.settings.common.PreferenceController;
 import com.android.car.settings.common.ToggleButtonActionItem;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
+import com.android.car.settings.preferenceservice.preference.ExportedPreferenceController;
+import com.android.settingslib.datastore.KeyValueStore;
+import com.android.settingslib.datastore.KeyedObserver;
 
 /**
  * PreferenceController for the day/night theme mode.
  */
-public class ThemeTogglePreferenceController extends PreferenceController<MultiActionPreference> {
+public class ThemeTogglePreferenceController extends
+        ExportedPreferenceController<Integer, MultiActionPreference> {
+
+    private static final Logger LOG = new Logger(ThemeTogglePreferenceController.class);
+
     static final int FORCED_SENSOR_MODE = 0;
     static final int FORCED_DAY_MODE = 1;
     static final int FORCED_NIGHT_MODE = 2;
 
-    private static final Uri THEME_MODE_URI = Settings.Global.getUriFor(
-            CarSettings.Global.FORCED_DAY_NIGHT_MODE);
-    private final Handler mHandler = new Handler(Looper.getMainLooper());
-    private final ContentObserver mThemeToggleObserver = new ContentObserver(mHandler) {
-        @Override
-        public void onChange(boolean selfChange) {
-            refreshUi();
-        }
+    private final ExportedPreference mPreference;
+
+    private final KeyedObserver<String> mObserver = (key, reason) -> {
+        LOG.d("onKeyChanged key=" + key);
+        refreshUi();
     };
 
     public ThemeTogglePreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController,
             CarUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
+        mPreference = createExportedPreference();
+        if (mPreference == null) {
+            throw new IllegalStateException("Preference with key '" + preferenceKey
+                    + "' is not registered in PreferenceScreenRegistry.");
+        }
     }
 
     @Override
@@ -70,7 +73,7 @@ public class ThemeTogglePreferenceController extends PreferenceController<MultiA
             getAutoButton().setDrawable(getThemeModeIcon(FORCED_SENSOR_MODE));
             getAutoButton().setOnClickListener(isChecked -> {
                 if (isChecked) {
-                    setForcedDayNightModeSetting(FORCED_SENSOR_MODE);
+                    setPreferenceValue(FORCED_SENSOR_MODE);
                 }
                 refreshUi();
             });
@@ -79,7 +82,7 @@ public class ThemeTogglePreferenceController extends PreferenceController<MultiA
             getDayButton().setDrawable(getThemeModeIcon(FORCED_DAY_MODE));
             getDayButton().setOnClickListener(isChecked -> {
                 if (isChecked) {
-                    setForcedDayNightModeSetting(FORCED_DAY_MODE);
+                    setPreferenceValue(FORCED_DAY_MODE);
                 }
                 refreshUi();
             });
@@ -88,7 +91,7 @@ public class ThemeTogglePreferenceController extends PreferenceController<MultiA
             getNightButton().setDrawable(getThemeModeIcon(FORCED_NIGHT_MODE));
             getNightButton().setOnClickListener(isChecked -> {
                 if (isChecked) {
-                    setForcedDayNightModeSetting(FORCED_NIGHT_MODE);
+                    setPreferenceValue(FORCED_NIGHT_MODE);
                 }
                 refreshUi();
             });
@@ -98,30 +101,30 @@ public class ThemeTogglePreferenceController extends PreferenceController<MultiA
     @Override
     protected void onStartInternal() {
         super.onStartInternal();
-        getContext().getContentResolver().registerContentObserver(THEME_MODE_URI,
-                /* notifyForDescendants= */ false, mThemeToggleObserver);
+        getPreferenceStorage().addObserver(
+                ThemeToggleStore.KEY, mObserver, getContext().getMainExecutor());
     }
 
     @Override
     protected void onStopInternal() {
         super.onStopInternal();
-        getContext().getContentResolver().unregisterContentObserver(mThemeToggleObserver);
+        getPreferenceStorage().removeObserver(ThemeToggleStore.KEY, mObserver);
     }
 
     @Override
     protected void updateState(MultiActionPreference preference) {
         if (getAutoButton() != null) {
-            boolean checked = getForcedDayNightModeSetting() == FORCED_SENSOR_MODE;
+            boolean checked = getPreferenceValue() == FORCED_SENSOR_MODE;
             getAutoButton().setChecked(checked);
             getAutoButton().setEnabled(!checked);
         }
         if (getDayButton() != null) {
-            boolean checked = getForcedDayNightModeSetting() == FORCED_DAY_MODE;
+            boolean checked = getPreferenceValue() == FORCED_DAY_MODE;
             getDayButton().setChecked(checked);
             getDayButton().setEnabled(!checked);
         }
         if (getNightButton() != null) {
-            boolean checked = getForcedDayNightModeSetting() == FORCED_NIGHT_MODE;
+            boolean checked = getPreferenceValue() == FORCED_NIGHT_MODE;
             getNightButton().setChecked(checked);
             getNightButton().setEnabled(!checked);
         }
@@ -170,13 +173,26 @@ public class ThemeTogglePreferenceController extends PreferenceController<MultiA
         return null;
     }
 
-    private int getForcedDayNightModeSetting() {
-        return Settings.Global.getInt(getContext().getContentResolver(),
-                FORCED_DAY_NIGHT_MODE, FORCED_SENSOR_MODE);
+    protected KeyValueStore getPreferenceStorage() {
+        return mPreference.getPreferenceStorage();
     }
 
-    private void setForcedDayNightModeSetting(int mode) {
-        Settings.Global.putInt(getContext().getContentResolver(), FORCED_DAY_NIGHT_MODE, mode);
+    @Override
+    public Integer getPreferenceValue() {
+        Integer val = getPreferenceStorage().getValue(ThemeToggleStore.KEY, Integer.class);
+        return val != null ? val : FORCED_SENSOR_MODE;
+    }
+
+    @Override
+    public boolean setPreferenceValue(Integer value) {
+        getPreferenceStorage().setValue(ThemeToggleStore.KEY, Integer.class, value);
+        return true;
+    }
+
+    /** Self-explanatory */
+    public ExportedPreference createExportedPreference() {
+        return PreferenceScreenRegistry.getInstance(getContext())
+                .getExportedPreference(getPreferenceKey());
     }
 
     private Drawable getThemeModeIcon(int mode) {
