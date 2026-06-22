@@ -58,4 +58,15 @@ public class ComputerControlAgentAppInfoPreferenceController
         return mVirtualDeviceManager.isPackageApprovedToRunComputerControlAutomation(
                 appInfo.packageName, userId);
     }
+
+    @Override
+    protected boolean handlePreferenceClicked(Preference preference) {
+        if (mAppInfo != null) {
+            int userId = UserHandle.getUserId(mAppInfo.uid);
+            getFragmentController().launchFragment(
+                    ComputerControlAgentFragment.getInstance(mAppInfo.packageName, userId));
+            return true;
+        }
+        return false;
+    }
 }
