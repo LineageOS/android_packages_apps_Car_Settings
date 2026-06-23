@@ -83,8 +83,7 @@ public class AddProfileHandler implements AddNewProfileTask.AddNewProfileListene
         mContext = context;
         mFragmentController = fragmentController;
         mPreferenceController = preferenceController;
-        Car.createCar(context, /* handler= */ null, Car.CAR_WAIT_TIMEOUT_DO_NOT_WAIT,
-                mCarServiceLifecycleListener);
+        createCar(context);
 
         mConfirmCreateNewProfileListener = arguments -> {
             mAddNewProfileTask = new AddNewProfileTask(mContext,
@@ -94,6 +93,12 @@ public class AddProfileHandler implements AddNewProfileTask.AddNewProfileListene
             mIsBusy = true;
             mPreferenceController.refreshUi();
         };
+    }
+
+    @VisibleForTesting
+    void createCar(Context context) {
+        Car.createCar(context, /* handler= */ null, Car.CAR_WAIT_TIMEOUT_DO_NOT_WAIT,
+                mCarServiceLifecycleListener);
     }
 
     /**

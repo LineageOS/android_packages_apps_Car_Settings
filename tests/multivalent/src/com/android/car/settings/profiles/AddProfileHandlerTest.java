@@ -96,7 +96,13 @@ public class AddProfileHandlerTest {
                 "key", mMockFragmentController, mCarUxRestrictions);
         mPreference = new Preference(mContext);
         mAddProfileHandler = new AddProfileHandler(mContext,
-                mMockFragmentController, mPreferenceController);
+                mMockFragmentController, mPreferenceController) {
+            @Override
+            void createCar(Context context) {
+                // No-op: do not create real Car connection. Otherwise, when car service
+                // connected to the tested class, it will override the mocked mCar object in tests.
+            }
+        };
         mAddProfileHandler.setCarUserManager(mCarUserManager);
         PreferenceControllerTestUtil.assignPreference(mPreferenceController, mPreference);
     }
