@@ -1930,6 +1930,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="xml" name="premium_sms_access_fragment"/>
       <item type="xml" name="privacy_camera_settings_fragment"/>
       <item type="xml" name="privacy_microphone_settings_fragment"/>
+      <item type="xml" name="privacy_microphone_settings_fragment_updated"/>
       <item type="xml" name="privacy_settings_fragment"/>
       <item type="xml" name="profile_details_fragment"/>
       <item type="xml" name="profile_details_permissions_fragment"/>
