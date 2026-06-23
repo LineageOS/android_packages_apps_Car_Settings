@@ -73,7 +73,6 @@ android_test {
     ],
     exclude_srcs: [
         // tests that deterministically failed and causes the remaining test suite to fail
-        "src/**/profiles/AddProfileHandlerTest.java",
         "src/**/profiles/ProfileDetailsBasePreferenceControllerTest.java",
         "src/**/enterprise/DeviceAdminAddFragmentTest.java",
         // files containing test failures that do not always git stcrash the instrumentation
