@@ -24,6 +24,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.spy;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import android.app.role.RoleManager;
@@ -277,6 +278,39 @@ public class ComputerControlTargetListPreferenceControllerTest {
                         R.string.computer_control_automation_agent_list_of_target_empty_title,
                         "target.package"));
     }
+
+    @Test
+    public void preferenceClicked_launchesConsentDetailsFragment() throws Exception {
+        List<PackageInfo> packageInfos = new ArrayList<>();
+        ApplicationInfo agentApp1 = new ApplicationInfo();
+        agentApp1.packageName = AGENT_PACKAGE_1;
+        agentApp1.uid = 10001;
+        PackageInfo pkg1 = new PackageInfo();
+        pkg1.packageName = AGENT_PACKAGE_1;
+        pkg1.applicationInfo = agentApp1;
+        packageInfos.add(pkg1);
+
+        when(mMockPackageManager.getPackagesHoldingPermissions(
+                any(String[].class), eq(0))).thenReturn(packageInfos);
+
+        Map<String, Integer> agent1Consents = new HashMap<>();
+        agent1Consents.put(TARGET_PACKAGE, ComputerControlConsentManager.ALLOWED);
+        when(mMockConsentManager.getUserConsents(eq(agentApp1.uid), eq(AGENT_PACKAGE_1)))
+                .thenReturn(agent1Consents);
+
+        setUpPreferenceController();
+        mPreferenceController.setApplicationInfo(mAppInfo);
+        mPreferenceController.updateState(mPreferenceGroup);
+
+        PreferenceCategory defaultCategory = (PreferenceCategory) mPreferenceGroup.getPreference(1);
+        Preference pref = defaultCategory.getPreference(0);
+        assertThat(pref.isSelectable()).isTrue();
+        pref.performClick();
+
+        verify(mMockFragmentController).launchFragment(
+                any(ComputerControlConsentDetailsFragment.class));
+    }
+
 
     private void setUpPreferenceController() {
         mPreferenceController = new ComputerControlTargetListPreferenceController(mContext,
