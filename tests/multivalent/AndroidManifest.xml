@@ -18,6 +18,7 @@
 <manifest
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:androidprv="http://schemas.android.com/apk/prv/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:sharedUserId="android.uid.system"
     package="com.android.car.settings.tests.unit">
 
@@ -149,7 +150,8 @@
 
         <activity android:name="com.android.car.settings.notifications.NotificationAccessConfirmationActivity"
             android:taskAffinity="com.android.car.settings.notifications.NotificationAccessConfirmationActivity"
-            android:theme="@android:style/Theme.DeviceDefault.Light.Dialog.Alert" />
+            android:theme="@android:style/Theme.DeviceDefault.Light.Dialog.Alert"
+            tools:replace="android:theme" />
 
         <activity android:name="com.android.car.settings.notifications.NotificationAccessConfirmationActivityTest$TestActivity"
             android:taskAffinity="com.android.car.settings.notifications.NotificationAccessConfirmationActivity"
@@ -168,7 +170,8 @@
 
         <activity android:name="com.android.car.settings.admin.NewUserDisclaimerActivity"
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
-            android:launchMode="singleTask">
+            android:launchMode="singleTask"
+            tools:replace="android:theme">
         </activity>
 
         <activity
@@ -178,12 +181,14 @@
 
         <activity
             android:name="com.android.car.settings.displaycompat.CarAspectRatioDialogActivity"
-            android:theme="@style/ActionDialogTheme">
+            android:theme="@style/ActionDialogTheme"
+            tools:replace="android:theme">
         </activity>
 
         <activity
             android:name="com.android.car.settings.displaycompat.CarDisplayDensityDialogActivity"
-            android:theme="@style/ActionDialogTheme" />
+            android:theme="@style/ActionDialogTheme"
+            tools:replace="android:theme" />
 
         <activity
             android:name="com.android.car.settings.appwidget.AllowBindAppWidgetActivityTest$TestAllowBindAppWidgetActivity"
