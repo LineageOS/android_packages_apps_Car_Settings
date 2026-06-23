@@ -48,14 +48,10 @@ import java.util.Map;
  * TODO(b/525542615): Extract shared ComputerControlUiUtil for Screen Automation list controllers.
  */
 public class ComputerControlTargetListPreferenceController
-        extends PreferenceController<PreferenceGroup> {
+        extends ComputerControlAppListBasePreferenceController {
 
-    private final VirtualDeviceManager mVirtualDeviceManager;
-    private final ComputerControlConsentManager mConsentManager;
-    private final PackageManager mPackageManager;
     private final RoleManager mRoleManager;
     private final UserManager mUserManager;
-    private ApplicationInfo mAppInfo; // The Target App
 
     public ComputerControlTargetListPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
@@ -70,30 +66,10 @@ public class ComputerControlTargetListPreferenceController
             FragmentController fragmentController, CarUxRestrictions uxRestrictions,
             VirtualDeviceManager virtualDeviceManager, PackageManager packageManager,
             RoleManager roleManager, UserManager userManager) {
-        super(context, preferenceKey, fragmentController, uxRestrictions);
-        mVirtualDeviceManager = virtualDeviceManager;
-        mConsentManager = mVirtualDeviceManager != null
-                ? mVirtualDeviceManager.getComputerControlConsentManager() : null;
-        mPackageManager = packageManager;
+        super(context, preferenceKey, fragmentController, uxRestrictions,
+                virtualDeviceManager, packageManager);
         mRoleManager = roleManager;
         mUserManager = userManager;
-    }
-
-    public void setApplicationInfo(ApplicationInfo appInfo) {
-        mAppInfo = appInfo;
-    }
-
-    @Override
-    protected Class<PreferenceGroup> getPreferenceType() {
-        return PreferenceGroup.class;
-    }
-
-    @Override
-    protected int getDefaultAvailabilityStatus() {
-        if (mConsentManager == null || mAppInfo == null) {
-            return CONDITIONALLY_UNAVAILABLE;
-        }
-        return AVAILABLE;
     }
 
     @Override
