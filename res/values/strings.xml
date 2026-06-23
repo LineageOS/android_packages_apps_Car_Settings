@@ -2453,10 +2453,21 @@
     <string name="computer_control_automation_automatable_app_list_header">Apps you\u2019ve allowed</string>
     <!-- Computer Control automation settings screen, target list empty title on agent page [CHAR LIMIT=NONE] -->
     <string name="computer_control_automation_target_list_of_agent_empty_title">You haven\u2019t allowed <xliff:g id="agent_app_name" example="Agent App">%1$s</xliff:g> to use screen automation with any app yet</string>
+    <!-- Computer Control automation settings screen, agent list header on special access page [CHAR LIMIT=NONE] -->
+    <string name="computer_control_automation_agent_list_header">When an app is set as your default digital assistant, it can see and interact with the screen content of apps you\u2019ve allowed to help you complete tasks.</string>
     <!-- Computer Control automation settings screen, target list header [CHAR LIMIT=NONE] -->
     <string name="computer_control_automation_target_list_header">When an app is set as your default digital assistant, it can see and interact with <xliff:g id="target_app_name" example="Target App">%1$s</xliff:g> to help you complete tasks.</string>
     <!-- Computer Control automation settings screen, agent list empty title on target page [CHAR LIMIT=NONE] -->
     <string name="computer_control_automation_agent_list_of_target_empty_title">You don\u2019t have any apps that can use screen automation with <xliff:g id="target_app_name" example="Target App">%1$s</xliff:g></string>
+    <!-- Computer Control automation settings screen, agent list empty title on special access page [CHAR LIMIT=NONE] -->
+    <string name="computer_control_automation_agent_list_empty_title">You don\u2019t have any apps that can use screen automation</string>
+    <!-- Computer Control automation settings screen, no apps always allowed state [CHAR LIMIT=40] -->
+    <string name="computer_control_automation_no_apps_allowed">No apps always allowed</string>
+    <!-- Computer Control automation settings screen, apps always allowed plural [CHAR LIMIT=NONE] -->
+    <string name="computer_control_automation_apps_allowed">{count, plural,
+        =1      {1 app always allowed}
+        other   {# apps always allowed}
+        }</string>
     <!-- Computer Control automation settings screen, default digital assistant category [CHAR LIMIT=50] -->
     <string name="computer_control_automation_default_digital_assistant">Default digital assistant</string>
     <!-- Computer Control automation settings screen, other digital assistants category [CHAR LIMIT=50] -->
@@ -2466,6 +2477,12 @@
     <!-- Computer Control automation settings screen, all apps removed toast [CHAR LIMIT=50] -->
     <string name="computer_control_automation_automatable_all_apps_removed">Apps removed</string>
     <string name="computer_control_automation_ask_every_time">Ask every time</string>
+    <string name="computer_control_automation_page_summary">Allow digital assistants to see and interact with screen content to help you complete tasks</string>
+    <string name="computer_control_automation_no_agents_allowed">No digital assistants</string>
+    <string name="computer_control_automation_agents_allowed">{count, plural,
+        =1      {1 digital assistant}
+        other   {# digital assistants}
+        }</string>
     <string name="computer_control_automation_always_allow">Always allow</string>
     <string name="computer_control_automation_dont_allow">Don\u2019t allow</string>
     <string name="computer_control_automation_target_app_sub_heading">Using screen automation on <xliff:g id="target_app_name" example="Target App">%1$s</xliff:g></string>
@@ -2475,4 +2492,5 @@
     <string name="pk_computer_control_consent_details_category">computer_control_consent_details_category</string>
     <string name="pk_computer_control_consent_details_footer">computer_control_consent_details_footer</string>
     <string name="psk_computer_control_consent_details">psk_computer_control_consent_details</string>
+    <string name="pk_computer_control_special_access_agent_list">computer_control_special_access_agent_list</string>
 </resources>

@@ -28,6 +28,7 @@ import androidx.annotation.VisibleForTesting;
 import androidx.preference.Preference;
 
 import com.android.car.settings.Flags;
+import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceController;
 
@@ -86,5 +87,12 @@ public class ComputerControlSpecialAccessPreferenceController
         }
 
         return CONDITIONALLY_UNAVAILABLE;
+    }
+
+    @Override
+    protected void updateState(Preference preference) {
+        super.updateState(preference);
+        preference.setSummary(getContext().getString(
+                R.string.computer_control_automation_page_summary));
     }
 }

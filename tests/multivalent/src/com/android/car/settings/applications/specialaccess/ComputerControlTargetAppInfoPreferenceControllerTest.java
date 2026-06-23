@@ -43,6 +43,7 @@ import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.android.car.settings.Flags;
+import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.testutils.TestLifecycleOwner;
@@ -178,6 +179,45 @@ public class ComputerControlTargetAppInfoPreferenceControllerTest {
 
         assertThat(mPreferenceController.getAvailabilityStatus()).isEqualTo(
                 CONDITIONALLY_UNAVAILABLE);
+    }
+
+    @Test
+    public void updateState_noAllowed_setsFallbackSummary() {
+        when(mMockPackageManager.getPackagesHoldingPermissions(any(), anyInt()))
+                .thenReturn(new ArrayList<>());
+
+        setUpPreferenceController();
+        mPreferenceController.setApplicationInfo(mAppInfo);
+        mPreferenceController.updateState(mPreference);
+
+        assertThat(mPreference.getSummary()).isEqualTo(
+                mContext.getString(R.string.computer_control_automation_no_agents_allowed));
+    }
+
+    @Test
+    public void updateState_hasAllowed_setsPluralSummary() {
+        List<PackageInfo> holdingPackages = new ArrayList<>();
+        PackageInfo agentApp = new PackageInfo();
+        agentApp.packageName = "agent.package";
+        agentApp.applicationInfo = new ApplicationInfo();
+        agentApp.applicationInfo.packageName = "agent.package";
+        agentApp.applicationInfo.uid = 10001;
+        holdingPackages.add(agentApp);
+
+        when(mMockPackageManager.getPackagesHoldingPermissions(any(), anyInt()))
+                .thenReturn(holdingPackages);
+
+        Map<String, Integer> consents = new HashMap<>();
+        consents.put(PACKAGE_NAME, ComputerControlConsentManager.ALLOWED);
+        when(mMockConsentManager.getUserConsents(eq(agentApp.applicationInfo.uid),
+                eq("agent.package"))).thenReturn(consents);
+
+        setUpPreferenceController();
+        mPreferenceController.setApplicationInfo(mAppInfo);
+        mPreferenceController.updateState(mPreference);
+
+        assertThat(mPreference.getSummary()).isNotNull();
+        assertThat(mPreference.getSummary().toString()).contains("assistant");
     }
 
     private void setUpPreferenceController() {

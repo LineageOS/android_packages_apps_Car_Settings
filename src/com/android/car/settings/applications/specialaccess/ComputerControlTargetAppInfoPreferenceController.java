@@ -28,7 +28,9 @@ import android.os.UserHandle;
 import androidx.annotation.VisibleForTesting;
 import androidx.preference.Preference;
 
+import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
+import com.android.settingslib.utils.StringUtil;
 
 import java.util.List;
 import java.util.Map;
@@ -86,6 +88,39 @@ public class ComputerControlTargetAppInfoPreferenceController
         }
 
         return false;
+    }
+
+    @Override
+    protected void updateState(Preference preference) {
+        super.updateState(preference);
+        if (mAppInfo == null || mConsentManager == null || mPackageManager == null) {
+            return;
+        }
+
+        int allowedCount = 0;
+        List<PackageInfo> holdingPackages = mPackageManager.getPackagesHoldingPermissions(
+                new String[]{android.Manifest.permission.ACCESS_COMPUTER_CONTROL}, 0);
+        for (PackageInfo packageInfo : holdingPackages) {
+            ApplicationInfo agentAppInfo = packageInfo.applicationInfo;
+            if (agentAppInfo != null) {
+                Map<String, Integer> consents = mConsentManager.getUserConsents(
+                        agentAppInfo.uid, packageInfo.packageName);
+                Integer state = consents.get(mAppInfo.packageName);
+                if (state != null && state == ComputerControlConsentManager.ALLOWED) {
+                    allowedCount++;
+                }
+            }
+        }
+
+        String summary;
+        if (allowedCount == 0) {
+            summary = getContext().getString(
+                    R.string.computer_control_automation_no_agents_allowed);
+        } else {
+            summary = StringUtil.getIcuPluralsString(getContext(), allowedCount,
+                    R.string.computer_control_automation_agents_allowed);
+        }
+        preference.setSummary(summary);
     }
 
     @Override
