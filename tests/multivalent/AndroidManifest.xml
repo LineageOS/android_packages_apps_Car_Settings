@@ -18,6 +18,7 @@
 <manifest
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:androidprv="http://schemas.android.com/apk/prv/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:sharedUserId="android.uid.system"
     package="com.android.car.settings.tests.unit">
 
@@ -147,9 +148,7 @@
             <meta-data android:name="distractionOptimized" android:value="true"/>
         </activity>
 
-        <activity android:name="com.android.car.settings.notifications.NotificationAccessConfirmationActivity"
-            android:taskAffinity="com.android.car.settings.notifications.NotificationAccessConfirmationActivity"
-            android:theme="@android:style/Theme.DeviceDefault.Light.Dialog.Alert" />
+
 
         <activity android:name="com.android.car.settings.notifications.NotificationAccessConfirmationActivityTest$TestActivity"
             android:taskAffinity="com.android.car.settings.notifications.NotificationAccessConfirmationActivity"
@@ -166,24 +165,16 @@
             android:label="@string/regulatory_labels">
         </activity>
 
-        <activity android:name="com.android.car.settings.admin.NewUserDisclaimerActivity"
-            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
-            android:launchMode="singleTask">
-        </activity>
+
 
         <activity
             android:name="com.android.car.settings.bluetooth.TestBluetoothRequestPermissionActivity"
             android:theme="@style/ActionDialogTheme">
         </activity>
 
-        <activity
-            android:name="com.android.car.settings.displaycompat.CarAspectRatioDialogActivity"
-            android:theme="@style/ActionDialogTheme">
-        </activity>
 
-        <activity
-            android:name="com.android.car.settings.displaycompat.CarDisplayDensityDialogActivity"
-            android:theme="@style/ActionDialogTheme" />
+
+
 
         <activity
             android:name="com.android.car.settings.appwidget.AllowBindAppWidgetActivityTest$TestAllowBindAppWidgetActivity"

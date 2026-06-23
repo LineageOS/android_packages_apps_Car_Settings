@@ -128,6 +128,9 @@ public class CarSettingsPreferenceService extends SettingsPreferenceService {
             case SettingsPreferenceValue.TYPE_STRING:
                 valueBuilder.setStringValue((String) value);
                 break;
+            case SettingsPreferenceValue.TYPE_INT:
+                valueBuilder.setIntValue((Integer) value);
+                break;
         }
 
 
@@ -173,6 +176,12 @@ public class CarSettingsPreferenceService extends SettingsPreferenceService {
                             preferenceValue.getStringValue());
                     success = true;
                 }
+            } else if (valueType == Integer.class) {
+                if (preferenceValue.getType() == SettingsPreferenceValue.TYPE_INT) {
+                    store.setValue(preferenceKey, Integer.class,
+                            preferenceValue.getIntValue());
+                    success = true;
+                }
             }
 
             if (success) {
@@ -196,6 +205,9 @@ public class CarSettingsPreferenceService extends SettingsPreferenceService {
         }
         if (valueType == String.class) {
             return SettingsPreferenceValue.TYPE_STRING;
+        }
+        if (valueType == Integer.class) {
+            return SettingsPreferenceValue.TYPE_INT;
         }
         return -1;
     }

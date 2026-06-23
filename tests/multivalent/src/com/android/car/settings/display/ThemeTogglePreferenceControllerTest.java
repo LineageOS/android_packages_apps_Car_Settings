@@ -23,6 +23,7 @@ import static com.android.car.settings.display.ThemeTogglePreferenceController.F
 import static com.google.common.truth.Truth.assertThat;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
@@ -47,6 +48,7 @@ import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.MultiActionPreference;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.common.ToggleButtonActionItem;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 
 import org.junit.Before;
@@ -85,8 +87,17 @@ public class ThemeTogglePreferenceControllerTest {
 
         CarUxRestrictions carUxRestrictions = new CarUxRestrictions.Builder(/* reqOpt= */ true,
                 CarUxRestrictions.UX_RESTRICTIONS_BASELINE, /* timestamp= */ 0).build();
+        ExportedPreference mockExportedPreference = mock(ExportedPreference.class);
+        ThemeToggleStore themeToggleStore = new ThemeToggleStore(mContext);
+        when(mockExportedPreference.getPreferenceStorage()).thenReturn(themeToggleStore);
+
         mPreferenceController = new ThemeTogglePreferenceController(mContext,
-                /* preferenceKey= */ "key", mFragmentController, carUxRestrictions);
+                /* preferenceKey= */ "key", mFragmentController, carUxRestrictions) {
+            @Override
+            public ExportedPreference createExportedPreference() {
+                return mockExportedPreference;
+            }
+        };
         PreferenceControllerTestUtil.assignPreference(mPreferenceController, mPreference);
 
         mPreferenceController.onCreate(mLifecycleOwner);

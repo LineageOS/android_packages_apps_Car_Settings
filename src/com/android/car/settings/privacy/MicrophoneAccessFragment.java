@@ -16,13 +16,23 @@
 
 package com.android.car.settings.privacy;
 
+import android.content.Context;
+
 import com.android.car.settings.R;
-import com.android.car.settings.common.SettingsFragment;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreenFragment;
 
 /**
  * Microphone access page.
  */
-public class MicrophoneAccessFragment  extends SettingsFragment {
+public class MicrophoneAccessFragment extends PreferenceScreenFragment {
+
+    @Override
+    protected PreferenceScreen createScreen(Context context) {
+        return PreferenceScreenRegistry.getInstance(context)
+                .getExportedScreen(context.getString(R.string.psk_microphone_access));
+    }
 
     @Override
     protected int getPreferenceScreenResId() {

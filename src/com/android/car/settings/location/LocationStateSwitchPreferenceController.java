@@ -24,30 +24,40 @@ import static com.android.car.settings.enterprise.EnterpriseUtils.hasUserRestric
 
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
-import android.os.UserHandle;
-import android.provider.Settings;
 import android.widget.Toast;
 
 import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.Logger;
 import com.android.car.settings.enterprise.EnterpriseUtils;
+import com.android.car.settings.location.togglestate.LocationStateStore;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.ui.preference.CarUiSwitchPreference;
-import com.android.settingslib.Utils;
+import com.android.settingslib.datastore.KeyValueStore;
+import com.android.settingslib.datastore.KeyedObserver;
 
 /**
  * Enables/disables location state via SwitchPreference.
  */
 public class LocationStateSwitchPreferenceController extends
-        LocationStateListenerBasePreferenceController<CarUiSwitchPreference> {
+        ExportedLocationStateListenerBasePreferenceController<Boolean, CarUiSwitchPreference> {
     private static final Logger LOG = new Logger(
             LocationStateSwitchPreferenceController.class);
+
+    private final ExportedPreference mPreference;
+
+    private final KeyedObserver<String> mObserver = (key, reason) -> {
+        LOG.d("onKeyChanged key=" + key);
+        refreshUi();
+    };
 
     public LocationStateSwitchPreferenceController(Context context,
             String preferenceKey,
             FragmentController fragmentController,
             CarUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
+        mPreference = createExportedPreference();
     }
 
     @Override
@@ -67,18 +77,28 @@ public class LocationStateSwitchPreferenceController extends
 
     @Override
     protected void updateState(CarUiSwitchPreference preference) {
-        preference.setChecked(getLocationManager().isLocationEnabled()
-                && !hasUserRestrictionByDpm(getContext(), DISALLOW_SHARE_LOCATION));
+        preference.setChecked(Boolean.TRUE.equals(getPreferenceValue()));
     }
 
     @Override
     protected boolean handlePreferenceChanged(CarUiSwitchPreference preference, Object newValue) {
         boolean isLocationEnabled = (Boolean) newValue;
-        Utils.updateLocationEnabled(
-                getContext(),
-                isLocationEnabled,
-                UserHandle.myUserId(),
-                Settings.Secure.LOCATION_CHANGER_SYSTEM_SETTINGS);
+        setPreferenceValue(isLocationEnabled);
+        return true;
+    }
+
+    protected KeyValueStore getPreferenceStorage() {
+        return mPreference.getPreferenceStorage();
+    }
+
+    @Override
+    public Boolean getPreferenceValue() {
+        return getPreferenceStorage().getValue(LocationStateStore.KEY, Boolean.class);
+    }
+
+    @Override
+    public boolean setPreferenceValue(Boolean value) {
+        getPreferenceStorage().setValue(LocationStateStore.KEY, Boolean.class, value);
         return true;
     }
 
@@ -105,10 +125,31 @@ public class LocationStateSwitchPreferenceController extends
         });
     }
 
+    @Override
+    protected void onStartInternal() {
+        super.onStartInternal();
+        getPreferenceStorage().addObserver(
+                LocationStateStore.KEY, mObserver, getContext().getMainExecutor());
+    }
+
+    @Override
+    protected void onStopInternal() {
+        super.onStopInternal();
+        getPreferenceStorage().removeObserver(LocationStateStore.KEY, mObserver);
+    }
+
     private void showActionDisabledByAdminDialog(String restrictionType) {
         getFragmentController().showDialog(
                 EnterpriseUtils.getActionDisabledByAdminDialog(getContext(),
                         restrictionType),
                 DISABLED_BY_ADMIN_CONFIRM_DIALOG_TAG);
+    }
+
+    /** Self-explanatory */
+    public ExportedPreference createExportedPreference() {
+        return PreferenceScreenRegistry.getInstance(getContext())
+                .getExportedPreference(
+                        getContext().getString(R.string.psk_location_access),
+                        getPreferenceKey());
     }
 }

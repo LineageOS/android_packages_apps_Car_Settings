@@ -49,8 +49,10 @@ class BluetoothProfileStore @JvmOverloads constructor(
     override fun getItems(): Map<String, List<ItemizableStore.Item>> {
         val manager = BluetoothUtils.getLocalBtManager(context) ?: return emptyMap()
         val pairedDevices = manager.cachedDeviceManager.cachedDevicesCopy
+        val profileId = getProfileIdForBaseKey(baseKey)
         val items = pairedDevices
             .filter { it.device.bondState == BluetoothDevice.BOND_BONDED }
+            .filter { profileId != -1 && getProfile(it, profileId) != null }
             .map { device ->
                 ItemizableStore.Item(
                     key = device.address,

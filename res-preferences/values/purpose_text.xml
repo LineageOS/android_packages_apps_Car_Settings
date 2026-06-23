@@ -74,6 +74,9 @@
     <string name="display_settings_screen_brightness_purpose" translatable="false">
         Property to control the brightness of the display.
     </string>
+    <string name="display_theme_toggle_purpose" translatable="false">
+        Controls the display theme mode by switching between Auto/Sensor (0), Day (1), or Night (2) modes.
+    </string>
 
     <!-- App Notifications -->
     <string name="app_notification_purpose" translatable="false">
@@ -82,5 +85,15 @@
 
     <string name="app_notification_package_name_purpose" translatable="false">
         The package name of the application.
+    </string>
+
+    <!-- Screen Category: LOCATION -->
+    <string name="location_state_switch_purpose" translatable="false">
+        Turning on and off overall location access in the car. This will enable or disable the ability for apps to access the device\'s geographic location.
+    </string>
+
+    <!-- Screen Category: PRIVACY -->
+    <string name="microphone_state_switch_purpose" translatable="false">
+        Turning on and off overall microphone access in the car. This will enable or disable the ability for infotainment apps to record audio.
     </string>
 </resources>

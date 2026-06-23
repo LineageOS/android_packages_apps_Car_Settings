@@ -24,10 +24,12 @@ import com.android.car.settings.applications.ApplicationDetailsScreen;
 import com.android.car.settings.bluetooth.togglestate.BluetoothDeviceDetailsScreen;
 import com.android.car.settings.bluetooth.togglestate.BluetoothSettingsScreen;
 import com.android.car.settings.display.DisplaySettingsScreen;
+import com.android.car.settings.location.togglestate.LocationAccessScreen;
 import com.android.car.settings.network.mobile.MobileNetworkScreen;
 import com.android.car.settings.network.networkandinternet.NetworkAndInternetScreen;
 import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.privacy.microphone.MicrophoneAccessScreen;
 import com.android.car.settings.sound.SoundSettingsScreen;
 import com.android.car.settings.wifi.hotspot.WifiHotspotScreen;
 import com.android.car.settings.wifi.togglestate.WifiSettingsScreen;
@@ -84,6 +86,14 @@ public class PreferenceScreenRegistry {
         ApplicationDetailsScreen applicationDetailsScreen =
                 new ApplicationDetailsScreen(context);
         mScreens.put(applicationDetailsScreen.getScreenKey(), applicationDetailsScreen);
+
+        // Register the LocationAccessScreen
+        LocationAccessScreen locationAccessScreen = new LocationAccessScreen(context);
+        mScreens.put(locationAccessScreen.getScreenKey(), locationAccessScreen);
+
+        // Register the MicrophoneAccessScreen
+        MicrophoneAccessScreen microphoneAccessScreen = new MicrophoneAccessScreen(context);
+        mScreens.put(microphoneAccessScreen.getScreenKey(), microphoneAccessScreen);
     }
 
     /** Returns the singleton instance. */

@@ -143,6 +143,13 @@ abstract class ReadableDeviceState(
                 // Application details
                 context.getString(R.string.psk_application_details)
             )
+            ScreenCategory.PRIVACY -> listOf(
+                // Location access (infotainment app toggle and required apps)
+                context.getString(R.string.psk_location_access),
+                // Microphone access
+                context.getString(R.string.psk_microphone_access)
+            )
+            ScreenCategory.UNCATEGORIZED -> emptyList()
             else -> emptyList()
         }
     }
