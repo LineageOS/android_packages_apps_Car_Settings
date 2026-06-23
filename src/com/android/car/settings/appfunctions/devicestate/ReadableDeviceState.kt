@@ -149,6 +149,10 @@ abstract class ReadableDeviceState(
                 // Microphone access
                 context.getString(R.string.psk_microphone_access)
             )
+            ScreenCategory.ACCESSIBILITY -> listOf(
+                // Captions settings
+                context.getString(R.string.psk_captions_settings)
+            )
             ScreenCategory.UNCATEGORIZED -> emptyList()
             else -> emptyList()
         }
