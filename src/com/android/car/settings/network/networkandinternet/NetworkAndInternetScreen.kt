@@ -18,7 +18,9 @@ package com.android.car.settings.network.networkandinternet
 
 import android.content.Context
 import com.android.car.settings.R
+import com.android.car.settings.network.NetworkAndInternetFragment
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen
+import com.android.car.settings.trampoline.SettingsLaunchpadActivity
 import com.android.car.settings.wifi.togglestate.WifiStateSwitchPreference
 
 /**
@@ -36,9 +38,9 @@ class NetworkAndInternetScreen(context: Context) : PreferenceScreen(context) {
         )
     }
 
-    override fun getFragmentClass(): Class<*>? = null
+    override fun getFragmentClass(): Class<*> = NetworkAndInternetFragment::class.java
 
-    override fun getIntentUri(): String? = null
+    override fun getIntentUri(): String = SettingsLaunchpadActivity.createIntentUri(screenKey)
 
     override fun getScreenKey(): String = screenKey
 

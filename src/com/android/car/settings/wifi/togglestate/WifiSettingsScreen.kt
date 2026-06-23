@@ -19,6 +19,8 @@ package com.android.car.settings.wifi.togglestate
 import android.content.Context
 import com.android.car.settings.R
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen
+import com.android.car.settings.trampoline.SettingsLaunchpadActivity
+import com.android.car.settings.wifi.WifiSettingsFragment
 
 /**
  * PreferenceScreen implementation for Wi-Fi settings (list).
@@ -30,9 +32,9 @@ class WifiSettingsScreen(context: Context) : PreferenceScreen(context) {
         registerPreference(WifiStateSwitchPreference(context))
     }
 
-    override fun getFragmentClass(): Class<*>? = null
+    override fun getFragmentClass(): Class<*> = WifiSettingsFragment::class.java
 
-    override fun getIntentUri(): String? = null
+    override fun getIntentUri(): String = SettingsLaunchpadActivity.createIntentUri(screenKey)
 
     override fun getScreenKey(): String = screenKey
 
