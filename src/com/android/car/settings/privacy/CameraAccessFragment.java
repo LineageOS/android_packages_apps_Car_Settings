@@ -17,16 +17,25 @@
 package com.android.car.settings.privacy;
 
 import android.annotation.FlaggedApi;
+import android.content.Context;
 
 import com.android.car.settings.R;
-import com.android.car.settings.common.SettingsFragment;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreenFragment;
 import com.android.internal.camera.flags.Flags;
 
 /**
  * Camera access page.
  */
 @FlaggedApi(Flags.FLAG_CAMERA_PRIVACY_ALLOWLIST)
-public class CameraAccessFragment extends SettingsFragment {
+public class CameraAccessFragment extends PreferenceScreenFragment {
+
+    @Override
+    protected PreferenceScreen createScreen(Context context) {
+        return PreferenceScreenRegistry.getInstance(context)
+                .getExportedScreen(context.getString(R.string.psk_camera_access));
+    }
 
     @Override
     protected int getPreferenceScreenResId() {
