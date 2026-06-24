@@ -17,29 +17,34 @@
 package com.android.car.settings.location.togglestate
 
 import android.content.Context
+import android.content.ContextWrapper
 import android.location.LocationManager
 import android.os.UserHandle
 import android.os.UserManager
 import android.os.UserManager.DISALLOW_SHARE_LOCATION
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.common.truth.Truth.assertThat
+import java.util.concurrent.Executor
+import org.junit.After
 import org.junit.Assert.assertThrows
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
-import org.mockito.Mockito.any
-import org.mockito.Mockito.eq
+import org.mockito.Mockito
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
-import org.mockito.MockitoAnnotations
+import org.mockito.MockitoSession
+import org.mockito.quality.Strictness
 
 @RunWith(AndroidJUnit4::class)
 class LocationStateStoreTest {
 
     private lateinit var context: Context
     private lateinit var store: LocationStateStore
+    private var session: MockitoSession? = null
 
     @Mock
     private lateinit var mockLocationManager: LocationManager
@@ -49,16 +54,19 @@ class LocationStateStoreTest {
 
     @Before
     fun setUp() {
-        MockitoAnnotations.initMocks(this)
-        context = mock(Context::class.java)
+        session = Mockito.mockitoSession()
+            .initMocks(this)
+            .strictness(Strictness.LENIENT)
+            .startMocking()
 
-        `when`(context.getSystemService(LocationManager::class.java))
-            .thenReturn(mockLocationManager)
-        `when`(context.getSystemService(UserManager::class.java))
-            .thenReturn(mockUserManager)
-        `when`(context.mainExecutor).thenReturn(Runnable::run)
+        context = TestContext(ApplicationProvider.getApplicationContext())
 
         store = LocationStateStore(context)
+    }
+
+    @After
+    fun tearDown() {
+        session?.finishMocking()
     }
 
     /**
@@ -163,8 +171,8 @@ class LocationStateStoreTest {
             true as Any as java.lang.Boolean
         )
         verify(mockLocationManager).setLocationEnabledForUser(
-            eq(true),
-            any(UserHandle::class.java)
+            true,
+            UserHandle.of(UserHandle.myUserId())
         )
     }
 
@@ -177,8 +185,8 @@ class LocationStateStoreTest {
             false as Any as java.lang.Boolean
         )
         verify(mockLocationManager).setLocationEnabledForUser(
-            eq(false),
-            any(UserHandle::class.java)
+            false,
+            UserHandle.of(UserHandle.myUserId())
         )
     }
 
@@ -195,5 +203,21 @@ class LocationStateStoreTest {
     @Test
     fun contains_invalidKey_returnsFalse() {
         assertThat(store.contains("invalid_key")).isFalse()
+    }
+
+    private inner class TestContext(base: Context) : ContextWrapper(base) {
+        override fun getSystemService(name: String): Any? {
+            if (Context.LOCATION_SERVICE == name) {
+                return mockLocationManager
+            }
+            if (Context.USER_SERVICE == name) {
+                return mockUserManager
+            }
+            return super.getSystemService(name)
+        }
+
+        override fun getMainExecutor(): Executor {
+            return Executor { it.run() }
+        }
     }
 }
