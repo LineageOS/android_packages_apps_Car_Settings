@@ -25,10 +25,13 @@ import com.android.car.settings.R
 import com.android.settingslib.datastore.KeyedObserver
 import com.android.settingslib.metadata.PreferenceChangeReason
 import com.google.common.truth.Truth.assertThat
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertThrows
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.Mockito.doAnswer
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 
@@ -171,19 +174,38 @@ class CaptionsStateStoreTest {
     /** Test that observers are notified when captions setting changes in Settings.Secure. */
     @Test
     fun testObserverNotification_onCaptionsChange() {
+        val latch = CountDownLatch(1)
         @Suppress("UNCHECKED_CAST")
         val observer = mock(KeyedObserver::class.java) as KeyedObserver<String>
+
+        doAnswer {
+            latch.countDown()
+            null
+        }.`when`(observer).onKeyChanged(key, PreferenceChangeReason.VALUE)
+
         store.addObserver(key, observer, Runnable::run)
+
+        // Read current value and write the opposite to ensure a change event is triggered
+        val currentValue = Settings.Secure.getInt(
+            context.contentResolver,
+            Settings.Secure.ACCESSIBILITY_CAPTIONING_ENABLED,
+            0
+        )
+        val newValue = if (currentValue == 1) 0 else 1
 
         // Trigger setting change externally
         Settings.Secure.putInt(
             context.contentResolver,
             Settings.Secure.ACCESSIBILITY_CAPTIONING_ENABLED,
-            1,
+            newValue,
         )
 
-        // Process content observer callbacks
+        // Pump the looper (crucial for Robolectric)
         InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+
+        // Wait for the latch with a timeout
+        val called = latch.await(5, TimeUnit.SECONDS)
+        assertThat(called).isTrue()
 
         // Verify notification
         verify(observer).onKeyChanged(key, PreferenceChangeReason.VALUE)
