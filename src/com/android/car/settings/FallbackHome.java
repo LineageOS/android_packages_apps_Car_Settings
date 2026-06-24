@@ -34,7 +34,6 @@ import android.provider.Settings;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 import android.view.WindowManager.LayoutParams;
 import android.view.animation.AnimationUtils;
 import android.widget.LinearLayout;
@@ -55,7 +54,6 @@ public class FallbackHome extends Activity {
     private boolean mProvisioned;
 
     private boolean mFinished;
-    private final Runnable mFinishRunnable = this::finishFallbackHome;
 
     private final Runnable mProgressTimeoutRunnable = () -> {
         View v = getLayoutInflater().inflate(
@@ -173,19 +171,7 @@ public class FallbackHome extends Activity {
                 }
                 LOG.d("User " + getUserId() + " unlocked and real home (" + homePackageName
                         + ") found; let's go!");
-                if (!mFinished) {
-                    mFinished = true;
-                    getWindow().getDecorView().getViewTreeObserver().addOnPreDrawListener(
-                            new ViewTreeObserver.OnPreDrawListener() {
-                                @Override
-                                public boolean onPreDraw() {
-                                    getWindow().getDecorView().getViewTreeObserver()
-                                            .removeOnPreDrawListener(this);
-                                    mHandler.post(mFinishRunnable);
-                                    return true;
-                                }
-                            });
-                }
+                finishFallbackHome();
             }
         }
     }
