@@ -61,6 +61,13 @@ public final class NewUserDisclaimerActivity extends FragmentActivity {
         super.onCreate(savedInstanceState);
         getLifecycle().addObserver(new HideNonSystemOverlayMixin(this));
         getCarDevicePolicyManager();
+        if (savedInstanceState != null) {
+            ConfirmationDialogFragment restoredDialog = (ConfirmationDialogFragment)
+                    getSupportFragmentManager().findFragmentByTag(DIALOG_TAG);
+            if (restoredDialog != null) {
+                getSupportFragmentManager().beginTransaction().remove(restoredDialog).commitNow();
+            }
+        }
         setupConfirmationDialog();
     }
 
