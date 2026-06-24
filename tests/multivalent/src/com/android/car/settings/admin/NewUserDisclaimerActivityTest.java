@@ -98,8 +98,32 @@ public final class NewUserDisclaimerActivityTest extends AbstractExtendedMockito
             button.performClick();
         });
 
-        verify(mCarDevicePolicyManager).setUserDisclaimerAcknowledged(mActivity.getUser());
         InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        verify(mCarDevicePolicyManager).setUserDisclaimerAcknowledged(mActivity.getUser());
+        assertWithMessage("activity is finishing").that(mActivity.isFinishing()).isTrue();
+    }
+
+    /**
+     * Tests that the user disclaimer can be successfully accepted and acknowledged even after
+     * the activity has been recreated (e.g. due to configuration changes).
+     */
+    @Test
+    public void testAccept_afterRecreate() throws Exception {
+        AndroidMockitoHelper.syncRunOnUiThread(mActivity, () -> {
+            mActivity.recreate();
+        });
+
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        mActivity = mActivityRule.getActivity();
+
+        AndroidMockitoHelper.syncRunOnUiThread(mActivity, () -> {
+            Button button = getConfirmationDialog().getButton(DialogInterface.BUTTON_POSITIVE);
+            Log.d(TAG, "Clicking accept button: " + button);
+            button.performClick();
+        });
+
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        verify(mCarDevicePolicyManager).setUserDisclaimerAcknowledged(mActivity.getUser());
         assertWithMessage("activity is finishing").that(mActivity.isFinishing()).isTrue();
     }
 
