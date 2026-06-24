@@ -60,7 +60,7 @@ import androidx.test.core.app.ApplicationProvider;
 
 import com.android.car.settings.R;
 import com.android.car.settings.enterprise.DeviceAdminAddHeaderPreferenceController.ActivationListener;
-import com.android.car.settings.testutils.SkipOnRobolectric;
+import com.android.car.settings.testutils.RobolectricTestUtils;
 import com.android.car.ui.toolbar.MenuItem;
 import com.android.car.ui.toolbar.ToolbarController;
 
@@ -72,9 +72,6 @@ import org.mockito.Mock;
 
 import java.util.Arrays;
 
-@SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
-        details = "Inherits failures from BaseEnterpriseTestCase")
 public final class DeviceAdminAddFragmentTest extends BaseEnterpriseTestCase {
 
     private static final String EXPLANATION = "To get to the other side";
@@ -109,11 +106,16 @@ public final class DeviceAdminAddFragmentTest extends BaseEnterpriseTestCase {
 
     @Before
     public void createFragments() throws Exception {
-        mRealFragment = syncCallOnMainThread(() -> new DeviceAdminAddFragment());
+        if (RobolectricTestUtils.isRunningOnRobolectric()) {
+            mRealFragment = new DeviceAdminAddFragment();
+        } else {
+            mRealFragment = syncCallOnMainThread(() -> new DeviceAdminAddFragment());
+        }
         mSpiedFragment = spy(mRealFragment);
 
         when(mExplanationController.setDeviceAdmin(any())).thenReturn(mExplanationController);
         when(mHeaderController.setDeviceAdmin(any())).thenReturn(mHeaderController);
+        when(mHeaderController.setActivationListener(any())).thenReturn(mHeaderController);
 
         // Note: Must use doReturn (instead of when..doReturn() below because it's a spy
         doReturn(mActivity).when(mSpiedFragment).requireActivity();

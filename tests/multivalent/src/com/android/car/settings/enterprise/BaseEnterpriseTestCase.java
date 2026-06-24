@@ -44,7 +44,9 @@ import android.os.UserManager;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
+import com.android.car.settings.testutils.RobolectricTestUtils;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
+import com.android.dx.mockito.inline.extended.StaticMockitoSessionBuilder;
 import com.android.settingslib.RestrictedLockUtilsInternal;
 
 import org.junit.After;
@@ -97,12 +99,14 @@ public abstract class BaseEnterpriseTestCase {
             throw new IllegalStateException("Already set session - subclasses should NOT explicitly"
                     + " call setFixtures()");
         }
-        mSession = ExtendedMockito.mockitoSession()
-                .initMocks(this)
-                .spyStatic(UserManager.class)
-                .mockStatic(RestrictedLockUtilsInternal.class)
-                .strictness(Strictness.LENIENT)
-                .startMocking();
+        StaticMockitoSessionBuilder builder =
+                ExtendedMockito.mockitoSession()
+                        .initMocks(this)
+                        .mockStatic(RestrictedLockUtilsInternal.class);
+        if (!RobolectricTestUtils.isRunningOnRobolectric()) {
+            builder.spyStatic(UserManager.class);
+        }
+        mSession = builder.strictness(Strictness.LENIENT).startMocking();
 
         assertWithMessage("mDpm").that(mDpm).isNotNull();
         assertWithMessage("mUm").that(mUm).isNotNull();
@@ -111,7 +115,9 @@ public abstract class BaseEnterpriseTestCase {
         when(mSpiedContext.getSystemService(PackageManager.class)).thenReturn(mSpiedPm);
         when(mSpiedContext.getPackageManager()).thenReturn(mSpiedPm);
         when(mSpiedContext.getSystemService(UserManager.class)).thenReturn(mUm);
-        doReturn(mUm).when(() -> UserManager.get(any()));
+        if (!RobolectricTestUtils.isRunningOnRobolectric()) {
+            doReturn(mUm).when(() -> UserManager.get(any()));
+        }
 
         ActivityInfo defaultActivityInfo =
                 mRealPm.getReceiverInfo(mDefaultAdmin, PackageManager.GET_META_DATA);
