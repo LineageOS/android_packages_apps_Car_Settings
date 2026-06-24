@@ -20,6 +20,7 @@ import static android.car.test.mocks.AndroidMockitoHelper.syncCallOnMainThread;
 import static com.google.common.truth.Truth.assertWithMessage;
 
 import androidx.fragment.app.Fragment;
+import androidx.test.annotation.UiThreadTest;
 
 import com.android.car.settings.testutils.SkipOnRobolectric;
 
@@ -31,6 +32,7 @@ import org.junit.Test;
 public final class DeviceAdminAddActivityTest extends BaseEnterpriseTestCase {
 
     @Test
+    @UiThreadTest
     public void testGetFragment() throws Exception {
         Fragment fragment = syncCallOnMainThread(() ->
                 // DeviceAdminAddActivity must be created in the main thread

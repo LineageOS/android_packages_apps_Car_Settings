@@ -147,7 +147,13 @@ abstract class ReadableDeviceState(
                 // Location access (infotainment app toggle and required apps)
                 context.getString(R.string.psk_location_access),
                 // Microphone access
-                context.getString(R.string.psk_microphone_access)
+                context.getString(R.string.psk_microphone_access),
+                // Camera access
+                context.getString(R.string.psk_camera_access)
+            )
+            ScreenCategory.ACCESSIBILITY -> listOf(
+                // Captions settings
+                context.getString(R.string.psk_captions_settings)
             )
             ScreenCategory.UNCATEGORIZED -> emptyList()
             else -> emptyList()

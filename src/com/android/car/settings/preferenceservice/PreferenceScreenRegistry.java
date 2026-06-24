@@ -20,6 +20,7 @@ import android.content.Context;
 
 import androidx.annotation.Nullable;
 
+import com.android.car.settings.accessibility.CaptionsSettingsScreen;
 import com.android.car.settings.applications.ApplicationDetailsScreen;
 import com.android.car.settings.bluetooth.togglestate.BluetoothDeviceDetailsScreen;
 import com.android.car.settings.bluetooth.togglestate.BluetoothSettingsScreen;
@@ -29,6 +30,7 @@ import com.android.car.settings.network.mobile.MobileNetworkScreen;
 import com.android.car.settings.network.networkandinternet.NetworkAndInternetScreen;
 import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.privacy.camera.CameraAccessScreen;
 import com.android.car.settings.privacy.microphone.MicrophoneAccessScreen;
 import com.android.car.settings.sound.SoundSettingsScreen;
 import com.android.car.settings.wifi.hotspot.WifiHotspotScreen;
@@ -94,6 +96,14 @@ public class PreferenceScreenRegistry {
         // Register the MicrophoneAccessScreen
         MicrophoneAccessScreen microphoneAccessScreen = new MicrophoneAccessScreen(context);
         mScreens.put(microphoneAccessScreen.getScreenKey(), microphoneAccessScreen);
+
+        // Register the CameraAccessScreen
+        CameraAccessScreen cameraAccessScreen = new CameraAccessScreen(context);
+        mScreens.put(cameraAccessScreen.getScreenKey(), cameraAccessScreen);
+
+        // Register the CaptionsSettingsScreen
+        CaptionsSettingsScreen captionsSettingsScreen = new CaptionsSettingsScreen(context);
+        mScreens.put(captionsSettingsScreen.getScreenKey(), captionsSettingsScreen);
     }
 
     /** Returns the singleton instance. */

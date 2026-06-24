@@ -1014,4 +1014,22 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Create widget and allow access?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"After you create <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> widget, <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> can access everything displayed."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Always allow <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> to create widgets and access their data"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"Remove all"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"Allowed"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"Not allowed"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"Ask every time"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> can see and interact with the screen content of apps you’ve allowed to help you complete tasks."</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"When <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> is set as your default digital assistant, it can see and interact with the screen content of apps you’ve allowed to help you complete tasks."</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"Set <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> as your assistant to use screen automation"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"These settings will apply when <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> is your default digital assistant"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"When you remove an app on this screen, <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> may still be able to interact with apps that are connected to <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> in other ways."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Only the app you’ve set as your default digital assistant can use screen automation."</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Apps you’ve allowed"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"You haven’t allowed <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> to use screen automation with any app yet"</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"When an app is set as your default digital assistant, it can see and interact with <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> to help you complete tasks."</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"You don’t have any apps that can use screen automation with <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Default digital assistant"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Other digital assistants"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Digital assistants"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"Apps removed"</string>
 </resources>

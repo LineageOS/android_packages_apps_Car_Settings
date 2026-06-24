@@ -72,11 +72,7 @@ android_test {
         "src/**/*.java",
     ],
     exclude_srcs: [
-        // tests that deterministically failed and causes the remaining test suite to fail
-        "src/**/profiles/AddProfileHandlerTest.java",
-        "src/**/profiles/ProfileDetailsBasePreferenceControllerTest.java",
-        "src/**/enterprise/DeviceAdminAddFragmentTest.java",
-        // files containing test failures that do not always git stcrash the instrumentation
+        // files containing test failures that do not always crash the instrumentation
         "src/**/profiles/ChooseNewAdminPreferenceControllerTest.java",
         "src/**/profiles/PermissionsPreferenceControllerTest.java",
         "src/**/profiles/ProfilesBasePreferenceControllerTest.java",
@@ -86,11 +82,11 @@ android_test {
         "android.test.base.stubs.system",
         "android.test.mock.stubs.system",
         "token-shared-lib-prebuilt",
+        "android.car",
     ],
     enforce_uses_libs: false,
     static_libs: [
         "CarSettingsLibForDeviceTesting",
-        "android.car",
         "android.car.test.utils",
         "androidx.test.core",
         "androidx.test.rules",

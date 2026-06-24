@@ -52,7 +52,7 @@ class SoundSettingsScreen(context: Context) : PreferenceScreen(context) {
 
     override fun getFragmentClass(): Class<*>? = SoundSettingsFragment::class.java
 
-    override fun getIntentUri(): String? = SettingsLaunchpadActivity.createIntentUri(getScreenKey())
+    override fun getIntentUri(): String? = SettingsLaunchpadActivity.createIntentUri(screenKey)
 
     override fun getScreenKey(): String {
         return key

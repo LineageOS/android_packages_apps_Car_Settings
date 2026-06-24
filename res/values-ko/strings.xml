@@ -470,8 +470,7 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Wi-Fi 제어"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Wi-Fi 제어를 사용하면 앱에서 Wi-Fi를 사용 또는 사용 중지하고, Wi-Fi 네트워크를 검색 및 연결하고, 네트워크를 추가 또는 제거하며, 로컬 전용 핫스팟을 시작하도록 허용합니다."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"더보기"</string>
-    <!-- no translation found for computer_control_automation_page_title (7130855045651812548) -->
-    <skip />
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"화면 자동화"</string>
     <string name="location_settings_title" msgid="901334356682423679">"위치"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"위치 정보 사용"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"지정한 앱에서 자동차 위치 정보를 사용합니다."</string>
@@ -1015,4 +1014,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"위젯을 만들고 액세스를 허용하시겠습니까?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"<xliff:g id="WIDGET_LABEL">%2$s</xliff:g> 위젯을 만든 다음에는 <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>에서 위젯이 표시하는 모든 항목에 액세스할 수 있습니다."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"<xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>에서 위젯을 만들고 자체 데이터에 액세스할 수 있도록 항상 허용"</string>
+    <!-- no translation found for computer_control_remove_all_title (8303346502150930660) -->
+    <skip />
+    <!-- no translation found for computer_control_consent_allowed (2053184146189844511) -->
+    <skip />
+    <!-- no translation found for computer_control_consent_not_allowed (6474026190955912231) -->
+    <skip />
+    <!-- no translation found for computer_control_consent_ask (4214031993592918017) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_sub_heading (1496475325372528017) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_sub_heading_non_default_assistant (6611560567978459002) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_banner_to_change_assistant_title (4344746961113682328) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_banner_to_change_assistant_text (6019289646976893590) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_footer_summary (1416205670449919195) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_footer_requirement (6271946204445034085) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_automatable_app_list_header (4873538421888867675) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_target_list_of_agent_empty_title (2413465406800458965) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_target_list_header (4171345482869450143) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_agent_list_of_target_empty_title (743822122421718250) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_default_digital_assistant (290797177507606040) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_other_digital_assistants (5839919982821062083) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_digital_assistants (6926509175573270238) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_automatable_all_apps_removed (5826452436464035533) -->
+    <skip />
 </resources>

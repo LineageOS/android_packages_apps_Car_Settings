@@ -49,9 +49,6 @@ public class DirectManipulationState {
     /** The original descendant focusability value of the view in direct manipulation mode. */
     private int mOriginalDescendantFocusability = UNKNOWN_DESCENDANT_FOCUSABILITY;
 
-    public DirectManipulationState() {
-    }
-
     /** Returns true if Direct Manipulation mode is active, false otherwise. */
     public boolean isActive() {
         return mViewInDirectManipulationMode != null;

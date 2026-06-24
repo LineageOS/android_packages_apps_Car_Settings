@@ -133,7 +133,14 @@ public class ComputerControlAgentListPreferenceController
                     summary = getContext().getString(R.string.computer_control_consent_ask);
                 }
                 preference.setSummary(summary);
-                preference.setSelectable(false);
+                preference.setSelectable(true);
+                preference.setOnPreferenceClickListener(pref -> {
+                    getFragmentController().launchFragment(
+                            ComputerControlConsentDetailsFragment.getInstance(
+                                    mAppInfo.packageName, user.getIdentifier(),
+                                    targetPackageName));
+                    return true;
+                });
                 preferenceGroup.addPreference(preference);
             } catch (PackageManager.NameNotFoundException e) {
                 Log.e(TAG, "Failed to resolve target application info for " + targetPackageName, e);

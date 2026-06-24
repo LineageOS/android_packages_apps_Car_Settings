@@ -247,18 +247,12 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"బ్లూటూత్"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"ఫోన్"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"మీడియా"</string>
-    <!-- no translation found for bluetooth_profile_phone_calls (4960127322149537263) -->
-    <skip />
-    <!-- no translation found for bluetooth_profile_media_audio (127525344339823637) -->
-    <skip />
-    <!-- no translation found for bluetooth_profile_internet_access (6054744179093443812) -->
-    <skip />
-    <!-- no translation found for bluetooth_profile_phone_calls_content_description (527166448486305510) -->
-    <skip />
-    <!-- no translation found for bluetooth_profile_media_audio_content_description (2491161896905878845) -->
-    <skip />
-    <!-- no translation found for bluetooth_profile_internet_access_content_description (7535141248169658440) -->
-    <skip />
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"ఫోన్ కాల్స్"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"మీడియా ఆడియో"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"ఇంటర్నెట్ యాక్సెస్"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"ఫోన్ కాల్స్ ప్రొఫైల్ టోగుల్"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"మీడియా ఆడియో ప్రొఫైల్ టోగుల్"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"ఇంటర్నెట్ యాక్సెస్ ప్రొఫైల్ టోగుల్"</string>
     <string name="language_settings" msgid="2079258598337245546">"భాషలు"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"భాషలు &amp; ఇన్‌పుట్"</string>
     <string name="regional_numbering_format_title" msgid="3061584872654291093">"నంబరింగ్ ఫార్మాట్"</string>
@@ -476,8 +470,7 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Wi-Fi కంట్రోల్‌"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"యాప్‌కు Wi-Fiను ఆన్ లేదా ఆఫ్ చేయడానికి, Wi-Fi నెట్‌వర్క్‌లను స్కాన్ చేసి, కనెక్ట్ చేయడానికి, నెట్‌వర్క్‌లను జోడించడానికి లేదా తీసివేయడానికి, స్థానికం-మాత్రమే హాట్‌స్పాట్‌ను ప్రారంభించడానికి ఈ Wi-Fi కంట్రోలర్ అనుమతిస్తుంది."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"మరిన్ని"</string>
-    <!-- no translation found for computer_control_automation_page_title (7130855045651812548) -->
-    <skip />
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"స్క్రీన్ ఆటోమేషన్"</string>
     <string name="location_settings_title" msgid="901334356682423679">"లొకేషన్"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"లొకేషన్‌ను ఉపయోగించండి"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"మీరు పేర్కొన్న ఏదైనా యాప్‌తో మీ కారు లొకేషన్‌ను ఉపయోగించండి."</string>
@@ -1021,4 +1014,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"విడ్జెట్‌ను క్రియేట్ చేసి, యాక్సెస్‌ను అనుమతించాలా?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"మీరు <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> విడ్జెట్‌ను క్రియేట్ చేసిన తర్వాత, డిస్‌ప్లే చేసిన ప్రతి దాన్ని <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> యాక్సెస్ చేయగలరు."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"విడ్జెట్‌లను క్రియేట్ చేసి, వాటి డేటాను యాక్సెస్ చేయడానికి <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>‌కు ఎల్లవేళలా అనుమతినివ్వండి"</string>
+    <!-- no translation found for computer_control_remove_all_title (8303346502150930660) -->
+    <skip />
+    <!-- no translation found for computer_control_consent_allowed (2053184146189844511) -->
+    <skip />
+    <!-- no translation found for computer_control_consent_not_allowed (6474026190955912231) -->
+    <skip />
+    <!-- no translation found for computer_control_consent_ask (4214031993592918017) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_sub_heading (1496475325372528017) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_sub_heading_non_default_assistant (6611560567978459002) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_banner_to_change_assistant_title (4344746961113682328) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_banner_to_change_assistant_text (6019289646976893590) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_footer_summary (1416205670449919195) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_footer_requirement (6271946204445034085) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_automatable_app_list_header (4873538421888867675) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_target_list_of_agent_empty_title (2413465406800458965) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_target_list_header (4171345482869450143) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_agent_list_of_target_empty_title (743822122421718250) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_default_digital_assistant (290797177507606040) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_other_digital_assistants (5839919982821062083) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_digital_assistants (6926509175573270238) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_automatable_all_apps_removed (5826452436464035533) -->
+    <skip />
 </resources>

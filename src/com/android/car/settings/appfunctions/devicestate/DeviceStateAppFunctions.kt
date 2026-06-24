@@ -54,7 +54,7 @@ abstract class DeviceStateAppFunctions : AppFunctionService() {
      * Caller should determine which of the above categories are relevant to the user's query.
      * Multiple categories should be used in a single request if the match is unclear.
      */
-    @AppFunction(isEnabled = true, isDescribedByKDoc = true)
+    @AppFunction(isEnabled = false, isDescribedByKDoc = true)
     suspend fun getSettingsInfo(
         categories: List<String>
     ): List<PerScreenDeviceStates> {
@@ -78,7 +78,7 @@ abstract class DeviceStateAppFunctions : AppFunctionService() {
      * @param itemizationKeys Optional list of keys to address a specific part of a composite setting.
      *                         For example, a Bluetooth device MAC address.
      */
-    @AppFunction(isEnabled = true, isDescribedByKDoc = true)
+    @AppFunction(isEnabled = false, isDescribedByKDoc = true)
     suspend fun getSettingValue(
         key: String,
         itemizationKeys: List<String>? = null
@@ -97,7 +97,7 @@ abstract class DeviceStateAppFunctions : AppFunctionService() {
      * the [itemizationKeys] argument to address the correct part of it.
      * For example key may reference an audio channel to adjust volume or a Bluetooth device to connect to.
      */
-    @AppFunction(isEnabled = true, isDescribedByKDoc = true)
+    @AppFunction(isEnabled = false, isDescribedByKDoc = true)
     suspend fun getDeviceStateMetadata(): DeviceStateMetadataResponse {
         val registry = getRegistry(this)
         val metadataResponse = fetchMetadata(registry)
@@ -127,7 +127,7 @@ abstract class DeviceStateAppFunctions : AppFunctionService() {
      * To get values of the input parameters you must always call [getDeviceStateMetadata] first.
      *
      */
-    @AppFunction(isEnabled = true, isDescribedByKDoc = true)
+    @AppFunction(isEnabled = false, isDescribedByKDoc = true)
     suspend fun setToValue(
         key: String,
         value: String,

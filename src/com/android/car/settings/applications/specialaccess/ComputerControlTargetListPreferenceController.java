@@ -146,7 +146,8 @@ public class ComputerControlTargetListPreferenceController
 
             int consentState = agentConsents.get(targetPackageName);
 
-            CarUiPreference preference = createAssistantPreference(agentAppInfo, consentState);
+            CarUiPreference preference = createAssistantPreference(agentAppInfo, consentState,
+                    targetPackageName);
 
             if (defaultAssistantPackages.contains(agentAppInfo.packageName)) {
                 defaultPrefs.add(preference);
@@ -192,7 +193,7 @@ public class ComputerControlTargetListPreferenceController
     }
 
     private CarUiPreference createAssistantPreference(ApplicationInfo agentAppInfo,
-            int consentState) {
+            int consentState, String targetPackageName) {
         CharSequence label = agentAppInfo.loadLabel(mPackageManager);
         Drawable icon = Utils.getBadgedIcon(getContext(), agentAppInfo);
 
@@ -209,7 +210,14 @@ public class ComputerControlTargetListPreferenceController
             summary = getContext().getString(R.string.computer_control_consent_ask);
         }
         preference.setSummary(summary);
-        preference.setSelectable(false);
+        int userId = UserHandle.getUserId(agentAppInfo.uid);
+        preference.setSelectable(true);
+        preference.setOnPreferenceClickListener(pref -> {
+            getFragmentController().launchFragment(
+                    ComputerControlConsentDetailsFragment.getInstance(
+                            agentAppInfo.packageName, userId, targetPackageName));
+            return true;
+        });
         return preference;
     }
 }
