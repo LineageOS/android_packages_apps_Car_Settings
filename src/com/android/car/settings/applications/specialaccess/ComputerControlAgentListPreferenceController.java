@@ -44,46 +44,21 @@ import java.util.Map;
  * TODO(b/525542615): Extract shared ComputerControlUiUtil for Screen Automation list controllers.
  */
 public class ComputerControlAgentListPreferenceController
-        extends PreferenceController<PreferenceGroup> {
+        extends ComputerControlAppListBasePreferenceController {
 
     private static final String TAG = "ComputerControlAgentLst";
-    private final VirtualDeviceManager mVirtualDeviceManager;
-    private final ComputerControlConsentManager mConsentManager;
-    private final PackageManager mPackageManager;
-    private ApplicationInfo mAppInfo; // The Agent App
 
     public ComputerControlAgentListPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
-        this(context, preferenceKey, fragmentController, uxRestrictions,
-                context.getSystemService(VirtualDeviceManager.class), context.getPackageManager());
+        super(context, preferenceKey, fragmentController, uxRestrictions);
     }
 
     @VisibleForTesting
     ComputerControlAgentListPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions,
             VirtualDeviceManager virtualDeviceManager, PackageManager packageManager) {
-        super(context, preferenceKey, fragmentController, uxRestrictions);
-        mVirtualDeviceManager = virtualDeviceManager;
-        mConsentManager = mVirtualDeviceManager != null
-                ? mVirtualDeviceManager.getComputerControlConsentManager() : null;
-        mPackageManager = packageManager;
-    }
-
-    public void setApplicationInfo(ApplicationInfo appInfo) {
-        mAppInfo = appInfo;
-    }
-
-    @Override
-    protected Class<PreferenceGroup> getPreferenceType() {
-        return PreferenceGroup.class;
-    }
-
-    @Override
-    protected int getDefaultAvailabilityStatus() {
-        if (mConsentManager == null || mAppInfo == null) {
-            return CONDITIONALLY_UNAVAILABLE;
-        }
-        return AVAILABLE;
+        super(context, preferenceKey, fragmentController, uxRestrictions,
+                virtualDeviceManager, packageManager);
     }
 
     @Override

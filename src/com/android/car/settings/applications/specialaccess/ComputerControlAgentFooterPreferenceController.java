@@ -32,10 +32,9 @@ import com.android.car.settings.common.PreferenceController;
  * Preference controller for the agent page footer in Computer Control settings.
  */
 public class ComputerControlAgentFooterPreferenceController
-        extends PreferenceController<Preference> {
+        extends ComputerControlAppBasePreferenceController {
 
     private final PackageManager mPackageManager;
-    private ApplicationInfo mAppInfo;
 
     public ComputerControlAgentFooterPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
@@ -49,21 +48,6 @@ public class ComputerControlAgentFooterPreferenceController
             PackageManager packageManager) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
         mPackageManager = packageManager;
-    }
-
-    /** Sets the agent application info. */
-    public void setApplicationInfo(ApplicationInfo appInfo) {
-        mAppInfo = appInfo;
-    }
-
-    @Override
-    protected Class<Preference> getPreferenceType() {
-        return Preference.class;
-    }
-
-    @Override
-    protected int getDefaultAvailabilityStatus() {
-        return mAppInfo != null ? AVAILABLE : CONDITIONALLY_UNAVAILABLE;
     }
 
     @Override

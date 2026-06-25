@@ -37,12 +37,11 @@ import java.util.List;
  * Preference controller for the agent description in Computer Control settings.
  */
 public class ComputerControlAgentDescriptionPreferenceController
-        extends PreferenceController<Preference> {
+        extends ComputerControlAppBasePreferenceController {
 
     private final RoleManager mRoleManager;
     private final UserManager mUserManager;
     private final PackageManager mPackageManager;
-    private ApplicationInfo mAppInfo;
 
     public ComputerControlAgentDescriptionPreferenceController(Context context,
             String preferenceKey, FragmentController fragmentController,
@@ -61,21 +60,6 @@ public class ComputerControlAgentDescriptionPreferenceController
         mRoleManager = roleManager;
         mUserManager = userManager;
         mPackageManager = packageManager;
-    }
-
-    /** Sets the agent application info. */
-    public void setApplicationInfo(ApplicationInfo appInfo) {
-        mAppInfo = appInfo;
-    }
-
-    @Override
-    protected Class<Preference> getPreferenceType() {
-        return Preference.class;
-    }
-
-    @Override
-    protected int getDefaultAvailabilityStatus() {
-        return mAppInfo != null ? AVAILABLE : CONDITIONALLY_UNAVAILABLE;
     }
 
     @Override

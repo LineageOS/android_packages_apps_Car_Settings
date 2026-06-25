@@ -29,27 +29,10 @@ import com.android.car.settings.common.PreferenceController;
  * Preference controller for the target page footer in Computer Control settings.
  */
 public class ComputerControlTargetFooterPreferenceController
-        extends PreferenceController<Preference> {
-
-    private ApplicationInfo mAppInfo;
+        extends ComputerControlAppBasePreferenceController {
 
     public ComputerControlTargetFooterPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
-    }
-
-    /** Sets the target application info. */
-    public void setApplicationInfo(ApplicationInfo appInfo) {
-        mAppInfo = appInfo;
-    }
-
-    @Override
-    protected Class<Preference> getPreferenceType() {
-        return Preference.class;
-    }
-
-    @Override
-    protected int getDefaultAvailabilityStatus() {
-        return mAppInfo != null ? AVAILABLE : CONDITIONALLY_UNAVAILABLE;
     }
 }
