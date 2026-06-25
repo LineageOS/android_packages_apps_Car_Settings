@@ -15,8 +15,6 @@
  */
 package com.android.car.settings.enterprise;
 
-import static android.car.test.mocks.AndroidMockitoHelper.syncCallOnMainThread;
-
 import static com.google.common.truth.Truth.assertWithMessage;
 
 import androidx.fragment.app.Fragment;
@@ -34,9 +32,8 @@ public final class DeviceAdminAddActivityTest extends BaseEnterpriseTestCase {
     @Test
     @UiThreadTest
     public void testGetFragment() throws Exception {
-        Fragment fragment = syncCallOnMainThread(() ->
-                // DeviceAdminAddActivity must be created in the main thread
-                new DeviceAdminAddActivity().getInitialFragment());
+        // Since this test is annotated with @UiThreadTest, we can instantiate it directly.
+        Fragment fragment = new DeviceAdminAddActivity().getInitialFragment();
         assertWithMessage("initial fragment class").that(fragment)
                 .isInstanceOf(DeviceAdminAddFragment.class);
     }

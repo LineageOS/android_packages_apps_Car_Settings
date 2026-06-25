@@ -77,6 +77,7 @@ public class NotificationAccessPreferenceControllerTest {
     private ServiceInfo mListenerServiceInfo;
     private ComponentName mListenerComponent;
     private ApplicationInfo mApplicationInfo;
+    @Mock
     private NotificationManager mNotificationManager;
 
     @Mock
@@ -98,7 +99,6 @@ public class NotificationAccessPreferenceControllerTest {
         screen.addPreference(mPreferenceGroup);
         mCarUxRestrictions = new CarUxRestrictions.Builder(/* reqOpt= */ true,
                 CarUxRestrictions.UX_RESTRICTIONS_BASELINE, /* timestamp= */ 0).build();
-        mNotificationManager = spy(mContext.getSystemService(NotificationManager.class));
         mPreferenceController = new NotificationAccessPreferenceController(mContext,
                 /* preferenceKey= */ "key", mMockFragmentController,
                 mCarUxRestrictions, mNotificationManager);
@@ -210,8 +210,8 @@ public class NotificationAccessPreferenceControllerTest {
 
         dialogFragment.onClick(/* dialog= */ null, DialogInterface.BUTTON_POSITIVE);
 
-        assertThat(mNotificationManager.isNotificationListenerAccessGranted(mListenerComponent))
-                .isFalse();
+        verify(mNotificationManager)
+                .setNotificationListenerAccessGranted(mListenerComponent, false);
     }
 
     @Test
@@ -228,8 +228,8 @@ public class NotificationAccessPreferenceControllerTest {
                 eq(NotificationAccessPreferenceController.REVOKE_CONFIRM_DIALOG_TAG));
         ConfirmationDialogFragment dialogFragment = dialogCaptor.getValue();
 
-        mNotificationManager.setNotificationPolicyAccessGranted(
-                mListenerServiceInfo.packageName, /* granted= */ false);
+        when(mNotificationManager.isNotificationPolicyAccessGrantedForPackage(
+                mListenerServiceInfo.packageName)).thenReturn(false);
         dialogFragment.onClick(/* dialog= */ null, DialogInterface.BUTTON_POSITIVE);
 
         PollingCheck.waitFor(
@@ -257,8 +257,8 @@ public class NotificationAccessPreferenceControllerTest {
 
         dialogFragment.onClick(/* dialog= */ null, DialogInterface.BUTTON_POSITIVE);
 
-        assertThat(mNotificationManager.isNotificationListenerAccessGranted(mListenerComponent))
-                .isTrue();
+        verify(mNotificationManager)
+                .setNotificationListenerAccessGranted(mListenerComponent, true);
     }
 
     private void setupPreferenceController(boolean permissionGranted, ServiceInfo serviceInfo)
@@ -267,8 +267,8 @@ public class NotificationAccessPreferenceControllerTest {
         when(mMockPackageManager.getApplicationInfoAsUser(mListenerServiceInfo.packageName,
                 /* flags= */ 0, UserHandle.myUserId())).thenReturn(mApplicationInfo);
 
-        mNotificationManager.setNotificationListenerAccessGranted(mListenerComponent,
-                /* granted= */ permissionGranted);
+        when(mNotificationManager.isNotificationListenerAccessGranted(
+                mListenerServiceInfo.getComponentName())).thenReturn(permissionGranted);
 
         mPreferenceController.onCreate(mLifecycleOwner);
         mPreferenceController.onStart(mLifecycleOwner);
