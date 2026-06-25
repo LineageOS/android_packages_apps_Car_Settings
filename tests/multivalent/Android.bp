@@ -71,10 +71,6 @@ android_test {
         "src/**/*.kt",
         "src/**/*.java",
     ],
-    exclude_srcs: [
-        // files containing test failures that do not always crash the instrumentation
-        "src/**/profiles/ProfilesBasePreferenceControllerTest.java",
-    ],
     libs: [
         "android.test.runner.stubs.system",
         "android.test.base.stubs.system",

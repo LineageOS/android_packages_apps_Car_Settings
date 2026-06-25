@@ -35,7 +35,6 @@ import androidx.lifecycle.LifecycleOwner;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceManager;
 import androidx.preference.PreferenceScreen;
-import androidx.test.annotation.UiThreadTest;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
@@ -81,13 +80,31 @@ public class ProfilesBasePreferenceControllerTest {
     private ProfileHelper mProfileHelper;
 
     @Before
-    @UiThreadTest
     public void setUp() {
-        MockitoAnnotations.initMocks(this);
         mLifecycleOwner = new TestLifecycleOwner();
 
         mCarUxRestrictions = new CarUxRestrictions.Builder(/* reqOpt= */ true,
                 CarUxRestrictions.UX_RESTRICTIONS_BASELINE, /* timestamp= */ 0).build();
+
+        // TODO(b/394651425): Perform the same setup regardless if robolectric is used.
+        if (RobolectricTestUtils.isRunningOnRobolectric()) {
+            MockitoAnnotations.initMocks(this);
+        } else {
+            mSession = ExtendedMockito.mockitoSession()
+                    .initMocks(this)
+                    .spyStatic(ProfileHelper.class)
+                    .strictness(Strictness.LENIENT)
+                    .startMocking();
+
+            ExtendedMockito.doReturn(mProfileHelper)
+                    .when(() -> ProfileHelper.getInstance(any(Context.class)));
+            when(mProfileHelper.getCurrentProcessUserInfo()).thenReturn(TEST_CURRENT_USER);
+            when(mProfileHelper.isCurrentProcessUser(TEST_CURRENT_USER)).thenReturn(true);
+            when(mProfileHelper.getAllSwitchableProfiles())
+                    .thenReturn(Collections.singletonList(TEST_OTHER_USER));
+            when(mProfileHelper.getAllLivingProfiles(any()))
+                    .thenReturn(Collections.singletonList(TEST_OTHER_USER));
+        }
 
         mPreferenceController = new TestProfilesBasePreferenceController(mContext,
                 /* preferenceKey= */ "key", mFragmentController, mCarUxRestrictions);
@@ -96,29 +113,6 @@ public class ProfilesBasePreferenceControllerTest {
         mPreferenceGroup = new LogicalPreferenceGroup(mContext);
         screen.addPreference(mPreferenceGroup);
         PreferenceControllerTestUtil.assignPreference(mPreferenceController, mPreferenceGroup);
-
-    }
-
-    @Before
-    public void setUpStaticMocks() {
-        // TODO(b/394651425): Performe the same setup regardless if robolectric is used.
-        if (!RobolectricTestUtils.isRunningOnRobolectric()) {
-            mSession =
-                    ExtendedMockito.mockitoSession()
-                            .initMocks(this)
-                            .spyStatic(ProfileHelper.class)
-                            .strictness(Strictness.LENIENT)
-                            .startMocking();
-            when(ProfileHelper.getInstance(any(Context.class))).thenReturn(mProfileHelper);
-            ExtendedMockito.doReturn(mProfileHelper)
-                    .when(() -> ProfileHelper.getInstance(eq(mContext)));
-            when(mProfileHelper.getCurrentProcessUserInfo()).thenReturn(TEST_CURRENT_USER);
-            when(mProfileHelper.isCurrentProcessUser(TEST_CURRENT_USER)).thenReturn(true);
-            when(mProfileHelper.getAllSwitchableProfiles())
-                    .thenReturn(Collections.singletonList(TEST_OTHER_USER));
-            when(mProfileHelper.getAllLivingProfiles(any()))
-                    .thenReturn(Collections.singletonList(TEST_OTHER_USER));
-        }
     }
 
     @After
