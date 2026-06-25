@@ -33,7 +33,6 @@ import android.content.pm.UserInfo;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.preference.PreferenceManager;
 import androidx.preference.PreferenceScreen;
-import androidx.test.annotation.UiThreadTest;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
@@ -69,6 +68,7 @@ public class ChooseNewAdminPreferenceControllerTest {
     private ChooseNewAdminPreferenceController mController;
     private ConfirmationDialogFragment mDialog;
     private MockitoSession mSession;
+    private AutoCloseable mCloseable;
 
     @Mock
     private FragmentController mFragmentController;
@@ -76,9 +76,8 @@ public class ChooseNewAdminPreferenceControllerTest {
     private ProfileHelper mProfileHelper;
 
     @Before
-    @UiThreadTest
     public void setUp() {
-        MockitoAnnotations.initMocks(this);
+        mCloseable = MockitoAnnotations.openMocks(this);
         mLifecycleOwner = new TestLifecycleOwner();
 
         mCarUxRestrictions = new CarUxRestrictions.Builder(/* reqOpt= */ true,
@@ -89,15 +88,8 @@ public class ChooseNewAdminPreferenceControllerTest {
         PreferenceScreen screen = preferenceManager.createPreferenceScreen(mContext);
         mPreference = new LogicalPreferenceGroup(mContext);
         screen.addPreference(mPreference);
-        mController = new ChooseNewAdminPreferenceController(mContext,
-                /* preferenceKey= */ "key", mFragmentController, mCarUxRestrictions);
-        mController.setAdminInfo(TEST_ADMIN_USER);
-        PreferenceControllerTestUtil.assignPreference(mController, mPreference);
-    }
 
-    @Before
-    public void setUpStaticMocks() {
-        // TODO(b/394651425): Performe the same setup regardless if robolectric is used.
+        // Setup static mocks before assigning the preference, in case it triggers UI updates.
         if (!RobolectricTestUtils.isRunningOnRobolectric()) {
             mSession =
                     ExtendedMockito.mockitoSession()
@@ -106,12 +98,23 @@ public class ChooseNewAdminPreferenceControllerTest {
                             .startMocking();
             when(ProfileHelper.getInstance(any(Context.class))).thenReturn(mProfileHelper);
         }
+
+        mController = new ChooseNewAdminPreferenceController(mContext,
+                /* preferenceKey= */ "key", mFragmentController, mCarUxRestrictions);
+        mController.setAdminInfo(TEST_ADMIN_USER);
+        PreferenceControllerTestUtil.assignPreference(mController, mPreference);
     }
 
     @After
-    public void tearDown() {
-        if (mSession != null) {
-            mSession.finishMocking();
+    public void tearDown() throws Exception {
+        try {
+            if (mCloseable != null) {
+                mCloseable.close();
+            }
+        } finally {
+            if (mSession != null) {
+                mSession.finishMocking();
+            }
         }
     }
 
