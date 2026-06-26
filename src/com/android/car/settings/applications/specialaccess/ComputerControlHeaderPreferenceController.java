@@ -32,10 +32,9 @@ import com.android.car.settings.common.PreferenceController;
  * and Target).
  */
 public class ComputerControlHeaderPreferenceController
-        extends PreferenceController<Preference> {
+        extends ComputerControlAppBasePreferenceController {
 
     private final PackageManager mPackageManager;
-    private ApplicationInfo mAppInfo;
 
     public ComputerControlHeaderPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
@@ -49,21 +48,6 @@ public class ComputerControlHeaderPreferenceController
             PackageManager packageManager) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
         mPackageManager = packageManager;
-    }
-
-    /** Sets the application info. */
-    public void setApplicationInfo(ApplicationInfo appInfo) {
-        mAppInfo = appInfo;
-    }
-
-    @Override
-    protected Class<Preference> getPreferenceType() {
-        return Preference.class;
-    }
-
-    @Override
-    protected int getDefaultAvailabilityStatus() {
-        return mAppInfo != null ? AVAILABLE : CONDITIONALLY_UNAVAILABLE;
     }
 
     @Override
