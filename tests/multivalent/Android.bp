@@ -71,6 +71,7 @@ android_test {
         "src/**/*.kt",
         "src/**/*.java",
     ],
+
     libs: [
         "android.test.runner.stubs.system",
         "android.test.base.stubs.system",

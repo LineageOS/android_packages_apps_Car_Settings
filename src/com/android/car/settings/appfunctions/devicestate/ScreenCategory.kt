@@ -25,7 +25,8 @@ enum class ScreenCategory(val value: Int) {
     SOUND(4),
     NOTIFICATIONS(5),
     PRIVACY(6),
-    ACCESSIBILITY(7);
+    ACCESSIBILITY(7),
+    PROFILE_MANAGEMENT(8);
 
     companion object {
         @JvmStatic
