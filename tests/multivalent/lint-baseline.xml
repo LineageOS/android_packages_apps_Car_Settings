@@ -1,0 +1,1958 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.3.0-alpha09" type="baseline" client="" dependencies="true" name="" variant="all" version="9.3.0-alpha09">
+
+    <issue
+        id="MissingClass"
+        message="Class referenced in the manifest, `com.android.car.ui.plugin.PluginNameProvider`, was not found in the project or the libraries"
+        errorLine1="            android:name=&quot;com.android.car.ui.plugin.PluginNameProvider&quot;"
+        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="./out/soong/.intermediates/packages/apps/Car/Settings/tests/multivalent/CarSettingsMultivalentDeviceTests/android_common/manifest_merger/AndroidManifest.xml"
+            line="87"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="MissingClass"
+        message="Class referenced in the manifest, `com.android.car.settings.common.DualPaneBaseCarSettingsActivityTest$TestDualPaneHomepageActivity`, was not found in the project or the libraries"
+        errorLine1="            android:name=&quot;com.android.car.settings.common.DualPaneBaseCarSettingsActivityTest$TestDualPaneHomepageActivity&quot;"
+        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="./out/soong/.intermediates/packages/apps/Car/Settings/tests/multivalent/CarSettingsMultivalentDeviceTests/android_common/manifest_merger/AndroidManifest.xml"
+            line="176"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="MissingClass"
+        message="Class referenced in the manifest, `com.android.car.settings.common.DualPaneBaseCarSettingsActivityTest$TestDualPaneFragmentActivity`, was not found in the project or the libraries"
+        errorLine1="            android:name=&quot;com.android.car.settings.common.DualPaneBaseCarSettingsActivityTest$TestDualPaneFragmentActivity&quot;"
+        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="./out/soong/.intermediates/packages/apps/Car/Settings/tests/multivalent/CarSettingsMultivalentDeviceTests/android_common/manifest_merger/AndroidManifest.xml"
+            line="187"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="DeviceAdmin"
+        message="You must have an intent filter for action `android.app.action.DEVICE_ADMIN_ENABLED`"
+        errorLine1="                android:name=&quot;android.app.device_admin&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="./out/soong/.intermediates/packages/apps/Car/Settings/tests/multivalent/CarSettingsMultivalentDeviceTests/android_common/manifest_merger/AndroidManifest.xml"
+            line="255"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="DeviceAdmin"
+        message="You must have an intent filter for action `android.app.action.DEVICE_ADMIN_ENABLED`"
+        errorLine1="                android:name=&quot;android.app.device_admin&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="./out/soong/.intermediates/packages/apps/Car/Settings/tests/multivalent/CarSettingsMultivalentDeviceTests/android_common/manifest_merger/AndroidManifest.xml"
+            line="264"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/accounts/AccountDetailsFragmentTest.java"
+            line="51"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/accounts/AccountDetailsWithSyncStatusPreferenceControllerTest.java"
+            line="63"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/accounts/AccountListPreferenceControllerTest.java"
+            line="76"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/common/ActionButtonsPreferenceTest.java"
+            line="286"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/common/ActionButtonsPreferenceTest.java"
+            line="309"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/ActionDisabledByAdminActivityTest.java"
+            line="37"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/location/AdasLocationSwitchPreferenceControllerTest.java"
+            line="71"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/profiles/AddNewProfileTaskTest.java"
+            line="58"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/wifi/AddWifiFragmentTest.java"
+            line="58"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/wifi/AddWifiPreferenceControllerTest.java"
+            line="62"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/AdminGrantedCameraPermissionApplicationListPreferenceControllerTest.java"
+            line="21"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/AdminGrantedCameraPermissionPreferenceControllerTest.java"
+            line="21"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/AdminGrantedLocationPermissionsApplicationListPreferenceControllerTest.java"
+            line="21"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/AdminGrantedLocationPermissionsPreferenceControllerTest.java"
+            line="21"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/AdminGrantedMicrophonePermissionApplicationListPreferenceControllerTest.java"
+            line="21"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/AdminGrantedMicrophonePermissionPreferenceControllerTest.java"
+            line="21"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/appwidget/AllowBindAppWidgetActivityTest.java"
+            line="65"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/AlwaysOnVpnCurrentUserPreferenceControllerTest.java"
+            line="42"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/datausage/AppDataUsageFragmentTest.java"
+            line="53"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/applications/specialaccess/AppStateAppOpsBridgeTest.java"
+            line="62"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/sound/AudioRouteSelectorControllerTest.java"
+            line="62"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/sound/AudioRoutesManagerTest.java"
+            line="97"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/datetime/AutoLocalTimeTogglePreferenceControllerTest.java"
+            line="77"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/bluetooth/BluetoothBondedDevicesPreferenceControllerTest.java"
+            line="83"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/bluetooth/BluetoothDevicePickerFragmentTest.java"
+            line="53"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/bluetooth/BluetoothDeviceProfilesPreferenceControllerMockTest.java"
+            line="80"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/bluetooth/BluetoothDeviceProfilesPreferenceControllerTest.java"
+            line="73"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/bluetooth/BluetoothPairingSelectionFragmentTest.java"
+            line="55"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/bluetooth/BluetoothRequestPermissionActivityTest.java"
+            line="64"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/qc/BluetoothSwitchTest.java"
+            line="51"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/display/BrightnessLevelPreferenceControllerMockTest.java"
+            line="62"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/BugReportsPreferenceControllerTest.java"
+            line="29"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/system/BuildNumberPreferenceControllerTest.java"
+            line="64"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/CaCertsCurrentUserPreferenceControllerTest.java"
+            line="46"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric(reason = SkipOnRobolectric.Reason.NOT_MIGRATED)"
+        errorLine2="~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/displaycompat/CarAspectRatioDialogActivityTest.java"
+            line="52"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/CarSettingsApplicationTest.java"
+            line="56"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/accounts/ChooseAccountPreferenceControllerTest.java"
+            line="69"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/security/ChooseLockPatternFragmentTest.java"
+            line="43"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/security/ChooseLockPinPasswordFragmentTest.java"
+            line="51"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/applications/managedomainurls/ClearDefaultsPreferenceControllerTest.java"
+            line="55"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/security/ConfirmLockPinPasswordFragmentTest.java"
+            line="44"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/common/ConfirmationDialogFragmentTest.java"
+            line="50"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/datausage/DataLimitSetThresholdFragmentTest.java"
+            line="49"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/datausage/DataUsageEntryPreferenceControllerTest.java"
+            line="68"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/datausage/DataUsageSetThresholdBaseFragmentTest.java"
+            line="61"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/datausage/DataWarningSetThresholdFragmentTest.java"
+            line="49"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/datetime/DatePickerFragmentTest.java"
+            line="45"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/applications/assist/DefaultVoiceInputPickerEntryPreferenceControllerTest.java"
+            line="65"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/applications/assist/DefaultVoiceInputPickerPreferenceControllerTest.java"
+            line="55"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/privacy/DeleteUserPreferenceControllerTest.java"
+            line="56"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/DeviceAdminActivatedAppsPreferenceControllerTest.java"
+            line="29"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/DeviceAdminAddActivityTest.java"
+            line="27"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/DeviceAdminAddExplanationPreferenceControllerTest.java"
+            line="28"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/DeviceAdminAddHeaderPreferenceControllerTest.java"
+            line="34"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/DeviceAdminAddPoliciesPreferenceControllerTest.java"
+            line="39"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/DeviceAdminAddSupportPreferenceControllerTest.java"
+            line="28"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/DeviceAdminAddWarningPreferenceControllerTest.java"
+            line="27"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/DeviceAdminDeactivatedAppsPreferenceControllerTest.java"
+            line="29"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/qc/DisabledQCToastBroadcastReceiverTest.java"
+            line="46"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/applications/managedomainurls/DomainUrlsPreferenceControllerTest.java"
+            line="57"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/common/DualPaneBaseCarSettingsActivityTest.java"
+            line="40"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/system/DualPaneFactoryResetFragmentTest.java"
+            line="39"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/common/DualPaneSettingsFragmentTest.java"
+            line="33"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/common/DualPaneSubSettingsActivityTest.java"
+            line="59"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/profiles/EditProfileNameFragmentTest.java"
+            line="46"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/EnterpriseDisclosurePreferenceControllerTest.java"
+            line="37"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/EnterpriseInstalledPackagesListPreferenceControllerTest.java"
+            line="45"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/EnterpriseInstalledPackagesPreferenceControllerTest.java"
+            line="41"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settingslib/enterprise/EnterprisePrivacyFeatureProviderImplTest.java"
+            line="38"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/EnterprisePrivacySettingsActivityTest.java"
+            line="28"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/EnterprisePrivacySettingsFragmentTest.java"
+            line="35"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/EnterprisePrivacySettingsPreferenceControllerTest.java"
+            line="33"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/EnterpriseSetDefaultAppsListFragmentTest.java"
+            line="32"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/EnterpriseSetDefaultAppsListPreferenceControllerTest.java"
+            line="51"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/EnterpriseSetDefaultAppsPreferenceControllerTest.java"
+            line="47"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/EnterpriseUtilsTest.java"
+            line="48"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/common/ExtraSettingsPreferenceControllerTest.java"
+            line="227"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/common/ExtraSettingsPreferenceControllerTest.java"
+            line="245"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/system/FactoryResetAccountsPreferenceControllerTest.java"
+            line="66"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/system/FactoryResetConfirmFragmentTest.java"
+            line="61"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/system/FactoryResetEntryPreferenceControllerTest.java"
+            line="68"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/system/FactoryResetEsimPreferenceControllerTest.java"
+            line="58"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/system/FactoryResetOtherProfilesPresentPreferenceControllerTest.java"
+            line="53"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/FailedPasswordWipeCurrentUserPreferenceControllerTest.java"
+            line="31"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/GlobalHttpProxyPreferenceControllerTest.java"
+            line="37"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/ImePreferenceControllerTest.java"
+            line="35"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/language/LanguageBasePreferenceControllerTest.java"
+            line="132"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/language/LanguageBasePreferenceControllerTest.java"
+            line="148"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/language/LanguageBasePreferenceControllerTest.java"
+            line="165"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/language/LanguageBasePreferenceControllerTest.java"
+            line="182"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/language/LanguageBasePreferenceControllerTest.java"
+            line="196"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/language/LanguageBasePreferenceControllerTest.java"
+            line="212"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/language/LanguageBasePreferenceControllerTest.java"
+            line="228"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/language/LanguageBasePreferenceControllerTest.java"
+            line="238"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/language/LanguageBasePreferenceControllerTest.java"
+            line="249"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/language/LanguageBasePreferenceControllerTest.java"
+            line="260"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/language/LanguageBasePreferenceControllerTest.java"
+            line="271"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/language/LanguageBasePreferenceControllerTest.java"
+            line="283"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/language/LanguageSettingsEntryPreferenceControllerTest.java"
+            line="61"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/location/LocationAccessDisclaimerPreferenceControllerTest.java"
+            line="50"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/location/LocationRecentAccessesPreferenceControllerTest.java"
+            line="76"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/location/LocationRequiredAppsSectionPreferenceControllerTest.java"
+            line="50"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/location/LocationStateSwitchOuterPreferenceControllerTest.java"
+            line="50"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/location/LocationStateSwitchPreferenceControllerTest.java"
+            line="72"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/ManageDeviceAdminPreferenceControllerTest.java"
+            line="37"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/privacy/MicrophoneAccessPreferenceControllerTest.java"
+            line="47"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/privacy/MicrophoneInfotainmentAppsPreferenceControllerTest.java"
+            line="59"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/privacy/MicrophoneRecentAccessesPreferenceControllerTest.java"
+            line="165"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/qc/MobileDataRowWorkerTest.java"
+            line="26"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/qc/MobileDataTileWorkerTest.java"
+            line="26"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/network/MobileDataTogglePreferenceControllerTest.java"
+            line="69"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/network/MobileNetworkEntryPreferenceControllerTest.java"
+            line="82"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/network/MobileNetworkFragmentTest.java"
+            line="52"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/network/MobileNetworkUpdateManagerTest.java"
+            line="45"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/network/NetworkBasePreferenceControllerTest.java"
+            line="48"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/NetworkLogsPreferenceControllerTest.java"
+            line="29"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/wifi/NetworkNameRestrictedPasswordEditTextPreferenceTest.java"
+            line="52"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/wifi/NetworkPasswordPreferenceControllerTest.java"
+            line="62"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/wifi/NetworkSecurityPreferenceControllerTest.java"
+            line="57"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/admin/NewUserDisclaimerActivityTest.java"
+            line="49"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/notifications/NotificationAccessConfirmationActivityTest.java"
+            line="66"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/notifications/NotificationsAppListPreferenceControllerTest.java"
+            line="66"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/bluetooth/PairNewDevicePreferenceControllerUnitTest.java"
+            line="66"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/qc/PairedBluetoothDevicesTest.java"
+            line="75"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/qc/PairedBluetoothDevicesWorkerTest.java"
+            line="43"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/applications/performance/PerfImpactingAppsItemManagerTest.java"
+            line="49"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/applications/performance/PerfImpactingAppsPreferenceControllerTest.java"
+            line="85"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/applications/PrioritizeAppPerformancePreferenceControllerTest.java"
+            line="70"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/profiles/ProfilesListPreferenceControllerTest.java"
+            line="56"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/notifications/RecentNotificationsAppsPreferenceControllerTest.java"
+            line="123"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="    @SkipOnRobolectric("
+        errorLine2="    ^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/notifications/RecentNotificationsAppsPreferenceControllerTest.java"
+            line="164"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/language/RegionalNumberingFormatPreferenceControllerTest.java"
+            line="60"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/system/RegulatoryInfoDisplayActivityTest.java"
+            line="43"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/profiles/RemoveProfileHandlerTest.java"
+            line="64"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/system/ResetAppPrefFragmentTest.java"
+            line="68"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/system/ResetNetworkConfirmFragmentTest.java"
+            line="73"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/system/ResetNetworkFragmentTest.java"
+            line="54"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/system/ResetNetworkSubscriptionPreferenceControllerTest.java"
+            line="66"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/system/RestartSystemPreferenceControllerTest.java"
+            line="58"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/sound/RingtonePickerPreferenceControllerTest.java"
+            line="63"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/network/RoamingPreferenceControllerTest.java"
+            line="66"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/SecurityLogsPreferenceControllerTest.java"
+            line="29"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/qc/SettingsQCProviderTest.java"
+            line="40"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/common/SinglePaneBaseCarSettingsActivityTest.java"
+            line="40"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/system/SinglePaneFactoryResetFragmentTest.java"
+            line="35"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/common/SinglePaneSettingsFragmentTest.java"
+            line="36"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/datetime/TimePickerFragmentTest.java"
+            line="46"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/common/TopLevelMenuFragmentTest.java"
+            line="40"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/datausage/UsageBytesThresholdPickerDialogTest.java"
+            line="45"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/sound/VolumeSettingsPreferenceControllerTest.java"
+            line="82"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/wifi/details/WifiIpAddressPreferenceControllerTest.java"
+            line="36"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/wifi/details/WifiIpv6AddressPreferenceControllerTest.java"
+            line="51"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/wifi/WifiPasswordDialogTest.java"
+            line="52"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/wifi/details/WifiSubnetPreferenceControllerTest.java"
+            line="36"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/wifi/WifiTetherSecurityPreferenceControllerTest.java"
+            line="58"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/wifi/preferences/WifiWakeupTogglePreferenceControllerTest.java"
+            line="62"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="SkipOnRobolectricUsage"
+        message="Do not use `@SkipOnRobolectric`. Adding new exclusions for Robolectric tests is discouraged."
+        errorLine1="@SkipOnRobolectric("
+        errorLine2="^">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/enterprise/WorkPolicyInfoPreferenceControllerTest.java"
+            line="51"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnspecifiedRegisterReceiverFlag"
+        message="`any(BroadcastReceiver.class)` is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected broadcasts registered for an IntentFilter that cannot be inspected by lint"
+        errorLine1="        verify(mContext).registerReceiver(any(BroadcastReceiver.class), captor.capture());"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/qc/BluetoothSwitchWorkerTest.java"
+            line="52"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UnspecifiedRegisterReceiverFlag"
+        message="`any(BroadcastReceiver.class)` is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected broadcasts registered for an IntentFilter that cannot be inspected by lint"
+        errorLine1="        verify(mContext).registerReceiver(any(BroadcastReceiver.class), captor.capture());"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/qc/BluetoothSwitchWorkerTest.java"
+            line="52"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UnspecifiedRegisterReceiverFlag"
+        message="`captor.capture()` is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected broadcasts registered for an IntentFilter that cannot be inspected by lint"
+        errorLine1="        verify(mContext).registerReceiver(captor.capture(), any(IntentFilter.class));"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/qc/BluetoothSwitchWorkerTest.java"
+            line="60"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UnspecifiedRegisterReceiverFlag"
+        message="`captor.capture()` is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected broadcasts registered for an IntentFilter that cannot be inspected by lint"
+        errorLine1="        verify(mContext).registerReceiver(captor.capture(), any(IntentFilter.class));"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/qc/BluetoothSwitchWorkerTest.java"
+            line="60"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UnspecifiedRegisterReceiverFlag"
+        message="`eq(mPreferenceController.mProfileUpdateReceiver)` is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected broadcasts registered for an IntentFilter that cannot be inspected by lint"
+        errorLine1="        verify(mContext).registerReceiver(eq(mPreferenceController.mProfileUpdateReceiver), any());"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/profiles/ProfileDetailsBasePreferenceControllerTest.java"
+            line="88"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UnspecifiedRegisterReceiverFlag"
+        message="`eq(mPreferenceController.mProfileUpdateReceiver)` is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected broadcasts registered for an IntentFilter that cannot be inspected by lint"
+        errorLine1="        verify(mContext).registerReceiver(eq(mPreferenceController.mProfileUpdateReceiver), any());"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/profiles/ProfileDetailsBasePreferenceControllerTest.java"
+            line="88"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UnspecifiedRegisterReceiverFlag"
+        message="`eq(mPreferenceController.mProfileUpdateReceiver)` is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected broadcasts registered for an IntentFilter that cannot be inspected by lint"
+        errorLine1="        verify(mContext).registerReceiver(eq(mPreferenceController.mProfileUpdateReceiver), any());"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/profiles/ProfilesBasePreferenceControllerTest.java"
+            line="129"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UnspecifiedRegisterReceiverFlag"
+        message="`eq(mPreferenceController.mProfileUpdateReceiver)` is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected broadcasts registered for an IntentFilter that cannot be inspected by lint"
+        errorLine1="        verify(mContext).registerReceiver(eq(mPreferenceController.mProfileUpdateReceiver), any());"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/profiles/ProfilesBasePreferenceControllerTest.java"
+            line="129"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UnspecifiedRegisterReceiverFlag"
+        message="`any()` is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected broadcasts registered for an IntentFilter that cannot be inspected by lint"
+        errorLine1="        verify(mContext).registerReceiver(any(), eq(RADIO_TECH_CHANGED_FILTER));"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/network/SubscriptionsChangeListenerTest.java"
+            line="95"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UnspecifiedRegisterReceiverFlag"
+        message="`any()` is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected broadcasts registered for an IntentFilter that cannot be inspected by lint"
+        errorLine1="        verify(mContext).registerReceiver(any(), eq(RADIO_TECH_CHANGED_FILTER));"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/src/com/android/car/settings/network/SubscriptionsChangeListenerTest.java"
+            line="95"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="MissingVersion"
+        message="Should set `android:versionCode` to specify the application version"
+        errorLine1="&lt;manifest xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;"
+        errorLine2=" ~~~~~~~~">
+        <location
+            file="./out/soong/.intermediates/packages/apps/Car/Settings/tests/multivalent/CarSettingsMultivalentDeviceTests/android_common/manifest_merger/AndroidManifest.xml"
+            line="17"
+            column="2"/>
+    </issue>
+
+    <issue
+        id="MissingVersion"
+        message="Should set `android:versionName` to specify the application version"
+        errorLine1="&lt;manifest xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;"
+        errorLine2=" ~~~~~~~~">
+        <location
+            file="./out/soong/.intermediates/packages/apps/Car/Settings/tests/multivalent/CarSettingsMultivalentDeviceTests/android_common/manifest_merger/AndroidManifest.xml"
+            line="17"
+            column="2"/>
+    </issue>
+
+    <issue
+        id="ExportedContentProvider"
+        message="Exported content providers can provide access to potentially sensitive data"
+        errorLine1="        &lt;provider"
+        errorLine2="         ~~~~~~~~">
+        <location
+            file="./out/soong/.intermediates/packages/apps/Car/Settings/tests/multivalent/CarSettingsMultivalentDeviceTests/android_common/manifest_merger/AndroidManifest.xml"
+            line="134"
+            column="10"/>
+    </issue>
+
+    <issue
+        id="HardcodedDebugMode"
+        message="Avoid hardcoding the debug mode; leaving it out allows debug and release builds to automatically assign one"
+        errorLine1="        android:debuggable=&quot;true&quot;"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="./out/soong/.intermediates/packages/apps/Car/Settings/tests/multivalent/CarSettingsMultivalentDeviceTests/android_common/manifest_merger/AndroidManifest.xml"
+            line="114"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="IconLocation"
+        message="Found bitmap drawable `res/drawable/test_icon_2.png` in densityless folder">
+        <location
+            file="packages/apps/Car/Settings/tests/multivalent/res/drawable/test_icon_2.png"/>
+    </issue>
+
+    <issue
+        id="MissingApplicationIcon"
+        message="Should explicitly set `android:icon`, there is no default"
+        errorLine1="    &lt;application"
+        errorLine2="     ~~~~~~~~~~~">
+        <location
+            file="./out/soong/.intermediates/packages/apps/Car/Settings/tests/multivalent/CarSettingsMultivalentDeviceTests/android_common/manifest_merger/AndroidManifest.xml"
+            line="111"
+            column="6"/>
+    </issue>
+
+</issues>
