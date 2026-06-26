@@ -71,7 +71,7 @@ public class AddLinksListPreferenceController  extends
     }
 
     private void handleAddedLinks(Set<String> selectedEntries) {
-        if (selectedEntries.size() == 0) {
+        if (selectedEntries.isEmpty()) {
             return;
         }
         getDomainVerificationManager().setDomainVerificationUserSelection(getPackageName(),
@@ -83,8 +83,8 @@ public class AddLinksListPreferenceController  extends
         List<String> entries = getDomainVerificationManager().getLinksList(getPackageName(),
                 DOMAIN_STATE_NONE);
 
-        getPreference().setEntries(entries.toArray(new CharSequence[entries.size()]));
-        getPreference().setEntryValues(entries.toArray(new CharSequence[entries.size()]));
+        getPreference().setEntries(entries.toArray(new CharSequence[0]));
+        getPreference().setEntryValues(entries.toArray(new CharSequence[0]));
         getPreference().setValues(new HashSet<>());
         getPreference().setSummary(
                 StringUtil.getIcuPluralsString(getContext(), getLinksNumber(DOMAIN_STATE_NONE),

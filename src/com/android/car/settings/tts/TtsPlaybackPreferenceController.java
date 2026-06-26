@@ -253,7 +253,7 @@ public class TtsPlaybackPreferenceController extends
 
         ArrayList<String> availableLangs =
                 data.getStringArrayListExtra(TextToSpeech.Engine.EXTRA_AVAILABLE_VOICES);
-        if (availableLangs == null || availableLangs.size() == 0) {
+        if (availableLangs == null || availableLangs.isEmpty()) {
             refreshUi();
             return;
         }

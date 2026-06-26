@@ -130,8 +130,8 @@ public abstract class DataUsageCycleBasePreferenceController<T extends NetworkCy
             entryValues.add(entryValue);
             mDataUsages.put(entryValue, networkCycleData);
         }
-        preference.setEntries(entries.toArray(new CharSequence[entries.size()]));
-        preference.setEntryValues(entryValues.toArray(new CharSequence[entries.size()]));
+        preference.setEntries(entries.toArray(new CharSequence[0]));
+        preference.setEntryValues(entryValues.toArray(new CharSequence[0]));
         preference.setSummary(entries.get(0));
         preference.setValueIndex(0);
     }
