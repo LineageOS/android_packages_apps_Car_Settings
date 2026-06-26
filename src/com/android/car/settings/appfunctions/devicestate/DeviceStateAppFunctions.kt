@@ -17,10 +17,12 @@
 package com.android.car.settings.appfunctions.devicestate
 
 import android.content.Context
+import android.content.Intent
 import androidx.annotation.RequiresApi
 import androidx.appfunctions.AppFunction
 import androidx.appfunctions.AppFunctionService
 import androidx.appfunctions.AppFunctionServiceEntryPoint
+import com.android.car.settings.trampoline.SettingsLaunchpadActivity
 import java.util.Locale
 
 /**
@@ -49,6 +51,11 @@ abstract class DeviceStateAppFunctions : AppFunctionService() {
      * The categories can be one of the following:
      * * DISPLAY - Display settings (brightness, etc.).
      * * NETWORK - Network settings (Wi-Fi, Hotspot, etc.).
+     * * SOUND - Sound and volume settings.
+     * * NOTIFICATIONS - Notification settings.
+     * * PRIVACY - Privacy and permissions settings.
+     * * ACCESSIBILITY - Accessibility settings.
+     * * PROFILE_MANAGEMENT - User profile management settings.
      * * UNCATEGORIZED - All other settings.
      *
      * Caller should determine which of the above categories are relevant to the user's query.
@@ -194,5 +201,57 @@ abstract class DeviceStateAppFunctions : AppFunctionService() {
         return registry.getAllDelegates()
             .filterIsInstance<ReadableDeviceState>()
             .firstOrNull { it.handlesKey(key) }
+    }
+
+    /**
+     * Launches an intent on the device.
+     *
+     * Use [launchIntent] to open a specific settings screen when direct modification is not supported
+     * and the setting is read-only. The intent URI should be obtained from [getSettingsInfo].
+     *
+     * @param intentUri The intent URI to launch.
+     */
+    @AppFunction(isEnabled = false, isDescribedByKDoc = true)
+    suspend fun launchIntent(
+        intentUri: String
+    ): ActionSummary {
+        try {
+            val parsedIntent = Intent.parseUri(intentUri, Intent.URI_INTENT_SCHEME)
+            if (parsedIntent.action == SettingsLaunchpadActivity.ACTION_LAUNCH_SETTINGS_PAGES) {
+                val screenKey = parsedIntent.getStringExtra(
+                    SettingsLaunchpadActivity.EXTRA_SCREEN_KEY
+                )
+                if (screenKey != null) {
+                    // Recreate intent to prevent Intent Redirection vulnerabilities (e.g. selector injection).
+                    val safeIntent = Intent(
+                        SettingsLaunchpadActivity.ACTION_LAUNCH_SETTINGS_PAGES
+                    ).apply {
+                        setClass(
+                            this@DeviceStateAppFunctions,
+                            SettingsLaunchpadActivity::class.java
+                        )
+                        putExtra(SettingsLaunchpadActivity.EXTRA_SCREEN_KEY, screenKey)
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                    }
+                    startActivity(safeIntent)
+                    return ActionSummary(id = "launch_intent", result = "SUCCESS")
+                } else {
+                    return ActionSummary(
+                        id = "launch_intent",
+                        result = "FAILED_MALFORMED_INTENT: missing screen_key"
+                    )
+                }
+            } else {
+                return ActionSummary(
+                    id = "launch_intent",
+                    result = "FAILED_UNSAFE_INTENT: ${parsedIntent.action}"
+                )
+            }
+        } catch (e: Exception) {
+            return ActionSummary(
+                id = "launch_intent",
+                result = "FAILED_EXCEPTION: ${e.message ?: e.javaClass.simpleName}"
+            )
+        }
     }
 }
