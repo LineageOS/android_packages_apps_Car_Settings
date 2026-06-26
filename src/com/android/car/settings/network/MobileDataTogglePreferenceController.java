@@ -28,7 +28,7 @@ import com.android.car.settings.R;
 import com.android.car.settings.common.ConfirmationDialogFragment;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.Logger;
-import com.android.car.settings.network.mobile.MobileDataStore;
+import com.android.car.settings.network.mobiledata.MobileDataStore;
 import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
 import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.settingslib.datastore.KeyValueStore;

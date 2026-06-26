@@ -48,7 +48,7 @@ import androidx.test.rule.ActivityTestRule;
 import com.android.car.settings.common.ConfirmationDialogFragment;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
-import com.android.car.settings.network.mobile.MobileDataStore;
+import com.android.car.settings.network.mobiledata.MobileDataStore;
 import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.testutils.BaseCarSettingsTestActivity;
 import com.android.car.settings.testutils.SkipOnRobolectric;
@@ -96,7 +96,7 @@ public class MobileDataTogglePreferenceControllerTest {
 
     @Before
     public void setUp() {
-        MockitoAnnotations.initMocks(this);
+        MockitoAnnotations.openMocks(this);
         mLifecycleOwner = new TestLifecycleOwner();
 
         mSession = ExtendedMockito.mockitoSession()

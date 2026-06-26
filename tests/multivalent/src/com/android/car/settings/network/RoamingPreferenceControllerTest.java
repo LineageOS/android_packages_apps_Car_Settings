@@ -23,7 +23,6 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static org.mockito.Mockito.withSettings;
 
 import android.app.AlertDialog;
 import android.car.drivingstate.CarUxRestrictions;
@@ -47,12 +46,12 @@ import androidx.test.rule.ActivityTestRule;
 import com.android.car.settings.common.ConfirmationDialogFragment;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
+import com.android.car.settings.network.mobiledata.DataRoamingStore;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.testutils.BaseCarSettingsTestActivity;
 import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
-import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
-import org.junit.After;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -60,7 +59,6 @@ import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.mockito.MockitoSession;
 
 @RunWith(AndroidJUnit4.class)
 @SkipOnRobolectric(
@@ -75,7 +73,6 @@ public class RoamingPreferenceControllerTest {
     private TwoStatePreference mPreference;
     private RoamingPreferenceController mPreferenceController;
     private CarUxRestrictions mCarUxRestrictions;
-    private MockitoSession mSession;
 
     @Mock
     private FragmentController mMockFragmentController;
@@ -85,21 +82,18 @@ public class RoamingPreferenceControllerTest {
     private TelephonyManager mMockTelephonyManager;
     @Mock
     private ContentResolver mMockContentResolver;
+    @Mock
+    private ExportedPreference mMockExportedPreference;
     @Rule
     public ActivityTestRule<BaseCarSettingsTestActivity> mActivityTestRule =
             new ActivityTestRule<>(BaseCarSettingsTestActivity.class);
 
     @Before
     public void setUp() {
-        MockitoAnnotations.initMocks(this);
+        MockitoAnnotations.openMocks(this);
         mLifecycleOwner = new TestLifecycleOwner();
 
-        mSession = ExtendedMockito.mockitoSession()
-                .mockStatic(TelephonyManager.class, withSettings().lenient())
-                .mockStatic(SubscriptionManager.class, withSettings().lenient())
-                .startMocking();
-
-        ExtendedMockito.when(TelephonyManager.from(mContext)).thenReturn(mMockTelephonyManager);
+        when(mContext.getSystemService(TelephonyManager.class)).thenReturn(mMockTelephonyManager);
         when(mMockTelephonyManager.createForSubscriptionId(SUB_ID))
                 .thenReturn(mMockTelephonyManager);
         when(mMockTelephonyManager.getSimCount()).thenReturn(1);
@@ -111,20 +105,24 @@ public class RoamingPreferenceControllerTest {
         mCarUxRestrictions = new CarUxRestrictions.Builder(/* reqOpt= */ true,
                 CarUxRestrictions.UX_RESTRICTIONS_BASELINE, /* timestamp= */ 0).build();
         mPreference = new SwitchPreference(mContext);
+
+        DataRoamingStore roamingStore = new DataRoamingStore(mContext);
+        when(mMockExportedPreference.getPreferenceStorage()).thenReturn(roamingStore);
+
         mPreferenceController = new RoamingPreferenceController(mContext,
-                "key", mMockFragmentController, mCarUxRestrictions);
+                "key", mMockFragmentController, mCarUxRestrictions) {
+            @Override
+            public ExportedPreference createExportedPreference() {
+                return mMockExportedPreference;
+            }
+        };
         mPreferenceController.setFields(SUB_ID);
         PreferenceControllerTestUtil.assignPreference(mPreferenceController, mPreference);
 
         mPreferenceController.onCreate(mLifecycleOwner);
     }
 
-    @After
-    public void tearDown() {
-        if (mSession != null) {
-            mSession.finishMocking();
-        }
-    }
+
 
     @Test
     public void onStart_registerObserver() {
