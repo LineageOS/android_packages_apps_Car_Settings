@@ -1014,40 +1014,58 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"สร้างวิดเจ็ตและอนุญาตให้เข้าถึงไหม"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"หลังจากสร้างวิดเจ็ต <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> แล้ว <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> จะเข้าถึงทุกอย่างที่แสดงได้"</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"อนุญาตให้ <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> สร้างวิดเจ็ตและเข้าถึงข้อมูลวิดเจ็ตได้เสมอ"</string>
-    <!-- no translation found for computer_control_remove_all_title (8303346502150930660) -->
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"นำออกทั้งหมด"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"อนุญาต"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"ไม่อนุญาต"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"ถามทุกครั้ง"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> สามารถดูและโต้ตอบกับเนื้อหาบนหน้าจอของแอปที่คุณอนุญาตเพื่อช่วยคุณทำงานให้เสร็จ"</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"เมื่อตั้งค่า <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> เป็นผู้ช่วยดิจิทัลเริ่มต้น แอปจะสามารถดูและโต้ตอบกับเนื้อหาบนหน้าจอของแอปที่คุณอนุญาตเพื่อช่วยคุณทำงานให้เสร็จ"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"ตั้ง <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> เป็นผู้ช่วยเพื่อใช้การโต้ตอบกับเนื้อหาบนหน้าจอโดยอัตโนมัติ"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"การตั้งค่าเหล่านี้จะมีผลเมื่อ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> เป็นผู้ช่วยดิจิทัลเริ่มต้น"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"เมื่อนำแอปออกในหน้าจอนี้ <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> อาจยังคงสามารถโต้ตอบกับแอปที่เชื่อมต่อกับ <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> ในรูปแบบอื่นๆ"</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"มีเพียงแอปที่คุณตั้งเป็นผู้ช่วยดิจิทัลเริ่มต้นเท่านั้นที่ใช้การโต้ตอบกับเนื้อหาบนหน้าจอโดยอัตโนมัติได้"</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"แอปที่คุณอนุญาต"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"คุณยังไม่ได้อนุญาตให้ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ใช้การโต้ตอบกับเนื้อหาบนหน้าจอโดยอัตโนมัติกับแอปใดๆ"</string>
+    <!-- no translation found for computer_control_automation_agent_list_header (409059218299632737) -->
     <skip />
-    <!-- no translation found for computer_control_consent_allowed (2053184146189844511) -->
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"เมื่อตั้งค่าแอปเป็นผู้ช่วยดิจิทัลเริ่มต้น แอปจะสามารถดูและโต้ตอบกับ <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> เพื่อช่วยคุณทำงานให้เสร็จ"</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"คุณไม่มีแอปที่สามารถใช้การโต้ตอบกับเนื้อหาบนหน้าจอโดยอัตโนมัติกับ <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <!-- no translation found for computer_control_automation_agent_list_empty_title (6419704483943783246) -->
     <skip />
-    <!-- no translation found for computer_control_consent_not_allowed (6474026190955912231) -->
+    <!-- no translation found for computer_control_automation_no_apps_allowed (5449471846978733222) -->
     <skip />
-    <!-- no translation found for computer_control_consent_ask (4214031993592918017) -->
+    <!-- no translation found for computer_control_automation_apps_allowed (585159353747754693) -->
     <skip />
-    <!-- no translation found for computer_control_automation_sub_heading (1496475325372528017) -->
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"ผู้ช่วยดิจิทัลเริ่มต้น"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"ผู้ช่วยดิจิทัลอื่นๆ"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"ผู้ช่วยดิจิทัล"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"นำแอปออกแล้ว"</string>
+    <!-- no translation found for computer_control_automation_ask_every_time (2074616686912853742) -->
     <skip />
-    <!-- no translation found for computer_control_automation_sub_heading_non_default_assistant (6611560567978459002) -->
+    <!-- no translation found for computer_control_automation_page_summary (8914159675674902662) -->
     <skip />
-    <!-- no translation found for computer_control_automation_banner_to_change_assistant_title (4344746961113682328) -->
+    <!-- no translation found for computer_control_automation_no_agents_allowed (4541366115108698240) -->
     <skip />
-    <!-- no translation found for computer_control_automation_banner_to_change_assistant_text (6019289646976893590) -->
+    <!-- no translation found for computer_control_automation_agents_allowed (2801151039110578395) -->
     <skip />
-    <!-- no translation found for computer_control_automation_footer_summary (1416205670449919195) -->
+    <!-- no translation found for computer_control_automation_always_allow (6251764262920421454) -->
     <skip />
-    <!-- no translation found for computer_control_automation_footer_requirement (6271946204445034085) -->
+    <!-- no translation found for computer_control_automation_dont_allow (3652454793145750794) -->
     <skip />
-    <!-- no translation found for computer_control_automation_automatable_app_list_header (4873538421888867675) -->
+    <!-- no translation found for computer_control_automation_target_app_sub_heading (4934843620768081710) -->
     <skip />
-    <!-- no translation found for computer_control_automation_target_list_of_agent_empty_title (2413465406800458965) -->
+    <!-- no translation found for computer_control_automation_target_app_content_heading (3869155015892998730) -->
     <skip />
-    <!-- no translation found for computer_control_automation_target_list_header (4171345482869450143) -->
+    <!-- no translation found for computer_control_automation_target_app_footer_summary (4431526713371939044) -->
     <skip />
-    <!-- no translation found for computer_control_automation_agent_list_of_target_empty_title (743822122421718250) -->
+    <!-- no translation found for pk_computer_control_consent_details_header (8041230266768177532) -->
     <skip />
-    <!-- no translation found for computer_control_automation_default_digital_assistant (290797177507606040) -->
+    <!-- no translation found for pk_computer_control_consent_details_category (9009433034540048526) -->
     <skip />
-    <!-- no translation found for computer_control_automation_other_digital_assistants (5839919982821062083) -->
+    <!-- no translation found for pk_computer_control_consent_details_footer (2069338530858541228) -->
     <skip />
-    <!-- no translation found for computer_control_automation_digital_assistants (6926509175573270238) -->
+    <!-- no translation found for psk_computer_control_consent_details (8684663914411302016) -->
     <skip />
-    <!-- no translation found for computer_control_automation_automatable_all_apps_removed (5826452436464035533) -->
+    <!-- no translation found for pk_computer_control_special_access_agent_list (483870995396430934) -->
     <skip />
 </resources>
