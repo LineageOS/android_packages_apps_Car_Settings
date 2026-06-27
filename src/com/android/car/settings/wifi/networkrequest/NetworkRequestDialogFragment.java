@@ -429,7 +429,7 @@ public class NetworkRequestDialogFragment extends ObservableDialogFragment imple
     @Override
     public void onMatch(List<ScanResult> scanResults) {
         // Shouldn't need to renew cached list, since input result is empty.
-        if (scanResults != null && scanResults.size() > 0) {
+        if (scanResults != null && !scanResults.isEmpty()) {
             mHandler.removeMessages(MESSAGE_STOP_SCAN_WIFI_LIST);
             renewWifiEntryList(scanResults);
 

@@ -1026,40 +1026,58 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Створити віджет і дозволити доступ?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Після створення віджета <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> додаток <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> матиме доступ до всього контенту, що відображається."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Завжди дозволяти додатку <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> створювати віджети й отримувати доступ до їх даних"</string>
-    <!-- no translation found for computer_control_remove_all_title (8303346502150930660) -->
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"Вилучити всі"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"Дозволено"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"Заборонено"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"Запитувати щоразу"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> може переглядати контент на екрані в інших дозволених додатках і взаємодіяти з ним, щоб допомагати вам виконувати завдання."</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"Якщо ви вибрали додаток <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> як цифровий помічник за умовчанням, він зможе переглядати контент на екрані в інших дозволених додатках і взаємодіяти з ним, щоб допомагати вам виконувати завдання."</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"Щоб використовувати автоматичні дії, зробіть <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> помічником"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"Ці налаштування застосовуватимуться, коли <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> буде вибрано як цифровий помічник за умовчанням"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"Якщо ви вилучите додаток на цьому екрані, <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> усе одно зможе взаємодіяти з додатками, підключеними до <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>, іншим чином."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Автоматичні дії може використовувати лише додаток, який ви вибрали як цифровий помічник за умовчанням."</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Дозволені додатки"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"Ви ще не дозволили додатку <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> використовувати автоматичні дії з іншими додатками"</string>
+    <!-- no translation found for computer_control_automation_agent_list_header (409059218299632737) -->
     <skip />
-    <!-- no translation found for computer_control_consent_allowed (2053184146189844511) -->
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"Якщо ви вибрали додаток як цифровий помічник за умовчанням, він зможе переглядати контент у додатку <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> і взаємодіяти з ним, щоб допомагати вам виконувати завдання."</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"У вас немає додатків, які можуть використовувати автоматичні дії, пов’язані з додатком <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <!-- no translation found for computer_control_automation_agent_list_empty_title (6419704483943783246) -->
     <skip />
-    <!-- no translation found for computer_control_consent_not_allowed (6474026190955912231) -->
+    <!-- no translation found for computer_control_automation_no_apps_allowed (5449471846978733222) -->
     <skip />
-    <!-- no translation found for computer_control_consent_ask (4214031993592918017) -->
+    <!-- no translation found for computer_control_automation_apps_allowed (585159353747754693) -->
     <skip />
-    <!-- no translation found for computer_control_automation_sub_heading (1496475325372528017) -->
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Цифровий помічник за умовчанням"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Інші цифрові помічники"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Цифрові помічники"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"Додатки вилучено"</string>
+    <!-- no translation found for computer_control_automation_ask_every_time (2074616686912853742) -->
     <skip />
-    <!-- no translation found for computer_control_automation_sub_heading_non_default_assistant (6611560567978459002) -->
+    <!-- no translation found for computer_control_automation_page_summary (8914159675674902662) -->
     <skip />
-    <!-- no translation found for computer_control_automation_banner_to_change_assistant_title (4344746961113682328) -->
+    <!-- no translation found for computer_control_automation_no_agents_allowed (4541366115108698240) -->
     <skip />
-    <!-- no translation found for computer_control_automation_banner_to_change_assistant_text (6019289646976893590) -->
+    <!-- no translation found for computer_control_automation_agents_allowed (2801151039110578395) -->
     <skip />
-    <!-- no translation found for computer_control_automation_footer_summary (1416205670449919195) -->
+    <!-- no translation found for computer_control_automation_always_allow (6251764262920421454) -->
     <skip />
-    <!-- no translation found for computer_control_automation_footer_requirement (6271946204445034085) -->
+    <!-- no translation found for computer_control_automation_dont_allow (3652454793145750794) -->
     <skip />
-    <!-- no translation found for computer_control_automation_automatable_app_list_header (4873538421888867675) -->
+    <!-- no translation found for computer_control_automation_target_app_sub_heading (4934843620768081710) -->
     <skip />
-    <!-- no translation found for computer_control_automation_target_list_of_agent_empty_title (2413465406800458965) -->
+    <!-- no translation found for computer_control_automation_target_app_content_heading (3869155015892998730) -->
     <skip />
-    <!-- no translation found for computer_control_automation_target_list_header (4171345482869450143) -->
+    <!-- no translation found for computer_control_automation_target_app_footer_summary (4431526713371939044) -->
     <skip />
-    <!-- no translation found for computer_control_automation_agent_list_of_target_empty_title (743822122421718250) -->
+    <!-- no translation found for pk_computer_control_consent_details_header (8041230266768177532) -->
     <skip />
-    <!-- no translation found for computer_control_automation_default_digital_assistant (290797177507606040) -->
+    <!-- no translation found for pk_computer_control_consent_details_category (9009433034540048526) -->
     <skip />
-    <!-- no translation found for computer_control_automation_other_digital_assistants (5839919982821062083) -->
+    <!-- no translation found for pk_computer_control_consent_details_footer (2069338530858541228) -->
     <skip />
-    <!-- no translation found for computer_control_automation_digital_assistants (6926509175573270238) -->
+    <!-- no translation found for psk_computer_control_consent_details (8684663914411302016) -->
     <skip />
-    <!-- no translation found for computer_control_automation_automatable_all_apps_removed (5826452436464035533) -->
+    <!-- no translation found for pk_computer_control_special_access_agent_list (483870995396430934) -->
     <skip />
 </resources>

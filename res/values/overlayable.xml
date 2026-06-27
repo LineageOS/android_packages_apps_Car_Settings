@@ -402,7 +402,6 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="drawable" name="ic_qc_restricted_wifi_signal_2"/>
       <item type="drawable" name="ic_qc_restricted_wifi_signal_3"/>
       <item type="drawable" name="ic_qc_restricted_wifi_signal_4"/>
-      <item type="drawable" name="ic_qc_speaker_group"/>
       <item type="drawable" name="ic_qc_ui_mode_auto"/>
       <item type="drawable" name="ic_qc_ui_mode_day"/>
       <item type="drawable" name="ic_qc_ui_mode_night"/>
@@ -815,7 +814,6 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="assistant_and_voice_use_text_from_screen_summary"/>
       <item type="string" name="assistant_and_voice_use_text_from_screen_title"/>
       <item type="string" name="assistant_security_warning"/>
-      <item type="string" name="audio_route_dialog_neutral_button_text"/>
       <item type="string" name="audio_route_preference_available_to_join"/>
       <item type="string" name="audio_route_preference_connecting_broadcast"/>
       <item type="string" name="audio_route_preference_connecting_device"/>

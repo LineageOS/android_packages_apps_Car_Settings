@@ -195,7 +195,7 @@ public class ApplicationListItemManager implements ApplicationsState.Callbacks {
     public void onRebuildComplete(ArrayList<ApplicationsState.AppEntry> apps) {
         // Checking for apps.size prevents us from unnecessarily triggering throttling and blocking
         // subsequent updates.
-        if (apps.size() == 0) {
+        if (apps.isEmpty()) {
             return;
         }
 

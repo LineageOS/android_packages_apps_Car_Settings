@@ -107,7 +107,7 @@ public abstract class LanguageBasePreferenceController extends
                 return true;
             }
 
-            if (subLocales.size() < 1) {
+            if (subLocales.isEmpty()) {
                 return false;
             }
 
