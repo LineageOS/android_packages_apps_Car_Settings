@@ -30,7 +30,6 @@ import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceController;
 import com.android.car.settings.sound.AudioRoutePickerFragment;
-import com.android.car.settings.sound.AudioRouteSelectionDialogFragment;
 
 /**
  * Controller for launching {@link com.android.car.settings.sound.AudioRoutePickerFragment}
@@ -55,14 +54,16 @@ public class AudioRouteController extends PreferenceController<Preference> {
     }
 
     @Override
-    public boolean handlePreferenceClicked(Preference preference) {
+    protected int getDefaultAvailabilityStatus() {
         if (Flags.newAudioRoutingUi()) {
-            getFragmentController().launchFragment(new AudioRoutePickerFragment());
-        } else {
-            AudioRouteSelectionDialogFragment dialog =
-                            new AudioRouteSelectionDialogFragment(getContext());
-            getFragmentController().showDialog(dialog, /* tag= */ null);
+            return AVAILABLE;
         }
+        return CONDITIONALLY_UNAVAILABLE;
+    }
+
+    @Override
+    public boolean handlePreferenceClicked(Preference preference) {
+        getFragmentController().launchFragment(new AudioRoutePickerFragment());
         return true;
     }
 
