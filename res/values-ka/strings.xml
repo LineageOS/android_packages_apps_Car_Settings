@@ -274,6 +274,10 @@
     <string name="navi_volume_title" msgid="946292066759195165">"ნავიგაციის ხმა"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"ზარი"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"შეტყობინება"</string>
+    <!-- no translation found for media_car_speakers (1517452468212444049) -->
+    <skip />
+    <!-- no translation found for media_title (7646236384411562311) -->
+    <skip />
     <string name="media_volume_title" msgid="6697416686272606865">"მედია"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"მუსიკისა და ვიდეოებისთვის ხმის დაყენება"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"მაღვიძარა"</string>
@@ -993,7 +997,6 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"გეგმების ნახვა"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"თქვენი ინტერნეტის გეგმებს ვადა გაუვიდა"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"გეგმების ნახვა"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"მზადაა"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"თქვენს ავტომობილში ეს ფუნქცია მხარდაჭერილი არ არის"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"დახურვა"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"გამოყენება"</string>
@@ -1026,46 +1029,28 @@
     <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"მხოლოდ იმ აპს შეუძლია ეკრანის ავტომატიზაციის გამოყენება, რომელიც თქვენ დააყენეთ ნაგულისხმევ ციფრულ ასისტენტად."</string>
     <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"თქვენ მიერ დაშვებული აპები"</string>
     <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"თქვენ ჯერ არ დაგიშვიათ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>-ისთვის ეკრანის ავტომატიზაციის გამოყენება რომელიმე აპთან"</string>
-    <!-- no translation found for computer_control_automation_agent_list_header (409059218299632737) -->
-    <skip />
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"როდესაც აპი დაყენებულია თქვენს ნაგულისხმევ ციფრულ ასისტენტად, მას შეუძლია ნახოს და ინტერაქციაში შევიდეს იმ აპების ეკრანის კონტენტთან, რომლებსაც ამოცანების შესრულებაში დახმარების ნება დართეთ."</string>
     <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"როდესაც აპი დაყენებულია თქვენს ნაგულისხმევ ციფრულ ასისტენტად, მას შეუძლია <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>-ის ნახვა და მასთან ინტერაქცია, რათა დაგეხმაროთ ამოცანების შესრულებაში."</string>
     <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"თქვენ არ გაქვთ აპები, რომლებსაც შეუძლია ეკრანის ავტომატიზაციის გამოყენება <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>-თან"</string>
-    <!-- no translation found for computer_control_automation_agent_list_empty_title (6419704483943783246) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_no_apps_allowed (5449471846978733222) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_apps_allowed (585159353747754693) -->
-    <skip />
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"თქვენ არ გაქვთ აპები, რომლებსაც შეუძლია ეკრანის ავტომატიზაციის გამოყენება"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"ყოველთვის დაშვებული აპები არ არის"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{ყოველთვის დაშვებული ერთი აპი}other{ყოველთვის დაშვებული # აპი}}"</string>
     <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"ნაგულისხმევი ციფრული ასისტენტი"</string>
     <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"სხვა ციფრული ასისტენტები"</string>
     <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"ციფრული ასისტენტები"</string>
     <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"აპები ამოშლილია"</string>
-    <!-- no translation found for computer_control_automation_ask_every_time (2074616686912853742) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_page_summary (8914159675674902662) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_no_agents_allowed (4541366115108698240) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_agents_allowed (2801151039110578395) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_always_allow (6251764262920421454) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_dont_allow (3652454793145750794) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_sub_heading (4934843620768081710) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_content_heading (3869155015892998730) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_footer_summary (4431526713371939044) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_header (8041230266768177532) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_category (9009433034540048526) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_footer (2069338530858541228) -->
-    <skip />
-    <!-- no translation found for psk_computer_control_consent_details (8684663914411302016) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_special_access_agent_list (483870995396430934) -->
-    <skip />
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"შემეკითხე ყოველთვის"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"ამოცანების შესრულებლაში დასახმარებლად ნება დართეთ ციფრულ ასისტენტებს, ნახონ ეკრანის კონტენტი და განახორციელონ მასთან ინტერაქცია"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"ციფრული ასისტენტები არ არის"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{ერთი ციფრული ასისტენტი}other{# ციფრული ასისტენტი}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"ყოველთვის დაშვება"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"არ დაიშვას"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"ეკრანის ავტომატიზაციის გამოყენება <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>-ზე"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"ნება დართეთ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>-ს, ნახოს და მოახდინოს ინტერაქცია <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>-თან"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"თუ აირჩევთ &lt;b&gt;ყოველ ჯერზე კითხვას&lt;/b&gt; ან &lt;b&gt;არ დაშვებას&lt;/b&gt;, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> მაინც შეძლებს <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>-თან ინტერაქციას სხვა გზებით."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

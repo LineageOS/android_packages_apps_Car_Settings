@@ -274,6 +274,10 @@
     <string name="navi_volume_title" msgid="946292066759195165">"Навигация кезіндегі дыбыс деңгейі"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"Қоңырау әуені"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"Хабарландыру"</string>
+    <!-- no translation found for media_car_speakers (1517452468212444049) -->
+    <skip />
+    <!-- no translation found for media_title (7646236384411562311) -->
+    <skip />
     <string name="media_volume_title" msgid="6697416686272606865">"Meдиа"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"Музыка және бейне дыбысын реттеу"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"Дабыл"</string>
@@ -993,7 +997,6 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"Жоспарларды көру"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"Интернет тарифтік жоспарыңыздың мерзімі аяқталды"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Жоспарларды көру"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Дайын"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Көлігіңіз бұл функцияға қолдау көрсетпейді."</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"Жабу"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Қолдану"</string>
@@ -1026,46 +1029,28 @@
     <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Әдепкі цифрлық көмекші ретінде орнатқан қолданба ғана экранды автоматтандыру функциясын пайдалана алады."</string>
     <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Рұқсат берілген қолданбалар"</string>
     <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> қолданбасына әзірше ешқандай қолданбамен экранды автоматтандыру функциясын пайдалануға рұқсат бермедіңіз"</string>
-    <!-- no translation found for computer_control_automation_agent_list_header (409059218299632737) -->
-    <skip />
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Қолданба әдепкі цифрлық көмекші ретінде орнатылған кезде, ол тапсырмаларды орындауға көмектесу үшін сіз рұқсат берген қолданбалардың экран контентін көре алады және олармен әрекеттесе алады."</string>
     <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"Қолданба әдепкі цифрлық көмекші ретінде орнатылған кезде, ол тапсырмаларды орындауға көмектесу үшін <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> қолданбасы арқылы көріп, онымен әрекеттесе алады."</string>
     <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> қолданбасымен экранды автоматтандыру функциясын пайдалана алатын ешқандай қолданбаңыз жоқ"</string>
-    <!-- no translation found for computer_control_automation_agent_list_empty_title (6419704483943783246) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_no_apps_allowed (5449471846978733222) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_apps_allowed (585159353747754693) -->
-    <skip />
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"Экранды автоматтандыру функциясын пайдалана алатын ешқандай қолданбаңыз жоқ."</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"Әрқашан рұқсат етілген қолданбалар жоқ."</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 қолданбаға әрқашан рұқсат етілген.}other{# қолданбаға әрқашан рұқсат етілген.}}"</string>
     <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Әдепкі цифрлық көмекші"</string>
     <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Басқа цифрлық көмекшілер"</string>
     <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Цифрлық көмекшілер"</string>
     <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"Қолданбалар өшірілді."</string>
-    <!-- no translation found for computer_control_automation_ask_every_time (2074616686912853742) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_page_summary (8914159675674902662) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_no_agents_allowed (4541366115108698240) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_agents_allowed (2801151039110578395) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_always_allow (6251764262920421454) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_dont_allow (3652454793145750794) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_sub_heading (4934843620768081710) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_content_heading (3869155015892998730) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_footer_summary (4431526713371939044) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_header (8041230266768177532) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_category (9009433034540048526) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_footer (2069338530858541228) -->
-    <skip />
-    <!-- no translation found for psk_computer_control_consent_details (8684663914411302016) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_special_access_agent_list (483870995396430934) -->
-    <skip />
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"Әрдайым сұрау"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"Тапсырмаларды орындауға көмектесу үшін цифрлық көмекшілерге экран контентін көруге және онымен әрекеттесуге рұқсат беру"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"Цифрлық көмекшілер жоқ."</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 цифрлық көмекші}other{# цифрлық көмекші}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"Әрқашан рұқсат беру"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"Рұқсат бермеу"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> қолданбасында экранды автоматтандыру функциясын пайдалану"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> қолданбасына <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> қолданбасын көруге және онымен әрекеттесуге рұқсат беру"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"&lt;b&gt;Әрқашан сұрау&lt;/b&gt; немесе &lt;b&gt;Рұқсат етпеу&lt;/b&gt; опциясын таңдасаңыз да, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> қолданбасы <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> қолданбасымен басқа жолдар арқылы әрекеттесе алады."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>
