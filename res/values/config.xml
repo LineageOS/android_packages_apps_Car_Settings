@@ -18,6 +18,7 @@
 <resources>
     <!-- Whether all activities should be single pane views or not. -->
     <bool name="config_global_force_single_pane">false</bool>
+
     <!-- Class name for the dual pane homepage placeholder activity class. -->
     <string name="config_homepage_placeholder_class" translatable="false">
         com.android.car.settings.common.CarSettingActivities$BluetoothSettingsActivity</string>
@@ -214,8 +215,8 @@
     <string-array name="config_debug_support_devices_exclude_car">
     </string-array>
 
-    <!-- Smallest pixel value of WIDTH of the window when dual pane should be used -->
-    <integer name="config_activity_embed_split_min_cur_dp">1400</integer>
+    <!-- Smallest DP value of WIDTH of the window when dual pane should be used -->
+    <integer name="config_activity_embed_split_min_cur_dp">800</integer>
 
     <!--
         Package names of apps to not show in the injected settings.

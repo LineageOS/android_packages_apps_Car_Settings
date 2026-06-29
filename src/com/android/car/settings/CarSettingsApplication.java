@@ -27,19 +27,13 @@ import android.car.CarOccupantZoneManager.OccupantZoneConfigChangeListener;
 import android.car.CarOccupantZoneManager.OccupantZoneInfo;
 import android.car.media.CarAudioManager;
 import android.car.wifi.CarWifiManager;
-import android.content.BroadcastReceiver;
 import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.pm.PackageManager;
-import android.os.UserManager;
 import android.view.Display;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.VisibleForTesting;
 
-import com.android.car.settings.activityembedding.ActivityEmbeddingRulesController;
 import com.android.car.settings.activityembedding.ActivityEmbeddingUtils;
 import com.android.car.settings.common.Logger;
 import com.android.car.settings.deeplink.DeepLinkHomepageActivity;
@@ -112,21 +106,7 @@ public class CarSettingsApplication extends Application {
     public void onCreate() {
         super.onCreate();
         registerCarServiceLifecycleListener();
-        // Register activity embedding only when user is unlocked, which happens after boot has been
-        // completed. This is so that RRO values may be read properly for device configurations that
-        // uses RROs for embedding related configs, which are not available before boot completion.
-        ActivityEmbeddingRulesController controller = new ActivityEmbeddingRulesController(this);
-        if (getApplicationContext().getSystemService(UserManager.class).isUserUnlocked()) {
-            controller.initActivityEmbeddingRules();
-        } else {
-            IntentFilter filter = new IntentFilter(Intent.ACTION_USER_UNLOCKED);
-            getApplicationContext().registerReceiver(new BroadcastReceiver() {
-                @Override
-                public void onReceive(Context context, Intent intent) {
-                    controller.initActivityEmbeddingRules();
-                }
-            }, filter, 0);
-        }
+
         updateDeepLinkHomepageActivityEnabledState();
         if (Flags.carDeviceState()) {
             AppFunctionEnabler.enableAppFunctions(this);
