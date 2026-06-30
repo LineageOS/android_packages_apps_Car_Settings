@@ -274,6 +274,10 @@
     <string name="navi_volume_title" msgid="946292066759195165">"ਨੈਵੀਗੇਸ਼ਨ ਦੀ ਅਵਾਜ਼"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"ਰਿੰਗਟੋਨ"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"ਸੂਚਨਾ"</string>
+    <!-- no translation found for media_car_speakers (1517452468212444049) -->
+    <skip />
+    <!-- no translation found for media_title (7646236384411562311) -->
+    <skip />
     <string name="media_volume_title" msgid="6697416686272606865">"ਮੀਡੀਆ"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"ਸੰਗੀਤ ਅਤੇ ਵੀਡੀਓ ਲਈ ਵੌਲਿਊਮ ਸੈੱਟ ਕਰੋ"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"ਅਲਾਰਮ"</string>
@@ -993,7 +997,6 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"ਪਲਾਨ ਦੇਖੋ"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"ਤੁਹਾਡੇ ਇੰਟਰਨੈੱਟ ਪਲਾਨਾਂ ਦੀ ਮਿਆਦ ਲੰਘ ਗਈ ਹੈ"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"ਪਲਾਨ ਦੇਖੋ"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"ਹੋ ਗਿਆ"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"ਤੁਹਾਡਾ ਵਾਹਨ ਇਸ ਵਿਸ਼ੇਸ਼ਤਾ ਦਾ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦਾ"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"ਬੰਦ ਕਰੋ"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"ਲਾਗੂ ਕਰੋ"</string>
@@ -1026,46 +1029,28 @@
     <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"ਸਿਰਫ਼ ਤੁਹਾਡੇ ਵੱਲੋਂ ਆਪਣੇ ਪੂਰਵ-ਨਿਰਧਾਰਿਤ ਡਿਜੀਟਲ ਅਸਿਸਟੈਂਟ ਵਜੋਂ ਸੈੱਟ ਕੀਤੀ ਐਪ ਹੀ ਸਕ੍ਰੀਨ ਆਟੋਮੇਸ਼ਨ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੀ ਹੈ।"</string>
     <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"ਤੁਹਾਡੇ ਵੱਲੋਂ ਮਨਜ਼ੂਰ ਕੀਤੀਆਂ ਐਪਾਂ"</string>
     <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"ਤੁਸੀਂ ਹਾਲੇ ਤੱਕ ਕਿਸੇ ਵੀ ਐਪ ਨਾਲ ਸਕ੍ਰੀਨ ਆਟੋਮੇਸ਼ਨ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ਨੂੰ ਆਗਿਆ ਨਹੀਂ ਦਿੱਤੀ ਹੈ"</string>
-    <!-- no translation found for computer_control_automation_agent_list_header (409059218299632737) -->
-    <skip />
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"ਜਦੋਂ ਕਿਸੇ ਐਪ ਨੂੰ ਤੁਹਾਡੇ ਪੂਰਵ-ਨਿਰਧਾਰਿਤ ਡਿਜੀਟਲ ਅਸਿਸਟੈਂਟ ਵਜੋਂ ਸੈੱਟ ਕੀਤਾ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਇਹ ਕਾਰਜ ਪੂਰੇ ਕਰਨ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰਨ ਲਈ, ਉਨ੍ਹਾਂ ਐਪਾਂ ਦੀ ਸਕ੍ਰੀਨ ਸਮੱਗਰੀ ਨੂੰ ਦੇਖ ਸਕਦੀ ਹੈ ਅਤੇ ਉਨ੍ਹਾਂ ਨਾਲ ਅੰਤਰਕਿਰਿਆ ਕਰ ਸਕਦੀ ਹੈ, ਜਿਨ੍ਹਾਂ ਲਈ ਤੁਸੀਂ ਆਗਿਆ ਦਿੱਤੀ ਹੈ।"</string>
     <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"ਜਦੋਂ ਕਿਸੇ ਐਪ ਨੂੰ ਤੁਹਾਡੇ ਪੂਰਵ-ਨਿਰਧਾਰਿਤ ਡਿਜੀਟਲ ਅਸਿਸਟੈਂਟ ਵਜੋਂ ਸੈੱਟ ਕੀਤਾ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਇਹ ਕਾਰਜ ਪੂਰੇ ਕਰਨ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰਨ ਲਈ <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ਨੂੰ ਦੇਖ ਸਕਦੀ ਹੈ ਅਤੇ ਉਸ ਨਾਲ ਅੰਤਰਕਿਰਿਆ ਕਰ ਸਕਦੀ ਹੈ।"</string>
     <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"ਤੁਹਾਡੇ ਕੋਲ ਅਜਿਹੀ ਕੋਈ ਐਪ ਨਹੀਂ ਹੈ, ਜੋ <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ਨਾਲ ਸਕ੍ਰੀਨ ਆਟੋਮੇਸ਼ਨ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕੇ"</string>
-    <!-- no translation found for computer_control_automation_agent_list_empty_title (6419704483943783246) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_no_apps_allowed (5449471846978733222) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_apps_allowed (585159353747754693) -->
-    <skip />
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"ਤੁਹਾਡੇ ਕੋਲ ਅਜਿਹੀ ਕੋਈ ਐਪ ਨਹੀਂ ਹੈ, ਜੋ ਸਕ੍ਰੀਨ ਆਟੋਮੇਸ਼ਨ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕੇ"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"ਕਿਸੇ ਵੀ ਐਪ ਨੂੰ ਹਮੇਸ਼ਾਂ ਆਗਿਆ ਨਹੀਂ ਹੈ"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 ਐਪ ਨੂੰ ਹਮੇਸ਼ਾਂ ਆਗਿਆ ਹੈ}one{# ਐਪ ਨੂੰ ਹਮੇਸ਼ਾਂ ਆਗਿਆ ਹੈ}other{# ਐਪਾਂ ਨੂੰ ਹਮੇਸ਼ਾਂ ਆਗਿਆ ਹੈ}}"</string>
     <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"ਪੂਰਵ-ਨਿਰਧਾਰਿਤ ਡਿਜੀਟਲ ਅਸਿਸਟੈਂਟ"</string>
     <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"ਹੋਰ ਡਿਜੀਟਲ ਅਸਿਸਟੈਂਟ"</string>
     <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"ਡਿਜੀਟਲ ਅਸਿਸਟੈਂਟ"</string>
     <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"ਹਟਾਈਆਂ ਗਈਆਂ ਐਪਾਂ"</string>
-    <!-- no translation found for computer_control_automation_ask_every_time (2074616686912853742) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_page_summary (8914159675674902662) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_no_agents_allowed (4541366115108698240) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_agents_allowed (2801151039110578395) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_always_allow (6251764262920421454) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_dont_allow (3652454793145750794) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_sub_heading (4934843620768081710) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_content_heading (3869155015892998730) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_footer_summary (4431526713371939044) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_header (8041230266768177532) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_category (9009433034540048526) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_footer (2069338530858541228) -->
-    <skip />
-    <!-- no translation found for psk_computer_control_consent_details (8684663914411302016) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_special_access_agent_list (483870995396430934) -->
-    <skip />
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"ਹਰ ਵਾਰ ਪੁੱਛੋ"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"ਕਾਰਜ ਪੂਰੇ ਕਰਨ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰਨ ਲਈ ਡਿਜੀਟਲ ਅਸਿਸਟੈਂਟਾਂ ਨੂੰ ਸਕ੍ਰੀਨ ਸਮੱਗਰੀ ਨੂੰ ਦੇਖਣ ਅਤੇ ਉਸ ਨਾਲ ਅੰਤਰਕਿਰਿਆ ਕਰਨ ਦੀ ਆਗਿਆ ਦਿਓ"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"ਕੋਈ ਡਿਜੀਟਲ ਅਸਿਸਟੈਂਟ ਨਹੀਂ ਹੈ"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 ਡਿਜੀਟਲ ਅਸਿਸਟੈਂਟ}one{# ਡਿਜੀਟਲ ਅਸਿਸਟੈਂਟ}other{# ਡਿਜੀਟਲ ਅਸਿਸਟੈਂਟ}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"ਹਮੇਸ਼ਾਂ ਆਗਿਆ ਦਿਓ"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"ਆਗਿਆ ਨਾ ਦਿਓ"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> \'ਤੇ ਸਕ੍ਰੀਨ ਆਟੋਮੇਸ਼ਨ ਦੀ ਵਰਤੋਂ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ਨੂੰ, <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ਦੇਖਣ ਅਤੇ ਉਸ ਨਾਲ ਅੰਤਰਕਿਰਿਆ ਕਰਨ ਦੀ ਆਗਿਆ ਦਿਓ"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"ਭਾਵੇਂ ਤੁਸੀਂ &lt;b&gt;ਹਰ ਵਾਰ ਪੁੱਛੋ&lt;/b&gt; ਜਾਂ &lt;b&gt;ਆਗਿਆ ਨਾ ਦਿਓ&lt;/b&gt; ਨੂੰ ਚੁਣਦੇ ਹੋ, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ਵੱਲੋਂ ਹਾਲੇ ਵੀ ਹੋਰ ਤਰੀਕਿਆਂ ਰਾਹੀਂ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ਨਾਲ ਅੰਤਰਕਿਰਿਆ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ।"</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

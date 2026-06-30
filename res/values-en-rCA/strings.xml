@@ -274,6 +274,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"Navigation volume"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"Ringtone"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"Notification"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"Car Speakers"</string>
+    <string name="media_title" msgid="7646236384411562311">"Sound"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"Media"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"Set volume for music and videos"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"Alarm"</string>
@@ -993,7 +995,6 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"See plans"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"Your internet plans expired"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"See plans"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Done"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Your vehicle does not support this feature"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"Close"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Apply"</string>

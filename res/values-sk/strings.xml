@@ -248,7 +248,7 @@
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Telefón"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Médiá"</string>
     <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Telefonické hovory"</string>
-    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Zvuk medií"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Zvuk médií"</string>
     <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Internetový prístup"</string>
     <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Prepínač profilu telefonických hovorov"</string>
     <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Prepínač zvukového profilu médií"</string>
@@ -274,6 +274,10 @@
     <string name="navi_volume_title" msgid="946292066759195165">"Hlasitosť navigácie"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"Tón zvonenia"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"Upozornenie"</string>
+    <!-- no translation found for media_car_speakers (1517452468212444049) -->
+    <skip />
+    <!-- no translation found for media_title (7646236384411562311) -->
+    <skip />
     <string name="media_volume_title" msgid="6697416686272606865">"Médiá"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"Umožňuje nastaviť hlasitosť hudby a videí"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"Budík"</string>
@@ -1005,7 +1009,6 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"Zobraziť tarify"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"Vaše internetové tarify vypršali"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Zobraziť tarify"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Hotovo"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Vaše vozidlo túto funkciu nepodporuje"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"Zavrieť"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Použiť"</string>
@@ -1038,46 +1041,28 @@
     <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Automatizáciu obrazovky môže používať iba aplikácia, ktorú ste nastavili ako predvoleného digitálneho asistenta."</string>
     <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Aplikácie, ktoré ste povolili"</string>
     <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"Aplikácii <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ste zatiaľ nepovolili používať automatizáciu obrazovky so žiadnou aplikáciou"</string>
-    <!-- no translation found for computer_control_automation_agent_list_header (409059218299632737) -->
-    <skip />
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Keď nastavíte nejakú aplikáciu ako predvoleného digitálneho asistenta, bude môcť čítať obsah obrazovky aplikácií, ktoré ste povolili, a interagovať s ním, aby vám tak pomáhala dokončovať úlohy."</string>
     <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"Keď nastavíte nejakú aplikáciu ako svojho predvoleného digitálneho asistenta, bude môcť čítať obsah obrazovky aplikácie <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> a interagovať s ním, aby vám tak pomáhala dokončovať úlohy."</string>
     <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"Nemáte žiadne aplikácie, ktoré môžu používať automatizáciu obrazovky s aplikáciou <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <!-- no translation found for computer_control_automation_agent_list_empty_title (6419704483943783246) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_no_apps_allowed (5449471846978733222) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_apps_allowed (585159353747754693) -->
-    <skip />
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"Nemáte žiadne aplikácie, ktoré môžu používať automatizáciu obrazovky"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"Nemáte žiadne vždy povolené aplikácie"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 vždy povolená aplikácia}few{# vždy povolené aplikácie}many{# apps always allowed}other{# vždy povolených aplikácií}}"</string>
     <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Predvolený digitálny asistent"</string>
     <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Ďalší digitálni asistenti"</string>
     <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Digitálni asistenti"</string>
     <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"Boli odstránené aplikácie"</string>
-    <!-- no translation found for computer_control_automation_ask_every_time (2074616686912853742) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_page_summary (8914159675674902662) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_no_agents_allowed (4541366115108698240) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_agents_allowed (2801151039110578395) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_always_allow (6251764262920421454) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_dont_allow (3652454793145750794) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_sub_heading (4934843620768081710) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_content_heading (3869155015892998730) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_footer_summary (4431526713371939044) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_header (8041230266768177532) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_category (9009433034540048526) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_footer (2069338530858541228) -->
-    <skip />
-    <!-- no translation found for psk_computer_control_consent_details (8684663914411302016) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_special_access_agent_list (483870995396430934) -->
-    <skip />
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"Vždy sa opýtať"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"Povoľte digitálnym asistentom čítať obsah obrazovky a interagovať s ním, aby vám tak pomáhali dokončovať úlohy"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"Žiadni digitálni asistenti"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 digitálny asistent}few{# digitálni asistenti}many{# digital assistants}other{# digitálnych asistentov}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"Vždy povoliť"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"Nepovoliť"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"Používa sa automatizácia obrazovky v aplikácii <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"Povoľte aplikácii <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> čítať obsah obrazovky aplikácie <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> a interagovať s ním"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"Aplikácia <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> bude môcť s obsahom obrazovky aplikácie <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> interagovať aj vtedy, keď vyberiete &lt;b&gt;Vždy sa opýtať&lt;/b&gt; alebo &lt;b&gt;Nepovoliť&lt;/b&gt;."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

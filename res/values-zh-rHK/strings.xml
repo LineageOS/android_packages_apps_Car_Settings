@@ -274,6 +274,10 @@
     <string name="navi_volume_title" msgid="946292066759195165">"導航音量"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"鈴聲"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"通知"</string>
+    <!-- no translation found for media_car_speakers (1517452468212444049) -->
+    <skip />
+    <!-- no translation found for media_title (7646236384411562311) -->
+    <skip />
     <string name="media_volume_title" msgid="6697416686272606865">"媒體"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"設定音樂和影片的音量"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"鬧鐘"</string>
@@ -993,7 +997,6 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"查看計劃"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"你的互聯網計劃已到期"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"查看計劃"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"完成"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"你的汽車不支援此功能"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"關閉"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"套用"</string>
@@ -1026,46 +1029,28 @@
     <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"只有設定為預設數碼助理的應用程式才能使用螢幕自動化操作。"</string>
     <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"你允許的應用程式"</string>
     <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"你尚未允許「<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>」在任何應用程式中使用螢幕自動化操作"</string>
-    <!-- no translation found for computer_control_automation_agent_list_header (409059218299632737) -->
-    <skip />
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"將應用程式設定為預設數碼助理後，此應用程式便可查看你允許的應用程式畫面並與當中的內容互動，以協助你完成工作。"</string>
     <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"將應用程式設定為預設數碼助理後，該應用程式便可查看「<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>」並與之互動，協助你完成工作。"</string>
     <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"你沒有任何可透過「<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>」使用螢幕自動化操作的應用程式"</string>
-    <!-- no translation found for computer_control_automation_agent_list_empty_title (6419704483943783246) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_no_apps_allowed (5449471846978733222) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_apps_allowed (585159353747754693) -->
-    <skip />
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"你沒有任何可使用螢幕自動化操作的應用程式"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"沒有一律允許的應用程式"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{一律允許 1 個應用程式}other{一律允許 # 個應用程式}}"</string>
     <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"預設數碼助理"</string>
     <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"其他數碼助理"</string>
     <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"數碼助理"</string>
     <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"應用程式已移除"</string>
-    <!-- no translation found for computer_control_automation_ask_every_time (2074616686912853742) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_page_summary (8914159675674902662) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_no_agents_allowed (4541366115108698240) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_agents_allowed (2801151039110578395) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_always_allow (6251764262920421454) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_dont_allow (3652454793145750794) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_sub_heading (4934843620768081710) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_content_heading (3869155015892998730) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_footer_summary (4431526713371939044) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_header (8041230266768177532) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_category (9009433034540048526) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_footer (2069338530858541228) -->
-    <skip />
-    <!-- no translation found for psk_computer_control_consent_details (8684663914411302016) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_special_access_agent_list (483870995396430934) -->
-    <skip />
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"每次都詢問"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"允許數碼助理查看螢幕內容並與之互動，協助你完成工作"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"沒有數碼助理"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 個數碼助理}other{# 個數碼助理}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"一律允許"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"不允許"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"在「<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>」使用螢幕自動化操作"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"允許「<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>」查看「<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>」並與其互動"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"即使你選擇「每次都詢問」或「不允許」，「<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>」仍可透過其他方式與「<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>」互動。"</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>
