@@ -29,6 +29,7 @@ import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
+import android.os.UserManager;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.FrameLayout;
@@ -44,6 +45,7 @@ import androidx.preference.PreferenceFragmentCompat;
 
 import com.android.car.apps.common.util.Themes;
 import com.android.car.settings.R;
+import com.android.car.settings.activityembedding.ActivityEmbeddingRulesController;
 import com.android.car.settings.activityembedding.ActivityEmbeddingUtils;
 import com.android.car.settings.deeplink.DeepLinkHomepageActivity;
 import com.android.car.ui.baselayout.Insets;
@@ -94,6 +96,10 @@ public abstract class BaseCarSettingsActivity extends FragmentActivity implement
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        if (ActivityEmbeddingUtils.isEmbeddingActivityEnabled(this)
+                && getSystemService(UserManager.class).isUserUnlocked()) {
+            new ActivityEmbeddingRulesController(this).initActivityEmbeddingRules();
+        }
         super.onCreate(savedInstanceState);
         LOG.d("onCreate: %s".formatted(this.getClass().getSimpleName()));
         populateMetaData();
