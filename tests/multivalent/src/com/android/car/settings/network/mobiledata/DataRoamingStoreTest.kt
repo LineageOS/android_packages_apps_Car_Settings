@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.car.settings.network.mobile
+package com.android.car.settings.network.mobiledata
 
 import android.content.Context
 import android.telephony.TelephonyManager
@@ -32,77 +32,63 @@ import org.mockito.Mockito.`when`
 import org.mockito.MockitoAnnotations
 
 @RunWith(AndroidJUnit4::class)
-class MobileDataStoreTest {
+class DataRoamingStoreTest {
 
     private lateinit var context: Context
-    private lateinit var store: MobileDataStore
+    private lateinit var store: DataRoamingStore
 
     @Mock
     private lateinit var mockTelephonyManager: TelephonyManager
 
     @Before
     fun setUp() {
-        MockitoAnnotations.initMocks(this)
+        MockitoAnnotations.openMocks(this)
         context = mock(Context::class.java)
 
         `when`(context.getSystemService(TelephonyManager::class.java))
             .thenReturn(mockTelephonyManager)
         `when`(mockTelephonyManager.createForSubscriptionId(1)).thenReturn(mockTelephonyManager)
 
-        store = MobileDataStore(context)
+        store = DataRoamingStore(context)
         store.subId = 1
     }
 
-    /**
-     * TODO (b/513009288): Investigate using BaseKeyValueStoreTest.
-     * Invalid key should return null instead of raising exception.
-     */
     @Test
     fun getValue_invalidKey_returnsNull() {
         val value = store.getValue("invalid_key", java.lang.Boolean::class.java)
         assertThat(value).isNull()
     }
 
-    /**
-     * Return false to indicate that mobile data is not available. This test should be updated if
-     * we decide to raise Exception later instead.
-     */
     @Test
     fun getValue_telephonyManagerNull_returnsFalse() {
         val mockContext = mock(Context::class.java)
         `when`(mockContext.getSystemService(TelephonyManager::class.java)).thenReturn(null)
-        val mobileStore = MobileDataStore(mockContext)
-        mobileStore.subId = 1
+        val roamingStore = DataRoamingStore(mockContext)
+        roamingStore.subId = 1
 
-        val value = mobileStore.getValue(
-            MobileDataStore.KEY,
+        val value = roamingStore.getValue(
+            DataRoamingStore.KEY,
             java.lang.Boolean::class.java
         ) as Boolean?
         assertThat(value).isFalse()
     }
 
-    /** Core functionality of data store. When ENABLED the store should return true */
     @Test
-    fun getValue_mobileDataEnabled_returnsTrue() {
-        `when`(mockTelephonyManager.isDataEnabled).thenReturn(true)
+    fun getValue_roamingEnabled_returnsTrue() {
+        `when`(mockTelephonyManager.isDataRoamingEnabled).thenReturn(true)
 
-        val value = store.getValue(MobileDataStore.KEY, java.lang.Boolean::class.java) as Boolean?
+        val value = store.getValue(DataRoamingStore.KEY, java.lang.Boolean::class.java) as Boolean?
         assertThat(value).isTrue()
     }
 
-    /** Core functionality of data store. When DISABLED the store should return false */
     @Test
-    fun getValue_mobileDataDisabled_returnsFalse() {
-        `when`(mockTelephonyManager.isDataEnabled).thenReturn(false)
+    fun getValue_roamingDisabled_returnsFalse() {
+        `when`(mockTelephonyManager.isDataRoamingEnabled).thenReturn(false)
 
-        val value = store.getValue(MobileDataStore.KEY, java.lang.Boolean::class.java) as Boolean?
+        val value = store.getValue(DataRoamingStore.KEY, java.lang.Boolean::class.java) as Boolean?
         assertThat(value).isFalse()
     }
 
-    /**
-     * TODO (b/513009288): Investigate using BaseKeyValueStoreTest.
-     * Invalid key should return null instead of raising exception.
-     */
     @Test
     fun setValue_invalidKey_doesNotInteract() {
         store.setValue(
@@ -110,67 +96,55 @@ class MobileDataStoreTest {
             java.lang.Boolean::class.java,
             true as Any as java.lang.Boolean
         )
-        verify(mockTelephonyManager, never()).setDataEnabled(true)
+        verify(mockTelephonyManager, never()).setDataRoamingEnabled(true)
     }
 
-    /**
-     * TODO (b/513009288): Investigate using BaseKeyValueStoreTest.
-     * Invalid type on SET should raise Exceptions.
-     */
     @Test
     fun setValue_invalidType_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException::class.java) {
-            store.setValue(MobileDataStore.KEY, String::class.java, "not a boolean")
+            store.setValue(DataRoamingStore.KEY, String::class.java, "not a boolean")
         }
     }
 
-    /** Edge case where TelephonyManager is null. Set should not raise exceptions. */
     @Test
     fun setValue_telephonyManagerNull_returnsSafely() {
         val mockContext = mock(Context::class.java)
         `when`(mockContext.getSystemService(TelephonyManager::class.java)).thenReturn(null)
-        val mobileStore = MobileDataStore(mockContext)
-        mobileStore.subId = 1
+        val roamingStore = DataRoamingStore(mockContext)
+        roamingStore.subId = 1
 
-        mobileStore.setValue(
-            MobileDataStore.KEY,
+        roamingStore.setValue(
+            DataRoamingStore.KEY,
             java.lang.Boolean::class.java,
             true as Any as java.lang.Boolean
         )
     }
 
-    /** Core functionality of data store. When set true is called, enable mobile data. */
     @Test
-    fun setValue_enableTrue_enablesMobileData() {
+    fun setValue_enableTrue_enablesRoaming() {
         store.setValue(
-            MobileDataStore.KEY,
+            DataRoamingStore.KEY,
             java.lang.Boolean::class.java,
             true as Any as java.lang.Boolean
         )
-        verify(mockTelephonyManager).setDataEnabled(true)
+        verify(mockTelephonyManager).setDataRoamingEnabled(true)
     }
 
-    /** Core functionality of data store. When set false is called, disable mobile data. */
     @Test
-    fun setValue_enableFalse_disablesMobileData() {
+    fun setValue_enableFalse_disablesRoaming() {
         store.setValue(
-            MobileDataStore.KEY,
+            DataRoamingStore.KEY,
             java.lang.Boolean::class.java,
             false as Any as java.lang.Boolean
         )
-        verify(mockTelephonyManager).setDataEnabled(false)
+        verify(mockTelephonyManager).setDataRoamingEnabled(false)
     }
 
-    /** Tests that contains returns true on predefined key */
     @Test
     fun contains_validKey_returnsTrue() {
-        assertThat(store.contains(MobileDataStore.KEY)).isTrue()
+        assertThat(store.contains(DataRoamingStore.KEY)).isTrue()
     }
 
-    /**
-     * TODO (b/513009288): Investigate using BaseKeyValueStoreTest.
-     * Invalid key should return null instead of raising exception.
-     */
     @Test
     fun contains_invalidKey_returnsFalse() {
         assertThat(store.contains("invalid_key")).isFalse()

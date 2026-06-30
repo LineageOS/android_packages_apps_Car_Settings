@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.car.settings.network.mobile
+package com.android.car.settings.network.mobiledata
 
 import android.content.Context
 import android.database.ContentObserver
@@ -25,23 +25,25 @@ import android.provider.Settings
 import android.telephony.SubscriptionManager
 import android.telephony.TelephonyManager
 import com.android.car.settings.common.Logger
-import com.android.car.settings.network.NetworkUtils
 import com.android.settingslib.datastore.AbstractKeyedDataObservable
 import com.android.settingslib.datastore.KeyValueStore
 import com.android.settingslib.metadata.PreferenceChangeReason
 
 /**
- * KeyValueStore implementation for Mobile Data toggle state.
+ * Base KeyValueStore implementation for mobile data related settings.
  */
-class MobileDataStore(private val context: Context) :
-    AbstractKeyedDataObservable<String>(), KeyValueStore {
+abstract class BaseMobileDataKeyValueStore(
+    protected val context: Context,
+    protected val key: String,
+    private val settingUriKey: String
+) : AbstractKeyedDataObservable<String>(), KeyValueStore {
 
     private val handler = Handler(Looper.getMainLooper())
     private val contentObserver = object : ContentObserver(handler) {
         override fun onChange(selfChange: Boolean, uri: Uri?) {
             super.onChange(selfChange, uri)
             logger.d("ContentObserver.onChange, uri=$uri")
-            notifyChange(KEY, PreferenceChangeReason.VALUE)
+            notifyChange(key, PreferenceChangeReason.VALUE)
         }
     }
 
@@ -58,14 +60,14 @@ class MobileDataStore(private val context: Context) :
             }
         }
 
-    private val activeSubId: Int
+    protected val activeSubId: Int
         get() = if (subId != SubscriptionManager.INVALID_SUBSCRIPTION_ID) {
             subId
         } else {
             SubscriptionManager.getDefaultDataSubscriptionId()
         }
 
-    private val telephonyManager: TelephonyManager?
+    protected val telephonyManager: TelephonyManager?
         get() {
             val sub = activeSubId
             return if (sub != SubscriptionManager.INVALID_SUBSCRIPTION_ID) {
@@ -75,51 +77,33 @@ class MobileDataStore(private val context: Context) :
             }
         }
 
+    override fun contains(key: String): Boolean = key == this.key
+
     override fun <T : Any> getValue(key: String, valueType: Class<T>): T? {
-        if (key != KEY) return null
+        if (key != this.key) return null
         val tm = telephonyManager ?: return valueType.cast(false)
-        return valueType.cast(tm.isDataEnabled)
+        return valueType.cast(getStoreValue(tm))
     }
 
-    override fun contains(key: String): Boolean = key == KEY
-
     override fun <T : Any> setValue(key: String, valueType: Class<T>, value: T?) {
-        if (key != KEY) {
+        if (key != this.key) {
             logger.e("invalid key! key=$key")
             return
         }
         if (value == null) {
             throw IllegalArgumentException("Value cannot be null")
         }
-        // TODO(b/513009288): Investigate using BaseKeyValueStoreTest for generic type matching.
         if (value !is Boolean) {
             throw IllegalArgumentException(
                 "Invalid value type: ${valueType.name}. Expected Boolean."
             )
         }
-        setMobileDataEnabled(value, disableOtherSubscriptions = false)
+        setStoreValue(value)
     }
 
-    /**
-     * Sets mobile data enabled status.
-     */
-    fun setMobileDataEnabled(enabled: Boolean, disableOtherSubscriptions: Boolean) {
-        val targetSubId = activeSubId
-        if (targetSubId == SubscriptionManager.INVALID_SUBSCRIPTION_ID) {
-            logger.e("Invalid subscription ID, cannot set mobile data")
-            return
-        }
-        if (context.getSystemService(TelephonyManager::class.java) == null) {
-            logger.e("TelephonyManager is null, cannot set mobile data")
-            return
-        }
-        logger.d(
-            "setMobileDataEnabled enabled=$enabled, " +
-                    "disableOthers=$disableOtherSubscriptions, subId=$targetSubId"
-        )
-        NetworkUtils.setMobileDataEnabled(context, targetSubId, enabled, disableOtherSubscriptions)
-        notifyChange(KEY, PreferenceChangeReason.VALUE)
-    }
+    abstract fun getStoreValue(tm: TelephonyManager): Boolean
+
+    abstract fun setStoreValue(enabled: Boolean)
 
     override fun onFirstObserverAdded() {
         isObserving = true
@@ -151,16 +135,15 @@ class MobileDataStore(private val context: Context) :
     }
 
     private fun getObservableUri(subId: Int): Uri {
-        var uri = Settings.Global.getUriFor(Settings.Global.MOBILE_DATA)
+        var uri = Settings.Global.getUriFor(settingUriKey)
         val tm = context.getSystemService(TelephonyManager::class.java)
         if (tm != null && tm.simCount != 1) {
-            uri = Settings.Global.getUriFor(Settings.Global.MOBILE_DATA + subId)
+            uri = Settings.Global.getUriFor(settingUriKey + subId)
         }
         return uri
     }
 
     companion object {
-        private val logger = Logger(MobileDataStore::class.java)
-        const val KEY = "mobile_data_toggle"
+        private val logger = Logger(BaseMobileDataKeyValueStore::class.java)
     }
 }

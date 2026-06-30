@@ -14,21 +14,17 @@
  * limitations under the License.
  */
 
-package com.android.car.settings.network.mobile
+package com.android.car.settings.network.mobiledata
 
 import android.content.Context
-import com.android.car.settings.preferenceservice.preference.BasePreferenceMetadata
-import com.android.car.settings.preferenceservice.preference.ExportedPreference
-import com.android.settingslib.datastore.KeyValueStore
+import com.android.car.settings.R
+import com.android.car.settings.preferenceservice.preference.BaseTogglePreferenceMetadata
 
 /**
- * Preference definition for Mobile Data Toggle.
+ * Metadata for mobile data toggle preference.
  */
-class MobileDataTogglePreference(context: Context) : ExportedPreference {
-    private val metadata = MobileDataToggleMetadata(context)
-    private val storage = MobileDataStore(context)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
+class MobileDataToggleMetadata(context: Context) : BaseTogglePreferenceMetadata {
+    override val key: String = context.getString(R.string.pk_mobile_data_toggle)
+    override val purpose: Int = R.string.mobile_data_toggle_purpose
+    override val title: Int = R.string.mobile_network_toggle_title
 }

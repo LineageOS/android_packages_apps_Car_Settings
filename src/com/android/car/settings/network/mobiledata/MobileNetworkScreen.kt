@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.car.settings.network.mobile
+package com.android.car.settings.network.mobiledata
 
 import android.content.Context
 import com.android.car.settings.R
@@ -30,6 +30,7 @@ class MobileNetworkScreen(context: Context) : PreferenceScreen(context) {
 
     init {
         registerPreference(MobileDataTogglePreference(context))
+        registerPreference(RoamingTogglePreference(context))
     }
 
     override fun getFragmentClass(): Class<*> = MobileNetworkFragment::class.java
