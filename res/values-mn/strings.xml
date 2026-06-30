@@ -274,10 +274,6 @@
     <string name="navi_volume_title" msgid="946292066759195165">"Шилжүүлгийн түвшин"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"Хонхны ая"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"Мэдэгдэл"</string>
-    <!-- no translation found for media_car_speakers (1517452468212444049) -->
-    <skip />
-    <!-- no translation found for media_title (7646236384411562311) -->
-    <skip />
     <string name="media_volume_title" msgid="6697416686272606865">"Медиа"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"Хөгжим болон видеоны дууны түвшнийг тохируулах"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"Сэрүүлэг"</string>
@@ -997,6 +993,7 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"Багцыг харах"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"Таны интернэт багцын хугацаа дууссан"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Багцыг харах"</string>
+    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Болсон"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Таны тээврийн хэрэгсэл энэ онцлогийг дэмждэггүй"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"Хаах"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Ашиглах"</string>
@@ -1029,28 +1026,46 @@
     <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Зөвхөн өгөгдмөл дижитал туслахаараа тохируулсан апп тань дэлгэцийн автоматжуулалтыг ашиглах боломжтой."</string>
     <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Таны зөвшөөрсөн аппууд"</string>
     <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"Та <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>-д ямар нэгэн аппад дэлгэцийн автоматжуулалт ашиглах зөвшөөрөл хараахан олгоогүй байна"</string>
-    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Аппыг таны өгөгдмөл дижитал туслахаар тохируулсан үед тухайн апп нь танд ажил гүйцэтгэхэд туслахын тулд таны зөвшөөрсөн аппуудын дэлгэц дээрх контентыг харах, тэдгээртэй харилцан үйлдэл хийх боломжтой болно."</string>
+    <!-- no translation found for computer_control_automation_agent_list_header (409059218299632737) -->
+    <skip />
     <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"Аппыг таны өгөгдмөл дижитал туслахаар тохируулахад энэ нь танд ажил гүйцэтгэхэд туслахын тулд <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>-г харах, харилцан үйлдэл хийх боломжтой."</string>
     <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"Танд <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>-н хамт дэлгэцийн автоматжуулалтыг ашиглах боломжтой ямар ч апп байхгүй"</string>
-    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"Танд дэлгэцийн автоматжуулалтыг ашиглах боломжтой ямар ч апп байхгүй"</string>
-    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"Үргэлж зөвшөөрсөн апп байхгүй"</string>
-    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 аппыг үргэлж зөвшөөрсөн}other{# аппыг үргэлж зөвшөөрсөн}}"</string>
+    <!-- no translation found for computer_control_automation_agent_list_empty_title (6419704483943783246) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_no_apps_allowed (5449471846978733222) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_apps_allowed (585159353747754693) -->
+    <skip />
     <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Өгөгдмөл дижитал туслах"</string>
     <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Бусад дижитал туслах"</string>
     <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Дижитал туслахууд"</string>
     <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"Аппуудыг хассан"</string>
-    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"Тухай бүрд асуух"</string>
-    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"Дижитал туслахуудад дэлгэцийн контентыг харах, харилцан үйлдэл хийхийг зөвшөөрснөөр танд ажил гүйцэтгэхэд туслах боломжтой болно"</string>
-    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"Ямар ч дижитал туслах байхгүй"</string>
-    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 дижитал туслах}other{# дижитал туслах}}"</string>
-    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"Үргэлж зөвшөөрөх"</string>
-    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"Бүү зөвшөөр"</string>
-    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> дээр дэлгэцийн автоматжуулалтыг ашиглах"</string>
-    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>-д <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>-г харах, харилцан үйлдэл хийхийг зөвшөөрөх"</string>
-    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"Та &lt;b&gt;Тухай бүрд асуух&lt;/b&gt; эсвэл &lt;b&gt;Бүү зөвшөөр&lt;/b&gt; гэж сонгосон ч <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>-тай өөр бусад байдлаар харилцан үйлдэл хийх боломжтой байж магадгүй."</string>
-    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
-    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
-    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
-    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
-    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
+    <!-- no translation found for computer_control_automation_ask_every_time (2074616686912853742) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_page_summary (8914159675674902662) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_no_agents_allowed (4541366115108698240) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_agents_allowed (2801151039110578395) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_always_allow (6251764262920421454) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_dont_allow (3652454793145750794) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_target_app_sub_heading (4934843620768081710) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_target_app_content_heading (3869155015892998730) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_target_app_footer_summary (4431526713371939044) -->
+    <skip />
+    <!-- no translation found for pk_computer_control_consent_details_header (8041230266768177532) -->
+    <skip />
+    <!-- no translation found for pk_computer_control_consent_details_category (9009433034540048526) -->
+    <skip />
+    <!-- no translation found for pk_computer_control_consent_details_footer (2069338530858541228) -->
+    <skip />
+    <!-- no translation found for psk_computer_control_consent_details (8684663914411302016) -->
+    <skip />
+    <!-- no translation found for pk_computer_control_special_access_agent_list (483870995396430934) -->
+    <skip />
 </resources>

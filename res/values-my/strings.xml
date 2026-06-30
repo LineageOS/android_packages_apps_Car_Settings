@@ -274,10 +274,6 @@
     <string name="navi_volume_title" msgid="946292066759195165">"လမ်းညွှန်မှု အသံ"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"ဖုန်းမြည်သံ"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"အကြောင်းကြားချက်"</string>
-    <!-- no translation found for media_car_speakers (1517452468212444049) -->
-    <skip />
-    <!-- no translation found for media_title (7646236384411562311) -->
-    <skip />
     <string name="media_volume_title" msgid="6697416686272606865">"မီဒီယာ"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"တေးဂီတနှင့် ဗီဒီယိုအတွက် အသံချိန်ရန်"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"နှိုးစက်"</string>
@@ -997,6 +993,7 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"အစီအစဉ်များ ကြည့်ရန်"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"သင့်အင်တာနက်အစီအစဉ်များ သက်တမ်းကုန်သွားပါပြီ"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"အစီအစဉ်များ ကြည့်ရန်"</string>
+    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"ပြီးပြီ"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"ဤလုပ်ဆောင်ချက်ကို သင့်ယာဉ်တွင် မရနိုင်ပါ"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"ပိတ်ရန်"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"သုံးရန်"</string>
@@ -1029,28 +1026,46 @@
     <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"သင်၏ မူရင်းဒစ်ဂျစ်တယ်အထောက်အကူအဖြစ် သတ်မှတ်ထားသော အက်ပ်ကသာ စခရင် အလိုအလျောက်စနစ်ကို သုံးနိုင်သည်။"</string>
     <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"သင်က ခွင့်ပြုထားသော အက်ပ်များ"</string>
     <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> အား မည်သည့်အက်ပ်နှင့်မျှ စခရင် အလိုအလျောက်စနစ် သုံးခွင့်မပြုရသေးပါ"</string>
-    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"အက်ပ်တစ်ခုကို သင်၏ မူရင်းဒစ်ဂျစ်တယ်အထောက်အကူအဖြစ် သတ်မှတ်ထားသောအခါ ၎င်းသည် လုပ်ဆောင်စရာများ ပြီးမြောက်စေရန် သင်က ခွင့်ပြုထားသော အက်ပ်များ၏ စခရင်အကြောင်းအရာကို ကြည့်နိုင်၊ ပြန်လှန်တုံ့ပြန်နိုင်သည်။"</string>
+    <!-- no translation found for computer_control_automation_agent_list_header (409059218299632737) -->
+    <skip />
     <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"အက်ပ်တစ်ခုကို သင်၏ မူရင်းဒစ်ဂျစ်တယ်အထောက်အကူအဖြစ် သတ်မှတ်ထားသောအခါ ၎င်းသည် လုပ်ဆောင်စရာများ ပြီးမြောက်စေရန် <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ကို ကြည့်နိုင်၊ ပြန်လှန်တုံ့ပြန်နိုင်သည်။"</string>
     <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ဖြင့် စခရင် အလိုအလျောက်စနစ် သုံးနိုင်သောအက်ပ်များ သင့်တွင်မရှိပါ"</string>
-    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"စခရင်အလိုအလျောက်စနစ် သုံးနိုင်သောအက်ပ်များ သင့်တွင်မရှိပါ"</string>
-    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"အမြဲခွင့်ပြုထားသော အက်ပ်မရှိပါ"</string>
-    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{အက်ပ် ၁ ခုကို အမြဲခွင့်ပြုထားသည်}other{အက်ပ် # ခုကို အမြဲခွင့်ပြုထားသည်}}"</string>
+    <!-- no translation found for computer_control_automation_agent_list_empty_title (6419704483943783246) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_no_apps_allowed (5449471846978733222) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_apps_allowed (585159353747754693) -->
+    <skip />
     <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"မူရင်းဒစ်ဂျစ်တယ်အထောက်အကူ"</string>
     <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"အခြားဒစ်ဂျစ်တယ်အထောက်အကူများ"</string>
     <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"ဒစ်ဂျစ်တယ်အထောက်အကူများ"</string>
     <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"အက်ပ်များကို ဖယ်ရှားလိုက်ပါပြီ"</string>
-    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"အကြိမ်တိုင်း မေးရန်"</string>
-    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"လုပ်ဆောင်စရာများ ပြီးမြောက်စေရန် ဒစ်ဂျစ်တယ်အထောက်အကူများအား စခရင်အကြောင်းအရာကို ကြည့်ခွင့်၊ ပြန်လှန်တုံ့ပြန်ခွင့်ပြုနိုင်သည်"</string>
-    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"ဒစ်ဂျစ်တယ်အထောက်အကူ မရှိပါ"</string>
-    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{ဒစ်ဂျစ်တယ်အထောက်အကူ ၁ ခု}other{ဒစ်ဂျစ်တယ်အထောက်အကူ # ခု}}"</string>
-    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"အမြဲခွင့်ပြုရန်"</string>
-    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"ခွင့်မပြုပါ"</string>
-    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> တွင် စခရင်အလိုအလျောက်စနစ် သုံးခြင်း"</string>
-    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> အား <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ကို ကြည့်ခွင့်၊ ပြန်လှန်တုံ့ပြန်ခွင့်ပြုပါ"</string>
-    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"&lt;b&gt;အချိန်တိုင်းမေးရန်&lt;/b&gt; (သို့) &lt;b&gt;ခွင့်မပြုပါ&lt;/b&gt; ကို ရွေးထားလျှင်ပင် <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> သည် <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> နှင့် အခြားနည်းလမ်းများဖြင့် ပြန်လှန်တုံ့ပြန်နိုင်ပါသေးသည်။"</string>
-    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
-    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
-    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
-    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
-    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
+    <!-- no translation found for computer_control_automation_ask_every_time (2074616686912853742) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_page_summary (8914159675674902662) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_no_agents_allowed (4541366115108698240) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_agents_allowed (2801151039110578395) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_always_allow (6251764262920421454) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_dont_allow (3652454793145750794) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_target_app_sub_heading (4934843620768081710) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_target_app_content_heading (3869155015892998730) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_target_app_footer_summary (4431526713371939044) -->
+    <skip />
+    <!-- no translation found for pk_computer_control_consent_details_header (8041230266768177532) -->
+    <skip />
+    <!-- no translation found for pk_computer_control_consent_details_category (9009433034540048526) -->
+    <skip />
+    <!-- no translation found for pk_computer_control_consent_details_footer (2069338530858541228) -->
+    <skip />
+    <!-- no translation found for psk_computer_control_consent_details (8684663914411302016) -->
+    <skip />
+    <!-- no translation found for pk_computer_control_special_access_agent_list (483870995396430934) -->
+    <skip />
 </resources>

@@ -274,10 +274,6 @@
     <string name="navi_volume_title" msgid="946292066759195165">"Volume da navegação"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"Toque"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"Notificação"</string>
-    <!-- no translation found for media_car_speakers (1517452468212444049) -->
-    <skip />
-    <!-- no translation found for media_title (7646236384411562311) -->
-    <skip />
     <string name="media_volume_title" msgid="6697416686272606865">"Multimédia"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"Definir volume para música e vídeos"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"Alarme"</string>
@@ -997,6 +993,7 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"Ver planos"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"Os seus planos de Internet expiraram"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Ver planos"</string>
+    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Concluir"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"O seu veículo não suporta esta funcionalidade"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"Fechar"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Aplicar"</string>
@@ -1029,28 +1026,46 @@
     <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Apenas a app que definiu como assistente digital predefinido pode usar a automatização do ecrã."</string>
     <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Apps que permitiu"</string>
     <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"Ainda não permitiu que a app <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> use a automatização do ecrã com nenhuma app"</string>
-    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Quando uma app é definida como o seu assistente digital predefinido, pode ver e interagir com o conteúdo do ecrã das apps que permitiu para ajudar a concluir tarefas."</string>
+    <!-- no translation found for computer_control_automation_agent_list_header (409059218299632737) -->
+    <skip />
     <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"Quando uma app é definida como o seu assistente digital predefinido, pode ver e interagir com a app <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> para ajudar a concluir tarefas."</string>
     <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"Não tem apps que possam usar a automatização do ecrã com a app <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"Não tem apps que possam usar a automatização do ecrã"</string>
-    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"Nenhuma app sempre permitida"</string>
-    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 app sempre permitida}other{# apps sempre permitidas}}"</string>
+    <!-- no translation found for computer_control_automation_agent_list_empty_title (6419704483943783246) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_no_apps_allowed (5449471846978733222) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_apps_allowed (585159353747754693) -->
+    <skip />
     <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Assistente digital predefinido"</string>
     <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Outros assistentes digitais"</string>
     <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Assistentes digitais"</string>
     <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"Apps removidas"</string>
-    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"Perguntar sempre"</string>
-    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"Permita que os assistentes digitais vejam e interajam com o conteúdo do ecrã para ajudar a concluir tarefas"</string>
-    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"Sem assistentes digitais"</string>
-    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 assistente digital}other{# assistentes digitais}}"</string>
-    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"Permitir sempre"</string>
-    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"Não permitir"</string>
-    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"A usar a automatização do ecrã na app <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"Permita que a app <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> veja e interaja com a app <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
-    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"Mesmo que escolha &lt;b&gt;Perguntar sempre&lt;/b&gt; ou &lt;b&gt;Não permitir&lt;/b&gt;, a app <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ainda pode interagir com a app <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> de outras formas."</string>
-    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
-    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
-    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
-    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
-    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
+    <!-- no translation found for computer_control_automation_ask_every_time (2074616686912853742) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_page_summary (8914159675674902662) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_no_agents_allowed (4541366115108698240) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_agents_allowed (2801151039110578395) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_always_allow (6251764262920421454) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_dont_allow (3652454793145750794) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_target_app_sub_heading (4934843620768081710) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_target_app_content_heading (3869155015892998730) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_target_app_footer_summary (4431526713371939044) -->
+    <skip />
+    <!-- no translation found for pk_computer_control_consent_details_header (8041230266768177532) -->
+    <skip />
+    <!-- no translation found for pk_computer_control_consent_details_category (9009433034540048526) -->
+    <skip />
+    <!-- no translation found for pk_computer_control_consent_details_footer (2069338530858541228) -->
+    <skip />
+    <!-- no translation found for psk_computer_control_consent_details (8684663914411302016) -->
+    <skip />
+    <!-- no translation found for pk_computer_control_special_access_agent_list (483870995396430934) -->
+    <skip />
 </resources>

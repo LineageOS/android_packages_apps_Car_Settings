@@ -274,10 +274,6 @@
     <string name="navi_volume_title" msgid="946292066759195165">"میزان صدای مسیریابی"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"آهنگ زنگ"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"اعلان"</string>
-    <!-- no translation found for media_car_speakers (1517452468212444049) -->
-    <skip />
-    <!-- no translation found for media_title (7646236384411562311) -->
-    <skip />
     <string name="media_volume_title" msgid="6697416686272606865">"رسانه"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"تنظیم میزان صدا برای موسیقی و ویدیو"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"زنگ"</string>
@@ -997,6 +993,7 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"دیدن طرح‌ها"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"طرح‌های اینترنت شما منقضی شده است"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"دیدن طرح‌ها"</string>
+    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"تمام"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"خودرو شما از این ویژگی پشتیبانی نمی‌کند"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"بستن"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"اعمال کردن"</string>
@@ -1029,28 +1026,46 @@
     <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"فقط برنامه‌ای که به‌عنوان دستیار دیجیتال پیش‌فرض تنظیم کرده‌اید می‌تواند از «خودکارسازی صفحه» استفاده کند."</string>
     <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"برنامه‌هایی که به آن‌ها اجازه داده‌اید"</string>
     <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"هنوز به <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> اجازه نداده‌اید از «خودکارسازی صفحه» با هیچ برنامه‌ای استفاده کند"</string>
-    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"وقتی که برنامه‌ای به‌عنوان دستیار دیجیتال پیش‌فرض تنظیم می‌شود، می‌تواند محتوای صفحه برنامه‌هایی را که اجازه داده‌اید در انجام تکالیف به شما کمک کنند ببیند و با آن‌ها تعامل داشته باشد."</string>
+    <!-- no translation found for computer_control_automation_agent_list_header (409059218299632737) -->
+    <skip />
     <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"وقتی که برنامه‌ای به‌عنوان دستیار دیجیتال پیش‌فرض تنظیم می‌شود، می‌تواند <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> را ببیند و با آن تعامل داشته باشد تا به شما در انجام تکالیف کمک کند."</string>
     <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"هیچ برنامه‌ای ندارید که بتواند از «خودکارسازی صفحه» با <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> استفاده کند"</string>
-    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"هیچ برنامه‌ای ندارید که بتواند از «خودکارسازی صفحه» استفاده کند"</string>
-    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"برنامه‌ای روی «همیشه اجازه دادن» نیست"</string>
-    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{‫۱ برنامه همیشه اجازه دارد}one{‫# برنامه همیشه اجازه دارد}other{‫# برنامه همیشه اجازه دارد}}"</string>
+    <!-- no translation found for computer_control_automation_agent_list_empty_title (6419704483943783246) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_no_apps_allowed (5449471846978733222) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_apps_allowed (585159353747754693) -->
+    <skip />
     <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"دستیار دیجیتال پیش‌فرض"</string>
     <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"دیگر دستیارهای دیجیتال"</string>
     <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"دستیارهای دیجیتال"</string>
     <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"برنامه‌ها برداشته شدند"</string>
-    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"هربار پرسیدن"</string>
-    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"به دستیارهای دیجیتال اجازه می‌دهد محتوای صفحه را ببینند و با آن تعامل داشته باشند تا در انجام تکالیف به شما کمک کنند"</string>
-    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"دستیار دیجیتالی وجود ندارد"</string>
-    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{‫۱ دستیار دیجیتال}one{‫# دستیار دیجیتال}other{‫# دستیار دیجیتال}}"</string>
-    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"همیشه اجازه دادن"</string>
-    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"اجازه ندادن"</string>
-    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"از «خودکارسازی صفحه» در «<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>» استفاده می‌شود"</string>
-    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"به «<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>» اجازه می‌دهد «<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>» را ببیند و با آن تعامل داشته باشد"</string>
-    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"حتی اگر &lt;b&gt;هربار پرسیدن&lt;/b&gt; یا &lt;b&gt;اجازه ندادن&lt;/b&gt; را انتخاب کنید، ممکن است «<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>» همچنان بتواند از راه‌های دیگر با «<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>» تعامل داشته باشد."</string>
-    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
-    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
-    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
-    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
-    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
+    <!-- no translation found for computer_control_automation_ask_every_time (2074616686912853742) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_page_summary (8914159675674902662) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_no_agents_allowed (4541366115108698240) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_agents_allowed (2801151039110578395) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_always_allow (6251764262920421454) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_dont_allow (3652454793145750794) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_target_app_sub_heading (4934843620768081710) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_target_app_content_heading (3869155015892998730) -->
+    <skip />
+    <!-- no translation found for computer_control_automation_target_app_footer_summary (4431526713371939044) -->
+    <skip />
+    <!-- no translation found for pk_computer_control_consent_details_header (8041230266768177532) -->
+    <skip />
+    <!-- no translation found for pk_computer_control_consent_details_category (9009433034540048526) -->
+    <skip />
+    <!-- no translation found for pk_computer_control_consent_details_footer (2069338530858541228) -->
+    <skip />
+    <!-- no translation found for psk_computer_control_consent_details (8684663914411302016) -->
+    <skip />
+    <!-- no translation found for pk_computer_control_special_access_agent_list (483870995396430934) -->
+    <skip />
 </resources>
