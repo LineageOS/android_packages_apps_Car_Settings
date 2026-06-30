@@ -25,6 +25,7 @@
             android:id="@+id/settings_recycler_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:layout_marginHorizontal="@dimen/top_level_recyclerview_margin_horizontal"
             android:tag="carUiPreferenceRecyclerView"
             app:carUiSize="large"
             app:enableDivider="true" />

@@ -293,7 +293,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="dimen" name="top_level_menu_width"/>
       <item type="dimen" name="top_level_preference_min_height"/>
       <item type="dimen" name="top_level_preference_title_margin_horizontal"/>
-      <item type="dimen" name="top_level_recyclerview_margin_right"/>
+      <item type="dimen" name="top_level_recyclerview_margin_horizontal"/>
       <item type="dimen" name="touch_target_size"/>
       <item type="dimen" name="two_action_preference_divider_width"/>
       <item type="dimen" name="usage_bytes_picker_edit_text_min_width"/>
