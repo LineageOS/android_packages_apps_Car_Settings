@@ -21,4 +21,5 @@ runtime_resource_overlay {
     resource_dirs: ["res"],
     sdk_version: "current",
     product_specific: true,
+    certificate: "platform",
 }

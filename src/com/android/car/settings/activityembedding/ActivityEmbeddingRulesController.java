@@ -36,7 +36,6 @@ import androidx.window.embedding.SplitPairRule;
 import androidx.window.embedding.SplitPlaceholderRule;
 import androidx.window.embedding.SplitRule;
 
-import com.android.car.settings.R;
 import com.android.car.settings.applications.managedomainurls.ManageDomainUrlsActivity;
 import com.android.car.settings.common.CarSettingActivities;
 import com.android.car.settings.common.Logger;
@@ -254,25 +253,17 @@ public class ActivityEmbeddingRulesController {
             }
 
             Rect bounds = params.getParentWindowMetrics().getBounds();
-            float menuWidth = appContext.getResources().getDimension(
-                    R.dimen.top_level_menu_width);
-            float dividerWidth = appContext.getResources().getDimension(
-                    R.dimen.top_level_divider_width);
+            float splitRatio = ActivityEmbeddingUtils.getSplitRatio(appContext, bounds.width());
 
-            // Calculate ratio directly using pixel values (density cancels out)
-            float ratio = (menuWidth + dividerWidth) / (float) bounds.width();
-
-            // Clamp ratio to max 0.5f to ensure right pane has at least half the screen
-            float expectedRatio = Math.min(ratio, 0.5f);
-
-            if (expectedRatio <= 0.0f || expectedRatio >= 1.0f) {
+            // If left pane requirement exceeds 50% of the screen, default to single-pane (expand)
+            if (splitRatio > 0.5f || splitRatio <= 0.0f) {
                 return new SplitAttributes.Builder()
                         .setSplitType(SplitAttributes.SplitType.SPLIT_TYPE_EXPAND)
                         .build();
             }
 
             return new SplitAttributes.Builder()
-                    .setSplitType(SplitAttributes.SplitType.ratio(expectedRatio))
+                    .setSplitType(SplitAttributes.SplitType.ratio(splitRatio))
                     .build();
         });
         LOG.d("Split attributes calculator registered.");

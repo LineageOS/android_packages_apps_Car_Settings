@@ -19,13 +19,16 @@ package com.android.car.settings.activityembedding;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.view.View;
 import android.view.WindowManager;
+import android.widget.TextView;
 
 import androidx.window.embedding.ActivityEmbeddingController;
 import androidx.window.embedding.SplitController;
 
 import com.android.car.settings.R;
 import com.android.car.settings.common.Logger;
+import com.android.car.settings.common.TopLevelMenuFragment;
 /**
  * Utility class for retrieving Activity Embedding configurations to handle dual-pane layout.
  */
@@ -83,19 +86,56 @@ public class ActivityEmbeddingUtils {
      * Returns the ratio of the screen reserved for the left pane of Settings.
      */
     static float getSplitRatio(Context context) {
-        if (sSplitRatio == 0) {
-            //TODO: (b/492274665) enforce a dynamically updated split ratio
-            float homepageWidth = context.getResources().getDimension(R.dimen.top_level_menu_width)
-                    + context.getResources().getDimension(R.dimen.top_level_divider_width);
-            int windowWidth = getTaskAreaCurrentWindowWidth(context);
-            if (windowWidth < homepageWidth) {
-                LOG.e("Defaulting to 0.5 splitRatio. Invalid width was returned by WindowManager: "
-                        + windowWidth + ", it should not be less than homepage: " + homepageWidth);
-                return 0.5f;
-            }
-            sSplitRatio = homepageWidth / windowWidth;
+        return getSplitRatio(context, 0);
+    }
+
+    /**
+     * Returns the ratio of the screen reserved for the left pane of Settings for a specific
+     * parent width.
+     */
+    static float getSplitRatio(Context context, int parentWindowWidth) {
+        int windowWidth = parentWindowWidth;
+        if (windowWidth <= 0) {
+            WindowManager wm = context.getSystemService(WindowManager.class);
+            windowWidth = wm.getCurrentWindowMetrics().getBounds().width();
         }
-        return sSplitRatio;
+        if (windowWidth <= 0) {
+            LOG.e("Invalid window width: " + windowWidth
+                    + ". Returning 0 to trigger SPLIT_TYPE_EXPAND (single pane).");
+            return 0f;
+        }
+
+        // Step 1: Space reserved for top level icons
+        float iconSpace = context.getResources().getDimension(R.dimen.icon_size)
+                        + context.getResources().getDimension(
+                                        R.dimen.ap_preference_item_icon_margin_end);
+
+        // Step 2: Space reserved for the longest displaying in top level menu
+        final String longestText = TopLevelMenuFragment.getLongestTopLevelText(context);
+        TextView sampleTextView = new TextView(context);
+        sampleTextView.setTextAppearance(R.style.TextAppearance_CarUi_PreferenceTitle);
+        sampleTextView.setText(longestText);
+        sampleTextView.measure(
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        float maxTextWidth = sampleTextView.getMeasuredWidth();
+
+        // Step 3: Space reserved for margins and scrollbar
+        float margins = context.getResources().getDimension(
+                        R.dimen.top_level_recyclerview_margin_horizontal) * 2;
+
+        // Step 4: Space reserved for top level edge fading
+        float fadingEdgeBuffer = context.getResources().getDimension(
+                        R.dimen.button_fading_edge_length);
+
+        // Step 5: Space reserved for divider line between left and right pane
+        float dividerWidth = context.getResources().getDimension(
+                        R.dimen.top_level_divider_width);
+
+        float measuredMenuWidth = iconSpace + maxTextWidth + margins + fadingEdgeBuffer
+                        + dividerWidth;
+
+        return measuredMenuWidth / (float) windowWidth;
     }
 
     /**
