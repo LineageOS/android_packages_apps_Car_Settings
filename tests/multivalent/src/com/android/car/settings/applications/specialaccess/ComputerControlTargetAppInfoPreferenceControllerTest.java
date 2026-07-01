@@ -220,6 +220,58 @@ public class ComputerControlTargetAppInfoPreferenceControllerTest {
         assertThat(mPreference.getSummary().toString()).contains("assistant");
     }
 
+    @Test
+    public void updateState_hasDefaultConsent_setsPluralSummary() {
+        List<PackageInfo> holdingPackages = new ArrayList<>();
+        PackageInfo agentApp = new PackageInfo();
+        agentApp.packageName = "agent.package";
+        agentApp.applicationInfo = new ApplicationInfo();
+        agentApp.applicationInfo.packageName = "agent.package";
+        agentApp.applicationInfo.uid = 10001;
+        holdingPackages.add(agentApp);
+
+        when(mMockPackageManager.getPackagesHoldingPermissions(any(), anyInt()))
+                .thenReturn(holdingPackages);
+
+        Map<String, Integer> consents = new HashMap<>();
+        consents.put(PACKAGE_NAME, ComputerControlConsentManager.DEFAULT);
+        when(mMockConsentManager.getUserConsents(eq(agentApp.applicationInfo.uid),
+                eq("agent.package"))).thenReturn(consents);
+
+        setUpPreferenceController();
+        mPreferenceController.setApplicationInfo(mAppInfo);
+        mPreferenceController.updateState(mPreference);
+
+        assertThat(mPreference.getSummary()).isNotNull();
+        assertThat(mPreference.getSummary().toString()).contains("assistant");
+    }
+
+    @Test
+    public void updateState_hasNotAllowedConsent_setsPluralSummary() {
+        List<PackageInfo> holdingPackages = new ArrayList<>();
+        PackageInfo agentApp = new PackageInfo();
+        agentApp.packageName = "agent.package";
+        agentApp.applicationInfo = new ApplicationInfo();
+        agentApp.applicationInfo.packageName = "agent.package";
+        agentApp.applicationInfo.uid = 10001;
+        holdingPackages.add(agentApp);
+
+        when(mMockPackageManager.getPackagesHoldingPermissions(any(), anyInt()))
+                .thenReturn(holdingPackages);
+
+        Map<String, Integer> consents = new HashMap<>();
+        consents.put(PACKAGE_NAME, ComputerControlConsentManager.NOT_ALLOWED);
+        when(mMockConsentManager.getUserConsents(eq(agentApp.applicationInfo.uid),
+                eq("agent.package"))).thenReturn(consents);
+
+        setUpPreferenceController();
+        mPreferenceController.setApplicationInfo(mAppInfo);
+        mPreferenceController.updateState(mPreference);
+
+        assertThat(mPreference.getSummary()).isNotNull();
+        assertThat(mPreference.getSummary().toString()).contains("assistant");
+    }
+
     private void setUpPreferenceController() {
         mPreferenceController = new ComputerControlTargetAppInfoPreferenceController(mContext,
                 /* preferenceKey= */ "key", mMockFragmentController,

@@ -97,7 +97,7 @@ public class ComputerControlTargetAppInfoPreferenceController
             return;
         }
 
-        int allowedCount = 0;
+        int assistantCount = 0;
         List<PackageInfo> holdingPackages = mPackageManager.getPackagesHoldingPermissions(
                 new String[]{android.Manifest.permission.ACCESS_COMPUTER_CONTROL}, 0);
         for (PackageInfo packageInfo : holdingPackages) {
@@ -106,18 +106,18 @@ public class ComputerControlTargetAppInfoPreferenceController
                 Map<String, Integer> consents = mConsentManager.getUserConsents(
                         agentAppInfo.uid, packageInfo.packageName);
                 Integer state = consents.get(mAppInfo.packageName);
-                if (state != null && state == ComputerControlConsentManager.ALLOWED) {
-                    allowedCount++;
+                if (state != null) {
+                    assistantCount++;
                 }
             }
         }
 
         String summary;
-        if (allowedCount == 0) {
+        if (assistantCount == 0) {
             summary = getContext().getString(
                     R.string.computer_control_automation_no_agents_allowed);
         } else {
-            summary = StringUtil.getIcuPluralsString(getContext(), allowedCount,
+            summary = StringUtil.getIcuPluralsString(getContext(), assistantCount,
                     R.string.computer_control_automation_agents_allowed);
         }
         preference.setSummary(summary);
