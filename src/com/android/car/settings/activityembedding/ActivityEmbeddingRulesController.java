@@ -16,22 +16,27 @@
 
 package com.android.car.settings.activityembedding;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Rect;
 import android.provider.Settings;
 
+import androidx.window.WindowSdkExtensions;
 import androidx.window.embedding.ActivityFilter;
 import androidx.window.embedding.ActivityRule;
 import androidx.window.embedding.EmbeddingAspectRatio;
 import androidx.window.embedding.RuleController;
 import androidx.window.embedding.SplitAttributes;
+import androidx.window.embedding.SplitController;
 import androidx.window.embedding.SplitPairFilter;
 import androidx.window.embedding.SplitPairRule;
 import androidx.window.embedding.SplitPlaceholderRule;
 import androidx.window.embedding.SplitRule;
 
+import com.android.car.settings.R;
 import com.android.car.settings.applications.managedomainurls.ManageDomainUrlsActivity;
 import com.android.car.settings.common.CarSettingActivities;
 import com.android.car.settings.common.Logger;
@@ -59,6 +64,8 @@ public class ActivityEmbeddingRulesController {
     private static final Logger LOG = new Logger(ActivityEmbeddingRulesController.class);
     private static final ComponentName COMPONENT_NAME_WILDCARD = new ComponentName(
             /* pkg */ "*", /* cls */ "*");
+
+    private static boolean sRulesRegistered = false;
 
     public ActivityEmbeddingRulesController(Context context) {
         mContext = context;
@@ -155,6 +162,10 @@ public class ActivityEmbeddingRulesController {
      * Set up all embedding rules.
      */
     public void initActivityEmbeddingRules() {
+        if (sRulesRegistered) {
+            LOG.d("Rules already registered, skipping.");
+            return;
+        }
         if (!ActivityEmbeddingUtils.isEmbeddingActivityEnabled(mContext)) {
             LOG.d("Embedding is not enabled for Settings.");
             return;
@@ -163,6 +174,9 @@ public class ActivityEmbeddingRulesController {
         registerDefaultAlwaysExpandRules();
         registerHomepagePlaceholderRule();
         registerSubSettingsActivityPairRule();
+        registerSplitAttributesCalculator();
+        sRulesRegistered = true;
+        LOG.d("Rules registered successfully.");
     }
 
     private void registerDefaultAlwaysExpandRules() {
@@ -222,6 +236,46 @@ public class ActivityEmbeddingRulesController {
                 /* secondaryComponent= */ getComponentName(mContext, SubSettingsActivity.class),
                 /* secondaryIntentAction= */ null,
                 /* clearTop= */ true);
+    }
+
+    @SuppressLint("RequiresWindowSdk")
+    private void registerSplitAttributesCalculator() {
+        if (WindowSdkExtensions.getInstance().getExtensionVersion() < 2) {
+            LOG.d("Window SDK extension version < 2, skipping calculator.");
+            return;
+        }
+
+        Context appContext = mContext.getApplicationContext();
+        SplitController.getInstance(appContext).setSplitAttributesCalculator(params -> {
+            if (!params.areDefaultConstraintsSatisfied()) {
+                return new SplitAttributes.Builder()
+                        .setSplitType(SplitAttributes.SplitType.SPLIT_TYPE_EXPAND)
+                        .build();
+            }
+
+            Rect bounds = params.getParentWindowMetrics().getBounds();
+            float menuWidth = appContext.getResources().getDimension(
+                    R.dimen.top_level_menu_width);
+            float dividerWidth = appContext.getResources().getDimension(
+                    R.dimen.top_level_divider_width);
+
+            // Calculate ratio directly using pixel values (density cancels out)
+            float ratio = (menuWidth + dividerWidth) / (float) bounds.width();
+
+            // Clamp ratio to max 0.5f to ensure right pane has at least half the screen
+            float expectedRatio = Math.min(ratio, 0.5f);
+
+            if (expectedRatio <= 0.0f || expectedRatio >= 1.0f) {
+                return new SplitAttributes.Builder()
+                        .setSplitType(SplitAttributes.SplitType.SPLIT_TYPE_EXPAND)
+                        .build();
+            }
+
+            return new SplitAttributes.Builder()
+                    .setSplitType(SplitAttributes.SplitType.ratio(expectedRatio))
+                    .build();
+        });
+        LOG.d("Split attributes calculator registered.");
     }
 
     private static ComponentName getComponentName(

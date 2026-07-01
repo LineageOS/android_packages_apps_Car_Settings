@@ -73,11 +73,11 @@ data class SettingMetadata(
     /** The localized name of the setting. */
     val name: LocalizedString,
     /** The sensitivity level of the setting (if any). */
-    val sensitivity: String?,
+    val sensitivity: String? = null,
     /** A JSON-formatted string describing the possible values for this setting. */
-    val possibleValues: String?,
+    val possibleValues: String? = null,
     /** Optional hint text providing more context about the setting. */
-    val hint: String?
+    val hint: String? = null
 )
 
 /**
@@ -97,7 +97,7 @@ data class PerScreenMetadata(
     /** A description of the screen's content or category. */
     val description: String,
     /** The type of itemization for this screen, if applicable. */
-    val type: String?,
+    val type: String? = null,
     /** The metadata for individual settings available on this screen. */
     val settingMetadata: List<SettingMetadata>
 )

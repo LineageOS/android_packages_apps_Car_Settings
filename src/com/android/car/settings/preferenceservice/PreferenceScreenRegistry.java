@@ -26,7 +26,7 @@ import com.android.car.settings.bluetooth.togglestate.BluetoothDeviceDetailsScre
 import com.android.car.settings.bluetooth.togglestate.BluetoothSettingsScreen;
 import com.android.car.settings.display.DisplaySettingsScreen;
 import com.android.car.settings.location.togglestate.LocationAccessScreen;
-import com.android.car.settings.network.mobile.MobileNetworkScreen;
+import com.android.car.settings.network.mobiledata.MobileNetworkScreen;
 import com.android.car.settings.network.networkandinternet.NetworkAndInternetScreen;
 import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;

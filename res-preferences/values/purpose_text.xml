@@ -28,6 +28,10 @@
         Turning on and off overall data access using mobile network, such as data plans provided by the OEMs or other carriers.
     </string>
 
+    <string name="mobile_roaming_toggle_purpose" translatable="false">
+        Turning on and off data services when roaming. When on, the device can connect to data services outside the carrier\'s network.
+    </string>
+
     <string name="bluetooth_state_switch_purpose" translatable="false">
         Turning on and off overall bluetooth. Turning this off will disconnect all paired devices.
     </string>

@@ -87,7 +87,7 @@ public class ActivityEmbeddingUtils {
             //TODO: (b/492274665) enforce a dynamically updated split ratio
             float homepageWidth = context.getResources().getDimension(R.dimen.top_level_menu_width)
                     + context.getResources().getDimension(R.dimen.top_level_divider_width);
-            int windowWidth = getTaskAreaMaxWindowWidth(context);
+            int windowWidth = getTaskAreaCurrentWindowWidth(context);
             if (windowWidth < homepageWidth) {
                 LOG.e("Defaulting to 0.5 splitRatio. Invalid width was returned by WindowManager: "
                         + windowWidth + ", it should not be less than homepage: " + homepageWidth);
@@ -124,8 +124,8 @@ public class ActivityEmbeddingUtils {
         return context.getResources().getString(R.string.config_homepage_activity_alias_name);
     }
 
-    private static int getTaskAreaMaxWindowWidth(Context context) {
+    private static int getTaskAreaCurrentWindowWidth(Context context) {
         WindowManager wm = context.getSystemService(WindowManager.class);
-        return wm.getMaximumWindowMetrics().getBounds().width();
+        return wm.getCurrentWindowMetrics().getBounds().width();
     }
 }
