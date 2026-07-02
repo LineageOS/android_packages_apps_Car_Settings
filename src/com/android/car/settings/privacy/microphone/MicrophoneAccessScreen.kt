@@ -30,6 +30,7 @@ class MicrophoneAccessScreen(context: Context) : PreferenceScreen(context) {
 
     init {
         registerPreference(MicrophoneStateSwitchPreference(context))
+        registerPreference(MicrophoneInfotainmentAppsPreference(context))
     }
 
     override fun getScreenKey(): String = screenKey
