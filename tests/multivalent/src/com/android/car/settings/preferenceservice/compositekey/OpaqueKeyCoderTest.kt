@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.car.settings.preferenceservice
+package com.android.car.settings.preferenceservice.compositekey
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.android.car.settings.bluetooth.togglestate.BluetoothConnectionMetadata

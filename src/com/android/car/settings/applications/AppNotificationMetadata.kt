@@ -18,9 +18,9 @@ package com.android.car.settings.applications
 
 import android.content.Context
 import com.android.car.settings.R
+import com.android.car.settings.preferenceservice.compositekey.CommonKeyParameters
 import com.android.car.settings.preferenceservice.preference.BaseTogglePreferenceMetadata
 import com.android.settingslib.metadata.KeyParametersSchema
-import com.android.settingslib.metadata.preferencesapi.types.AnyString
 
 /**
  * Metadata for per-app notification preference.
@@ -41,13 +41,7 @@ class AppNotificationMetadata @JvmOverloads constructor(
     }
 
     companion object {
-        val KEY_PARAMETERS_SCHEMA = KeyParametersSchema {
-            parameter(
-                "package_name",
-                R.string.app_notification_package_name_purpose,
-                required = true,
-                type = AnyString
-            )
-        }
+        @JvmField
+        val KEY_PARAMETERS_SCHEMA = CommonKeyParameters.PACKAGE_NAME_SCHEMA
     }
 }

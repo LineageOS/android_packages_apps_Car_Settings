@@ -28,7 +28,7 @@ import androidx.core.content.IntentCompat
 import com.android.car.settings.bluetooth.BluetoothUtils
 import com.android.car.settings.common.Logger
 import com.android.car.settings.preferenceservice.ItemizableStore
-import com.android.car.settings.preferenceservice.OpaqueKeyCoder
+import com.android.car.settings.preferenceservice.compositekey.OpaqueKeyCoder
 import com.android.settingslib.bluetooth.CachedBluetoothDevice
 import com.android.settingslib.bluetooth.LocalBluetoothProfile
 import com.android.settingslib.datastore.AbstractKeyedDataObservable

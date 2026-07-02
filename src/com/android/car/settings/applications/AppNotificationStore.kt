@@ -24,7 +24,8 @@ import android.content.pm.PackageManager
 import android.os.ServiceManager
 import com.android.car.settings.common.Logger
 import com.android.car.settings.preferenceservice.ItemizableStore
-import com.android.car.settings.preferenceservice.OpaqueKeyCoder
+import com.android.car.settings.preferenceservice.compositekey.OpaqueKeyCoder
+import com.android.car.settings.preferenceservice.compositekey.PackageOpaqueKeyCoder
 import com.android.settingslib.datastore.AbstractKeyedDataObservable
 import com.android.settingslib.datastore.KeyValueStore
 import com.android.settingslib.metadata.PreferenceChangeReason
@@ -43,10 +44,9 @@ class AppNotificationStore @JvmOverloads constructor(
 
     private val logger = Logger(AppNotificationStore::class.java)
 
-    private val keyCoder =
-        OpaqueKeyCoder(baseKey, AppNotificationMetadata.KEY_PARAMETERS_SCHEMA)
+    private val packageCoder = PackageOpaqueKeyCoder(baseKey)
 
-    override fun getKeyCoder(): OpaqueKeyCoder = keyCoder
+    override fun getKeyCoder(): OpaqueKeyCoder = packageCoder.rawCoder
 
     private fun getUidForPackage(packageName: String): Int {
         return try {
@@ -60,8 +60,7 @@ class AppNotificationStore @JvmOverloads constructor(
         if (valueType != Boolean::class.java && valueType != Boolean::class.javaObjectType) {
             return null
         }
-        val validatedParams = keyCoder.decode(key) ?: return null
-        val packageName = validatedParams.getRequired("package_name")
+        val packageName = packageCoder.decodePackageName(key) ?: return null
         val uid = getUidForPackage(packageName)
         if (uid == android.os.Process.INVALID_UID) {
             @Suppress("UNCHECKED_CAST")
@@ -83,7 +82,7 @@ class AppNotificationStore @JvmOverloads constructor(
     override fun onLastObserverRemoved() {}
 
     override fun contains(key: String): Boolean {
-        return keyCoder.decode(key) != null
+        return packageCoder.decodePackageName(key) != null
     }
 
     override fun <T : Any> setValue(key: String, valueType: Class<T>, value: T?) {
@@ -95,9 +94,8 @@ class AppNotificationStore @JvmOverloads constructor(
                 "Invalid value type: ${valueType.name}. Expected Boolean."
             )
         }
-        val validatedParams = keyCoder.decode(key)
+        val packageName = packageCoder.decodePackageName(key)
             ?: throw IllegalArgumentException("Invalid key or parameters in setValue: $key")
-        val packageName = validatedParams.getRequired("package_name")
         val uid = getUidForPackage(packageName)
         if (uid == android.os.Process.INVALID_UID) {
             throw IllegalStateException("Package not found: $packageName")
@@ -132,7 +130,10 @@ class AppNotificationStore @JvmOverloads constructor(
             notifyChange(key, PreferenceChangeReason.VALUE)
         } catch (e: Exception) {
             logger.e("Error setting notification settings for $packageName", e)
-            throw IllegalStateException("Failed to toggle notification setting for $packageName", e)
+            throw IllegalStateException(
+                "Failed to toggle notification setting for $packageName",
+                e
+            )
         }
     }
 
@@ -165,8 +166,7 @@ class AppNotificationStore @JvmOverloads constructor(
 
         @JvmStatic
         fun getKeyForPackage(baseKey: String, packageName: String): String {
-            return OpaqueKeyCoder(baseKey, AppNotificationMetadata.KEY_PARAMETERS_SCHEMA)
-                .encode(listOf(packageName))
+            return PackageOpaqueKeyCoder(baseKey).encode(packageName)
         }
     }
 }

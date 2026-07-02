@@ -16,6 +16,8 @@
 
 package com.android.car.settings.preferenceservice
 
+import com.android.car.settings.preferenceservice.compositekey.OpaqueKeyCoder
+
 /**
  * Interface for KeyValueStores that support itemization (dynamic lists of items) and schema key generation.
  */
