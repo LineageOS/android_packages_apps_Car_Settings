@@ -482,6 +482,20 @@
     <string name="scan_qr_code_to_connect">Scan QR code to connect</string>
     <!-- Description for how to use Qr code to join audio stream [CHAR LIMIT=NONE] -->
     <string name="audio_stream_qr_code_description">To listen to audio stream, other people can connect compatible headphones to their android device. They can then scan this QR code.</string>
+    <!-- Title for the Audio sharing stream name [CHAR LIMIT=40] -->
+    <string name="audio_sharing_stream_name_title">Name</string>
+    <!-- Hint for the Audio sharing stream name [CHAR LIMIT=40] -->
+    <string name="audio_sharing_stream_name_hint">Enter stream name</string>
+    <!-- Title for the Audio sharing stream password [CHAR LIMIT=40] -->
+    <string name="audio_sharing_stream_password_title">Password</string>
+    <!-- Hint for the Audio sharing stream password [CHAR LIMIT=40] -->
+    <string name="audio_sharing_stream_password_hint">Enter password</string>
+    <!-- Title for the Audio sharing stream compatibility switch [CHAR LIMIT=40] -->
+    <string name="audio_sharing_stream_compatibility_title">Improve compatibility</string>
+    <!-- Description for the Audio sharing stream compatibility switch when it's enabled [CHAR LIMIT=NONE] -->
+    <string name="audio_sharing_stream_compatibility_description">Helps some devices, like hearing aids, connect by reducing audio quality</string>
+    <!-- Description for the Audio sharing stream compatibility switch when it's disabled because audio sharing is ON [CHAR LIMIT=NONE] -->
+    <string name="audio_sharing_stream_compatibility_disabled_description">Turn off the audio sharing to change settings</string>
     <!-- Bluetooth pairing --><skip/>
     <!-- Notification ticker text (shown in the status bar) when a Bluetooth device wants to pair with us -->
     <string name="bluetooth_notif_ticker">Bluetooth pairing request</string>

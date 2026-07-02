@@ -41,7 +41,7 @@ public class BroadcastDescriptionPreferenceController extends
 
     @Override
     protected int getDefaultAvailabilityStatus() {
-        if (Flags.newAudioRoutingUi() && isUserEnabled() && isBroadcastAvailable()) {
+        if (Flags.newAudioRoutingUi() && isBroadcastAvailable()) {
             return AVAILABLE;
         }
         return CONDITIONALLY_UNAVAILABLE;
