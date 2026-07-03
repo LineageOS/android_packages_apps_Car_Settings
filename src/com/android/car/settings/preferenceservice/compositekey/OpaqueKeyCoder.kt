@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.car.settings.preferenceservice
+package com.android.car.settings.preferenceservice.compositekey
 
 import android.net.Uri
 import com.android.car.settings.preferenceservice.preference.BasePreferenceMetadata
