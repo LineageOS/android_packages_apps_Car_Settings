@@ -481,7 +481,9 @@
     <!-- Title for the preference to launch audio stream QR code page [CHAR LIMIT=40] -->
     <string name="scan_qr_code_to_connect">Scan QR code to connect</string>
     <!-- Description for how to use Qr code to join audio stream [CHAR LIMIT=NONE] -->
-    <string name="audio_stream_qr_code_description">To listen to audio stream, other people can connect compatible headphones to their android device. They can then scan this QR code.</string>
+    <string name="audio_stream_qr_code_description">To listen to <xliff:g id="audio_stream_name" example="My Audio Stream">%1$s</xliff:g>, other people can connect compatible headphones to their android device. They can then scan this QR code.</string>
+    <!-- Label for the Audio sharing stream password below QR code [CHAR LIMIT=40] -->
+    <string name="audio_stream_qr_code_password">Password: %1$s</string>
     <!-- Title for the Audio sharing stream name [CHAR LIMIT=40] -->
     <string name="audio_sharing_stream_name_title">Name</string>
     <!-- Hint for the Audio sharing stream name [CHAR LIMIT=40] -->
