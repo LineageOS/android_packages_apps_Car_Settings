@@ -30,6 +30,7 @@ import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.Logger;
 import com.android.car.settings.common.LogicalPreferenceGroup;
+import com.android.car.settings.privacy.camera.CameraInfotainmentAppsStore;
 import com.android.car.ui.preference.CarUiPreference;
 import com.android.internal.annotations.VisibleForTesting;
 import com.android.internal.camera.flags.Flags;
@@ -41,24 +42,29 @@ import java.util.List;
  */
 @FlaggedApi(Flags.FLAG_CAMERA_PRIVACY_ALLOWLIST)
 public final class CameraInfotainmentAppsPreferenceController
-        extends CameraPrivacyBasePreferenceController<LogicalPreferenceGroup> {
+        extends ExportedPrivacyBasePreferenceController<String, LogicalPreferenceGroup> {
     private static final Logger LOG = new Logger(CameraInfotainmentAppsPreferenceController.class);
     private final PackageManager mPackageManager;
+    private final CameraInfotainmentAppsStore mStore;
     private List<String> mCameraPrivacyAllowlist;
 
     public CameraInfotainmentAppsPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
         this(context, preferenceKey, fragmentController, uxRestrictions,
-                context.getPackageManager(), SensorPrivacyManager.getInstance(context));
+                context.getPackageManager(), context.getSystemService(SensorPrivacyManager.class));
     }
 
     @VisibleForTesting
     CameraInfotainmentAppsPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions,
             PackageManager packageManager, SensorPrivacyManager sensorPrivacyManager) {
-        super(context, preferenceKey, fragmentController, uxRestrictions, sensorPrivacyManager);
+        super(context, preferenceKey, fragmentController, uxRestrictions, sensorPrivacyManager,
+                SensorPrivacyManager.Sensors.CAMERA);
         mPackageManager = packageManager;
-        mCameraPrivacyAllowlist = sensorPrivacyManager.getCameraPrivacyAllowlist();
+        mStore = new CameraInfotainmentAppsStore(context, packageManager, sensorPrivacyManager);
+        if (sensorPrivacyManager != null) {
+            mCameraPrivacyAllowlist = sensorPrivacyManager.getCameraPrivacyAllowlist();
+        }
     }
 
     @Override
@@ -67,25 +73,39 @@ public final class CameraInfotainmentAppsPreferenceController
     }
 
     @Override
+    public String getPreferenceValue() {
+        return mStore.getValue(getPreferenceKey(), String.class);
+    }
+
+    @Override
+    public boolean setPreferenceValue(String value) {
+        // Read-only preference
+        return false;
+    }
+
+    @Override
     protected void updateState(LogicalPreferenceGroup preference) {
         loadInfotainmentAppsWithCameraPermission();
     }
 
     private void loadInfotainmentAppsWithCameraPermission() {
-        LogicalPreferenceGroup infotainmentAppsPref = getPreference().findPreference(getContext()
-                .getString(R.string.pk_camera_infotainment_apps_list));
+        LogicalPreferenceGroup infotainmentAppsPref = getPreference().findPreference(
+                getContext().getString(R.string.pk_camera_infotainment_apps_list));
         infotainmentAppsPref.removeAll();
 
         UserHandle userHandle = Process.myUserHandle();
         List<PackageInfo> packagesWithPermissions = PermissionUtils.getPackagesWithPermissionGroup(
                 getContext(), Manifest.permission_group.CAMERA, userHandle,
                 /* showSystem= */ false);
-        int sensorPrivacyState = getSensorPrivacyManager().getSensorPrivacyState(
-                SensorPrivacyManager.TOGGLE_TYPE_SOFTWARE,
-                SensorPrivacyManager.Sensors.CAMERA);
+        int sensorPrivacyState = getSensorPrivacyManager() != null
+                ? getSensorPrivacyManager().getSensorPrivacyState(
+                        SensorPrivacyManager.TOGGLE_TYPE_SOFTWARE,
+                        SensorPrivacyManager.Sensors.CAMERA)
+                : SensorPrivacyManager.StateTypes.DISABLED;
 
         for (PackageInfo packageInfo : packagesWithPermissions) {
-            if (mCameraPrivacyAllowlist.contains(packageInfo.packageName)) {
+            if (mCameraPrivacyAllowlist != null
+                    && mCameraPrivacyAllowlist.contains(packageInfo.packageName)) {
                 continue;
             }
 

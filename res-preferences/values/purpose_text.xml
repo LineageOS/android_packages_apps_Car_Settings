@@ -106,6 +106,10 @@
         Turning on and off overall camera access in the car. This will enable or disable the ability for infotainment apps to use the camera.
     </string>
 
+    <string name="camera_infotainment_apps_list_purpose" translatable="false">
+        List of infotainment applications that have requested camera permissions, along with their permission status.
+    </string>
+
     <!-- Screen Category: ACCESSIBILITY -->
     <string name="captions_state_switch_purpose" translatable="false">
         Turning on and off closed captions for video apps.
