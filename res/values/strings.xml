@@ -1081,6 +1081,8 @@
     </string>
     <!-- Title of infotainment apps accessing location [CHAR LIMIT=40] -->
     <string name="location_infotainment_apps_toggle_title">Infotainment apps</string>
+    <!-- Title of list of infotainment apps accessing location [CHAR LIMIT=40] -->
+    <string name="location_infotainment_apps_list_title">Infotainment apps</string>
     <!--  Summary of infotainment apps accessing location [CHAR LIMIT=NONE] -->
     <string name="location_infotainment_apps_toggle_summary">
         Allow apps to have access to your location
