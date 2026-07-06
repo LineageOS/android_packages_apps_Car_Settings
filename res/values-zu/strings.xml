@@ -274,6 +274,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"Ivolomu yohambo"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"Ithoni yokukhala"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"Isaziso"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"Izipikha Zemoto"</string>
+    <string name="media_title" msgid="7646236384411562311">"Umsindo"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"Imidiya"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"Hlela ivolumu yomculo namavidiyo"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"I-alamu"</string>
@@ -993,7 +995,6 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"Bona izinhlelo"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"Izinhlelo zakho ze-inthanethi ziphelelwe yisikhathi"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Bona izinhlelo"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Kwenziwe"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Imoto yakho ayisekeli lesi sakhi"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"Vala"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Faka"</string>
@@ -1026,46 +1027,28 @@
     <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"I-app oyisethe njengomsizi wakho odijithali ozenzakalelayo kuphela engasebenzisa ukuziqalisa kwesikrini."</string>
     <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Ama-app owavumele"</string>
     <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"Awukakavumeli i-<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ukuthi isebenzise ukuziqalisa kwesikrini nganoma iyiphi i-app okwamanje"</string>
-    <!-- no translation found for computer_control_automation_agent_list_header (409059218299632737) -->
-    <skip />
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Uma i-app isethwe njengomsizi wakho odijithali ozenzakalelayo, ingabona futhi ixhumane nekhontenti yesikrini sama-app owavumele ukuthi akusize uqedele imisebenzi."</string>
     <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"Uma i-app isethwe njengomsizi wakho odijithali ozenzakalelayo, ingabona futhi ixhumane ne-<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ukuze ikusize uqedele imisebenzi."</string>
     <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"Awunawo ama-app angasebenzisa ukuziqalisa kwesikrini nge-<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <!-- no translation found for computer_control_automation_agent_list_empty_title (6419704483943783246) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_no_apps_allowed (5449471846978733222) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_apps_allowed (585159353747754693) -->
-    <skip />
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"Awunawo ama-app angasebenzisa ukuziqalisa kweskrini"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"Awekho ama-app avunyelwe njalo"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{I-app e-1 ivunyelwe njalo}one{Ama-app angu-# avunyelwe njalo}other{Ama-app angu-# avunyelwe njalo}}"</string>
     <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Umsizi odijithali ozenzakalelayo"</string>
     <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Abanye abasizi abadijithali"</string>
     <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Abasizi abadijithali"</string>
     <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"Ama-app asusiwe"</string>
-    <!-- no translation found for computer_control_automation_ask_every_time (2074616686912853742) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_page_summary (8914159675674902662) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_no_agents_allowed (4541366115108698240) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_agents_allowed (2801151039110578395) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_always_allow (6251764262920421454) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_dont_allow (3652454793145750794) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_sub_heading (4934843620768081710) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_content_heading (3869155015892998730) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_footer_summary (4431526713371939044) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_header (8041230266768177532) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_category (9009433034540048526) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_footer (2069338530858541228) -->
-    <skip />
-    <!-- no translation found for psk_computer_control_consent_details (8684663914411302016) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_special_access_agent_list (483870995396430934) -->
-    <skip />
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"Buza njalo"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"Vumela abasizi bedijithali ukuthi babone futhi baxhumane nekhontenti yesikrini ukuze bakusize uqedele imisebenzi"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"Abekho abasizi abadijithali"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{Umsizi odijithali o-1}one{Abasizi abadijithali abangu-#}other{Abasizi abadijithali abangu-#}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"Vumela njalo"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"Ungavumeli"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"Ukusebenzisa ukuziqalisa kwesikrini ku-<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"Vumela i-<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ukuthi ibone futhi ixhumane ne-<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"Ngisho noma ukhetha okuthi &lt;b&gt;Buza njalo&lt;/b&gt; noma okuthi &lt;b&gt;Ungavumeli&lt;/b&gt;, i-<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> isengakwazi ukuxhumana ne-<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ngezinye izindlela."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>
