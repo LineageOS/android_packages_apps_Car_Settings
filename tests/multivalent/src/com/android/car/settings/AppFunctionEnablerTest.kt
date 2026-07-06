@@ -63,6 +63,7 @@ class AppFunctionEnablerTest {
 
     @Before
     fun setUp() {
+        AppFunctionEnabler.resetForTesting()
         mockitoSession = ExtendedMockito.mockitoSession()
             .initMocks(this)
             .strictness(Strictness.LENIENT)
