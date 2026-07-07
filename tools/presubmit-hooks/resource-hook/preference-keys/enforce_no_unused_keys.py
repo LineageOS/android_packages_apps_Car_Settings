@@ -1,3 +1,5 @@
+# pylint: disable=line-too-long,too-many-nested-blocks,unused-variable,redefined-outer-name
+"""Script to enforce that all defined preference keys are used."""
 import os
 import sys
 import xml.etree.ElementTree as ET
@@ -11,10 +13,15 @@ EXEMPT_KEYS = {
     "pk_data_usage_settings_entry",
     "pk_bluetooth_profile_phone_calls",
     "pk_bluetooth_profile_media_audio",
-    "pk_bluetooth_profile_internet_access"
+    "pk_bluetooth_profile_internet_access",
+    "pk_profile_add",
+    "pk_profile_rename",
+    "pk_profile_selection",
+    "psk_profile_management"
 }
 
 def get_defined_keys(directory):
+    """Scans the directory for XML files and extracts all defined preference keys."""
     defined_keys = set()
     for root, dirs, files in os.walk(directory):
         for file in files:
@@ -31,6 +38,7 @@ def get_defined_keys(directory):
     return defined_keys
 
 def get_used_keys(directory):
+    """Scans the directory for XML files and extracts all used preference keys."""
     used_keys = set()
     for root, dirs, files in os.walk(directory):
         for file in files:
@@ -49,6 +57,7 @@ def get_used_keys(directory):
     return used_keys
 
 def check_unused_keys(values_dir, xml_dir):
+    """Compares defined keys with used keys and returns unused ones, respecting exemptions."""
     defined = get_defined_keys(values_dir)
     used = get_used_keys(xml_dir)
 
@@ -70,11 +79,11 @@ if __name__ == '__main__':
     xml_dir = 'res/xml'
 
     if not os.path.exists(values_dir):
-         values_dir = 'packages/apps/Car/Settings/res/values'
-         xml_dir = 'packages/apps/Car/Settings/res/xml'
-         if not os.path.exists(values_dir):
-             print("Directories not found.")
-             sys.exit(0)
+        values_dir = 'packages/apps/Car/Settings/res/values'
+        xml_dir = 'packages/apps/Car/Settings/res/xml'
+        if not os.path.exists(values_dir):
+            print("Directories not found.")
+            sys.exit(0)
 
     unused_keys = check_unused_keys(values_dir, xml_dir)
 

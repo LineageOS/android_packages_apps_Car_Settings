@@ -540,6 +540,9 @@
     <!-- Profiles and Accounts Settings -->
     <string name="pk_profiles_list" translatable="false">profiles_list</string>
     <string name="pk_add_profile" translatable="false">add_profile</string>
+    <string name="pk_profile_selection" translatable="false">profile_selection</string>
+    <string name="pk_profile_rename" translatable="false">profile_rename</string>
+    <string name="pk_profile_add" translatable="false">profile_add</string>
     <string name="pk_choose_new_admin" translatable="false">choose_new_admin</string>
     <string name="pk_profile_details_header" translatable="false">profile_details_header</string>
     <string name="pk_profile_details_action_buttons" translatable="false">

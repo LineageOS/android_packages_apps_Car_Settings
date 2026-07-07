@@ -110,4 +110,24 @@
     <string name="captions_state_switch_purpose" translatable="false">
         Turning on and off closed captions for video apps.
     </string>
+
+    <!-- Profile Management -->
+    <string name="profile_id_purpose" translatable="false">
+        The unique identifier (user ID) of the profile.
+    </string>
+    <string name="profile_selection_purpose" translatable="false">
+        Select or switch to a different user profile on the device.
+    </string>
+    <string name="profile_rename_purpose" translatable="false">
+        Indicates the support for profile renaming. This is a read-only setting (returns void) used to discover if renaming is supported.
+    </string>
+    <string name="profile_add_purpose" translatable="false">
+        Indicates the support for profile creation. This is a read-only setting (returns void) used to discover if profile creation is supported.
+    </string>
+    <string name="profile_rename_hint" translatable="false">
+        Read-only. To rename a profile, the model must open the profile management screen. Call getSettingsInfo for category PROFILE_MANAGEMENT to get the intentUri and launch it.
+    </string>
+    <string name="profile_add_hint" translatable="false">
+        Read-only. To create a profile, the model must open the profile management screen. Call getSettingsInfo for category PROFILE_MANAGEMENT to get the intentUri and launch it.
+    </string>
 </resources>
