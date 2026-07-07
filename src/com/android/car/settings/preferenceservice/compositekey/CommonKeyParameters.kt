@@ -28,12 +28,26 @@ object CommonKeyParameters {
     /** Query parameter name for package-scoped settings. */
     const val PARAM_PACKAGE_NAME = "package_name"
 
+    /** Query parameter name for profile-scoped settings. */
+    const val PARAM_PROFILE_ID = "profile_id"
+
     /** Standard schema for settings parameterized by an application package_name. */
     @JvmField
     val PACKAGE_NAME_SCHEMA = KeyParametersSchema {
         parameter(
             PARAM_PACKAGE_NAME,
             R.string.common_package_name_parameter_purpose,
+            required = true,
+            type = AnyString
+        )
+    }
+
+    /** Standard schema for settings parameterized by a profile ID. */
+    @JvmField
+    val PROFILE_ID_SCHEMA = KeyParametersSchema {
+        parameter(
+            PARAM_PROFILE_ID,
+            R.string.profile_id_purpose,
             required = true,
             type = AnyString
         )

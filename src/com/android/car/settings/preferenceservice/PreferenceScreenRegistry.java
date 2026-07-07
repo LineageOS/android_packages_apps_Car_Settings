@@ -32,6 +32,7 @@ import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
 import com.android.car.settings.privacy.camera.CameraAccessScreen;
 import com.android.car.settings.privacy.microphone.MicrophoneAccessScreen;
+import com.android.car.settings.profiles.ProfileManagementScreen;
 import com.android.car.settings.sound.SoundSettingsScreen;
 import com.android.car.settings.wifi.hotspot.WifiHotspotScreen;
 import com.android.car.settings.wifi.togglestate.WifiSettingsScreen;
@@ -104,6 +105,10 @@ public class PreferenceScreenRegistry {
         // Register the CaptionsSettingsScreen
         CaptionsSettingsScreen captionsSettingsScreen = new CaptionsSettingsScreen(context);
         mScreens.put(captionsSettingsScreen.getScreenKey(), captionsSettingsScreen);
+
+        // Register the ProfileManagementScreen
+        ProfileManagementScreen profileManagementScreen = new ProfileManagementScreen(context);
+        mScreens.put(profileManagementScreen.getScreenKey(), profileManagementScreen);
     }
 
     /** Returns the singleton instance. */

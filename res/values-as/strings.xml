@@ -274,6 +274,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"নেভিগেশ্বনৰ ভলিউম"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"ৰিংট’ন"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"জাননী"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"গাড়ীৰ স্পীকাৰ"</string>
+    <string name="media_title" msgid="7646236384411562311">"ধ্বনি"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"মিডিয়া"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"সংগীত আৰু ভিডিঅ’সমূহৰ বাবে ভলিউম ছেট কৰক"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"এলাৰ্ম"</string>
@@ -993,7 +995,6 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"আঁচনি চাওক"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"আপোনাৰ ইণ্টাৰনেটৰ আঁচনিৰ ম্যাদ উকলিছে"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"আঁচনি চাওক"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"কৰা হ’ল"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"আপোনাৰ বাহনখনে এই সুবিধাটো সমৰ্থন নকৰে"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"বন্ধ কৰক"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"প্ৰয়োগ কৰক"</string>
@@ -1026,46 +1027,28 @@
     <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"আপুনি আপোনাৰ ডিফ’ল্ট ডিজিটেল সহায়ক হিচাপে ছেট কৰা এপ্‌টোৱেহে স্ক্ৰীন অট’মেশ্বন ব্যৱহাৰ কৰিব পাৰে।"</string>
     <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"আপুনি অনুমতি দিয়া এপ্‌সমূহ"</string>
     <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"আপুনি এতিয়ালৈকে <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ক কোনো এপৰ সৈতে স্ক্ৰীন অট’মেশ্বন ব্যৱহাৰ কৰিবলৈ অনুমতি দিয়া নাই"</string>
-    <!-- no translation found for computer_control_automation_agent_list_header (409059218299632737) -->
-    <skip />
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"কোনো এপক আপোনাৰ ডিফ’ল্ট ডিজিটেল সহায়ক হিচাপে ছেট কৰা হ’লে, ই আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ আপুনি অনুমতি দিয়া এপ্‌সমূহৰ স্ক্ৰীনত থকা সমল চাব পাৰে আৰু সেইসমূহৰ সৈতে ভাব-বিনিময় কৰিব পাৰে।"</string>
     <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"কোনো এপ্‌ আপোনাৰ ডিফ’ল্ট ডিজিটেল সহায়ক হিচাপে ছেট কৰা হ’লে, সেইটোৱে আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>ৰ স্ক্ৰীনত থকা সমল চোৱাৰ লগতে সেইসমূহৰ সৈতে ভাব-বিনিময় কৰিব পাৰে।"</string>
     <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"আপোনাৰ ওচৰত <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>ৰ সৈতে স্ক্ৰীন অট’মেশ্বন ব্যৱহাৰ কৰিব পৰা কোনো এপ্‌ নাই"</string>
-    <!-- no translation found for computer_control_automation_agent_list_empty_title (6419704483943783246) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_no_apps_allowed (5449471846978733222) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_apps_allowed (585159353747754693) -->
-    <skip />
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"আপোনাৰ ওচৰত স্ক্ৰীন অট’মেশ্বন ব্যৱহাৰ কৰিব পৰা কোনো এপ্‌ নাই"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"কোনো এপক সদায় অনুমতি দিয়া হোৱা নাই"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{১ টা এপক সদায় অনুমতি দিয়া হৈছে}one{# টা এপক সদায় অনুমতি দিয়া হৈছে}other{# টা এপক সদায় অনুমতি দিয়া হৈছে}}"</string>
     <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"ডিফ’ল্ট ডিজিটেল সহায়ক"</string>
     <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"অন্য ডিজিটেল সহায়ক"</string>
     <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"ডিজিটেল সহায়ক"</string>
     <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"এপ্‌সমূহ আঁতৰোৱা হৈছে"</string>
-    <!-- no translation found for computer_control_automation_ask_every_time (2074616686912853742) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_page_summary (8914159675674902662) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_no_agents_allowed (4541366115108698240) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_agents_allowed (2801151039110578395) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_always_allow (6251764262920421454) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_dont_allow (3652454793145750794) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_sub_heading (4934843620768081710) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_content_heading (3869155015892998730) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_footer_summary (4431526713371939044) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_header (8041230266768177532) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_category (9009433034540048526) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_footer (2069338530858541228) -->
-    <skip />
-    <!-- no translation found for psk_computer_control_consent_details (8684663914411302016) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_special_access_agent_list (483870995396430934) -->
-    <skip />
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"প্ৰতিবাৰতে সোধক"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ ডিজিটেল সহায়কসমূহক স্ক্ৰীনৰ সমল চাবলৈ দিয়াৰ লগতে সেইসমূহৰ সৈতে ভাব-বিনিময় কৰিবলৈ দিয়ক"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"কোনো ডিজিটেল সহায়ক নাই"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{১ টা ডিজিটেল সহায়ক}one{# টা ডিজিটেল সহায়ক}other{# টা ডিজিটেল সহায়ক}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"সদায় অনুমতি দিয়ক"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"অনুমতি নিদিব"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>ত স্ক্ৰীন অট’মেশ্বন ব্যৱহাৰ কৰা"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ক <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> চাবলৈ আৰু সেইটোৰ সৈতে ভাব-বিনিময় কৰিবলৈ অনুমতি দিয়ক"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"আপুনি &lt;b&gt;প্ৰতিবাৰে সোধক&lt;/b&gt; বা &lt;b&gt;অনুমতি নিদিব&lt;/b&gt; বাছনি কৰিলেও, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>এ তথাপি <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>ৰ সৈতে অন্য উপায়েৰে ভাব-বিনিময় কৰিব পাৰিব।"</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

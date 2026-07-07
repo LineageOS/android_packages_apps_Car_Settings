@@ -80,8 +80,18 @@ open class SettingsLaunchpadActivity : Activity() {
 
         logger.d("Launching Fragment: ${fragmentClass.name} for key: $screenKey")
 
+        val fragmentArgs = Bundle()
+        intent.extras?.let { extras ->
+            if (extras.containsKey(Intent.EXTRA_USER_ID)) {
+                fragmentArgs.putInt(Intent.EXTRA_USER_ID, extras.getInt(Intent.EXTRA_USER_ID))
+            }
+        }
+
         val targetIntent = Intent(this, SubSettingsActivity::class.java).apply {
             putExtra(SubSettingsActivity.KEY_SUB_SETTINGS_FRAGMENT, fragmentClass.name)
+            if (!fragmentArgs.isEmpty) {
+                putExtra(SubSettingsActivity.KEY_SUB_SETTINGS_FRAGMENT_ARGS, fragmentArgs)
+            }
         }
 
         try {

@@ -155,6 +155,9 @@ abstract class ReadableDeviceState(
                 // Captions settings
                 context.getString(R.string.psk_captions_settings)
             )
+            ScreenCategory.PROFILE_MANAGEMENT -> listOf(
+                context.getString(R.string.psk_profile_management)
+            )
             ScreenCategory.UNCATEGORIZED -> emptyList()
             else -> emptyList()
         }

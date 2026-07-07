@@ -231,6 +231,7 @@ abstract class DeviceStateAppFunctions : AppFunctionService() {
                             SettingsLaunchpadActivity::class.java
                         )
                         putExtra(SettingsLaunchpadActivity.EXTRA_SCREEN_KEY, screenKey)
+                        putExtra(Intent.EXTRA_USER_ID, getUserId())
                         flags = Intent.FLAG_ACTIVITY_NEW_TASK
                     }
                     startActivity(safeIntent)

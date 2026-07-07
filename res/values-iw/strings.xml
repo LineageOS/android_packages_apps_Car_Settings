@@ -274,6 +274,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"עוצמת קול של ניווט"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"רינגטון"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"התראה"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"רמקולים לרכב"</string>
+    <string name="media_title" msgid="7646236384411562311">"צליל"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"מדיה"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"הגדרת עוצמת קול למוזיקה ולסרטונים"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"התראה"</string>
@@ -999,7 +1001,6 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"להצגת חבילות הגלישה"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"התוקף של חבילות הגלישה שלך פג"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"להצגת חבילות הגלישה"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"סיום"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"המכשיר שלך לא תומך בתכונה הזו"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"סגירה"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"אישור"</string>
@@ -1020,58 +1021,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"ליצור ווידג\'ט ולאפשר גישה?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"אחרי שיוצרים את הווידג\'ט של <xliff:g id="WIDGET_LABEL">%2$s</xliff:g>, ל-<xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> תהיה גישה לכל מה שמוצג."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"אני רוצה לאפשר תמיד ל-<xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> ליצור ווידג\'טים ולגשת לנתונים שלהם"</string>
-    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"הסרת הכול"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"הסרה של הכול"</string>
     <string name="computer_control_consent_allowed" msgid="2053184146189844511">"יש הרשאה"</string>
     <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"אין הרשאה"</string>
     <string name="computer_control_consent_ask" msgid="4214031993592918017">"אני רוצה לבחור בכל פעם"</string>
-    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"האפליקציה <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> יכולה לראות את התוכן במסך של אפליקציות שנתת להן הרשאה וגם לעזור לך במשימות."</string>
-    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"כשהאפליקציה <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> מוגדרת בתור העוזר האישי כברירת מחדל, היא יכולה לראות את התוכן במסך של אפליקציות שנתת להן הרשאה וגם לעזור לך במשימות."</string>
-    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"כדי להשתמש במשימות אוטומטיות במסך, צריך להגדיר את <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> כעוזר האישי"</string>
-    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"ההגדרות האלה יחולו כשאפליקציית <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> תוגדר בתור העוזר האישי כברירת מחדל"</string>
-    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"כשמסירים אפליקציה מהמסך הזה, יכול להיות שהאפליקציה <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> עדיין תוכל לקיים אינטראקציה עם אפליקציות שמחוברות אל <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> בדרכים אחרות."</string>
-    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"רק אפליקציית העוזר האישי שהוגדרה כברירת מחדל יכולה להפעיל משימות אוטומטיות במסך."</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"בכל האפליקציות שנתת לאפליקציה <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> גישה אליהן, היא יכולה לראות את המסך ולעשות בו פעולות כדי להשלים בשבילך משימות."</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"כשהאפליקציה <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> מוגדרת בתור העוזר האישי כברירת מחדל, היא יכולה לראות את המסך של כל האפליקציות שנתת לה גישה אליהן, ולעשות בו פעולות כדי להשלים בשבילך משימות."</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"כדי לעשות במשימות אוטומטיות במסך, יש להגדיר את <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> כעוזר האישי"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"ההגדרות האלה חלות כשאפליקציית <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> מוגדרת בתור העוזר האישי כברירת מחדל"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"גם אחרי שהסרת אפליקציה מהמסך הזה, עדיין יכול להיות שהאפליקציה <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> תוכל לעשות פעולות באפליקציות שמחוברות אל <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> בדרכים אחרות."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"רק אפליקציית העוזר האישי שהוגדרה כברירת מחדל יכולה לעשות משימות אוטומטיות במסך."</string>
     <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"אפליקציות שנתת להן הרשאה"</string>
-    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"עדיין לא נתת הרשאה לאפליקציה <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> להפעיל משימות אוטומטיות במסך עם אף אפליקציה"</string>
-    <!-- no translation found for computer_control_automation_agent_list_header (409059218299632737) -->
-    <skip />
-    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"כשאפליקציה מוגדרת בתור העוזר האישי כברירת מחדל, היא יכולה לראות את התוכן במסך של <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ולעזור לך במשימות."</string>
-    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"אין לך אף אפליקציה שיכולה להפעיל משימות אוטומטיות במסך עם <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <!-- no translation found for computer_control_automation_agent_list_empty_title (6419704483943783246) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_no_apps_allowed (5449471846978733222) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_apps_allowed (585159353747754693) -->
-    <skip />
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"עדיין לא נתת הרשאה לאפליקציה <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> לעשות משימות אוטומטיות במסך באף אפליקציה"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"כשאפליקציה מוגדרת בתור העוזר האישי כברירת מחדל, היא יכולה לראות את התוכן במסך של אפליקציות שנתת להן הרשאה וגם לעזור לך במשימות."</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"כשאפליקציה מוגדרת בתור העוזר האישי כברירת מחדל, היא יכולה לראות את המסך של <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ולעשות בו פעולות כדי להשלים בשבילך משימות."</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"אין לך אף אפליקציה שיכולה לעשות משימות אוטומטיות במסך באפליקציה <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"אין לך אף אפליקציה שיכולה להפעיל משימות אוטומטיות במסך"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"אין אפליקציות עם אישור לתמיד"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{אפליקציה אחת בלי הגבלת שימוש}one{‫# אפליקציות בלי הגבלת שימוש}two{‫# אפליקציות בלי הגבלת שימוש}other{‫# אפליקציות בלי הגבלת שימוש}}"</string>
     <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"העוזר האישי שמוגדר כברירת מחדל"</string>
     <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"עוזרים אישיים אחרים"</string>
     <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"עוזרים אישיים"</string>
     <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"האפליקציות הוסרו"</string>
-    <!-- no translation found for computer_control_automation_ask_every_time (2074616686912853742) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_page_summary (8914159675674902662) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_no_agents_allowed (4541366115108698240) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_agents_allowed (2801151039110578395) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_always_allow (6251764262920421454) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_dont_allow (3652454793145750794) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_sub_heading (4934843620768081710) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_content_heading (3869155015892998730) -->
-    <skip />
-    <!-- no translation found for computer_control_automation_target_app_footer_summary (4431526713371939044) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_header (8041230266768177532) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_category (9009433034540048526) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_consent_details_footer (2069338530858541228) -->
-    <skip />
-    <!-- no translation found for psk_computer_control_consent_details (8684663914411302016) -->
-    <skip />
-    <!-- no translation found for pk_computer_control_special_access_agent_list (483870995396430934) -->
-    <skip />
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"אני רוצה לבחור בכל פעם"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"מתן הרשאה לעוזרים אישיים לראות את התוכן במסך ולעזור לך במשימות"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"אין עוזרים אישיים"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{עוזר אישי אחד}one{‫# עוזרים אישיים}two{‫# עוזרים אישיים}other{‫# עוזרים אישיים}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"אישור לתמיד"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"אין אישור"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"הפעלת משימות אוטומטיות במסך עם <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"מתן הרשאה לאפליקציה <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> לראות את <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> וליצור איתה אינטראקציה"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"גם אם בחרת באפשרות &lt;b&gt;אני רוצה לבחור בכל פעם&lt;/b&gt; או &lt;b&gt;אין אישור&lt;/b&gt;, יכול להיות שהאפליקציה <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> עדיין תוכל לקיים אינטראקציה עם <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> בדרכים אחרות."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>
