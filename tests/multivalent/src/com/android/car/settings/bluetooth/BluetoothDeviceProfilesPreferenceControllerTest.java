@@ -20,10 +20,13 @@ import static com.google.common.truth.Truth.assertThat;
 
 import static org.junit.Assume.assumeTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -34,6 +37,7 @@ import android.bluetooth.BluetoothManager;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
 import android.content.pm.PackageManager;
+import android.os.SystemProperties;
 import android.os.UserManager;
 import android.widget.Toast;
 
@@ -54,9 +58,13 @@ import com.android.car.settings.testutils.BluetoothTestUtils;
 import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
+import com.android.settingslib.bluetooth.A2dpProfile;
 import com.android.settingslib.bluetooth.CachedBluetoothDevice;
+import com.android.settingslib.bluetooth.LeAudioProfile;
+import com.android.settingslib.bluetooth.LocalBluetoothLeBroadcastAssistant;
 import com.android.settingslib.bluetooth.LocalBluetoothManager;
 import com.android.settingslib.bluetooth.LocalBluetoothProfile;
+import com.android.settingslib.bluetooth.LocalBluetoothProfileManager;
 
 import org.junit.After;
 import org.junit.Before;
@@ -74,6 +82,8 @@ import java.util.Collections;
         reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
         details = "InvalidUseOfMatchersException in setUp")
 public class BluetoothDeviceProfilesPreferenceControllerTest {
+
+    private static final String ENABLE_DUAL_MODE_AUDIO = "persist.bluetooth.enable_dual_mode_audio";
 
     private LifecycleOwner mLifecycleOwner;
     private Context mContext = spy(ApplicationProvider.getApplicationContext());
@@ -93,6 +103,14 @@ public class BluetoothDeviceProfilesPreferenceControllerTest {
     private UserManager mUserManager;
     @Mock
     private Toast mMockToast;
+    @Mock
+    private LocalBluetoothProfileManager mProfileManager;
+    @Mock
+    private A2dpProfile mA2dpProfile;
+    @Mock
+    private LeAudioProfile mLeAudioProfile;
+    @Mock
+    private LocalBluetoothLeBroadcastAssistant mBroadcastAssistantProfile;
 
     @Before
     @UiThreadTest
@@ -100,6 +118,7 @@ public class BluetoothDeviceProfilesPreferenceControllerTest {
         mSession = ExtendedMockito.mockitoSession()
                 .initMocks(this)
                 .mockStatic(Toast.class)
+                .mockStatic(SystemProperties.class)
                 .strictness(Strictness.LENIENT)
                 .startMocking();
         ExtendedMockito.when(Toast.makeText(any(), anyString(), anyInt())).thenReturn(mMockToast);
@@ -109,6 +128,12 @@ public class BluetoothDeviceProfilesPreferenceControllerTest {
         mCarUxRestrictions = new CarUxRestrictions.Builder(/* reqOpt= */ true,
                 CarUxRestrictions.UX_RESTRICTIONS_BASELINE, /* timestamp= */ 0).build();
         mLocalBluetoothManager = spy(BluetoothUtils.getLocalBtManager(mContext));
+
+        when(mLocalBluetoothManager.getProfileManager()).thenReturn(mProfileManager);
+        when(mProfileManager.getA2dpProfile()).thenReturn(mA2dpProfile);
+        when(mProfileManager.getLeAudioProfile()).thenReturn(mLeAudioProfile);
+        when(mProfileManager.getLeAudioBroadcastAssistantProfile())
+                .thenReturn(mBroadcastAssistantProfile);
 
         // Ensure bluetooth is available and enabled.
         assumeTrue(mContext.getPackageManager().hasSystemFeature(PackageManager.FEATURE_BLUETOOTH));
@@ -294,15 +319,122 @@ public class BluetoothDeviceProfilesPreferenceControllerTest {
         verify(mFragmentController).showDialog(any(), any());
     }
 
+    @Test
+    public void leAudioProfileChecked_dualModeDisabled_disablesA2dpAndEnablesAssistant() {
+        ExtendedMockito.when(SystemProperties.getBoolean(
+                eq(ENABLE_DUAL_MODE_AUDIO), anyBoolean())).thenReturn(false);
+        setupMockProfile(mLeAudioProfile, R.string.bt_profile_name, false);
+        when(mBondedCachedDevice.getProfiles()).thenReturn(
+                Collections.singletonList(mLeAudioProfile));
+        mPreferenceController.refreshUi();
+
+        BluetoothDeviceProfilePreference profilePreference =
+                (BluetoothDeviceProfilePreference) mPreferenceGroup.getPreference(0);
+        profilePreference.refreshUi();
+
+        assertThat(profilePreference.isChecked()).isFalse();
+        profilePreference.performClick();
+
+        verify(mA2dpProfile).setEnabled(mBondedDevice, false);
+        verify(mBroadcastAssistantProfile).setEnabled(mBondedDevice, true);
+        verify(mLeAudioProfile).setEnabled(mBondedDevice, true);
+    }
+
+    @Test
+    public void leAudioProfileChecked_dualModeEnabled_doesNotDisableA2dp() {
+        ExtendedMockito.when(SystemProperties.getBoolean(
+                eq(ENABLE_DUAL_MODE_AUDIO), anyBoolean())).thenReturn(true);
+        setupMockProfile(mLeAudioProfile, R.string.bt_profile_name, false);
+        when(mBondedCachedDevice.getProfiles()).thenReturn(
+                Collections.singletonList(mLeAudioProfile));
+        mPreferenceController.refreshUi();
+
+        BluetoothDeviceProfilePreference profilePreference =
+                (BluetoothDeviceProfilePreference) mPreferenceGroup.getPreference(0);
+        profilePreference.refreshUi();
+
+        assertThat(profilePreference.isChecked()).isFalse();
+        profilePreference.performClick();
+
+        verify(mA2dpProfile, never()).setEnabled(any(), anyBoolean());
+        verify(mBroadcastAssistantProfile).setEnabled(mBondedDevice, true);
+        verify(mLeAudioProfile).setEnabled(mBondedDevice, true);
+    }
+
+    @Test
+    public void leAudioProfileUnchecked_disablesBroadcastAssistant() {
+        setupMockProfile(mLeAudioProfile, R.string.bt_profile_name, true);
+        when(mBondedCachedDevice.getProfiles()).thenReturn(
+                Collections.singletonList(mLeAudioProfile));
+        mPreferenceController.refreshUi();
+
+        BluetoothDeviceProfilePreference profilePreference =
+                (BluetoothDeviceProfilePreference) mPreferenceGroup.getPreference(0);
+        profilePreference.refreshUi();
+
+        assertThat(profilePreference.isChecked()).isTrue();
+        profilePreference.performClick();
+
+        verify(mA2dpProfile, never()).setEnabled(any(), anyBoolean());
+        verify(mBroadcastAssistantProfile).setEnabled(mBondedDevice, false);
+        verify(mLeAudioProfile).setEnabled(mBondedDevice, false);
+    }
+
+    @Test
+    public void a2dpProfileChecked_dualModeDisabled_disablesLeAudioAndBroadcastAssistant() {
+        ExtendedMockito.when(SystemProperties.getBoolean(
+                eq(ENABLE_DUAL_MODE_AUDIO), anyBoolean())).thenReturn(false);
+        setupMockProfile(mA2dpProfile, R.string.bt_profile_name, false);
+        when(mBondedCachedDevice.getProfiles()).thenReturn(
+                Collections.singletonList(mA2dpProfile));
+        mPreferenceController.refreshUi();
+
+        BluetoothDeviceProfilePreference profilePreference =
+                (BluetoothDeviceProfilePreference) mPreferenceGroup.getPreference(0);
+        profilePreference.refreshUi();
+
+        assertThat(profilePreference.isChecked()).isFalse();
+        profilePreference.performClick();
+
+        verify(mLeAudioProfile).setEnabled(mBondedDevice, false);
+        verify(mBroadcastAssistantProfile).setEnabled(mBondedDevice, false);
+        verify(mA2dpProfile).setEnabled(mBondedDevice, true);
+    }
+
+    @Test
+    public void a2dpProfileChecked_dualModeEnabled_doesNotDisableLeAudioOrBroadcastAssistant() {
+        ExtendedMockito.when(SystemProperties.getBoolean(
+                eq(ENABLE_DUAL_MODE_AUDIO), anyBoolean())).thenReturn(true);
+        setupMockProfile(mA2dpProfile, R.string.bt_profile_name, false);
+        when(mBondedCachedDevice.getProfiles()).thenReturn(
+                Collections.singletonList(mA2dpProfile));
+        mPreferenceController.refreshUi();
+
+        BluetoothDeviceProfilePreference profilePreference =
+                (BluetoothDeviceProfilePreference) mPreferenceGroup.getPreference(0);
+        profilePreference.refreshUi();
+
+        assertThat(profilePreference.isChecked()).isFalse();
+        profilePreference.performClick();
+
+        verify(mLeAudioProfile, never()).setEnabled(any(), anyBoolean());
+        verify(mBroadcastAssistantProfile, never()).setEnabled(any(), anyBoolean());
+        verify(mA2dpProfile).setEnabled(mBondedDevice, true);
+    }
+
     // --------------------------------------------------------------------------------------------
     // Utilities
     // --------------------------------------------------------------------------------------------
 
-    private LocalBluetoothProfile mockLocalBluetoothProfile(int name, boolean enabled) {
-        LocalBluetoothProfile profile = mock(LocalBluetoothProfile.class);
+    private <T extends LocalBluetoothProfile> T setupMockProfile(T profile, int name,
+            boolean enabled) {
         when(profile.getNameResource(mBondedDevice)).thenReturn(name);
         when(profile.isEnabled(mBondedDevice)).thenReturn(enabled);
         when(profile.accessProfileEnabled()).thenReturn(true);
         return profile;
+    }
+
+    private LocalBluetoothProfile mockLocalBluetoothProfile(int name, boolean enabled) {
+        return setupMockProfile(mock(LocalBluetoothProfile.class), name, enabled);
     }
 }
