@@ -235,4 +235,7 @@
     <dimen name="aspect_ratio_icon_width">412dp</dimen>
 
     <dimen name="aspect_ratio_dialog_width">893dp</dimen>
+
+    <!-- Audio Sharing page -->
+    <dimen name="audio_sharing_qr_icon_extra_margin_left">12dp</dimen>
 </resources>

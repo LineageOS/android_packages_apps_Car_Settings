@@ -26,10 +26,6 @@
         android:summary="@string/share_audio_switch_summary"
         style="@style/ColoredSwitchPreferenceStyle"
         settings:controller="com.android.car.settings.bluetooth.audiosharing.AudioSharingStateSwitchPreferenceController"/>
-    <PreferenceCategory
-        android:key="@string/pk_audio_sharing_active_media_devices"
-        android:title="@string/audio_sharing_active_media_devices"
-        settings:controller="com.android.car.settings.bluetooth.audiosharing.BroadcastDescriptionPreferenceController"/>
     <com.android.car.ui.preference.CarUiPreference
         android:icon="@drawable/ic_music_cast"
         android:key="@string/pk_share_audio_test_sound"
@@ -37,17 +33,24 @@
         android:summary="@string/share_audio_test_sound_summary"
         settings:controller="com.android.car.settings.bluetooth.audiosharing.PlaySoundPreferenceController"
         settings:showChevron="false"/>
-    <com.android.car.settings.bluetooth.audiosharing.DeviceSelectorPreferenceGroup
-        android:key="@string/pk_audio_stream_device_selector"
-        settings:controller="com.android.car.settings.bluetooth.audiosharing.DeviceSelectorPreferenceGroupController"/>
     <PreferenceCategory
         android:key="@string/pk_audio_stream_settings"
         android:title="@string/audio_stream_settings_category_title"
         settings:controller="com.android.car.settings.bluetooth.audiosharing.BroadcastDescriptionPreferenceController"/>
-    <com.android.car.ui.preference.CarUiTwoActionIconPreference
-        android:key="@string/pk_audio_sharing_audio_stream"
-        android:title="@string/scan_qr_code_to_connect"
-        android:fragment="com.android.car.settings.bluetooth.audiosharing.audiostreaming.AudioStreamFragment"
-        settings:controller="com.android.car.settings.bluetooth.audiosharing.audiostreaming.AudioStreamController"
+    <com.android.car.settings.bluetooth.audiosharing.AudioSharingStreamNamePreference
+        android:key="@string/pk_audio_sharing_stream_name"
+        android:title="@string/audio_sharing_stream_name_title"
+        settings:controller="com.android.car.settings.bluetooth.audiosharing.AudioSharingStreamNameController"
         settings:secondaryActionIcon="@drawable/ic_qr"/>
+    <com.android.car.settings.common.ValidatedEditTextPreference
+        android:key="@string/pk_audio_sharing_stream_password"
+        android:title="@string/audio_sharing_stream_password_title"
+        android:persistent="false"
+        settings:controller="com.android.car.settings.bluetooth.audiosharing.AudioSharingStreamPasswordController"
+        settings:showChevron="false"/>
+    <SwitchPreference
+        android:key="@string/pk_audio_sharing_stream_compatibility"
+        android:title="@string/audio_sharing_stream_compatibility_title"
+        android:persistent="false"
+        settings:controller="com.android.car.settings.bluetooth.audiosharing.AudioSharingStreamCompatibilityController"/>
 </PreferenceScreen>

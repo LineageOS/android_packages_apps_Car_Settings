@@ -190,6 +190,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="dimen" name="aspect_ratio_dialog_width"/>
       <item type="dimen" name="aspect_ratio_icon_height"/>
       <item type="dimen" name="aspect_ratio_icon_width"/>
+      <item type="dimen" name="audio_sharing_qr_icon_extra_margin_left"/>
       <item type="dimen" name="block_by_admin_icon_padding"/>
       <item type="dimen" name="bluetooth_audio_streaming_qr_code_size"/>
       <item type="dimen" name="bluetooth_bonded_device_border_width"/>
@@ -827,6 +828,13 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="audio_route_selector_title"/>
       <item type="string" name="audio_route_selector_toast"/>
       <item type="string" name="audio_sharing_active_media_devices"/>
+      <item type="string" name="audio_sharing_stream_compatibility_description"/>
+      <item type="string" name="audio_sharing_stream_compatibility_disabled_description"/>
+      <item type="string" name="audio_sharing_stream_compatibility_title"/>
+      <item type="string" name="audio_sharing_stream_name_hint"/>
+      <item type="string" name="audio_sharing_stream_name_title"/>
+      <item type="string" name="audio_sharing_stream_password_hint"/>
+      <item type="string" name="audio_sharing_stream_password_title"/>
       <item type="string" name="audio_stream_qr_code_description"/>
       <item type="string" name="audio_stream_settings_category_title"/>
       <item type="string" name="audio_streaming_title"/>
