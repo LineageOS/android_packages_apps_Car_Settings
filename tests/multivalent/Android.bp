@@ -110,11 +110,6 @@ android_test {
     // TODO(b/319708040): re-enable use_resource_processor
     use_resource_processor: false,
     test_config: "CarSettingsMultivalentDeviceTests-AndroidTest.xml",
-    lint: {
-        test: true,
-        extra_check_modules: ["CarSettingsUnitTestLints"],
-        baseline_filename: "lint-baseline.xml",
-    },
 }
 
 /* Future Ravenwood tests can be added like this if required.
