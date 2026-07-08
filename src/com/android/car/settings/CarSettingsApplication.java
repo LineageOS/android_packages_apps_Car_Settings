@@ -108,9 +108,6 @@ public class CarSettingsApplication extends Application {
         registerCarServiceLifecycleListener();
 
         updateDeepLinkHomepageActivityEnabledState();
-        if (Flags.carDeviceState()) {
-            AppFunctionEnabler.enableAppFunctions(this);
-        }
     }
 
     @VisibleForTesting
