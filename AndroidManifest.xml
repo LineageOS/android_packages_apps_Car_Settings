@@ -111,8 +111,9 @@
             android:resource="@xml/app_metadata" />
 
         <service
-            android:name="com.android.car.settings.appfunctions.devicestate.CarSettingsAppFunctionService"
+            android:name="com.android.car.settings.appfunctions.devicestate.DeviceStateAppFunctionService"
             android:permission="android.permission.BIND_APP_FUNCTION_SERVICE"
+            android:featureFlag="com.android.car.settings.car_device_state"
             android:exported="true"
             tools:targetApi="36">
             <property
