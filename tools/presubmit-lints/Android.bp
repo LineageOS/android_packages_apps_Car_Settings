@@ -1,9 +1,0 @@
-java_library_host {
-    name: "CarSettingsUnitTestLints",
-    srcs: ["src/**/*.kt"],
-    plugins: ["auto_service_plugin"],
-    libs: [
-        "auto_service_annotations",
-        "lint_api",
-    ],
-}
