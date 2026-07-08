@@ -489,6 +489,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="id" name="agent_app_icon"/>
       <item type="id" name="agent_app_label"/>
       <item type="id" name="alphanumeric_pin"/>
+      <item type="id" name="audio_sharing_password"/>
       <item type="id" name="audio_sharing_qr_code"/>
       <item type="id" name="bottomDivider"/>
       <item type="id" name="button1"/>
@@ -836,6 +837,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="audio_sharing_stream_password_hint"/>
       <item type="string" name="audio_sharing_stream_password_title"/>
       <item type="string" name="audio_stream_qr_code_description"/>
+      <item type="string" name="audio_stream_qr_code_password"/>
       <item type="string" name="audio_stream_settings_category_title"/>
       <item type="string" name="audio_streaming_title"/>
       <item type="string" name="auto_brightness_summary"/>
