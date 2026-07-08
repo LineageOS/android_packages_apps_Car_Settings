@@ -48,8 +48,6 @@ import org.junit.runner.RunWith;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
-import java.util.StringJoiner;
-
 @RunWith(AndroidJUnit4.class)
 public class BluetoothDeviceNamePreferenceControllerTest {
     private LifecycleOwner mLifecycleOwner;
@@ -139,18 +137,14 @@ public class BluetoothDeviceNamePreferenceControllerTest {
     }
 
     @Test
-    public void refreshUi_hearingAidDevice_setsBatteryStatusesAsSummary() {
+    public void refreshUi_hearingAidDevice_setsCarConnectionSummaryAsSummary() {
         String summary = "summary";
         when(mCachedDevice.isConnected()).thenReturn(true);
         when(mCachedDevice.getCarConnectionSummary()).thenReturn(summary);
-        String otherSummary = "other summary";
-        when(mCachedDeviceManager.getSubDeviceSummary(mCachedDevice)).thenReturn("other summary");
 
         mPreferenceController.refreshUi();
 
-        String expected = new StringJoiner(System.lineSeparator()).add(summary).add(
-                otherSummary).toString();
-        assertThat(mPreference.getSummary()).isEqualTo(expected);
+        assertThat(mPreference.getSummary()).isEqualTo(summary);
     }
 
     @Test
