@@ -19,8 +19,11 @@ package com.android.car.settings.bluetooth.audiosharing.audiostreaming;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.util.AttributeSet;
+import android.view.View;
 import android.widget.ImageView;
+import android.widget.TextView;
 
+import androidx.annotation.Nullable;
 import androidx.preference.PreferenceViewHolder;
 
 import com.android.car.settings.R;
@@ -32,6 +35,7 @@ import com.android.car.ui.preference.CarUiPreference;
 public class AudioStreamQrPreference extends CarUiPreference {
 
     private Bitmap mImage;
+    private String mPassword;
 
     public AudioStreamQrPreference(
             Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
@@ -62,13 +66,25 @@ public class AudioStreamQrPreference extends CarUiPreference {
         if (qrCode != null && mImage != null) {
             qrCode.setImageBitmap(mImage);
         }
+        TextView passwordView = (TextView) holder.findViewById(R.id.audio_sharing_password);
+        if (passwordView != null) {
+            if (android.text.TextUtils.isEmpty(mPassword)) {
+                passwordView.setVisibility(View.GONE);
+            } else {
+                String passwordText = getContext().getString(
+                        R.string.audio_stream_qr_code_password, mPassword);
+                passwordView.setText(passwordText);
+                passwordView.setVisibility(View.VISIBLE);
+            }
+        }
     }
 
     /**
      * Sets information for this preference.
      */
-    public void setPreferenceInfo(Bitmap bmp) {
+    public void setPreferenceInfo(Bitmap bmp, @Nullable String password) {
         mImage = bmp;
+        mPassword = password;
         notifyChanged();
     }
 }

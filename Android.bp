@@ -118,6 +118,7 @@ android_library {
 
 android_app {
     name: "CarSettings",
+    system_ext_specific: true,
     overrides: ["Settings"],
     platform_apis: true,
 

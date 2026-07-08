@@ -23,8 +23,8 @@
     <com.android.car.ui.preference.CarUiPreference
         android:key="@string/pk_audio_stream_qr_code_description"
         android:selectable="false"
-        android:summary="@string/audio_stream_qr_code_description"
-        settings:showChevron="false"/>
+        settings:showChevron="false"
+        settings:controller="com.android.car.settings.bluetooth.audiosharing.audiostreaming.AudioStreamDescriptionPreferenceController"/>
     <com.android.car.settings.bluetooth.audiosharing.audiostreaming.AudioStreamQrPreference
         android:key="@string/pk_audio_stream_qr_code"
         android:selectable="false"

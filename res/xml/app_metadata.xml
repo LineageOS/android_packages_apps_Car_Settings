@@ -15,14 +15,19 @@
   ~ limitations under the License.
   -->
 <AppFunctionAppMetadata xmlns:appfn="http://schemas.android.com/apk/androidx.appfunctions"
-    appfn:displayDescription="Car Device Assistance"
+    appfn:displayDescription="Settings"
     appfn:description="
-    API for interacting with device settings.
+    API for interacting with car device settings and navigating settings screens.
     - Querying Settings:
-      - Step 1: Call [getSettingsInfo] to retrieve setting values.
+      - Step 1: Call [getSettingsInfo] passing relevant categories (DISPLAY, NETWORK, SOUND, PRIVACY, PROFILE_MANAGEMENT, UNCATEGORIZED) to retrieve setting values and screen intent URIs.
       - Step 2: If a target setting value is omitted from [getSettingsInfo] results, call [getDeviceStateMetadata] to discover available itemizationTypes (e.g., Bluetooth MAC addresses), then call [getSettingValue] passing the itemization_keys.
       - [getSettingsInfo] and [getSettingValue] cannot modify settings.
     - Modifying Settings:
-      - Call [getDeviceStateMetadata] to discover available settings and their itemizationTypes.
-      - Call a setter method [setToValue], [offsetByValue], or [adjustByPercentage] passing the setting key and optional itemization_keys.
+      - Call [getDeviceStateMetadata] to discover available settings, possible values, and itemizationTypes.
+      - Call [setToValue] to set exact values or toggles (e.g., True/False, Enum values).
+      - Call [offsetByValue] or [adjustByPercentage] to adjust range settings (e.g., brightness or volume).
+    - Navigating / Opening Settings Screens:
+      - [getSettingsInfo] returns the intentUri for each settings screen.
+      - When a setting is read-only or when the user asks to open a specific settings screen, call [getSettingsInfo] to retrieve the screen's intentUri, then call [launchIntent] passing that intentUri.
+      - Certain pages that are not driver safe or distracting such as user profiles management cannot be voice controlled; call [getSettingsInfo] to retrieve the intentUri, then call [launchIntent] to open the page and handoff to the user to finish the task.
     " />
