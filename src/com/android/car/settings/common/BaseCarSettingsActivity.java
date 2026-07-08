@@ -32,7 +32,7 @@ import android.os.Bundle;
 import android.os.UserManager;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -403,10 +403,12 @@ public abstract class BaseCarSettingsActivity extends FragmentActivity implement
 
     private void setUpToolbarAndDivider() {
         boolean isHomepageActivity = this instanceof CarSettingActivities.HomepageActivity;
-        if (isHomepageActivity && !ActivityEmbeddingUtils.isEmbeddingSplitActivated(this)) {
+        if (isHomepageActivity) {
             findViewById(R.id.top_level_menu_container).setLayoutParams(
-                    new FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT));
-            findViewById(R.id.top_level_divider).setVisibility(View.GONE);
+                    new LinearLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT));
+            if (!ActivityEmbeddingUtils.isEmbeddingActivityEnabled(this)) {
+                findViewById(R.id.top_level_divider).setVisibility(View.GONE);
+            }
         }
         View globalToolbarWrappedView = findViewById(isHomepageActivity
                 ? R.id.top_level_menu_container : R.id.fragment_container_wrapper);

@@ -209,4 +209,12 @@ public class TopLevelMenuFragment extends SettingsFragment {
     private String getSettingsIntelligencePkgName(Context context) {
         return context.getString(R.string.config_settingsintelligence_package_name);
     }
+
+    /**
+     * Returns the longest text string among the top-level menu items to dynamically
+     * calculate layout bounds.
+     */
+    public static String getLongestTopLevelText(Context context) {
+        return context.getString(R.string.profiles_and_accounts_settings_title);
+    }
 }
