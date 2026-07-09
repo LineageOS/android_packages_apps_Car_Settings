@@ -21,20 +21,20 @@
     android:title="@string/computer_control_automation_page_title"
     android:key="@string/psk_computer_control_consent_details">
 
-    <com.android.car.settings.applications.specialaccess.ComputerControlConsentDetailsHeaderPreference
+    <com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlConsentDetailsHeaderPreference
         android:key="@string/pk_computer_control_consent_details_header"
-        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlConsentDetailsHeaderPreferenceController"
+        settings:controller="com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlConsentDetailsHeaderPreferenceController"
         settings:searchable="false"/>
 
     <PreferenceCategory
         android:key="@string/pk_computer_control_consent_details_category"
-        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlConsentDetailsPreferenceController"
+        settings:controller="com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlConsentDetailsPreferenceController"
         settings:searchable="false"/>
 
     <Preference
         android:key="@string/pk_computer_control_consent_details_footer"
         android:selectable="false"
-        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlConsentDetailsFooterPreferenceController"
+        settings:controller="com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlConsentDetailsFooterPreferenceController"
         settings:searchable="false"/>
 
 </PreferenceScreen>
