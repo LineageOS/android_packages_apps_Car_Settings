@@ -284,6 +284,7 @@ public class RecentNotificationsAppsPreferenceController extends
                     ? Boolean.TRUE.equals(mStorage.getValue(encodedKey, Boolean.class))
                     : areNotificationsEnabled(pkgName, appEntry.info.uid);
             pref.setSecondaryActionChecked(isEnabled);
+            pref.setSecondaryActionEnabled(areNotificationsChangeable(appEntry.info));
         }
         registerObservers();
     }

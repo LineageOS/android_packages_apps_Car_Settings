@@ -18,6 +18,7 @@ package com.android.car.settings.appfunctions.devicestate
 
 import android.content.Context
 import android.content.Intent
+import android.os.UserHandle
 import androidx.annotation.RequiresApi
 import androidx.appfunctions.AppFunction
 import androidx.appfunctions.AppFunctionService
@@ -216,37 +217,73 @@ abstract class DeviceStateAppFunctions : AppFunctionService() {
         intentUri: String
     ): ActionSummary {
         try {
-            val parsedIntent = Intent.parseUri(intentUri, Intent.URI_INTENT_SCHEME)
-            if (parsedIntent.action == SettingsLaunchpadActivity.ACTION_LAUNCH_SETTINGS_PAGES) {
-                val screenKey = parsedIntent.getStringExtra(
-                    SettingsLaunchpadActivity.EXTRA_SCREEN_KEY
-                )
-                if (screenKey != null) {
-                    // Recreate intent to prevent Intent Redirection vulnerabilities (e.g. selector injection).
-                    val safeIntent = Intent(
-                        SettingsLaunchpadActivity.ACTION_LAUNCH_SETTINGS_PAGES
-                    ).apply {
-                        setClass(
-                            this@DeviceStateAppFunctions,
-                            SettingsLaunchpadActivity::class.java
-                        )
-                        putExtra(SettingsLaunchpadActivity.EXTRA_SCREEN_KEY, screenKey)
-                        putExtra(Intent.EXTRA_USER_ID, getUserId())
-                        flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                    }
-                    startActivity(safeIntent)
-                    return ActionSummary(id = "launch_intent", result = "SUCCESS")
-                } else {
-                    return ActionSummary(
-                        id = "launch_intent",
-                        result = "FAILED_MALFORMED_INTENT: missing screen_key"
-                    )
-                }
-            } else {
+            val normalizedUri =
+                if (intentUri.startsWith("#Intent;")) "intent:$intentUri" else intentUri
+            val parsedIntent = Intent.parseUri(normalizedUri, Intent.URI_INTENT_SCHEME)
+            if (!SUPPORTED_INTENT_ACTIONS.contains(parsedIntent.action)) {
                 return ActionSummary(
                     id = "launch_intent",
                     result = "FAILED_UNSAFE_INTENT: ${parsedIntent.action}"
                 )
+            }
+
+            when (parsedIntent.action) {
+                SettingsLaunchpadActivity.ACTION_LAUNCH_SETTINGS_PAGES -> {
+                    val screenKey = parsedIntent.getStringExtra(
+                        SettingsLaunchpadActivity.EXTRA_SCREEN_KEY
+                    )
+                    if (screenKey != null) {
+                        // Recreate intent to prevent Intent Redirection vulnerabilities (e.g. selector injection).
+                        val safeIntent = Intent(
+                            SettingsLaunchpadActivity.ACTION_LAUNCH_SETTINGS_PAGES
+                        ).apply {
+                            setClass(
+                                this@DeviceStateAppFunctions,
+                                SettingsLaunchpadActivity::class.java
+                            )
+                            putExtra(SettingsLaunchpadActivity.EXTRA_SCREEN_KEY, screenKey)
+                            putExtra(Intent.EXTRA_USER_ID, getUserId())
+                            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                        }
+                        startActivity(safeIntent)
+                        return ActionSummary(id = "launch_intent", result = "SUCCESS")
+                    } else {
+                        return ActionSummary(
+                            id = "launch_intent",
+                            result = "FAILED_MALFORMED_INTENT: missing screen_key"
+                        )
+                    }
+                }
+                Intent.ACTION_MANAGE_APP_PERMISSION -> {
+                    val packageName = parsedIntent.getStringExtra(Intent.EXTRA_PACKAGE_NAME)
+                    val permissionGroup =
+                        parsedIntent.getStringExtra(Intent.EXTRA_PERMISSION_GROUP_NAME)
+                    val userId = parsedIntent.getIntExtra(Intent.EXTRA_USER_ID, getUserId())
+
+                    if (packageName != null && permissionGroup != null) {
+                        val safeIntent = Intent(Intent.ACTION_MANAGE_APP_PERMISSION).apply {
+                            putExtra(Intent.EXTRA_PACKAGE_NAME, packageName)
+                            putExtra(Intent.EXTRA_PERMISSION_GROUP_NAME, permissionGroup)
+                            putExtra(Intent.EXTRA_USER, UserHandle.of(userId))
+                            putExtra(Intent.EXTRA_USER_ID, userId)
+                            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                        }
+                        startActivity(safeIntent)
+                        return ActionSummary(id = "launch_intent", result = "SUCCESS")
+                    } else {
+                        return ActionSummary(
+                            id = "launch_intent",
+                            result =
+                                "FAILED_MALFORMED_INTENT: missing package_name or permission_group"
+                        )
+                    }
+                }
+                else -> {
+                    return ActionSummary(
+                        id = "launch_intent",
+                        result = "FAILED_UNSAFE_INTENT: ${parsedIntent.action}"
+                    )
+                }
             }
         } catch (e: Exception) {
             return ActionSummary(
@@ -254,5 +291,12 @@ abstract class DeviceStateAppFunctions : AppFunctionService() {
                 result = "FAILED_EXCEPTION: ${e.message ?: e.javaClass.simpleName}"
             )
         }
+    }
+
+    companion object {
+        val SUPPORTED_INTENT_ACTIONS: Set<String> = setOf(
+            SettingsLaunchpadActivity.ACTION_LAUNCH_SETTINGS_PAGES,
+            Intent.ACTION_MANAGE_APP_PERMISSION
+        )
     }
 }
