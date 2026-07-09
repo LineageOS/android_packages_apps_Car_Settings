@@ -1,5 +1,5 @@
 package: "com.android.car.settings"
-container: "system"
+container: "system_ext"
 
 flag {
     name: "ui_theme_toggle"
