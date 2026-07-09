@@ -7,17 +7,17 @@
 
     <com.android.car.settings.common.EntityHeaderPreference
         android:key="@string/pk_computer_control_target_header"
-        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlHeaderPreferenceController"
+        settings:controller="com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlHeaderPreferenceController"
         settings:searchable="false"/>
 
     <com.android.car.settings.common.LogicalPreferenceGroup
         android:key="@string/pk_computer_control_target_list"
-        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlTargetListPreferenceController"/>
+        settings:controller="com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlTargetListPreferenceController"/>
 
     <Preference
         android:key="@string/pk_computer_control_target_footer"
         android:selectable="false"
         android:summary="@string/computer_control_automation_footer_requirement"
-        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlTargetFooterPreferenceController"
+        settings:controller="com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlTargetFooterPreferenceController"
         settings:searchable="false"/>
 </PreferenceScreen>

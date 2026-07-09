@@ -30,8 +30,8 @@ import com.android.car.settings.applications.appinfo.AppAllServicesPreferenceCon
 import com.android.car.settings.applications.appinfo.AppAspectRatioPreferenceController;
 import com.android.car.settings.applications.appinfo.HibernationSwitchPreferenceController;
 import com.android.car.settings.applications.appinfo.TargetAppFunctionAccessPreferenceController;
-import com.android.car.settings.applications.specialaccess.ComputerControlAgentAppInfoPreferenceController;
-import com.android.car.settings.applications.specialaccess.ComputerControlTargetAppInfoPreferenceController;
+import com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlAgentAppInfoPreferenceController;
+import com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlTargetAppInfoPreferenceController;
 import com.android.car.settings.common.Logger;
 import com.android.car.settings.common.SettingsFragment;
 import com.android.settingslib.applications.ApplicationsState;
