@@ -229,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Audio stream settings"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"Audio stream QR Code"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Scan QR code to connect"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"To listen to audio stream, other people can connect compatible headphones to their android device. They can then scan this QR code."</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"To listen to <xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g>, other people can connect compatible headphones to their android device. They can then scan this QR code."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"Password: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"Name"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"Enter stream name"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"Password"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"Enter password"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"Improve compatibility"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"Helps some devices, like hearing aids, connect by reducing audio quality"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"Turn off the audio sharing to change settings"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Bluetooth pairing request"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Pair &amp; connect"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Bluetooth pairing code"</string>

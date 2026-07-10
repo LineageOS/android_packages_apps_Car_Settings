@@ -229,7 +229,24 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Paramètres du flux audio"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"Code QR du flux audio"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Balayer le code QR pour vous connecter"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"Pour écouter un flux audio, d\'autres personnes peuvent connecter des écouteurs compatibles à leur appareil Android. Elles pourront ensuite balayer ce code QR."</string>
+    <!-- no translation found for audio_stream_qr_code_description (615794267400842630) -->
+    <skip />
+    <!-- no translation found for audio_stream_qr_code_password (516224312806379929) -->
+    <skip />
+    <!-- no translation found for audio_sharing_stream_name_title (4169477248508492980) -->
+    <skip />
+    <!-- no translation found for audio_sharing_stream_name_hint (690172643799178384) -->
+    <skip />
+    <!-- no translation found for audio_sharing_stream_password_title (469165463012231211) -->
+    <skip />
+    <!-- no translation found for audio_sharing_stream_password_hint (3889264617838016046) -->
+    <skip />
+    <!-- no translation found for audio_sharing_stream_compatibility_title (2440293114413061277) -->
+    <skip />
+    <!-- no translation found for audio_sharing_stream_compatibility_description (1461408320742116347) -->
+    <skip />
+    <!-- no translation found for audio_sharing_stream_compatibility_disabled_description (6514108634773868875) -->
+    <skip />
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Demande d\'association Bluetooth"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Associer et connecter"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Code d\'association Bluetooth"</string>
@@ -891,7 +908,7 @@
     <string name="number_of_device_admins_none" msgid="5547493703413973954">"Aucune application activée"</string>
     <string name="work_policy_privacy_settings" msgid="5263835989260149968">"Politique des véhicules de <xliff:g id="ORGANIZATION_NAME">%1$s</xliff:g>"</string>
     <string name="work_policy_privacy_settings_no_org_name" msgid="8011687012493940230">"Politique des véhicules"</string>
-    <string name="work_policy_privacy_settings_summary" msgid="5321618399949880194">"Les paramètres sont gérés par le gestionnaire de l\'organisation"</string>
+    <string name="work_policy_privacy_settings_summary" msgid="5321618399949880194">"Les paramètres gérés par le gestionnaire de l\'organisation"</string>
     <string name="footer_learn_more_content_description" msgid="7749452309729272078">"En savoir plus sur : <xliff:g id="SERVICE">%1$s</xliff:g>"</string>
     <string name="enterprise_privacy_settings" msgid="6496900796150572727">"Données sur les véhicules gérés"</string>
     <string name="enterprise_privacy_settings_summary_generic" msgid="5850991363779957797">"Paramètres gérés par l\'administrateur du parc"</string>
