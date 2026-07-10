@@ -7,27 +7,27 @@
 
     <com.android.car.settings.common.EntityHeaderPreference
         android:key="@string/pk_computer_control_agent_header"
-        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlHeaderPreferenceController"
+        settings:controller="com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlHeaderPreferenceController"
         settings:searchable="false"/>
 
     <com.android.car.ui.preference.CarUiPreference
         android:key="@string/pk_computer_control_agent_description"
         android:selectable="false"
-        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlAgentDescriptionPreferenceController"
+        settings:controller="com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlAgentDescriptionPreferenceController"
         settings:searchable="false"/>
 
     <com.android.car.ui.preference.CarUiPreference
         android:key="@string/pk_computer_control_agent_assistant_warning"
-        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlAgentAssistantWarningPreferenceController"
+        settings:controller="com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlAgentAssistantWarningPreferenceController"
         settings:searchable="false"/>
 
     <com.android.car.settings.common.LogicalPreferenceGroup
         android:key="@string/pk_computer_control_agent_list"
-        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlAgentListPreferenceController"/>
+        settings:controller="com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlAgentListPreferenceController"/>
 
     <com.android.car.ui.preference.CarUiPreference
         android:key="@string/pk_computer_control_agent_footer"
         android:selectable="false"
-        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlAgentFooterPreferenceController"
+        settings:controller="com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlAgentFooterPreferenceController"
         settings:searchable="false"/>
 </PreferenceScreen>

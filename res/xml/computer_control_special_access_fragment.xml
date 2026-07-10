@@ -7,5 +7,5 @@
 
     <com.android.car.settings.common.LogicalPreferenceGroup
         android:key="@string/pk_computer_control_special_access_agent_list"
-        settings:controller="com.android.car.settings.applications.specialaccess.ComputerControlSpecialAccessAgentListPreferenceController"/>
+        settings:controller="com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlSpecialAccessAgentListPreferenceController"/>
 </PreferenceScreen>
