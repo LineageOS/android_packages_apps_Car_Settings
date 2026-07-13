@@ -1691,6 +1691,8 @@
     </string>
     <!-- Title of infotainment apps accessing camera [CHAR LIMIT=40]-->
     <string name="camera_infotainment_apps_toggle_title">Infotainment apps</string>
+    <!-- Title used for preference groups that do not display a header title [CHAR LIMIT=NONE] -->
+    <string name="preference_group_empty_title"></string>
     <!-- Summary of infotainment apps accessing camera [CHAR LIMIT=NONE]-->
     <string name="camera_infotainment_apps_toggle_summary">Allow infotainment apps to take pictures and record video</string>
     <!-- Summary for the apps which have been granted permission [CHAR LIMIT=40] -->
