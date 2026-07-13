@@ -30,6 +30,7 @@ class LocationAccessScreen(context: Context) : PreferenceScreen(context) {
 
     init {
         registerPreference(LocationStateSwitchPreference(context))
+        registerPreference(LocationInfotainmentAppsPreference(context))
     }
 
     override fun getScreenKey(): String = screenKey

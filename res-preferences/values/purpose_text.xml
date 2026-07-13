@@ -110,6 +110,10 @@
         List of infotainment applications that have requested camera permissions, along with their permission status.
     </string>
 
+    <string name="location_infotainment_apps_list_purpose" translatable="false">
+        List of infotainment applications that have requested location permissions, along with their permission status.
+    </string>
+
     <!-- Screen Category: ACCESSIBILITY -->
     <string name="captions_state_switch_purpose" translatable="false">
         Turning on and off closed captions for video apps.
