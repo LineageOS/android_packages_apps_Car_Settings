@@ -89,6 +89,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
@@ -2215,6 +2216,108 @@ public class AudioRoutesManagerTest {
                 mMockExecutor);
         audioRoutesManager.setUseTimeout(false);
         return audioRoutesManager;
+    }
+
+    @Test
+    public void createAudioRoutes_withCoordinatedSet_deduplicatesRoutes() {
+        // Main device (Buds3 Pro main, e.g. Left bud/Classic address)
+        String mainAddress = "5C:DC:49:35:D6:90";
+        CachedBluetoothDevice mainDevice = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", mainAddress, null,
+                /* isConnectedA2dp= */ true, /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ true);
+
+        // Member device (Buds3 Pro member, e.g. Right bud/LE address)
+        String memberAddress = "5C:DC:49:35:D7:81";
+        CachedBluetoothDevice memberDevice = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", memberAddress, null,
+                /* isConnectedA2dp= */ false, /* isConnectedLeAudio= */ false,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ false);
+
+        // Set up the coordinated set relationship
+        when(mainDevice.getMemberDevice()).thenReturn(Set.of(memberDevice));
+
+        // Mock the Car Audio state: there is an active audio zone config for the LE member address
+        CarAudioZoneConfigInfo activeMemberZoneConfig = createZoneConfig(
+                "zone_config_bluetooth_le_audio", memberAddress, "Galaxy Buds3 (D690)",
+                TYPE_BLE_HEADSET, /* isActive= */ true, /* isSelected= */ true);
+
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(activeMemberZoneConfig),
+                /* cachedDevices= */ List.of(mainDevice)
+        );
+
+        // Initial state and listener setup
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+
+        // Trigger AudioRoutesManager updates
+        mAudioRoutesManager.updateAndNotifyAudioRouteItemsIfChanged();
+
+        // Assert that the routes are deduplicated
+        verify(mListener).onAudioRoutesUpdated(mAudioRoutesCaptor.capture());
+        List<AudioRouteItem> routes = mAudioRoutesCaptor.getValue();
+
+        // There should be only one entry for Galaxy Buds3, which belongs to the main address D6:90
+        List<AudioRouteItem> budsRoutes = routes.stream()
+                .filter(item -> item.getName().equals("Galaxy Buds3 (D690)"))
+                .toList();
+
+        assertThat(budsRoutes).hasSize(1);
+        AudioRouteItem unifiedRoute = budsRoutes.get(0);
+        assertThat(unifiedRoute.getAddress()).isEqualTo(mainAddress);
+        // The active state from the member zone config should have been mapped to the main device
+        assertThat(unifiedRoute.getAudioZoneConfigState().isActive()).isTrue();
+        assertThat(unifiedRoute.getAudioZoneConfigState().isSelected()).isTrue();
+    }
+
+    @Test
+    public void setUnicast_withCoordinatedSet_switchesToMemberAddress() {
+        CarAudioZoneConfigInfo deviceZoneConfig = createZoneConfig(
+                /* name= */ DEVICE_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ AUDIO_DEVICE_ADDRESS,
+                /* deviceName= */ AUDIO_DEVICE_NAME,
+                /* type= */ TYPE_BUILTIN_SPEAKER,
+                /* isActive= */ true,
+                /* isSelected= */ true);
+
+        // Main device
+        String mainAddress = "5C:DC:49:35:D6:90";
+        CachedBluetoothDevice mainDevice = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", mainAddress, null,
+                /* isConnectedA2dp= */ true, /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ false);
+
+        // Member device
+        String memberAddress = "5C:DC:49:35:D7:81";
+        CachedBluetoothDevice memberDevice = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", memberAddress, null,
+                /* isConnectedA2dp= */ false, /* isConnectedLeAudio= */ false,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ false);
+
+        // Set up the coordinated set relationship
+        when(mainDevice.getMemberDevice()).thenReturn(Set.of(memberDevice));
+
+        // Mock Car Audio state: inactive audio zone config for LE member address
+        CarAudioZoneConfigInfo inactiveMemberZoneConfig = createZoneConfig(
+                "zone_config_bluetooth_le_audio", memberAddress, "Galaxy Buds3 (D690)",
+                TYPE_BLE_HEADSET, /* isActive= */ true, /* isSelected= */ false);
+
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(deviceZoneConfig, inactiveMemberZoneConfig),
+                /* cachedDevices= */ List.of(mainDevice)
+        );
+
+        // Initial state
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+
+        // Tapping on the main device (D6:90) in the UI calls setUnicast(mainAddress)
+        mAudioRoutesManager.setUnicast(mainAddress);
+
+        // Verify that switchAudioZoneToConfig is called for inactiveMemberZoneConfig!
+        verify(mCarAudioManager).switchAudioZoneToConfig(
+                eq(inactiveMemberZoneConfig), any(), any());
     }
 
     private CarAudioZoneConfigInfo createZoneConfig(String name, String address,

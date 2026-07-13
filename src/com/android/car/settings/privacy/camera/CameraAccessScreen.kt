@@ -30,6 +30,7 @@ class CameraAccessScreen(context: Context) : PreferenceScreen(context) {
 
     init {
         registerPreference(CameraStateSwitchPreference(context))
+        registerPreference(CameraInfotainmentAppsPreference(context))
     }
 
     override fun getScreenKey(): String = screenKey

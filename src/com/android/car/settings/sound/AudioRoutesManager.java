@@ -1270,10 +1270,28 @@ public class AudioRoutesManager implements
                 builder.setState(cachedItem.getState());
             }
 
-            AudioRouteItem.AudioZoneConfigState audioZoneConfigState = activeConfigDevices.contains(
-                    device.getAddress())
-                    ? newAudioRoutes.get(device.getAddress()).getAudioZoneConfigState()
-                    : new AudioRouteItem.AudioZoneConfigState.Builder().build();
+            AudioRouteItem.AudioZoneConfigState audioZoneConfigState = null;
+            Set<CachedBluetoothDevice> memberDevices = device.getMemberDevice();
+            if (activeConfigDevices.contains(device.getAddress())) {
+                audioZoneConfigState = newAudioRoutes.get(device.getAddress())
+                        .getAudioZoneConfigState();
+            } else if (memberDevices != null) {
+                for (CachedBluetoothDevice member : memberDevices) {
+                    if (activeConfigDevices.contains(member.getAddress())) {
+                        LOG.i("[createAudioRoutes] member "
+                                + AudioRouteItem.redact(member.getAddress())
+                                + "'s active config mapped to main device "
+                                + AudioRouteItem.redact(device.getAddress()));
+                        audioZoneConfigState = newAudioRoutes.get(member.getAddress())
+                                .getAudioZoneConfigState();
+                        newAudioRoutes.remove(member.getAddress());
+                        break;
+                    }
+                }
+            }
+            if (audioZoneConfigState == null) {
+                audioZoneConfigState = new AudioRouteItem.AudioZoneConfigState.Builder().build();
+            }
             builder.setAudioZoneConfigState(audioZoneConfigState);
 
             boolean isReceivingBroadcast = false;
@@ -1348,10 +1366,30 @@ public class AudioRoutesManager implements
                         audioAttribute -> audioAttribute.getUsage() == mUsage);
                 // b/453538644 - Note that we are not checking device type, but just pick one
                 // matching address.
+                Set<String> validAddresses = new HashSet<>(Set.of(switchedRoute.getAddress()));
+                mBluetoothManager.getCachedDeviceManager().getCachedDevicesCopy().stream()
+                        .filter(device -> device.getAddress().equals(switchedRoute.getAddress()))
+                        .findFirst()
+                        .ifPresent(device -> {
+                            if (device.getMemberDevice() != null) {
+                                validAddresses.addAll(device.getMemberDevice().stream()
+                                        .map(CachedBluetoothDevice::getAddress).toList());
+                            }
+                        });
+
                 boolean hasCorrectAddress =
                         carVolumeGroupInfo.getAudioDeviceAttributes().stream().anyMatch(
-                                deviceAttribute -> switchedRoute.getAddress().equals(
-                                        deviceAttribute.getAddress()));
+                                deviceAttribute -> {
+                                    boolean isMatch = validAddresses.contains(
+                                            deviceAttribute.getAddress());
+                                    if (isMatch) {
+                                        LOG.i("[requestRouteSwitchInternal] matched address "
+                                                + AudioRouteItem.redact(
+                                                        deviceAttribute.getAddress())
+                                                + " for route " + switchedRoute.getName());
+                                    }
+                                    return isMatch;
+                                });
 
                 if (hasCorrectUsage && hasCorrectAddress && carAudioZoneConfigInfo.isActive()) {
                     if (carAudioZoneConfigInfo.isSelected()) {
