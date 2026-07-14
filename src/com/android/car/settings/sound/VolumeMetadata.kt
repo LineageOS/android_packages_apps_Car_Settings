@@ -72,6 +72,8 @@ class VolumeMetadata(
             else -> volumeItem.title
         }
 
+    override fun getHint(): Int = R.string.volume_slider_hint
+
     /**
      * Minimum volume index. If the CarAudioManager is not connected or available, defaults to 0.
      */
