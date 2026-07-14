@@ -229,24 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"ఆడియో స్ట్రీమ్ సెట్టింగ్‌లు"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"ఆడియో స్ట్రీమ్ QR కోడ్"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"QR కోడ్‌ను స్కాన్ చేసి కనెక్ట్ చేయండి"</string>
-    <!-- no translation found for audio_stream_qr_code_description (615794267400842630) -->
-    <skip />
-    <!-- no translation found for audio_stream_qr_code_password (516224312806379929) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_title (4169477248508492980) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_hint (690172643799178384) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_title (469165463012231211) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_hint (3889264617838016046) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_title (2440293114413061277) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_description (1461408320742116347) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_disabled_description (6514108634773868875) -->
-    <skip />
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"<xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g>‌ను వినడానికి, ఇతర వ్యక్తులు తమ Android డివైజ్‌కు అనుకూలమైన హెడ్‌ఫోన్స్‌ను కనెక్ట్ చేయవచ్చు. ఆపై, వారు ఈ QR కోడ్‌ను స్కాన్ చేయవచ్చు."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"పాస్‌వర్డ్: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"పేరు"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"స్ట్రీమ్ పేరును ఎంటర్ చేయండి"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"పాస్‌వర్డ్"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"పాస్‌వర్డ్‌ను ఎంటర్ చేయండి"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"అనుకూలతను (కంపాటిబిలిటీని) మెరుగుపరచండి"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"ఆడియో క్వాలిటీని తగ్గించి, వినికిడి ప‌రిక‌రాల వంటి కొన్ని డివైజ్‌ల‌ను కనెక్ట్ చేయడంలో సహాయపడుతుంది"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"సెట్టింగ్‌లను మార్చడానికి ఆడియో షేరింగ్‌ను ఆఫ్ చేయండి"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"బ్లూటూత్ జత చేయడానికి రిక్వెస్ట్‌"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"జత చేసి, కనెక్ట్ చేయి"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"బ్లూటూత్ పెయిరింగ్ కోడ్"</string>
@@ -494,6 +485,8 @@
     <string name="location_toggle_title" msgid="836779750812064601">"లొకేషన్‌ను ఉపయోగించండి"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"మీరు పేర్కొన్న ఏదైనా యాప్‌తో మీ కారు లొకేషన్‌ను ఉపయోగించండి."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"సమాచారంతో కూడిన వినోదం అందించే యాప్‌లు"</string>
+    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
+    <skip />
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"మీ లొకేషన్‌కు సంబంధించిన యాక్సెస్‌ను పొందటానికి యాప్‌లను అనుమతించండి"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"మీరు దీన్ని ఆఫ్ చేస్తే, డ్రైవర్ సహాయం కోసం అవసరమైన యాప్‌లు మినహా అన్ని యాప్‌ల కోసం ఇది లొకేషన్ యాక్సెస్‌ను తీసివేస్తుంది"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"మీరు దీన్ని ఆఫ్ చేస్తే, లొకేషన్ సమాచారంపై ఆధారపడే డ్రైవర్ సహాయ యాప్‌లు డిజేబుల్ చేయబడతాయి"</string>
@@ -740,6 +733,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"పాలసీ"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"మీ కారు తయారీదారుకు ఇప్పటికీ మీ కారు కెమెరా‌కు యాక్సెస్ ఉండవచ్చు"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"సమాచారంతో కూడిన వినోదం అందించే యాప్‌లు"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"ఫోటోలు తీయడానికి, వీడియోను రికార్డ్ చేయడానికి సమాచారంతో కూడిన వినోదం అందించే యాప్‌లను అనుమతించండి"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"అనుమతించినవి"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"అన్ని సమయాలలో అనుమతించండి"</string>

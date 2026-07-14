@@ -229,24 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Mipangilio ya mtiririko wa maudhui ya sauti"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"Msimbo wa QR wa mtiririko wa maudhui ya sauti"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Changanua msimbo wa QR ili uunganishe"</string>
-    <!-- no translation found for audio_stream_qr_code_description (615794267400842630) -->
-    <skip />
-    <!-- no translation found for audio_stream_qr_code_password (516224312806379929) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_title (4169477248508492980) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_hint (690172643799178384) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_title (469165463012231211) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_hint (3889264617838016046) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_title (2440293114413061277) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_description (1461408320742116347) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_disabled_description (6514108634773868875) -->
-    <skip />
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"Ili usikilize <xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g>, watu wengine wanaweza kuunganisha vipokea sauti vya kichwani vinavyooana na vifaa vyao vya Android. Wanaweza kuchanganua msimbo huu wa QR."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"Nenosiri: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"Jina"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"Weka jina la mtiririko"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"Nenosiri"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"Weka nenosiri"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"Kuboresha uoanifu"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"Husaidia baadhi ya vifaa, kama vile visaidizi vya kusikia, viunganishwe kwa kupunguza ubora wa sauti"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"Zima kipengele cha kusikiliza pamoja ili ubadilishe mipangilio"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Ombi la kuoanisha Bluetooth"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Oanisha kisha uunganishe"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Msimbo wa kuoanisha Bluetooth"</string>
@@ -494,6 +485,8 @@
     <string name="location_toggle_title" msgid="836779750812064601">"Tumia data ya mahali"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Tumia maelezo ya mahali gari lako lipo kwenye programu yoyote uliyobainisha."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Programu za habari na burudani"</string>
+    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
+    <skip />
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Ruhusu programu zifikie maelezo ya mahali ulipo"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Ukizima kipengle hiki, ufikiaji wa data ya mahali kwenye programu zote utaondolewa isipokuwa zile zinazohitajika katika usaidizi kwa dereva"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Ukizima kipengele hiki, programu za usaidizi kwa dereva zinazotegemea taarifa za mahali zitazimwa"</string>
@@ -740,6 +733,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Sera"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Huenda mtengenezaji wa gari lako bado ana uwezo wa kufikia kamera ya gari lako"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Programu za habari na burudani"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Ruhusu programu za habari na burudani zipige picha na kurekodi video"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Zilizoruhusiwa"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"Kila wakati"</string>

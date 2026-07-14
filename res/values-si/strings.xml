@@ -229,24 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"ශ්‍රව්‍ය ප්‍රවාහ සැකසීම්"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"ශ්‍රව්‍ය ප්‍රවාහ QR කේතය"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"සම්බන්ධ වීමට QR කේතය ස්කෑන් කරන්න"</string>
-    <!-- no translation found for audio_stream_qr_code_description (615794267400842630) -->
-    <skip />
-    <!-- no translation found for audio_stream_qr_code_password (516224312806379929) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_title (4169477248508492980) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_hint (690172643799178384) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_title (469165463012231211) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_hint (3889264617838016046) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_title (2440293114413061277) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_description (1461408320742116347) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_disabled_description (6514108634773868875) -->
-    <skip />
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"<xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> වෙත සවන් දීම සදහා, වෙනත් පුද්ගලයින්ට ඔවුන්ගේ Android උපාංගයට ගැළපෙන හෙඩ්ෆෝන් සම්බන්ධ කළ හැක. එවිට ඔවුන්ට මෙම QR කේතය ස්කෑන් කළ හැක."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"මුරපදය: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"නම"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"ප්‍රවාහයේ නම ඇතුළු කරන්න"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"මුරපදය"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"මුරපදය ඇතුළු කරන්න"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"ගැළපෙන බව වැඩි දියුණු කරන්න"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"ශ්‍රවණාධාර වැනි, සමහර උපාංග වලට ශ්‍රව්‍ය ගුණත්වය අඩු කිරීමෙන් සම්බන්ධ වීමට උදවු කරයි"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"සැකසීම් වෙනස් කිරීමට ශ්‍රව්‍ය බෙදාගැනීම ක්‍රියා විරහිත කරන්න"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"බ්ලූටූත් යුගලන ඉල්ලීම"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"යුගලනය සහ සබැඳීම"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"බ්ලූටූත් යුගල කේතය"</string>
@@ -494,6 +485,8 @@
     <string name="location_toggle_title" msgid="836779750812064601">"ස්ථානය භාවිත කරන්න"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"ඔබ සඳහන් කර ඇති ඕනෑම යෙදුමක් සමග ඔබේ මෝටර් රථයේ ස්ථානය භාවිතා කරන්න."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"තොරතුරු විනෝදාස්වාද යෙදුම්"</string>
+    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
+    <skip />
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"ඔබේ ස්ථානයට ප්‍රවේශ වීමට යෙදුම් වලට ඉඩ දෙන්න"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"ඔබ මෙය ක්‍රියාවිරහිත කරන්නේ නම්, එය රියැදුරු සහාය සඳහා අවශ්‍ය ඒවා හැර අනෙකුත් සියලු යෙදුම් සඳහා ස්ථාන ප්‍රවේශය ඉවත් කරනු ඇත"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"ඔබ මෙය ක්‍රියාවිරහිත කරන්නේ නම්, ස්ථාන තොරතුරු මත යැපෙන රියැදුරු සහායක යෙදුම් අබල කරනු ඇත"</string>
@@ -740,6 +733,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"ප්‍රතිපත්තිය"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"ඔබේ මෝටර් රථ නිෂ්පාදකයාට තවමත් ඔබේ මෝටර් රථයේ කැමරාවට ප්‍රවේශය තිබිය හැක"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"තොරතුරු විනෝදාස්වාද යෙදුම්"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"ඡායාරූප ගැනීමට සහ වීඩියෝ පටිගත කිරීමට තොරතුරු රසාස්වාදය යෙදුම්වලට ඉඩ දෙන්න"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"ඉඩ දුන්"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"සෑම විට ම"</string>

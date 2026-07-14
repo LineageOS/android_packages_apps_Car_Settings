@@ -229,24 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Աուդիո հոսքի կարգավորումներ"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"Աուդիո հոսքի QR կոդ"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Սկանավորեք QR կոդը՝ միանալու համար"</string>
-    <!-- no translation found for audio_stream_qr_code_description (615794267400842630) -->
-    <skip />
-    <!-- no translation found for audio_stream_qr_code_password (516224312806379929) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_title (4169477248508492980) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_hint (690172643799178384) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_title (469165463012231211) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_hint (3889264617838016046) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_title (2440293114413061277) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_description (1461408320742116347) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_disabled_description (6514108634773868875) -->
-    <skip />
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"<xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> սթրիմը լսելու համար մյուս մարդիկ կարող են համատեղելի ականջակալ միացնել իրենց սարքին։ Այնուհետև կարող են սկանավորել այս QR կոդը։"</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"Գաղտնաբառ՝ %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"Անվանում"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"Մուտքագրեք սթրիմի անվանումը"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"Գաղտնաբառ"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"Մուտքագրեք գաղտնաբառը"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"Բարելավել համատեղելիությունը"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"Օգնում է որոշ սարքերին (օր․՝ լսողական սարքերին) միանալ՝ նվազեցնելով ձայնի որակը"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"Կարգավորումները փոխելու համար անջատեք աուդիոյի փոխանցումը"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Bluetooth-ով զուգակցման հարցում"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Զուգակցել և միանալ"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Bluetooth-ով զուգակցման կոդ"</string>
@@ -494,6 +485,8 @@
     <string name="location_toggle_title" msgid="836779750812064601">"Օգտագործել տեղորոշումը"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Օգտագործեք մեքենայի տեղադրության տվյալները ձեր նշած ցանկացած հավելվածի հետ։"</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Տեղեկատվաժամանցային հավելվածներ"</string>
+    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
+    <skip />
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Թույլատրեք հավելվածներին օգտագործել ձեր տեղադրության տվյալները"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Եթե անջատեք այս կարգավորումը, տեղադրության հասանելիությունը կչեղարկվի բոլոր հավելվածների համար՝ բացառությամբ այն հավելվածների, որոնք անհրաժեշտ են վարորդին օգնելու համար"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Եթե անջատեք կարգավորումը, վարորդին օգնող հավելվածները, որոնք օգտագործում են տեղադրության տվյալները, չեն աշխատի"</string>
@@ -740,6 +733,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Գաղտնիություն"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Մեքենայի արտադրողին նախկինի պես կարող է հասանելի լինել ձեր մեքենայի տեսախցիկը"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Տեղեկատվաժամանցային հավելվածներ"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Թույլատրել տեղեկատվաժամանցային հավելվածներին լուսանկարներ և տեսագրումներ անել"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Թույլատրված"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"Միշտ"</string>
@@ -1044,7 +1038,7 @@
     <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Էկրանի ավտոմատացումը կարող է օգտագործել միայն այն հավելվածը, որը նշել եք որպես ձեր կանխադրված թվային օգնական։"</string>
     <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Հավելվածներ, որոնք թույլատրել եք"</string>
     <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"Դուք դեռ չեք թույլատրել <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածին օգտագործել էկրանի ավտոմատացումը որևէ հավելվածի հետ"</string>
-    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Երբ որևէ հավելված նշված է որպես ձեր կանխադրված թվային օգնական, այն կարող է տեսնել ձեր թույլատրած հավելվածների՝ էկրանին ցուցադրվող բովանդակությունը և փոխազդել այդ բովանդակության հետ՝ օգնելու ձեզ առաջադրանքներ կատարել։"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Երբ որևէ հավելված նշված է որպես ձեր կանխադրված թվային օգնական, այն կարող է տեսնել ձեր թույլատրած հավելվածների էկրանին ցուցադրվող բովանդակությունը և փոխազդել այդ բովանդակության հետ՝ օգնելու ձեզ առաջադրանքներ կատարել։"</string>
     <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"Երբ որևէ հավելված նշված է որպես կանխադրված թվային օգնական, այն կարող է տեսնել <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> հավելվածի էկրանին ցուցադրվող բովանդակությունը և փոխազդել այդ բովանդակության հետ՝ օգնելու ձեզ առաջադրանքներ կատարել։"</string>
     <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"Դուք չունեք հավելվածներ, որոնք կարող են օգտագործել էկրանի ավտոմատացումը <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> հավելվածի հետ"</string>
     <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"Դուք չունեք հավելվածներ, որոնք կարող են օգտագործել էկրանի ավտոմատացումը"</string>
@@ -1062,7 +1056,7 @@
     <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"Չթույլատրել"</string>
     <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"Էկրանի ավտոմատացման օգտագործում <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> հավելվածում"</string>
     <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"Թույլատրել <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածին տեսնել <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> հավելվածի բովանդակությունը և փոխազդել այդ բովանդակության հետ"</string>
-    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"Նույնիսկ եթե ընտրեք &lt;b&gt;Հարցնել ամեն անգամ&lt;/b&gt; կամ &lt;b&gt;Չթույլատրել&lt;/b&gt;, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածը նախկինի պես կկարողանա փոխազդել <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> հավելվածի հետ այլ եղանակներով։"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"Նույնիսկ եթե ընտրեք &lt;b&gt;Հարցնել ամեն անգամ&lt;/b&gt; կամ &lt;b&gt;Չթույլատրել&lt;/b&gt;, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածը, միևնույնն է, կկարողանա փոխազդել <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> հավելվածի հետ այլ եղանակներով։"</string>
     <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
     <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
     <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>

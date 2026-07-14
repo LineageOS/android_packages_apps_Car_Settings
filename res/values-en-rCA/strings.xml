@@ -485,6 +485,7 @@
     <string name="location_toggle_title" msgid="836779750812064601">"Use location"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Use your car’s location with any app you’ve specified."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Infotainment apps"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"Infotainment apps"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Allow apps to have access to your location"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"If you turn this off, it will remove location access for all apps except those needed for driver assistance"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"If you turn this off, driver assistance apps that rely on location information will be disabled"</string>
@@ -731,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Policy"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Your car manufacturer may still have access to your car’s camera"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Infotainment apps"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Allow infotainment apps to take pictures and record video"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Allowed"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"All the time"</string>

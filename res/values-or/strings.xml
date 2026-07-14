@@ -229,24 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"ଅଡିଓ ଷ୍ଟ୍ରିମ ସେଟିଂସ"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"ଅଡିଓ ଷ୍ଟ୍ରିମ QR କୋଡ"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"କନେକ୍ଟ କରିବା ପାଇଁ QR କୋଡକୁ ସ୍କାନ କରନ୍ତୁ"</string>
-    <!-- no translation found for audio_stream_qr_code_description (615794267400842630) -->
-    <skip />
-    <!-- no translation found for audio_stream_qr_code_password (516224312806379929) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_title (4169477248508492980) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_hint (690172643799178384) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_title (469165463012231211) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_hint (3889264617838016046) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_title (2440293114413061277) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_description (1461408320742116347) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_disabled_description (6514108634773868875) -->
-    <skip />
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"<xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g>କୁ ଶୁଣିବା ପାଇଁ ଅନ୍ୟ ଲୋକମାନେ କମ୍ପାଟିବଲ ହେଡଫୋନଗୁଡ଼ିକୁ ସେମାନଙ୍କ Android ଡିଭାଇସ ସହିତ କନେକ୍ଟ କରିପାରିବେ। ତା\'ପରେ ସେମାନେ ଏହି QR କୋଡକୁ ସ୍କାନ କରିପାରିବେ।"</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"ପାସୱାର୍ଡ: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"ନାମ"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"ଷ୍ଟ୍ରିମ ନାମ ଲେଖନ୍ତୁ"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"ପାସୱାର୍ଡ"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"ପାସୱାର୍ଡ ଲେଖନ୍ତୁ"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"କମ୍ପାଟିବିଲିଟୀକୁ ଉନ୍ନତ କରନ୍ତୁ"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"ଅଡିଓ ଗୁଣବତ୍ତା ହ୍ରାସ କରି ଶ୍ରବଣ ଯନ୍ତ୍ର ପରି କିଛି ଡିଭାଇସ କନେକ୍ଟ କରିବାରେ ସାହାଯ୍ୟ କରେ"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"ସେଟିଂସ ପରିବର୍ତ୍ତନ କରିବାକୁ ଅଡିଓ ସେୟାରିଂ ବନ୍ଦ କରନ୍ତୁ"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"ବ୍ଲୁଟୂଥ୍‍ ପେୟାର୍ କରିବା ପାଇଁ ଅନୁରୋଧ"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"ପେୟାର୍‌ ଓ ସଂଯୋଗ"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"ବ୍ଲୁଟୁଥ ପେୟାରିଂ କୋଡ୍"</string>
@@ -494,6 +485,8 @@
     <string name="location_toggle_title" msgid="836779750812064601">"ଲୋକେସନ୍ ବ୍ୟବହାର କରନ୍ତୁ"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"ଆପଣ ନିର୍ଦ୍ଦିଷ୍ଟ କରିଥିବା ଯେ କୌଣସି ଆପ ସହ ଆପଣଙ୍କ କାରର ଲୋକେସନକୁ ବ୍ୟବହାର କରନ୍ତୁ।"</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"ଇନଫୋଟେନମେଣ୍ଟ ଆପ୍ସ"</string>
+    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
+    <skip />
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"ଆପଣଙ୍କ ଲୋକେସନକୁ ଆକ୍ସେସ କରିବା ପାଇଁ ଆପ୍ସକୁ ଅନୁମତି ଦିଅନ୍ତୁ"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"ଯଦି ଆପଣ ଏହାକୁ ବନ୍ଦ କରନ୍ତି, ତେବେ ଡ୍ରାଇଭର ସହାୟତା ପାଇଁ ଆବଶ୍ୟକ ଆପ୍ସ ବ୍ୟତୀତ ଏହା ସମସ୍ତ ଆପ୍ସ ପାଇଁ ଲୋକେସନ ଆକ୍ସେସକୁ କାଢ଼ି ଦେବ"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"ଯଦି ଆପଣ ଏହାକୁ ବନ୍ଦ କରନ୍ତି, ତେବେ ଲୋକେସନ ସୂଚନା ଉପରେ ନିର୍ଭର କରୁଥିବା ଡ୍ରାଇଭର ସହାୟତା ଆପ୍ସ ଅକ୍ଷମ ହୋଇଯିବ"</string>
@@ -740,6 +733,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"ନୀତି"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"ଆପଣଙ୍କ କାର ନିର୍ମାତାଙ୍କ ପାଖରେ ଏବେ ବି ଆପଣଙ୍କ କାରର କେମେରାକୁ ଆକ୍ସେସ ଥାଇପାରେ"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"ଇନଫୋଟେନମେଣ୍ଟ ଆପ୍ସ"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"ଫଟୋ ଉଠାଇବା ଏବଂ ଭିଡିଓ ରେକର୍ଡ କରିବା ପାଇଁ ଇନଫୋଟେନମେଣ୍ଟ ଆପ୍ସକୁ ଅନୁମତି ଦିଅନ୍ତୁ"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"ଅନୁମତି ଦିଆଯାଇଛି"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"ସର୍ବଦା"</string>

@@ -229,24 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"অডিঅ’ ষ্ট্ৰীমৰ ছেটিং"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"অডিঅ’ ষ্ট্ৰীমৰ কিউআৰ ক’ড"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"সংযোগ কৰিবলৈ কিউআৰ ক’ডটো স্কেন কৰক"</string>
-    <!-- no translation found for audio_stream_qr_code_description (615794267400842630) -->
-    <skip />
-    <!-- no translation found for audio_stream_qr_code_password (516224312806379929) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_title (4169477248508492980) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_hint (690172643799178384) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_title (469165463012231211) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_hint (3889264617838016046) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_title (2440293114413061277) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_description (1461408320742116347) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_disabled_description (6514108634773868875) -->
-    <skip />
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"<xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> শুনিবলৈ, অন্য লোকসকলে নিজৰ Android ডিভাইচৰ সৈতে সুসংগত হেডফ’নসমূহ সংযোগ কৰিব পাৰে। তেওঁলোকে তাৰ পাছত এই কিউআৰ ক’ডটো স্কেন কৰিব পাৰে।"</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"পাছৱৰ্ড: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"নাম"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"ষ্ট্ৰীমৰ নাম দিয়ক"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"পাছৱৰ্ড"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"পাছৱৰ্ড দিয়ক"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"সুসংগতা উন্নত কৰক"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"শ্ৰৱণ যন্ত্ৰৰ দৰে কিছুমান ডিভাইচক সহায় কৰে, অডিঅ’ৰ মান কমাই সংযোগ কৰক"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"ছেটিং সলনি কৰিবলৈ অডিঅ’ শ্বেয়াৰিং অফ কৰক"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"ব্লুটুথ যোৰা লগোৱাৰ অনুৰোধ"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"পেয়াৰ আৰু সংযোগ কৰক"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"ব্লুটুথ যোৰ লগোৱা ক’ড"</string>
@@ -494,6 +485,8 @@
     <string name="location_toggle_title" msgid="836779750812064601">"অৱস্থান ব্যৱহাৰ কৰক"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"আপুনি নিৰ্দিষ্ট কৰা যিকোনো এপৰ সৈতে আপোনাৰ গাড়ীৰ অৱস্থান ব্যৱহাৰ কৰক।"</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"ইনফ’টেইনমেণ্ট এপ্‌সমূহ"</string>
+    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
+    <skip />
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"এপ্‌সমূহক আপোনাৰ অৱস্থানৰ এক্সেছ কৰিবলৈ অনুমতি দিয়ক"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"আপুনি যদি এইটো অফ কৰে, তেন্তে চালক সাহায্যৰ বাবে আৱশ্যক হোৱা এপৰ বাহিৰে এইটোৱে আটাইবোৰ এপৰ বাবে অৱস্থানৰ এক্সেছ আঁতৰাব"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"আপুনি যদি এইটো অফ কৰে, তেন্তে অৱস্থানৰ তথ্যৰ ওপৰত নিৰ্ভৰশীল চালকৰ সাহায্য এপ্‌সমূহ অক্ষম কৰা হ’ব"</string>
@@ -740,6 +733,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"নীতি"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"আপোনাৰ গাড়ীৰ নিৰ্মাতাৰ ওচৰত এতিয়াও আপোনাৰ গাড়ীৰ কেমেৰাৰ এক্সেছ থাকিব পাৰে"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"ইনফ’টেইনমেণ্ট এপ্‌সমূহ"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"ইনফ’টেইনমেণ্ট এপ্‌সমূহক ফট’ তুলিবলৈ আৰু ভিডিঅ’ ৰেকৰ্ড কৰিবলৈ অনুমতি দিয়ক"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"অনুমতি দিয়া হৈছে"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"সকলো সময়তে"</string>

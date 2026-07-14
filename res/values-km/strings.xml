@@ -229,24 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"ការកំណត់ការចាក់សំឡេងលើអ៊ីនធឺណិត"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"កូដ QR ការចាក់សំឡេងលើអ៊ីនធឺណិត"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"ស្កេនកូដ QR ដើម្បីភ្ជាប់"</string>
-    <!-- no translation found for audio_stream_qr_code_description (615794267400842630) -->
-    <skip />
-    <!-- no translation found for audio_stream_qr_code_password (516224312806379929) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_title (4169477248508492980) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_hint (690172643799178384) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_title (469165463012231211) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_hint (3889264617838016046) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_title (2440293114413061277) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_description (1461408320742116347) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_disabled_description (6514108634773868875) -->
-    <skip />
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"ដើម្បីស្ដាប់ <xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> អ្នកផ្សេងទៀតអាចភ្ជាប់កាសដែលត្រូវគ្នាទៅនឹងឧបករណ៍ Android របស់ពួកគេ។ បន្ទាប់មកពួកគេអាចស្កេនកូដ QR នេះបាន។"</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"ពាក្យ​សម្ងាត់៖ %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"ឈ្មោះ"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"បញ្ចូលឈ្មោះការផ្សាយ"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"ពាក្យសម្ងាត់"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"បញ្ចូល​ពាក្យ​សម្ងាត់"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"ធ្វើឱ្យភាពត្រូវគ្នាប្រសើរឡើង"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"ជួយឧបករណ៍មួយចំនួន ដូចជាឧបករណ៍ជំនួយការស្ដាប់ ភ្ជាប់ដោយកាត់បន្ថយគុណភាពសំឡេង"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"បិទការស្ដាប់សំឡេងរួមគ្នា ដើម្បីផ្លាស់ប្ដូរការកំណត់"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"សំណើ​ផ្គូផ្គង​តាម​ប៊្លូធូស"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"ផ្គូផ្គង និងភ្ជាប់"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"លេខកូដផ្គូផ្គងប៊្លូធូស"</string>
@@ -494,6 +485,8 @@
     <string name="location_toggle_title" msgid="836779750812064601">"ប្រើទីតាំង"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"ប្រើទីតាំងរថយន្តរបស់អ្នកតាមរយៈកម្មវិធីណាមួយដែលអ្នកបានបញ្ជាក់។"</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"កម្មវិធីព័ត៌មាននិងកម្សាន្ត"</string>
+    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
+    <skip />
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"អនុញ្ញាតឱ្យកម្មវិធីមានសិទ្ធិចូលប្រើទីតាំងរបស់អ្នក"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"ប្រសិនបើបិទ​ទីតាំងនេះ វានឹងដកសិទ្ធិចូលប្រើទីតាំង​សម្រាប់កម្មវិធីទាំងអស់ លើកលែងតែ​កម្មវិធីដែលត្រូវការ​មុខងារជំនួយអ្នកបើកបរ"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"ប្រសិនបើអ្នក​បិទមុខងារនេះ កម្មវិធីជំនួយ​អ្នកបើកបរ​ដែលផ្អែកលើ​ព័ត៌មានទីតាំងនឹង​ត្រូវបានបិទ"</string>
@@ -740,6 +733,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"គោលការណ៍"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"ក្រុមហ៊ុនផលិតរថយន្តរបស់អ្នកអាចនៅតែមានសិទ្ធិចូលប្រើកាមេរ៉ារថយន្តរបស់អ្នក"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"កម្មវិធីព័ត៌មាននិងកម្សាន្ត"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"អនុញ្ញាតឱ្យកម្មវិធីព័ត៌មាននិងកម្សាន្តថតរូបភាព និងថតវីដេអូ"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"បាន​អនុញ្ញាត"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"គ្រប់ពេល"</string>
