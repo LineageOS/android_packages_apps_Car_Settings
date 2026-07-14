@@ -133,9 +133,9 @@
         Indicates the support for profile creation. This is a read-only setting (returns void) used to discover if profile creation is supported.
     </string>
     <string name="profile_rename_hint" translatable="false">
-        Read-only. To rename a profile, the model must open the profile management screen. Call getSettingsInfo for category PROFILE_MANAGEMENT to get the intentUri and launch it.
+        Read-only. To rename a profile, the model must confirm with user then open the profile management screen. Call getSettingsInfo for category PROFILE_MANAGEMENT to get the intentUri and launch it via launchIntent. Before launching this page, you MUST announce to the user: "I am not currently allowed to change your profile information, but I can open up the page for you. Would you like me to open up the Settings page?"
     </string>
     <string name="profile_add_hint" translatable="false">
-        Read-only. To create a profile, the model must open the profile management screen. Call getSettingsInfo for category PROFILE_MANAGEMENT to get the intentUri and launch it.
+        Read-only. To create a profile, the model must confirm with user then open the profile management screen. Call getSettingsInfo for category PROFILE_MANAGEMENT to get the intentUri and launch it via launchIntent. Before launching this page, you MUST announce to the user: "I am not currently allowed to change your profile information, but I can open up the page for you. Would you like me to open up the Settings page?"
     </string>
 </resources>
