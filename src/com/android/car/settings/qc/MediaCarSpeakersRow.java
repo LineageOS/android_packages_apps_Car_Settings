@@ -20,6 +20,7 @@ import static com.android.car.qc.QCItem.QC_TYPE_ACTION_BUTTON;
 import static com.android.car.settings.qc.SettingsQCRegistry.MEDIA_CAR_SPEAKERS_URI;
 
 import android.app.PendingIntent;
+import android.car.media.CarAudioManager;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.Icon;
@@ -29,6 +30,7 @@ import com.android.car.qc.QCActionItem;
 import com.android.car.qc.QCItem;
 import com.android.car.qc.QCList;
 import com.android.car.qc.QCRow;
+import com.android.car.settings.CarSettingsApplication;
 import com.android.car.settings.Flags;
 import com.android.car.settings.R;
 import com.android.car.settings.common.SubSettingsActivity;
@@ -50,6 +52,11 @@ public class MediaCarSpeakersRow extends SettingsQCItem {
             return null;
         }
         if (isHiddenForZone()) {
+            return null;
+        }
+        CarAudioManager carAudioManager = getCarAudioManager();
+        if (carAudioManager == null || !carAudioManager.isAudioFeatureEnabled(
+                CarAudioManager.AUDIO_FEATURE_DYNAMIC_ROUTING)) {
             return null;
         }
         QCActionItem button = new QCActionItem.Builder(QC_TYPE_ACTION_BUTTON)
@@ -86,5 +93,10 @@ public class MediaCarSpeakersRow extends SettingsQCItem {
     @Override
     Class getBackgroundWorkerClass() {
         return null;
+    }
+
+    private CarAudioManager getCarAudioManager() {
+        return ((CarSettingsApplication) getContext().getApplicationContext())
+                .getCarAudioManager();
     }
 }
