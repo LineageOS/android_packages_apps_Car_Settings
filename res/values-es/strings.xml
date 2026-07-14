@@ -229,7 +229,24 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Ajustes del stream de audio"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"Código QR del stream de audio"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Escanea el código QR para conectarte"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"Para escuchar el stream de audio, otras personas pueden conectar auriculares compatibles a sus dispositivos Android. Después, podrán escanear este código QR."</string>
+    <!-- no translation found for audio_stream_qr_code_description (615794267400842630) -->
+    <skip />
+    <!-- no translation found for audio_stream_qr_code_password (516224312806379929) -->
+    <skip />
+    <!-- no translation found for audio_sharing_stream_name_title (4169477248508492980) -->
+    <skip />
+    <!-- no translation found for audio_sharing_stream_name_hint (690172643799178384) -->
+    <skip />
+    <!-- no translation found for audio_sharing_stream_password_title (469165463012231211) -->
+    <skip />
+    <!-- no translation found for audio_sharing_stream_password_hint (3889264617838016046) -->
+    <skip />
+    <!-- no translation found for audio_sharing_stream_compatibility_title (2440293114413061277) -->
+    <skip />
+    <!-- no translation found for audio_sharing_stream_compatibility_description (1461408320742116347) -->
+    <skip />
+    <!-- no translation found for audio_sharing_stream_compatibility_disabled_description (6514108634773868875) -->
+    <skip />
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Solicitud de emparejamiento por Bluetooth"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Sincronizar y conectar"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Código de emparejamiento por Bluetooth"</string>
@@ -1027,7 +1044,7 @@
     <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Solo la aplicación que hayas definido como tu asistente digital predeterminado puede usar la automatización de pantalla."</string>
     <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Aplicaciones que has permitido"</string>
     <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"Aún no has permitido que <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> use la automatización de pantalla con ninguna aplicación"</string>
-    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Si configuras una aplicación como tu asistente digital predeterminado, podrá ver el contenido de la pantalla de las aplicaciones que hayas autorizado e interactuar con él para ayudarte a completar tareas."</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Si configuras una aplicación como tu asistente digital predeterminado, podrá ver e interactuar con el contenido de la pantalla de las aplicaciones que hayas autorizado para ayudarte a completar tareas."</string>
     <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"Si configuras una aplicación como tu asistente digital predeterminado, podrá ver e interactuar con <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> para ayudarte a completar tareas."</string>
     <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"No tienes ninguna aplicación que pueda usar la automatización de pantalla con <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
     <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"No tienes ninguna aplicación que pueda usar la automatización de pantalla"</string>

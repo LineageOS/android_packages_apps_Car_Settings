@@ -63,13 +63,13 @@ class AgentAppFunctionAccessPreferenceControllerTest {
 
     @Test
     fun isValidPackage_returnsTrue_whenPackageIsValidAgent() {
-        whenever(mockAppInteractionManager.validAgents).thenReturn(listOf(testPackageName))
+        whenever(mockAppInteractionManager.agentPackageNames).thenReturn(listOf(testPackageName))
         assertThat(preferenceController.isValidPackage(testPackageName)).isTrue()
     }
 
     @Test
     fun isValidPackage_returnsFalse_whenPackageIsNotValidAgent() {
-        whenever(mockAppInteractionManager.validAgents).thenReturn(emptyList())
+        whenever(mockAppInteractionManager.agentPackageNames).thenReturn(emptyList())
         assertThat(preferenceController.isValidPackage(testPackageName)).isFalse()
     }
 

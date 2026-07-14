@@ -55,7 +55,7 @@ public class AudioRouteController extends PreferenceController<Preference> {
 
     @Override
     protected int getDefaultAvailabilityStatus() {
-        if (Flags.newAudioRoutingUi()) {
+        if (Flags.newAudioRoutingUi() && isAudioRoutingEnabled()) {
             return AVAILABLE;
         }
         return CONDITIONALLY_UNAVAILABLE;
@@ -73,8 +73,17 @@ public class AudioRouteController extends PreferenceController<Preference> {
         getPreference().setSummary(getActiveDeviceName());
     }
 
+    @VisibleForTesting
+    boolean isAudioRoutingEnabled() {
+        return mCarAudioManager != null && mCarAudioManager.isAudioFeatureEnabled(
+                CarAudioManager.AUDIO_FEATURE_DYNAMIC_ROUTING);
+    }
+
     @Nullable
     private String getActiveDeviceName() {
+        if (!isAudioRoutingEnabled()) {
+            return null;
+        }
         AudioDeviceInfo output = mCarAudioManager.getOutputDeviceForUsage(mAudioZone, mMediaUsage);
         if (output != null && output.getProductName() != null) {
             // special character % is used during string formatting for preference summaries and
