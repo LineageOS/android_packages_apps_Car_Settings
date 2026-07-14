@@ -63,13 +63,14 @@ class TargetAppFunctionAccessPreferenceControllerTest {
 
     @Test
     fun isValidPackage_returnsTrue_whenPackageIsInValidTargets() {
-        whenever(mockAppInteractionManager.validTargets).thenReturn(listOf(testPackageName))
+        whenever(mockAppInteractionManager.getTargetAccessFlags(testPackageName))
+            .thenReturn(mapOf(testPackageName to 0))
         assertThat(preferenceController.isValidPackage(testPackageName)).isTrue()
     }
 
     @Test
     fun isValidPackage_returnsFalse_whenPackageIsNotInValidTargets() {
-        whenever(mockAppInteractionManager.validTargets).thenReturn(emptyList())
+        whenever(mockAppInteractionManager.getTargetAccessFlags(testPackageName)).thenReturn(null)
         assertThat(preferenceController.isValidPackage(testPackageName)).isFalse()
     }
 

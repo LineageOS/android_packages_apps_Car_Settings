@@ -50,6 +50,6 @@ class TargetAppFunctionAccessPreferenceController @JvmOverloads constructor(
     override val action: String = AppInteractionManager.ACTION_MANAGE_TARGET_APP_INTERACTION_ACCESS
 
     override fun isValidPackage(packageName: String): Boolean {
-        return appInteractionManager?.validTargets?.contains(packageName) ?: false
+        return appInteractionManager?.getTargetAccessFlags(packageName) != null
     }
 }

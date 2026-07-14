@@ -50,6 +50,6 @@ class AgentAppFunctionAccessPreferenceController @JvmOverloads constructor(
     override val action: String = AppInteractionManager.ACTION_MANAGE_AGENT_APP_INTERACTION_ACCESS
 
     override fun isValidPackage(packageName: String): Boolean {
-        return appInteractionManager?.validAgents?.contains(packageName) ?: false
+        return appInteractionManager?.agentPackageNames?.contains(packageName) ?: false
     }
 }
