@@ -23,6 +23,7 @@ import static com.android.car.settings.enterprise.EnterpriseUtils.onClickWhileDi
 
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
+import android.os.SystemProperties;
 import android.os.UserManager;
 
 import androidx.annotation.VisibleForTesting;
@@ -34,8 +35,12 @@ import com.android.car.settings.bluetooth.togglestate.BluetoothProfileStore;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
 import com.android.car.settings.preferenceservice.preference.ExportedPreference;
+import com.android.settingslib.bluetooth.A2dpProfile;
+import com.android.settingslib.bluetooth.CachedBluetoothDevice;
+import com.android.settingslib.bluetooth.LeAudioProfile;
 import com.android.settingslib.bluetooth.LocalBluetoothManager;
 import com.android.settingslib.bluetooth.LocalBluetoothProfile;
+import com.android.settingslib.bluetooth.LocalBluetoothProfileManager;
 
 /**
  * Displays toggles for Bluetooth profiles supported by a device. Toggling a profile on will set it
@@ -45,23 +50,71 @@ import com.android.settingslib.bluetooth.LocalBluetoothProfile;
 public class BluetoothDeviceProfilesPreferenceController extends
         BluetoothDevicePreferenceController<PreferenceGroup> {
 
+    private static final String ENABLE_DUAL_MODE_AUDIO = "persist.bluetooth.enable_dual_mode_audio";
+
     private final Preference.OnPreferenceChangeListener mProfileChangeListener =
             (preference, newValue) -> {
                 boolean isChecked = (boolean) newValue;
                 BluetoothDeviceProfilePreference profilePref =
                         (BluetoothDeviceProfilePreference) preference;
                 LocalBluetoothProfile profile = profilePref.getProfile();
-                ExportedPreference exportedPref = getExportedPreference(profile);
-                if (exportedPref != null) {
-                    String dynamicKey = BluetoothProfileStore.getKeyForDevice(
-                            exportedPref.getKey(), profilePref.getCachedDevice().getAddress());
-                    exportedPref.getPreferenceStorage().setValue(
-                            dynamicKey, Boolean.class, isChecked);
-                } else {
-                    profile.setEnabled(profilePref.getCachedDevice().getDevice(), isChecked);
+
+                // Only when enabling a profile do we disable other profiles. This allows both LE
+                // Audio and A2DP to be disabled simultaneously.
+                if (profile instanceof LeAudioProfile) {
+                    boolean dualModeEnabled =
+                            SystemProperties.getBoolean(ENABLE_DUAL_MODE_AUDIO, false);
+                    LocalBluetoothProfileManager profileManager =
+                            getBluetoothManager().getProfileManager();
+
+                    if (isChecked && !dualModeEnabled) {
+                        setProfileEnabled(
+                                profilePref.getCachedDevice(),
+                                profileManager.getA2dpProfile(),
+                                false);
+                    }
+
+                    setProfileEnabled(
+                            profilePref.getCachedDevice(),
+                            profileManager.getLeAudioBroadcastAssistantProfile(),
+                            isChecked);
+                } else if (profile instanceof A2dpProfile) {
+                    boolean dualModeEnabled =
+                            SystemProperties.getBoolean(ENABLE_DUAL_MODE_AUDIO, false);
+                    LocalBluetoothProfileManager profileManager =
+                            getBluetoothManager().getProfileManager();
+
+                    if (isChecked && !dualModeEnabled) {
+                        setProfileEnabled(
+                                profilePref.getCachedDevice(),
+                                profileManager.getLeAudioProfile(),
+                                false);
+                        setProfileEnabled(
+                                profilePref.getCachedDevice(),
+                                profileManager.getLeAudioBroadcastAssistantProfile(),
+                                false);
+                    }
                 }
+                setProfileEnabled(profilePref.getCachedDevice(), profile, isChecked);
                 return true;
             };
+
+    private void setProfileEnabled(
+            CachedBluetoothDevice cachedDevice, LocalBluetoothProfile profile, boolean enabled) {
+        if (cachedDevice == null || profile == null) {
+            return;
+        }
+
+        ExportedPreference exportedPref = getExportedPreference(profile);
+        if (exportedPref != null) {
+            String dynamicKey = BluetoothProfileStore.getKeyForDevice(
+                    exportedPref.getKey(), cachedDevice.getAddress());
+            exportedPref.getPreferenceStorage().setValue(
+                    dynamicKey, Boolean.class, enabled);
+        } else {
+            profile.setEnabled(cachedDevice.getDevice(), enabled);
+        }
+    }
 
     private ExportedPreference getExportedPreference(LocalBluetoothProfile profile) {
         String baseKey = getBaseKeyForProfile(profile);
