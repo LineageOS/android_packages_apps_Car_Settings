@@ -20,6 +20,7 @@ import android.content.Context
 import com.android.car.settings.R
 import com.android.car.settings.preferenceservice.ItemizableStore
 import com.android.car.settings.preferenceservice.PreferenceScreenRegistry
+import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategory
 
 /**
  * Delegate that handles Notification-related settings by reusing core PreferenceControllers.

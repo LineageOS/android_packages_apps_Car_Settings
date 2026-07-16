@@ -22,6 +22,7 @@ import com.android.car.settings.preferenceservice.ItemizableStore
 import com.android.car.settings.preferenceservice.PreferenceScreenRegistry
 import com.android.car.settings.preferenceservice.preference.BasePreferenceMetadata
 import com.android.car.settings.preferenceservice.preference.ExportedPreference
+import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategory
 import com.android.settingslib.datastore.KeyValueStore
 import java.util.Locale
 
