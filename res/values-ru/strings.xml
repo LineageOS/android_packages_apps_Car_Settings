@@ -229,24 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Настройки аудиопотока"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"QR-код аудиопотока"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Сканировать QR-код для подключения"</string>
-    <!-- no translation found for audio_stream_qr_code_description (615794267400842630) -->
-    <skip />
-    <!-- no translation found for audio_stream_qr_code_password (516224312806379929) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_title (4169477248508492980) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_hint (690172643799178384) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_title (469165463012231211) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_hint (3889264617838016046) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_title (2440293114413061277) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_description (1461408320742116347) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_disabled_description (6514108634773868875) -->
-    <skip />
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"Чтобы слушать аудиопоток \"<xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g>\", другие пользователи могут подключить совместимые наушники к своим устройствам Android, отсканировав QR-код."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"Пароль: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"Название"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"Укажите название трансляции"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"Пароль"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"Введите пароль"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"Улучшить совместимость"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"Снизить качество звука, чтобы некоторым устройствам, например слуховым аппаратам, было проще подключаться"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"Чтобы изменить настройки, отключите передачу аудио"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Запрос на подключение через Bluetooth"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Установить соединение и подключить"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Код подключения через Bluetooth"</string>
@@ -494,6 +485,8 @@
     <string name="location_toggle_title" msgid="836779750812064601">"Использовать данные о местоположении"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Использовать данные о местоположении автомобиля в указанных приложениях"</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Информационно-развлекательные приложения"</string>
+    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
+    <skip />
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Разрешить приложениям доступ к данным о местоположении"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Если вы отключите этот параметр, данные о местоположении будут доступны только приложениям для помощи водителю."</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Если вы отключите этот параметр, приложения для помощи водителю, которым необходимы данные о местоположении, работать не будут."</string>
@@ -740,6 +733,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Политика конфиденциальности"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"У производителя автомобиля все ещё может быть доступ к камере вашего автомобиля."</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Информация и развлечения"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Разрешить информационно-развлекательным приложениям снимать фото и видео"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Разрешено"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"Всегда"</string>
@@ -1073,7 +1067,7 @@
     <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"Разрешать всегда"</string>
     <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"Запретить"</string>
     <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"Использование автоматических действий в приложении \"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>\""</string>
-    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"Разрешить сервису \"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>\" просматривать содержимое экрана и взаимодействовать с ним в приложении \"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>\""</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"Разрешить приложению \"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>\" просматривать содержимое экрана приложения \"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>\" и взаимодействовать с ним"</string>
     <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"Даже если вы выберете &lt;b&gt;Спрашивать каждый раз&lt;/b&gt; или &lt;b&gt;Запретить&lt;/b&gt;, сервис \"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>\" все равно сможет взаимодействовать с приложением \"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>\" другими способами."</string>
     <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
     <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>

@@ -229,24 +229,17 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"ऑडियो स्ट्रीम की सेटिंग"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"ऑडियो स्ट्रीम का क्यूआर कोड"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"कनेक्ट करने के लिए क्यूआर कोड स्कैन करें"</string>
-    <!-- no translation found for audio_stream_qr_code_description (615794267400842630) -->
-    <skip />
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"<xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> सुनने के लिए, अन्य लोग अपने Android डिवाइस के साथ काम करने वाले हेडफ़ोन कनेक्ट कर सकते हैं. इसके बाद, वे इस क्यूआर कोड को स्कैन कर सकते हैं."</string>
+    <!-- String.format failed for translation -->
     <!-- no translation found for audio_stream_qr_code_password (516224312806379929) -->
     <skip />
-    <!-- no translation found for audio_sharing_stream_name_title (4169477248508492980) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_hint (690172643799178384) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_title (469165463012231211) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_hint (3889264617838016046) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_title (2440293114413061277) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_description (1461408320742116347) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_disabled_description (6514108634773868875) -->
-    <skip />
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"नाम"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"स्ट्रीम का नाम डालें"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"पासवर्ड"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"पासवर्ड डालें"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"साथ काम करने की क्षमता बढ़ाएं"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"इससे ऑडियो की क्वालिटी कम करके, कान की मशीन जैसे कुछ डिवाइसों को कनेक्ट करने में मदद मिलती है"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"सेटिंग बदलने के लिए, ऑडियो शेयर करने की सुविधा को बंद करें"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"ब्लूटूथ के ज़रिए जोड़ने का अनुरोध किया गया"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"दूसरे डिवाइस से जोड़ें और कनेक्‍ट करें"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"ब्‍लूटूथ के ज़रिए जोड़ने के लिए कोड"</string>
@@ -494,6 +487,8 @@
     <string name="location_toggle_title" msgid="836779750812064601">"जगह की जानकारी का इस्तेमाल करें"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"अपने चुने हुए किसी ऐप्लिकेशन के साथ कार की जगह की जानकारी का इस्तेमाल करें."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"मनोरंजन और जानकारी देने वाले ऐप्लिकेशन"</string>
+    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
+    <skip />
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"ऐप्लिकेशन को अपने डिवाइस की जगह की जानकारी ऐक्सेस करने की अनुमति दें"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"इसे बंद करने पर, ड्राइवर की सुरक्षा में मदद करने की सुविधाओं वाले ऐप्लिकेशन को छोड़कर, दूसरा कोई भी ऐप्लिकेशन जगह की जानकारी ऐक्सेस नहीं कर पाएगा"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"इसे बंद करने पर, ड्राइवर की सुरक्षा में मदद करने की सुविधाओं वाले वे ऐप्लिकेशन बंद हो जाएंगे जो जगह की जानकारी का इस्तेमाल करते हैं"</string>
@@ -740,6 +735,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"नीति"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"ऐसा हो सकता है कि आपकी कार के मैन्युफ़ैक्चरर के पास, अब भी आपकी कार के कैमरे का ऐक्सेस हो"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"सूचना और मनोरंजन की सुविधा वाले ऐप्लिकेशन"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"सूचना और मनोरंजन की सुविधा देने वाले ऐप्लिकेशन को फ़ोटो खींचने और वीडियो रिकॉर्ड करने की अनुमति दें"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"अनुमति है"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"हर समय"</string>

@@ -46,4 +46,9 @@
     <string name="display_theme_selection_hint" translatable="false">
         Use this property to read and set the display theme mode. Set to 0 for Auto/Sensor mode (dynamic adjustment), 1 for Day mode, and 2 for Night mode.
     </string>
+
+    <!-- ScreenCategory: SOUND -->
+    <string name="volume_slider_hint" translatable="false">
+        This is a seekbar/slider that supports integer values within the defined range. Setting an integer value will update the slider position. Note: If the user asks to adjust a specific volume type (e.g., alarm, ringtone, navigation, or call volume) that is not listed in these available sound settings, inform them that it is not separately adjustable on their vehicle configuration, and ask if they would like to adjust one of the available volume settings instead.
+    </string>
 </resources>

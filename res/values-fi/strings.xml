@@ -113,7 +113,7 @@
     <string name="wifi_ip_address" msgid="3128140627890954061">"IP-osoite"</string>
     <string name="show_password" msgid="2074628020371139240">"Näytä salasana"</string>
     <string name="default_network_name_summary" msgid="8148402439232464276">"Lisää verkon nimi"</string>
-    <string name="default_password_summary" msgid="8789594645836902982">"Syötä salasana"</string>
+    <string name="default_password_summary" msgid="8789594645836902982">"Lisää salasana"</string>
     <string name="access_point_tag_key" msgid="1517143378973053337">"access_point_tag_key"</string>
   <string-array name="wifi_signals">
     <item msgid="4897376984576812606">"Heikko"</item>
@@ -229,24 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Audiostriimin asetukset"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"Audiostriimin QR-koodi"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Yhdistä skannaamalla QR-koodi"</string>
-    <!-- no translation found for audio_stream_qr_code_description (615794267400842630) -->
-    <skip />
-    <!-- no translation found for audio_stream_qr_code_password (516224312806379929) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_title (4169477248508492980) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_hint (690172643799178384) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_title (469165463012231211) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_hint (3889264617838016046) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_title (2440293114413061277) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_description (1461408320742116347) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_disabled_description (6514108634773868875) -->
-    <skip />
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"Jos muut haluavat kuunnella audiota, jota <xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> toistaa, he voivat yhdistää yhteensopivat kuulokkeet Android-laitteeseen. Sen jälkeen he voivat skannata QR-koodin."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"Salasana: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"Nimi"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"Lisää striimin nimi"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"Salasana"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"Lisää salasana"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"Paranna yhteensopivuutta"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"Auttaa kuulolaitteita ja muita laitteita yhteyksien muodostamisessa heikentämällä äänenlaatua"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"Laita audionjako pois päältä, niin voit muuttaa asetuksia"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Bluetooth-laiteparipyyntö"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Muodosta laitepari ja yhdistä"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Bluetooth-laiteparikoodi"</string>
@@ -494,6 +485,8 @@
     <string name="location_toggle_title" msgid="836779750812064601">"Käytä sijaintia"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Käytä autosi sijaintia millä tahansa haluamallasi sovelluksella."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Infotainment-sovellukset"</string>
+    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
+    <skip />
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Salli sovelluksille pääsy sijaintiisi"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Jos laitat sijainnin pois päältä, pääsy siihen poistetaan kaikilta sovelluksilta, jotka eivät tarvitse sijaintia ajoavustimeen"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Jos laitat tämän pois päältä, sijaintia käyttävät ajoavustinsovellukset poistetaan käytöstä"</string>
@@ -740,6 +733,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Käytäntö"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Autosi valmistajalla saattaa yhä olla pääsy autosi kameraan"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Infotainment-sovellukset"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Salli, että infotainment-sovellukset ottavat kuvia ja kuvaavat videoita"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Sallittu"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"Aina"</string>
