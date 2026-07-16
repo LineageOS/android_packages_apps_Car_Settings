@@ -229,24 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Nastavení zvukového streamu"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"QR kód zvukového streamu"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Připojte se naskenováním QR kódu"</string>
-    <!-- no translation found for audio_stream_qr_code_description (615794267400842630) -->
-    <skip />
-    <!-- no translation found for audio_stream_qr_code_password (516224312806379929) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_title (4169477248508492980) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_hint (690172643799178384) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_title (469165463012231211) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_hint (3889264617838016046) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_title (2440293114413061277) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_description (1461408320742116347) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_disabled_description (6514108634773868875) -->
-    <skip />
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"Další lidé můžou stream <xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> poslouchat tak, že ke svému zařízení Android připojí kompatibilní sluchátka a poté naskenují tento QR kód."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"Heslo: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"Název"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"Zadejte název streamu"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"Heslo"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"Zadejte heslo"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"Zlepšit kompatibilitu"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"Pomáhá s připojením některých zařízení (například sluchadel) tím, že snižuje kvalitu zvuku"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"Pokud chcete změnit nastavení, vypněte sdílení zvuku"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Požadavek na párování zařízení Bluetooth"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Párovat a připojit"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Párovací kód Bluetooth"</string>
@@ -494,6 +485,8 @@
     <string name="location_toggle_title" msgid="836779750812064601">"Používat polohu"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Poloha auta se bude používat pro vybrané aplikace."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Informační a zábavní aplikace"</string>
+    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
+    <skip />
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Povolit aplikacím přístup k vaší poloze"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Pokud tuto možnost vypnete, o přístup k poloze přijdou všechny aplikace (kromě aplikací nezbytných k asistenci pro řidiče)"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Pokud tuto možnost vypnete, budou deaktivovány funkce asistence pro řidiče, které vyžadují údaje o poloze."</string>
@@ -740,6 +733,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Zásady"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Výrobce auta může mít k jeho kameře přístup i nadále"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Informační a zábavní aplikace"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Povolit informačním a zábavním aplikacím fotit a nahrávat videa?"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Povoleno"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"Neustále"</string>

@@ -229,24 +229,17 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"ऑडिओ स्ट्रीमची सेटिंग्ज"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"ऑडिओ स्ट्रीमचा QR कोड"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"कनेक्ट करण्यासाठी QR कोड स्कॅन करा"</string>
-    <!-- no translation found for audio_stream_qr_code_description (615794267400842630) -->
-    <skip />
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"<xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> ऐकण्यासाठी, इतर लोक त्यांच्या Android डिव्हाइसशी कंपॅटिबल हेडफोन कनेक्ट करू शकतात. त्यानंतर ते हा QR कोड स्कॅन करू शकतात."</string>
+    <!-- String.format failed for translation -->
     <!-- no translation found for audio_stream_qr_code_password (516224312806379929) -->
     <skip />
-    <!-- no translation found for audio_sharing_stream_name_title (4169477248508492980) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_hint (690172643799178384) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_title (469165463012231211) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_hint (3889264617838016046) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_title (2440293114413061277) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_description (1461408320742116347) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_disabled_description (6514108634773868875) -->
-    <skip />
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"नाव"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"स्ट्रीमचे नाव एंटर करा"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"पासवर्ड"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"पासवर्ड एंटर करा"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"कंपॅटिबिलिटीमध्ये सुधारणा करा"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"श्रवणयंत्रांसारख्या काही डिव्हाइसना ऑडिओ गुणवत्ता कमी करून कनेक्ट करण्यास मदत करते"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"सेटिंग्ज बदलण्यासाठी ऑडिओ शेअरिंग बंद करा"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"ब्लूटूथ पेअरिंग विनंती"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"पेअर करा आणि कनेक्ट करा"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"ब्लूटूथ पेअरिंग कोड"</string>
@@ -494,6 +487,8 @@
     <string name="location_toggle_title" msgid="836779750812064601">"स्थान वापरा"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"तुम्ही नमूद केलेल्या कोणत्याही अ‍ॅपसह तुमच्या कारचे स्थान वापरा."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"इन्फोटेनमेंट अ‍ॅप्स"</string>
+    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
+    <skip />
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"ॲप्सना तुमचे स्थान अ‍ॅक्सेस करण्याची अनुमती द्या"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"तुम्ही हे बंद केल्यास, ड्रायव्हर साहाय्यसाठी आवश्यक असलेली अ‍ॅप्स वगळता सर्व ॲप्सचा स्थान अ‍ॅक्सेस काढून टाकला जाईल"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"तुम्ही हे बंद केल्यास, स्थान माहितीवर अवलंबून असलेली ड्रायव्हर साहाय्य ॲप्स बंद केली जातील"</string>
@@ -740,6 +735,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"धोरण"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"तुमच्या कारच्या निर्मात्याला अजूनही तुमच्या कारच्या कॅमेराचा अ‍ॅक्सेस असू शकतो"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"इन्फोटेनमेंट अ‍ॅप्स"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"फोटो घेण्यासाठी आणि व्हिडिओ रेकॉर्ड करण्यासाठी इन्फोटेनमेंट अ‍ॅप्सना अनुमती द्या"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"अनुमती असलेली"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"पूर्ण वेळ"</string>

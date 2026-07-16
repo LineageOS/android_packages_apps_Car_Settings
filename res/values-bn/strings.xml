@@ -229,24 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"অডিও স্ট্রিমের সেটিংস"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"অডিও স্ট্রিম QR কোড"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"কানেক্ট করার জন্য QR কোড স্ক্যান করুন"</string>
-    <!-- no translation found for audio_stream_qr_code_description (615794267400842630) -->
-    <skip />
-    <!-- no translation found for audio_stream_qr_code_password (516224312806379929) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_title (4169477248508492980) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_name_hint (690172643799178384) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_title (469165463012231211) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_password_hint (3889264617838016046) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_title (2440293114413061277) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_description (1461408320742116347) -->
-    <skip />
-    <!-- no translation found for audio_sharing_stream_compatibility_disabled_description (6514108634773868875) -->
-    <skip />
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"<xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> শুনতে, অন্য লোকজন তাদের Android ডিভাইসে মানানসই হেডফোন কানেক্ট করতে পারবেন। তারপরে তারা এই QR কোড স্ক্যান করতে পারবেন।"</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"পাসওয়ার্ড: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"নাম"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"স্ট্রিমের নাম লিখুন"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"পাসওয়ার্ড"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"পাসওয়ার্ড লিখুন"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"আরও বেশি মানানসই করে তোলে"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"হিয়ারিং এডের মতো কিছু ডিভাইসকে অডিও কোয়ালিটি কমিয়ে কানেক্ট করতে সাহায্য করে"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"সেটিংস পরিবর্তন করতে অডিও শেয়ারিং বন্ধ করুন"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"ব্লুটুথ পেয়ার করার অনুরোধ"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"পেয়ার এবং কানেক্ট করুন"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"ব্লুটুথের মাধ্যমে পেয়ার করার কোড"</string>
@@ -494,6 +485,8 @@
     <string name="location_toggle_title" msgid="836779750812064601">"লোকেশন ব্যবহার করুন"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"আপনার নির্দিষ্ট করা যেকোনও অ্যাপ দিয়ে আপনার গাড়ির লোকেশন ব্যবহার করুন।"</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"ইনফোটেইনমেন্ট অ্যাপ"</string>
+    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
+    <skip />
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"অ্যাপকে আপনার লোকেশন অ্যাক্সেস করার অনুমতি দিন"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"আপনি এটি বন্ধ করলে, \'ড্রাইভার অ্যাসিস্ট্যান্স\'-এর জন্য প্রয়োজনীয় অ্যাপ বাদে বাকি সব অ্যাপের ক্ষেত্রে লোকেশন অ্যাক্সেস সংক্রান্ত অনুমতি এটি সরিয়ে দেবে"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"আপনি এটি বন্ধ করলে, লোকেশন সংক্রান্ত তথ্যের উপরে নির্ভর করে কাজ করা ড্রাইভার অ্যাসিস্ট্যান্স অ্যাপ বন্ধ হয়ে যাবে"</string>
@@ -740,6 +733,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"নীতি"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"আপনার গাড়ি প্রস্তুতকারীর কাছে এখনও হয়ত গাড়ির ক্যামেরার অ্যাক্সেস আছে"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"ইনফোটেইনমেন্ট অ্যাপ"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"ইনফোটেইনমেন্ট অ্যাপকে ছবি তোলার ও ভিডিও রেকর্ড করার অনুমতি দিন"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"অনুমোদিত"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"সব সময়ের জন্য"</string>
