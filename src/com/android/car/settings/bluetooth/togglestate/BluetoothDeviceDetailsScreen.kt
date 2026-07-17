@@ -20,6 +20,7 @@ import android.content.Context
 import com.android.car.settings.R
 import com.android.car.settings.bluetooth.BluetoothDeviceDetailsFragment
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen
+import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategory
 import com.android.car.settings.trampoline.SettingsLaunchpadActivity
 
 /**
@@ -46,4 +47,6 @@ class BluetoothDeviceDetailsScreen(context: Context) : PreferenceScreen(context)
     override fun getScreenKey(): String = screenKey
 
     override fun getTitleResId(): Int = R.string.bluetooth_settings_title
+
+    override fun getScreenCategory(): ScreenCategory = ScreenCategory.NETWORK
 }

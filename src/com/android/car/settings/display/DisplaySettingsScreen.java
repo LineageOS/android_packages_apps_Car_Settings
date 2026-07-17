@@ -20,6 +20,7 @@ import android.content.Context;
 
 import com.android.car.settings.R;
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategory;
 import com.android.car.settings.trampoline.SettingsLaunchpadActivity;
 
 /**
@@ -57,5 +58,10 @@ public class DisplaySettingsScreen extends PreferenceScreen {
     @Override
     public int getTitleResId() {
         return R.string.display_settings;
+    }
+
+    @Override
+    public ScreenCategory getScreenCategory() {
+        return ScreenCategory.DISPLAY;
     }
 }

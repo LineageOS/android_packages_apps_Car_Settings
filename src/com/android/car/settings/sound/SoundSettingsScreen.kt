@@ -20,6 +20,7 @@ import android.content.Context
 import com.android.car.settings.CarSettingsApplication
 import com.android.car.settings.R
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen
+import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategory
 import com.android.car.settings.trampoline.SettingsLaunchpadActivity
 
 /**
@@ -61,4 +62,6 @@ class SoundSettingsScreen(context: Context) : PreferenceScreen(context) {
     override fun getTitleResId(): Int {
         return R.string.sound_settings
     }
+
+    override fun getScreenCategory(): ScreenCategory = ScreenCategory.SOUND
 }

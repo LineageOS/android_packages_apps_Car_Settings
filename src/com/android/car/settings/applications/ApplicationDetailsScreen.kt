@@ -19,6 +19,7 @@ package com.android.car.settings.applications
 import android.content.Context
 import com.android.car.settings.R
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen
+import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategory
 import com.android.car.settings.trampoline.SettingsLaunchpadActivity
 
 /**
@@ -39,4 +40,6 @@ class ApplicationDetailsScreen(context: Context) : PreferenceScreen(context) {
     override fun getFragmentClass(): Class<*> = ApplicationDetailsFragment::class.java
 
     override fun getIntentUri(): String = SettingsLaunchpadActivity.createIntentUri(screenKey)
+
+    override fun getScreenCategory(): ScreenCategory = ScreenCategory.NOTIFICATIONS
 }
