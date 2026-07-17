@@ -19,6 +19,7 @@ package com.android.car.settings.accessibility
 import android.content.Context
 import com.android.car.settings.R
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen
+import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategory
 import com.android.car.settings.trampoline.SettingsLaunchpadActivity
 
 /** PreferenceScreen implementation for Captions settings. */
@@ -36,4 +37,6 @@ class CaptionsSettingsScreen(context: Context) : PreferenceScreen(context) {
     override fun getScreenKey(): String = screenKey
 
     override fun getTitleResId(): Int = R.string.captions_settings_title
+
+    override fun getScreenCategory(): ScreenCategory = ScreenCategory.ACCESSIBILITY
 }

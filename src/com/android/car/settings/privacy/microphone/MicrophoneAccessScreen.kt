@@ -19,6 +19,7 @@ package com.android.car.settings.privacy.microphone
 import android.content.Context
 import com.android.car.settings.R
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen
+import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategory
 import com.android.car.settings.privacy.MicrophoneAccessFragment
 import com.android.car.settings.trampoline.SettingsLaunchpadActivity
 
@@ -40,4 +41,6 @@ class MicrophoneAccessScreen(context: Context) : PreferenceScreen(context) {
     override fun getFragmentClass(): Class<*>? = MicrophoneAccessFragment::class.java
 
     override fun getIntentUri(): String? = SettingsLaunchpadActivity.createIntentUri(screenKey)
+
+    override fun getScreenCategory(): ScreenCategory = ScreenCategory.PRIVACY
 }

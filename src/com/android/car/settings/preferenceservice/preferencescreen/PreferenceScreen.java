@@ -73,6 +73,13 @@ public abstract class PreferenceScreen {
     public abstract int getTitleResId();
 
     /**
+     * Return the category of the preference screen.
+     */
+    public ScreenCategory getScreenCategory() {
+        return ScreenCategory.UNDEFINED;
+    }
+
+    /**
      * Registers a preference with its metadata and store. Subclasses should call this in their
      * constructor to build the screen.
      */

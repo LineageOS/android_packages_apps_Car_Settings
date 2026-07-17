@@ -19,6 +19,7 @@ package com.android.car.settings.profiles
 import android.content.Context
 import com.android.car.settings.R
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen
+import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategory
 import com.android.car.settings.profiles.details.ProfileAddPreference
 import com.android.car.settings.profiles.details.ProfileRenamePreference
 import com.android.car.settings.profiles.details.ProfileSelectionPreference
@@ -43,4 +44,6 @@ class ProfileManagementScreen(context: Context) : PreferenceScreen(context) {
     override fun getScreenKey(): String = screenKey
 
     override fun getTitleResId(): Int = R.string.profiles_and_accounts_settings_title
+
+    override fun getScreenCategory(): ScreenCategory = ScreenCategory.PROFILE_MANAGEMENT
 }

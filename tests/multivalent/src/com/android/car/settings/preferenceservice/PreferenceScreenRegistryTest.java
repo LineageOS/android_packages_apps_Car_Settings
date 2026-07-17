@@ -31,6 +31,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategory;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -85,5 +86,37 @@ public class PreferenceScreenRegistryTest {
     public void getExportedPreference_invalidKey_returnsNull() {
         ExportedPreference preference = mRegistry.getExportedPreference("invalid_preference_key");
         assertThat(preference).isNull();
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void registerPreferenceScreen_mismatchedCategory_throwsIllegalArgumentException() {
+        PreferenceScreen mockScreen = new PreferenceScreen(mContext) {
+            @Override
+            public Class<?> getFragmentClass() {
+                return null;
+            }
+
+            @Override
+            public String getIntentUri() {
+                return null;
+            }
+
+            @Override
+            public String getScreenKey() {
+                return "mock_screen_key";
+            }
+
+            @Override
+            public int getTitleResId() {
+                return 0;
+            }
+
+            @Override
+            public ScreenCategory getScreenCategory() {
+                return ScreenCategory.DISPLAY;
+            }
+        };
+
+        mRegistry.registerPreferenceScreen(mockScreen, ScreenCategory.NETWORK);
     }
 }
