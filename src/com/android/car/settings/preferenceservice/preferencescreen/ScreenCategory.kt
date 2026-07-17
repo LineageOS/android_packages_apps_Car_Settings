@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.car.settings.appfunctions.devicestate
+package com.android.car.settings.preferenceservice.preferencescreen
 
 /** Categorization for settings screens, used to route external requests. */
 enum class ScreenCategory(val value: Int) {

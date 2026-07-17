@@ -18,6 +18,7 @@ package com.android.car.settings.appfunctions.devicestate
 import android.content.Context
 import android.util.Log
 import com.android.car.settings.preferenceservice.preference.BasePreferenceMetadata
+import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategory
 import com.android.settingslib.datastore.KeyValueStore
 import kotlin.math.roundToInt
 

@@ -17,6 +17,7 @@
 package com.android.car.settings.appfunctions.devicestate
 
 import android.content.Context
+import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategory
 
 /** Implementation of the privacyDeviceState app function. */
 class PrivacyDeviceState(context: Context) :
