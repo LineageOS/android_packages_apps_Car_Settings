@@ -30,6 +30,7 @@ import com.android.car.settings.network.mobiledata.MobileNetworkScreen;
 import com.android.car.settings.network.networkandinternet.NetworkAndInternetScreen;
 import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategory;
 import com.android.car.settings.privacy.camera.CameraAccessScreen;
 import com.android.car.settings.privacy.microphone.MicrophoneAccessScreen;
 import com.android.car.settings.profiles.ProfileManagementScreen;
@@ -54,61 +55,71 @@ public class PreferenceScreenRegistry {
     private PreferenceScreenRegistry(Context context) {
         // Register the WifiHotspotScreen
         WifiHotspotScreen wifiHotspotScreen = new WifiHotspotScreen(context);
-        mScreens.put(wifiHotspotScreen.getScreenKey(), wifiHotspotScreen);
+        registerPreferenceScreen(wifiHotspotScreen, ScreenCategory.NETWORK);
 
         // Register the DisplaySettingsScreen
         DisplaySettingsScreen displaySettingsScreen = new DisplaySettingsScreen(context);
-        mScreens.put(displaySettingsScreen.getScreenKey(), displaySettingsScreen);
+        registerPreferenceScreen(displaySettingsScreen, ScreenCategory.DISPLAY);
 
         // Register the WifiSettingsScreen
         WifiSettingsScreen wifiSettingsScreen = new WifiSettingsScreen(context);
-        mScreens.put(wifiSettingsScreen.getScreenKey(), wifiSettingsScreen);
+        registerPreferenceScreen(wifiSettingsScreen, ScreenCategory.NETWORK);
 
         // Register the NetworkAndInternetScreen
         NetworkAndInternetScreen networkAndInternetScreen = new NetworkAndInternetScreen(context);
-        mScreens.put(networkAndInternetScreen.getScreenKey(), networkAndInternetScreen);
+        registerPreferenceScreen(networkAndInternetScreen, ScreenCategory.NETWORK);
 
         // Register the SoundSettingsScreen
         SoundSettingsScreen soundSettingsScreen = new SoundSettingsScreen(context);
-        mScreens.put(soundSettingsScreen.getScreenKey(), soundSettingsScreen);
+        registerPreferenceScreen(soundSettingsScreen, ScreenCategory.SOUND);
 
         // Register the MobileNetworkScreen
         MobileNetworkScreen mobileNetworkScreen = new MobileNetworkScreen(context);
-        mScreens.put(mobileNetworkScreen.getScreenKey(), mobileNetworkScreen);
+        registerPreferenceScreen(mobileNetworkScreen, ScreenCategory.NETWORK);
 
         // Register the BluetoothSettingsScreen
         BluetoothSettingsScreen bluetoothSettingsScreen = new BluetoothSettingsScreen(context);
-        mScreens.put(bluetoothSettingsScreen.getScreenKey(), bluetoothSettingsScreen);
+        registerPreferenceScreen(bluetoothSettingsScreen, ScreenCategory.NETWORK);
 
         // Register the BluetoothDeviceDetailsScreen
         BluetoothDeviceDetailsScreen bluetoothDeviceDetailsScreen =
                 new BluetoothDeviceDetailsScreen(context);
-        mScreens.put(bluetoothDeviceDetailsScreen.getScreenKey(), bluetoothDeviceDetailsScreen);
+        registerPreferenceScreen(bluetoothDeviceDetailsScreen, ScreenCategory.NETWORK);
 
         // Register the ApplicationDetailsScreen
         ApplicationDetailsScreen applicationDetailsScreen =
                 new ApplicationDetailsScreen(context);
-        mScreens.put(applicationDetailsScreen.getScreenKey(), applicationDetailsScreen);
+        registerPreferenceScreen(applicationDetailsScreen, ScreenCategory.NOTIFICATIONS);
 
         // Register the LocationAccessScreen
         LocationAccessScreen locationAccessScreen = new LocationAccessScreen(context);
-        mScreens.put(locationAccessScreen.getScreenKey(), locationAccessScreen);
+        registerPreferenceScreen(locationAccessScreen, ScreenCategory.PRIVACY);
 
         // Register the MicrophoneAccessScreen
         MicrophoneAccessScreen microphoneAccessScreen = new MicrophoneAccessScreen(context);
-        mScreens.put(microphoneAccessScreen.getScreenKey(), microphoneAccessScreen);
+        registerPreferenceScreen(microphoneAccessScreen, ScreenCategory.PRIVACY);
 
         // Register the CameraAccessScreen
         CameraAccessScreen cameraAccessScreen = new CameraAccessScreen(context);
-        mScreens.put(cameraAccessScreen.getScreenKey(), cameraAccessScreen);
+        registerPreferenceScreen(cameraAccessScreen, ScreenCategory.PRIVACY);
 
         // Register the CaptionsSettingsScreen
         CaptionsSettingsScreen captionsSettingsScreen = new CaptionsSettingsScreen(context);
-        mScreens.put(captionsSettingsScreen.getScreenKey(), captionsSettingsScreen);
+        registerPreferenceScreen(captionsSettingsScreen, ScreenCategory.ACCESSIBILITY);
 
         // Register the ProfileManagementScreen
         ProfileManagementScreen profileManagementScreen = new ProfileManagementScreen(context);
-        mScreens.put(profileManagementScreen.getScreenKey(), profileManagementScreen);
+        registerPreferenceScreen(profileManagementScreen, ScreenCategory.PROFILE_MANAGEMENT);
+    }
+
+    void registerPreferenceScreen(PreferenceScreen screen, ScreenCategory category) {
+        if (screen.getScreenCategory() != category) {
+            throw new IllegalArgumentException(
+                    "PreferenceScreen category mismatch for " + screen.getScreenKey()
+                    + ": expected " + category + " but getScreenCategory() returned "
+                    + screen.getScreenCategory());
+        }
+        mScreens.put(screen.getScreenKey(), screen);
     }
 
     /** Returns the singleton instance. */
