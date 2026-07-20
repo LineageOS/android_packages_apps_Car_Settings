@@ -19,6 +19,7 @@ package com.android.car.settings.wifi.details.togglestate
 import android.content.Context
 import com.android.car.settings.R
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen
+import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategory
 import com.android.car.settings.trampoline.SettingsLaunchpadActivity
 import com.android.car.settings.wifi.details.WifiDetailsFragment
 
@@ -38,6 +39,8 @@ class WifiDetailsScreen(context: Context) : PreferenceScreen(context) {
     override fun getIntentUri(): String = SettingsLaunchpadActivity.createIntentUri(screenKey)
 
     override fun getScreenKey(): String = screenKey
+
+    override fun getScreenCategory(): ScreenCategory = ScreenCategory.NETWORK
 
     override fun getTitleResId(): Int = R.string.wifi_network_detail
 }

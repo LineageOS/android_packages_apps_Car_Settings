@@ -68,7 +68,7 @@ public class PreferenceScreenRegistry {
 
         // Register the WifiDetailsScreen
         WifiDetailsScreen wifiDetailsScreen = new WifiDetailsScreen(context);
-        mScreens.put(wifiDetailsScreen.getScreenKey(), wifiDetailsScreen);
+        registerPreferenceScreen(wifiDetailsScreen, ScreenCategory.NETWORK);
 
         // Register the NetworkAndInternetScreen
         NetworkAndInternetScreen networkAndInternetScreen = new NetworkAndInternetScreen(context);
