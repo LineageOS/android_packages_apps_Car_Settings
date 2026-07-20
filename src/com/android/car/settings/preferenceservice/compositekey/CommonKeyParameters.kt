@@ -31,6 +31,9 @@ object CommonKeyParameters {
     /** Query parameter name for profile-scoped settings. */
     const val PARAM_PROFILE_ID = "profile_id"
 
+    /** Query parameter name for Wi-Fi network-scoped settings. */
+    const val PARAM_WIFI_KEY = "wifi_key"
+
     /** Standard schema for settings parameterized by an application package_name. */
     @JvmField
     val PACKAGE_NAME_SCHEMA = KeyParametersSchema {
@@ -38,7 +41,7 @@ object CommonKeyParameters {
             PARAM_PACKAGE_NAME,
             R.string.common_package_name_parameter_purpose,
             required = true,
-            type = AnyString
+            type = AnyString,
         )
     }
 
@@ -49,7 +52,19 @@ object CommonKeyParameters {
             PARAM_PROFILE_ID,
             R.string.profile_id_purpose,
             required = true,
-            type = AnyString
+            type = AnyString,
         )
     }
+
+    /** Standard schema for settings parameterized by a Wi-Fi network key. */
+    @JvmField
+    val WIFI_KEY_SCHEMA =
+        KeyParametersSchema {
+            parameter(
+                PARAM_WIFI_KEY,
+                R.string.wifi_network_key_purpose,
+                required = true,
+                type = AnyString,
+            )
+        }
 }
