@@ -39,10 +39,10 @@ class NetworkDeviceState(context: Context) :
     }
 
     override fun getScreenItemizationType(screenKey: String): String? {
-        return if (screenKey == context.getString(R.string.psk_bluetooth_device_details)) {
-            "bluetooth_device"
-        } else {
-            super.getScreenItemizationType(screenKey)
+        return when (screenKey) {
+            context.getString(R.string.psk_bluetooth_device_details) -> "bluetooth_device"
+            context.getString(R.string.psk_wifi_detail) -> "wifi_network"
+            else -> super.getScreenItemizationType(screenKey)
         }
     }
 
@@ -52,26 +52,40 @@ class NetworkDeviceState(context: Context) :
 
     private fun getStoreItemizations(context: Context): List<ItemizationType> {
         val registry = PreferenceScreenRegistry.getInstance(context)
-        val screenKey = context.getString(
-            com.android.car.settings.R.string.psk_bluetooth_device_details
-        )
-        val exportedScreen = registry.getExportedScreen(screenKey) ?: return emptyList()
+        val itemizations = mutableListOf<ItemizationType>()
 
-        val connectionStateKey = context.getString(
-            com.android.car.settings.R.string.pk_bluetooth_device_connection_state
-        )
-        val store = exportedScreen.getStore(connectionStateKey)
-
-        if (store is ItemizableStore) {
-            return store.getItems().map { (type, items) ->
-                ItemizationType(
-                    key = type,
-                    values = items.map { item ->
-                        ItemizationDetail(key = item.key, value = item.name)
-                    }
+        // Bluetooth devices
+        val btScreenKey = context.getString(R.string.psk_bluetooth_device_details)
+        val btScreen = registry.getExportedScreen(btScreenKey)
+        val btConnectionKey = context.getString(R.string.pk_bluetooth_device_connection_state)
+        val btStore = btScreen?.getStore(btConnectionKey)
+        if (btStore is ItemizableStore) {
+            btStore.getItems().forEach { (type, items) ->
+                itemizations.add(
+                    ItemizationType(
+                        key = type,
+                        values = items.map { ItemizationDetail(key = it.key, value = it.name) }
+                    )
                 )
             }
         }
-        return emptyList()
+
+        // Wifi networks
+        val wifiScreenKey = context.getString(R.string.psk_wifi_detail)
+        val wifiScreen = registry.getExportedScreen(wifiScreenKey)
+        val wifiConnectionKey = context.getString(R.string.pk_wifi_details_action_buttons)
+        val wifiStore = wifiScreen?.getStore(wifiConnectionKey)
+        if (wifiStore is ItemizableStore) {
+            wifiStore.getItems().forEach { (type, items) ->
+                itemizations.add(
+                    ItemizationType(
+                        key = type,
+                        values = items.map { ItemizationDetail(key = it.key, value = it.name) }
+                    )
+                )
+            }
+        }
+
+        return itemizations
     }
 }

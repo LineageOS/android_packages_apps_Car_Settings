@@ -135,6 +135,8 @@ abstract class ReadableDeviceState(
                 context.getString(R.string.psk_bluetooth_settings),
                 // Bluetooth device details
                 context.getString(R.string.psk_bluetooth_device_details),
+                // Wifi details
+                context.getString(R.string.psk_wifi_detail),
             )
             ScreenCategory.SOUND -> listOf(
                 // Sound settings

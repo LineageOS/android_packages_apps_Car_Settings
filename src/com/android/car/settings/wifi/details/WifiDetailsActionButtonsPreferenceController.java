@@ -30,22 +30,38 @@ import com.android.car.settings.R;
 import com.android.car.settings.common.ActionButtonsPreference;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.Logger;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.wifi.WifiUtil;
+import com.android.car.settings.wifi.details.togglestate.WifiDetailsConnectionStore;
+import com.android.settingslib.datastore.KeyValueStore;
+import com.android.settingslib.datastore.KeyedObserver;
 import com.android.wifitrackerlib.WifiEntry;
 
 /**
  * Shows Wifi details action buttons (forget and connect).
  */
 public class WifiDetailsActionButtonsPreferenceController
-        extends WifiDetailsBasePreferenceController<ActionButtonsPreference>
+        extends ExportedWifiDetailsBasePreferenceController<Boolean, ActionButtonsPreference>
         implements WifiEntry.ConnectCallback {
     private static final Logger LOG = new Logger(
             WifiDetailsActionButtonsPreferenceController.class);
+
+    private final ExportedPreference mPreference;
+
+    private final KeyedObserver<String> mObserver = (key, reason) -> {
+        LOG.d("onKeyChanged key=" + key);
+        refreshUi();
+    };
 
     public WifiDetailsActionButtonsPreferenceController(Context context,
             String preferenceKey, FragmentController fragmentController,
             CarUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
+        mPreference = PreferenceScreenRegistry.getInstance(context)
+                .getExportedPreference(
+                        context.getString(R.string.psk_wifi_detail),
+                        preferenceKey);
     }
 
     @Override
@@ -156,6 +172,50 @@ public class WifiDetailsActionButtonsPreferenceController
         if (uri != null) {
             getFragmentController().launchFragment(
                     WifiDetailsShareFragment.getInstance(uri));
+        }
+    }
+
+    @Override
+    public Boolean getPreferenceValue() {
+        if (getWifiEntry() == null) {
+            return false;
+        }
+        String opaqueKey = WifiDetailsConnectionStore.getKeyForWifiEntry(getWifiEntry().getSsid());
+        return getPreferenceStorage().getValue(opaqueKey, Boolean.class);
+    }
+
+    @Override
+    public boolean setPreferenceValue(Boolean value) {
+        if (getWifiEntry() == null) {
+            return false;
+        }
+        String opaqueKey = WifiDetailsConnectionStore.getKeyForWifiEntry(getWifiEntry().getSsid());
+        getPreferenceStorage().setValue(opaqueKey, Boolean.class, value);
+        return true;
+    }
+
+    protected KeyValueStore getPreferenceStorage() {
+        return mPreference.getPreferenceStorage();
+    }
+
+    @Override
+    protected void onStartInternal() {
+        super.onStartInternal();
+        if (getWifiEntry() != null) {
+            String opaqueKey = WifiDetailsConnectionStore.getKeyForWifiEntry(
+                    getWifiEntry().getSsid());
+            getPreferenceStorage().addObserver(opaqueKey, mObserver,
+                    getContext().getMainExecutor());
+        }
+    }
+
+    @Override
+    protected void onStopInternal() {
+        super.onStopInternal();
+        if (getWifiEntry() != null) {
+            String opaqueKey = WifiDetailsConnectionStore.getKeyForWifiEntry(
+                    getWifiEntry().getSsid());
+            getPreferenceStorage().removeObserver(opaqueKey, mObserver);
         }
     }
 }

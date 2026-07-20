@@ -16,6 +16,14 @@
 -->
 <resources>
     <!-- Screen Category: NETWORK -->
+    <string name="wifi_connection_state_purpose" translatable="false">
+        Wi-Fi network connection state
+    </string>
+
+    <string name="wifi_network_key_purpose" translatable="false">
+        Wi-Fi network key
+    </string>
+
     <string name="wifi_state_switch_purpose" translatable="false">
         Turning on and off overall Wi\u2011Fi usage. Change will enable or disable all Wi-Fi connections in the car.
     </string>
