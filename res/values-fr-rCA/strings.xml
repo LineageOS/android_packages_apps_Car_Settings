@@ -485,8 +485,7 @@
     <string name="location_toggle_title" msgid="836779750812064601">"Utiliser ma position"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Utilisez la localisation de votre voiture avec n\'importe quelle application que vous avez spécifiée."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Applis d\'infodivertissement"</string>
-    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
-    <skip />
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"Applis d\'infodivertissement"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Autorisez les applis à accéder à votre position"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Si vous désactivez ce paramètre, vous retirerez l\'accès de toutes les applications à votre position, à l\'exception de celles requises pour l\'assistance au conducteur"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Si vous désactivez cette option, les applications d\'assistance au conducteur qui dépendent des données de localisation seront désactivées"</string>
