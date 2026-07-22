@@ -189,7 +189,7 @@
     <string name="bluetooth_device" msgid="3178478829314083240">"מכשיר ללא שם"</string>
     <string name="bluetooth_paired_devices" msgid="6463199569164652410">"מכשירים מותאמים"</string>
     <string name="bluetooth_pair_new_device" msgid="6948753485443263095">"התאמת מכשיר חדש"</string>
-    <string name="bluetooth_pair_new_device_summary" msgid="2497221247690369031">"ה-Bluetooth יופעל כדי להתאים את המכשיר"</string>
+    <string name="bluetooth_pair_new_device_summary" msgid="2497221247690369031">"‫Bluetooth יופעל כדי להתאים את המכשיר"</string>
     <string name="bluetooth_disconnect_title" msgid="7675271355910637528">"לנתק את המכשיר?"</string>
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"הרכב יתנתק מ-<xliff:g id="DEVICE_NAME">%1$s</xliff:g>."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"כתובת ה-Bluetooth של הרכב: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
@@ -485,8 +485,7 @@
     <string name="location_toggle_title" msgid="836779750812064601">"שימוש במיקום"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"האפליקציות שציינת יכולות להשתמש במיקום הרכב."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"אפליקציות מידע ובידור"</string>
-    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
-    <skip />
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"אפליקציות מידע ובידור"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"ההגדרה הזו מעניקה לאפליקציות גישה למיקום שלך"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"אם משביתים את האפשרות הזו, מסירים את הגישה למיקום עבור כל האפליקציות מלבד אלה שדרושות לעזרה לנהג"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"אם משביתים את האפשרות הזו, משביתים את אפליקציות העזרה לנהג שמתבססות על פרטי המיקום"</string>
