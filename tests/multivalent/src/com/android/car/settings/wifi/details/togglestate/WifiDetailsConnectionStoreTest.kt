@@ -60,11 +60,13 @@ class WifiDetailsConnectionStoreTest {
     @Mock
     private lateinit var mockNetworkCapabilities: NetworkCapabilities
 
+    @Suppress("DEPRECATION")
     @Before
     fun setUp() {
         MockitoAnnotations.openMocks(this)
         context = mock(Context::class.java)
         `when`(context.getSystemService(WifiManager::class.java)).thenReturn(mockWifiManager)
+        `when`(mockWifiManager.connectionInfo).thenReturn(mockWifiInfo)
         `when`(context.getSystemService(ConnectivityManager::class.java))
             .thenReturn(mockConnectivityManager)
         `when`(mockConnectivityManager.activeNetwork).thenReturn(mockNetwork)
