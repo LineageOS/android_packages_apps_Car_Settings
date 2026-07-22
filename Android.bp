@@ -147,7 +147,10 @@ android_app {
         enabled: false,
     },
 
-    required: ["allowed_privapp_com.android.car.settings"],
+    required: [
+        "allowed_privapp_com.android.car.settings",
+        "CarSettingsBaselineCarUiRRO",
+    ],
 
     dxflags: ["--multi-dex"],
     // TODO(b/319708040): re-enable use_resource_processor
