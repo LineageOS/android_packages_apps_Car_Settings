@@ -58,7 +58,7 @@ class TargetAppFunctionAccessPreferenceControllerTest {
     @Test
     fun intentAction_isCorrect() {
         assertThat(preferenceController.intentAction)
-            .isEqualTo(AppInteractionManager.ACTION_MANAGE_TARGET_APP_INTERACTION_ACCESS)
+            .isEqualTo(AppInteractionManager.ACTION_MANAGE_TARGET_ACCESS)
     }
 
     @Test

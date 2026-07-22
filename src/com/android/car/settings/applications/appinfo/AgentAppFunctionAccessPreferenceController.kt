@@ -47,9 +47,9 @@ class AgentAppFunctionAccessPreferenceController @JvmOverloads constructor(
     uxRestrictions,
     appInteractionManager
 ) {
-    override val action: String = AppInteractionManager.ACTION_MANAGE_AGENT_APP_INTERACTION_ACCESS
+    override val action: String = AppInteractionManager.ACTION_MANAGE_INTERACTOR_ACCESS
 
     override fun isValidPackage(packageName: String): Boolean {
-        return appInteractionManager?.agentPackageNames?.contains(packageName) ?: false
+        return appInteractionManager?.interactorPackageNames?.contains(packageName) ?: false
     }
 }

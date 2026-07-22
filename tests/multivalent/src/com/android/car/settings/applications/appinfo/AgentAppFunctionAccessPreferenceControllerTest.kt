@@ -58,18 +58,19 @@ class AgentAppFunctionAccessPreferenceControllerTest {
     @Test
     fun intentAction_isCorrect() {
         assertThat(preferenceController.intentAction)
-            .isEqualTo(AppInteractionManager.ACTION_MANAGE_AGENT_APP_INTERACTION_ACCESS)
+            .isEqualTo(AppInteractionManager.ACTION_MANAGE_INTERACTOR_ACCESS)
     }
 
     @Test
     fun isValidPackage_returnsTrue_whenPackageIsValidAgent() {
-        whenever(mockAppInteractionManager.agentPackageNames).thenReturn(listOf(testPackageName))
+        whenever(mockAppInteractionManager.interactorPackageNames)
+            .thenReturn(listOf(testPackageName))
         assertThat(preferenceController.isValidPackage(testPackageName)).isTrue()
     }
 
     @Test
     fun isValidPackage_returnsFalse_whenPackageIsNotValidAgent() {
-        whenever(mockAppInteractionManager.agentPackageNames).thenReturn(emptyList())
+        whenever(mockAppInteractionManager.interactorPackageNames).thenReturn(emptyList())
         assertThat(preferenceController.isValidPackage(testPackageName)).isFalse()
     }
 
