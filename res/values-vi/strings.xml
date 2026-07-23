@@ -485,8 +485,7 @@
     <string name="location_toggle_title" msgid="836779750812064601">"Dùng thông tin vị trí"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Cho ứng dụng mà bạn chỉ định được phép sử dụng thông tin vị trí của ô tô"</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Ứng dụng thông tin giải trí"</string>
-    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
-    <skip />
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"Ứng dụng thông tin giải trí"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Cho phép ứng dụng truy cập vào thông tin vị trí của bạn"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Thao tác tắt tính năng này sẽ xoá quyền truy cập thông tin vị trí của mọi ứng dụng, ngoại trừ các ứng dụng cần thiết để hỗ trợ người lái xe."</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Thao tác tắt chế độ này cũng sẽ vô hiệu hoá các ứng dụng hỗ trợ người lái xe cần đến thông tin vị trí."</string>

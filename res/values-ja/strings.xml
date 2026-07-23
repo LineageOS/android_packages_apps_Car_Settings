@@ -485,8 +485,7 @@
     <string name="location_toggle_title" msgid="836779750812064601">"位置情報の使用"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"指定したアプリで車の位置情報を使用します。"</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"インフォテインメント アプリ"</string>
-    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
-    <skip />
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"インフォテインメント アプリ"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"位置情報へのアクセスをアプリに許可"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"この設定を OFF にすると、すべてのアプリで位置情報へのアクセス権限が削除されます。ただし、ドライバー サポートに位置情報を必要とするアプリは除きます。"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"この設定を OFF にすると、位置情報を使用するドライバー サポート アプリは無効になります"</string>

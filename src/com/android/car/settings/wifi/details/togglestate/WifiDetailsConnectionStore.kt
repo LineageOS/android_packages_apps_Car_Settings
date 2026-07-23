@@ -24,7 +24,6 @@ import android.content.IntentFilter
 import android.net.ConnectivityManager
 import android.net.wifi.ScanResult
 import android.net.wifi.WifiConfiguration
-import android.net.wifi.WifiInfo
 import android.net.wifi.WifiManager
 import com.android.car.settings.common.Logger
 import com.android.car.settings.preferenceservice.ItemizableStore
@@ -98,12 +97,15 @@ class WifiDetailsConnectionStore @JvmOverloads constructor(
         }
     }
 
+    // WifiManager.connectionInfo is deprecated for non-system apps, but privileged system apps
+    // like CarSettings require it to access the unredacted connected SSID.
+    @Suppress("DEPRECATION")
     private fun getConnectedSsid(): String? {
-        val cm = connectivityManager ?: return null
-        val wifiInfo = cm.getNetworkCapabilities(cm.activeNetwork)?.transportInfo as? WifiInfo
-            ?: return null
+        val wm = wifiManager ?: return null
+        val wifiInfo = wm.connectionInfo ?: return null
         val ssid = wifiInfo.ssid ?: return null
-        if (ssid == WifiManager.UNKNOWN_SSID) return null
+        if (ssid == WifiManager.UNKNOWN_SSID || ssid.isEmpty()) return null
+
         return ssid.removePrefix("\"").removeSuffix("\"")
     }
 
@@ -189,6 +191,8 @@ class WifiDetailsConnectionStore @JvmOverloads constructor(
         }
     }
 
+    // WifiManager.disconnect() is deprecated for non-system apps, but privileged system apps
+    // like CarSettings are permitted to disconnect Wi-Fi network connections.
     @Suppress("DEPRECATION")
     private fun disconnectWifi(wm: WifiManager) {
         wm.disconnect()
@@ -222,11 +226,8 @@ class WifiDetailsConnectionStore @JvmOverloads constructor(
         // Add open networks from scan results
         wifiManager?.scanResults?.forEach { result ->
             val ssid = result.getSsidString()
-            val isResultOpen =
-                !ssid.isNullOrEmpty() &&
-                    WifiUtil.isOpenNetwork(
-                        WifiUtil.getWifiEntrySecurity(result),
-                    )
+            val isResultOpen = !ssid.isNullOrEmpty() &&
+                WifiUtil.isOpenNetwork(WifiUtil.getWifiEntrySecurity(result))
             if (isResultOpen && ssid != null) {
                 if (items.none { it.key == ssid }) {
                     items.add(ItemizableStore.Item(ssid, ssid))

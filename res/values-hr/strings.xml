@@ -485,8 +485,7 @@
     <string name="location_toggle_title" msgid="836779750812064601">"Upotreba lokacije"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Lokacija automobila upotrebljava se sa svim aplikacijama koje ste naveli."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Aplikacije sustava za informiranje i zabavu"</string>
-    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
-    <skip />
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"Aplikacije za informiranje i zabavu"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Omogući aplikacijama da pristupaju mojoj lokaciji"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Ako isključite tu postavku, uklonit će se pristup lokaciji za sve aplikacije, osim za one koje su potrebne za pomoć u vožnji"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Ako isključite tu postavku, onemogućit će se aplikacije za pomoć u vožnji koje se oslanjaju na lokacijske podatke"</string>

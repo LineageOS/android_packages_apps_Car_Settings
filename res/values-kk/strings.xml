@@ -485,8 +485,7 @@
     <string name="location_toggle_title" msgid="836779750812064601">"Локацияны пайдалану"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Көрсетілген кез келген қолданбаның көмегімен көлігіңіздің локациясын пайдаланыңыз."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Ақпараттық ойын-сауық қолданбалары"</string>
-    <!-- no translation found for location_infotainment_apps_list_title (3557395033616546634) -->
-    <skip />
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"Ақпараттық ойын-сауық қолданбалары"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Қолданбаларға локацияңызды пайдалану рұқсатын беріңіз."</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Мұны өшірсеңіз, жүргізушіге көмек қолданбаларынан басқа барлық қолданбаның локацияны қолдану рұқсаты жойылады."</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Мұны өшірсеңіз, локация мәліметіне сүйенетін жүргізушіге көмек қолданбалары өшіріледі."</string>
@@ -519,7 +518,7 @@
     <string name="microphone_app_permission_summary_microphone_on" msgid="7870834777359783838">"{count,plural, =1{#/{total_count} қолданбаға рұқсат берілген.}other{#/{total_count} қолданбаға рұқсат берілген.}}"</string>
     <string name="microphone_settings_recent_requests_title" msgid="8154796551134761329">"Жақында пайдаланылған"</string>
     <string name="microphone_settings_recent_requests_view_all_title" msgid="4339820818072842872">"Барлығын көру"</string>
-    <string name="microphone_settings_loading_app_permission_stats" msgid="4357161201098081615">"Жүктелуде…"</string>
+    <string name="microphone_settings_loading_app_permission_stats" msgid="4357161201098081615">"Жүктеліп жатыр…"</string>
     <string name="system_setting_title" msgid="6864599341809463440">"Жүйе"</string>
     <string name="system_update_settings_title" msgid="8448588267784138855">"Жүйенің жаңа нұсқалары"</string>
     <string name="system_advanced_title" msgid="6303355131691523362">"Қосымша"</string>
@@ -560,7 +559,7 @@
     <string name="regulatory_info_text" msgid="8890339124198005428"></string>
     <string name="settings_license_activity_title" msgid="8499293744313077709">"Үшінші тарап лицензиялары"</string>
     <string name="settings_license_activity_unavailable" msgid="6104592821991010350">"Лицензияларды жүктеу барысында ақау орын алды."</string>
-    <string name="settings_license_activity_loading" msgid="6163263123009681841">"Жүктелуде…"</string>
+    <string name="settings_license_activity_loading" msgid="6163263123009681841">"Жүктеліп жатыр…"</string>
     <string name="show_dev_countdown" msgid="7416958516942072383">"{count,plural, =1{# қадамнан кейін әзірлеуші боласыз.}other{# қадамнан кейін әзірлеуші боласыз.}}"</string>
     <string name="show_dev_on" msgid="5339077400040834808">"Енді сіз әзірлеушісіз!"</string>
     <string name="show_dev_already" msgid="1678087328973865736">"Қажет емес, сіз енді әзірлеушісіз."</string>
