@@ -31,7 +31,10 @@ android_test {
         "compatibility-device-util-axt",
         "platform-test-annotations",
     ],
-    srcs: ["src/**/*.java"],
+    srcs: [
+        "src/**/*.java",
+        "src/**/*.kt",
+    ],
     test_suites: [
         "device-tests",
         "automotive-tests",
