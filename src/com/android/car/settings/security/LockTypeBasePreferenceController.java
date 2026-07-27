@@ -20,7 +20,6 @@ import static android.app.Activity.RESULT_OK;
 
 import android.car.CarOccupantZoneManager;
 import android.car.drivingstate.CarUxRestrictions;
-import android.car.feature.Flags;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Handler;
@@ -134,7 +133,7 @@ public abstract class LockTypeBasePreferenceController extends PreferenceControl
     protected void onCreateInternal() {
         if (getPreference().peekExtras() != null) {
             setCurrentPassword(getPreference().peekExtras().getParcelable(
-                    PasswordHelper.EXTRA_CURRENT_SCREEN_LOCK));
+                    PasswordHelper.EXTRA_CURRENT_SCREEN_LOCK, LockscreenCredential.class));
             setCurrentPasswordQuality(getPreference().peekExtras().getInt(
                     PasswordHelper.EXTRA_CURRENT_PASSWORD_QUALITY));
         }
