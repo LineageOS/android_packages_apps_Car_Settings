@@ -26,15 +26,11 @@ import androidx.preference.Preference;
 
 import com.android.car.settings.R;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
-import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mock;
 
-@SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
-        details = "Inherits failures from BaseEnterpriseTestCase")
 public final class ImePreferenceControllerTest
         extends BaseEnterprisePrivacyPreferenceControllerTestCase {
 

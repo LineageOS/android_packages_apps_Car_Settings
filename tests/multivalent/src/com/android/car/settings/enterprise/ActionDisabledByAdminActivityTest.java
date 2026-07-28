@@ -25,28 +25,18 @@ import android.app.admin.DevicePolicyManager;
 import android.content.Intent;
 
 import androidx.fragment.app.FragmentManager;
-import androidx.test.rule.ActivityTestRule;
-
-import com.android.car.settings.testutils.SkipOnRobolectric;
+import androidx.test.core.app.ActivityScenario;
 
 import org.junit.Before;
-import org.junit.Rule;
 import org.junit.Test;
 import org.mockito.MockitoAnnotations;
 
-@SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
-        details = "Inherits failures from BaseEnterpriseTestCase")
 public class ActionDisabledByAdminActivityTest extends BaseEnterpriseTestCase {
 
     private static final String RESTRICTION_STRING = "RESTRICTION_STRING";
 
     private FragmentManager mFragmentManager;
     private ActionDisabledByAdminDialogFragment mFragment;
-
-    @Rule
-    public ActivityTestRule<ActionDisabledByAdminActivity> mActivityTestRule =
-            new ActivityTestRule<>(ActionDisabledByAdminActivity.class, true, false);
 
     @Before
     public void setUp() throws Throwable {
@@ -57,26 +47,34 @@ public class ActionDisabledByAdminActivityTest extends BaseEnterpriseTestCase {
 
     @Test
     public void onCreate_showDialog() {
-        mActivityTestRule.launchActivity(getIntent(false));
-        mFragmentManager = mActivityTestRule.getActivity().getSupportFragmentManager();
-        mFragment = (ActionDisabledByAdminDialogFragment)
-                mFragmentManager.findFragmentByTag(FRAGMENT_TAG);
+        try (ActivityScenario<ActionDisabledByAdminActivity> scenario =
+                ActivityScenario.launch(getIntent(false))) {
+            scenario.onActivity(activity -> {
+                mFragmentManager = activity.getSupportFragmentManager();
+                mFragment = (ActionDisabledByAdminDialogFragment)
+                        mFragmentManager.findFragmentByTag(FRAGMENT_TAG);
 
-        assertThat(mFragment).isNotNull();
-        AlertDialog dialog = (AlertDialog) mFragment.getDialog();
-        assertThat(dialog).isNotNull();
-        assertThat(dialog.isShowing()).isTrue();
+                assertThat(mFragment).isNotNull();
+                AlertDialog dialog = (AlertDialog) mFragment.getDialog();
+                assertThat(dialog).isNotNull();
+                assertThat(dialog.isShowing()).isTrue();
+            });
+        }
     }
 
     @Test
     public void onCreate_readsIntentRestriction() {
-        mActivityTestRule.launchActivity(getIntent(true));
-        mFragmentManager = mActivityTestRule.getActivity().getSupportFragmentManager();
-        mFragment = (ActionDisabledByAdminDialogFragment)
-                mFragmentManager.findFragmentByTag(FRAGMENT_TAG);
+        try (ActivityScenario<ActionDisabledByAdminActivity> scenario =
+                ActivityScenario.launch(getIntent(true))) {
+            scenario.onActivity(activity -> {
+                mFragmentManager = activity.getSupportFragmentManager();
+                mFragment = (ActionDisabledByAdminDialogFragment)
+                        mFragmentManager.findFragmentByTag(FRAGMENT_TAG);
 
-        assertThat(mFragment).isNotNull();
-        assertThat(mFragment.mRestriction).isEqualTo(RESTRICTION_STRING);
+                assertThat(mFragment).isNotNull();
+                assertThat(mFragment.mRestriction).isEqualTo(RESTRICTION_STRING);
+            });
+        }
     }
 
     private Intent getIntent(boolean hasRestrictionFlag) {

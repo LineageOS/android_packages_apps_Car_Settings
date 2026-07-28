@@ -22,21 +22,13 @@ import static com.google.common.truth.Truth.assertThat;
 
 import android.car.drivingstate.CarUxRestrictions;
 
-import androidx.test.ext.junit.runners.AndroidJUnit4;
-
 import com.android.car.admin.ui.R;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
-import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.ui.preference.CarUiFooterPreference;
 
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 
-@RunWith(AndroidJUnit4.class)
-@SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
-        details = "Static mocking: class android.os.UserManager is already mocked")
 public final class EnterpriseDisclosurePreferenceControllerTest extends
         BaseEnterprisePrivacyPreferenceControllerTestCase {
     private static final String ORG_NAME = "My Org";

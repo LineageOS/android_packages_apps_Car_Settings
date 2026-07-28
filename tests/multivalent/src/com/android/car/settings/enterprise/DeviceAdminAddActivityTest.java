@@ -20,13 +20,8 @@ import static com.google.common.truth.Truth.assertWithMessage;
 import androidx.fragment.app.Fragment;
 import androidx.test.annotation.UiThreadTest;
 
-import com.android.car.settings.testutils.SkipOnRobolectric;
-
 import org.junit.Test;
 
-@SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
-        details = "Inherits failures from BaseEnterpriseTestCase")
 public final class DeviceAdminAddActivityTest extends BaseEnterpriseTestCase {
 
     @Test

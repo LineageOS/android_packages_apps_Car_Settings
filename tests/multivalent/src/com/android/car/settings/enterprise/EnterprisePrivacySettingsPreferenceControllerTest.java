@@ -24,15 +24,11 @@ import androidx.preference.Preference;
 
 import com.android.car.settings.R;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
-import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mock;
 
-@SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
-        details = "Static mocking: class android.os.UserManager is already mocked")
 public final class EnterprisePrivacySettingsPreferenceControllerTest
         extends BaseEnterprisePrivacyPreferenceControllerTestCase {
 
@@ -43,6 +39,7 @@ public final class EnterprisePrivacySettingsPreferenceControllerTest
 
     @Before
     public void setController() {
+        mockHasDeviceAdminFeature();
         mController = new EnterprisePrivacySettingsPreferenceController(mSpiedContext,
                 mPreferenceKey, mFragmentController, mUxRestrictions);
     }
