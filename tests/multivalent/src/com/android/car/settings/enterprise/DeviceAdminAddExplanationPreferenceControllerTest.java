@@ -19,15 +19,11 @@ import androidx.preference.Preference;
 
 import com.android.car.settings.common.PreferenceController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
-import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mock;
 
-@SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
-        details = "Inherits failures from BaseEnterpriseTestCase")
 public final class DeviceAdminAddExplanationPreferenceControllerTest extends
         BaseEnterprisePreferenceControllerTestCase {
 
@@ -38,6 +34,7 @@ public final class DeviceAdminAddExplanationPreferenceControllerTest extends
 
     @Before
     public void setController() {
+        mockHasDeviceAdminFeature();
         mController = new DeviceAdminAddExplanationPreferenceController(mSpiedContext,
                 mPreferenceKey, mFragmentController, mUxRestrictions);
         mController.setDeviceAdmin(mDefaultDeviceAdminInfo);
@@ -48,7 +45,7 @@ public final class DeviceAdminAddExplanationPreferenceControllerTest extends
         DeviceAdminAddExplanationPreferenceController controller =
                 new DeviceAdminAddExplanationPreferenceController(mSpiedContext, mPreferenceKey,
                         mFragmentController, mUxRestrictions);
-        mController.setExplanation("To conquer the universe");
+        controller.setExplanation("To conquer the universe");
 
         PreferenceControllerTestUtil.assertAvailability(controller.getAvailabilityStatus(),
                 PreferenceController.CONDITIONALLY_UNAVAILABLE);
@@ -59,8 +56,8 @@ public final class DeviceAdminAddExplanationPreferenceControllerTest extends
         DeviceAdminAddExplanationPreferenceController controller =
                 new DeviceAdminAddExplanationPreferenceController(mSpiedContext, mPreferenceKey,
                         mFragmentController, mUxRestrictions);
-        mController.setExplanation("To conquer the universe");
-        mController.setAvailabilityStatusForZone("write");
+        controller.setExplanation("To conquer the universe");
+        controller.setAvailabilityStatusForZone("write");
 
         PreferenceControllerTestUtil.assertAvailability(controller.getAvailabilityStatus(),
                 PreferenceController.CONDITIONALLY_UNAVAILABLE);
@@ -71,8 +68,8 @@ public final class DeviceAdminAddExplanationPreferenceControllerTest extends
         DeviceAdminAddExplanationPreferenceController controller =
                 new DeviceAdminAddExplanationPreferenceController(mSpiedContext, mPreferenceKey,
                         mFragmentController, mUxRestrictions);
-        mController.setExplanation("To conquer the universe");
-        mController.setAvailabilityStatusForZone("write");
+        controller.setExplanation("To conquer the universe");
+        controller.setAvailabilityStatusForZone("read");
 
         PreferenceControllerTestUtil.assertAvailability(controller.getAvailabilityStatus(),
                 PreferenceController.CONDITIONALLY_UNAVAILABLE);
@@ -83,8 +80,8 @@ public final class DeviceAdminAddExplanationPreferenceControllerTest extends
         DeviceAdminAddExplanationPreferenceController controller =
                 new DeviceAdminAddExplanationPreferenceController(mSpiedContext, mPreferenceKey,
                         mFragmentController, mUxRestrictions);
-        mController.setExplanation("To conquer the universe");
-        mController.setAvailabilityStatusForZone("hidden");
+        controller.setExplanation("To conquer the universe");
+        controller.setAvailabilityStatusForZone("hidden");
 
         PreferenceControllerTestUtil.assertAvailability(controller.getAvailabilityStatus(),
                 PreferenceController.CONDITIONALLY_UNAVAILABLE);
