@@ -22,7 +22,6 @@ import static org.junit.Assume.assumeTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
@@ -55,7 +54,6 @@ import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.LogicalPreferenceGroup;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.testutils.BluetoothTestUtils;
-import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.settingslib.bluetooth.A2dpProfile;
@@ -78,9 +76,6 @@ import java.util.Arrays;
 import java.util.Collections;
 
 @RunWith(AndroidJUnit4.class)
-@SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
-        details = "InvalidUseOfMatchersException in setUp")
 public class BluetoothDeviceProfilesPreferenceControllerTest {
 
     private static final String ENABLE_DUAL_MODE_AUDIO = "persist.bluetooth.enable_dual_mode_audio";
@@ -115,13 +110,16 @@ public class BluetoothDeviceProfilesPreferenceControllerTest {
     @Before
     @UiThreadTest
     public void setUp() {
+        // Ensure bluetooth is available and enabled.
+        assumeTrue(mContext.getPackageManager().hasSystemFeature(PackageManager.FEATURE_BLUETOOTH));
+
         mSession = ExtendedMockito.mockitoSession()
                 .initMocks(this)
                 .mockStatic(Toast.class)
                 .mockStatic(SystemProperties.class)
                 .strictness(Strictness.LENIENT)
                 .startMocking();
-        ExtendedMockito.when(Toast.makeText(any(), anyString(), anyInt())).thenReturn(mMockToast);
+        ExtendedMockito.when(Toast.makeText(eq(mContext), any(), anyInt())).thenReturn(mMockToast);
         doReturn(mUserManager).when(mContext).getSystemService(UserManager.class);
 
         mLifecycleOwner = new TestLifecycleOwner();
@@ -135,8 +133,6 @@ public class BluetoothDeviceProfilesPreferenceControllerTest {
         when(mProfileManager.getLeAudioBroadcastAssistantProfile())
                 .thenReturn(mBroadcastAssistantProfile);
 
-        // Ensure bluetooth is available and enabled.
-        assumeTrue(mContext.getPackageManager().hasSystemFeature(PackageManager.FEATURE_BLUETOOTH));
         BluetoothTestUtils.setBluetoothState(mContext, /* enable= */ true);
 
         PreferenceManager preferenceManager = new PreferenceManager(mContext);

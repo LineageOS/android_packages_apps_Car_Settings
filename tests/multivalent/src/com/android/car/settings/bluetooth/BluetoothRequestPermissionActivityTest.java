@@ -62,8 +62,8 @@ import java.util.Collections;
 
 @RunWith(AndroidJUnit4.class)
 @SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
-        details = "InvalidUseOfMatchersException in setUp")
+        reason = SkipOnRobolectric.Reason.REQUIRE_ACTIVITY_UI,
+        details = "Requires activity UI layout inflation")
 public class BluetoothRequestPermissionActivityTest {
     private static final String PACKAGE_NAME = "pkg.test";
 

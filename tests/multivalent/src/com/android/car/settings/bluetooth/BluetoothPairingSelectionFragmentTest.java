@@ -53,7 +53,7 @@ import org.mockito.MockitoSession;
 
 @RunWith(AndroidJUnit4.class)
 @SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        reason = SkipOnRobolectric.Reason.REQUIRE_ACTIVITY_UI,
         details = "Unable to resolve BaseCarSettingsTestActivity")
 public class BluetoothPairingSelectionFragmentTest {
     private BluetoothPairingSelectionFragment mFragment;
