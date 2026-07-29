@@ -15,8 +15,6 @@
  */
 package com.android.car.settings.enterprise;
 
-import static android.car.test.mocks.AndroidMockitoHelper.syncCallOnMainThread;
-
 import static com.google.common.truth.Truth.assertWithMessage;
 
 import static org.mockito.Mockito.never;
@@ -26,15 +24,10 @@ import android.content.res.XmlResourceParser;
 
 import androidx.fragment.app.FragmentActivity;
 
-import com.android.car.settings.testutils.SkipOnRobolectric;
-
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mock;
 
-@SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
-        details = "Static mocking: class android.os.UserManager is already mocked")
 public final class EnterprisePrivacySettingsFragmentTest extends BaseEnterpriseTestCase {
 
     private EnterprisePrivacySettingsFragment mFragment;
@@ -44,7 +37,7 @@ public final class EnterprisePrivacySettingsFragmentTest extends BaseEnterpriseT
 
     @Before
     public void setFragment() throws Exception {
-        mFragment = syncCallOnMainThread(() -> new EnterprisePrivacySettingsFragment());
+        mFragment = new EnterprisePrivacySettingsFragment();
     }
 
     @Test

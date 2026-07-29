@@ -15,23 +15,16 @@
  */
 package com.android.car.settings.enterprise;
 
-import static android.car.test.mocks.AndroidMockitoHelper.syncCallOnMainThread;
-
 import static com.google.common.truth.Truth.assertWithMessage;
 
 import android.content.res.XmlResourceParser;
 
 import androidx.fragment.app.FragmentActivity;
 
-import com.android.car.settings.testutils.SkipOnRobolectric;
-
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mock;
 
-@SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
-        details = "Inherits failures from BaseEnterpriseTestCase")
 public final class EnterpriseSetDefaultAppsListFragmentTest extends BaseEnterpriseTestCase {
 
     private EnterpriseSetDefaultAppsListFragment mFragment;
@@ -41,7 +34,7 @@ public final class EnterpriseSetDefaultAppsListFragmentTest extends BaseEnterpri
 
     @Before
     public void setFragment() throws Exception {
-        mFragment = syncCallOnMainThread(() -> new EnterpriseSetDefaultAppsListFragment());
+        mFragment = new EnterpriseSetDefaultAppsListFragment();
     }
 
     @Test

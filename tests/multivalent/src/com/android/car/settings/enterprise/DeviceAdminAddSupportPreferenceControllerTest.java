@@ -19,15 +19,11 @@ import androidx.preference.Preference;
 
 import com.android.car.settings.common.PreferenceController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
-import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mock;
 
-@SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
-        details = "Inherits failures from BaseEnterpriseTestCase")
 public final class DeviceAdminAddSupportPreferenceControllerTest extends
         BaseEnterprisePreferenceControllerTestCase {
 
@@ -38,6 +34,7 @@ public final class DeviceAdminAddSupportPreferenceControllerTest extends
 
     @Before
     public void setController() {
+        mockHasDeviceAdminFeature();
         mController = new DeviceAdminAddSupportPreferenceController(mSpiedContext,
                 mPreferenceKey, mFragmentController, mUxRestrictions);
         mController.setDeviceAdmin(mDefaultDeviceAdminInfo);

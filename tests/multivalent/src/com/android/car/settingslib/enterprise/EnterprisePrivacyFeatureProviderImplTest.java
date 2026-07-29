@@ -26,7 +26,6 @@ import android.content.pm.PackageManager;
 import android.provider.Settings;
 
 import com.android.car.settings.enterprise.BaseEnterpriseTestCase;
-import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -35,9 +34,6 @@ import org.mockito.Mock;
 import java.util.Date;
 
 // TODO(b/208511815): move to SettingsLib
-@SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
-        details = "Previous MockitoSession was not concluded with 'finishMocking()'")
 public final class EnterprisePrivacyFeatureProviderImplTest extends BaseEnterpriseTestCase {
 
     private static final String IME_PACKAGE_NAME = "acme.keyboards";
