@@ -38,7 +38,6 @@ import androidx.test.annotation.UiThreadTest;
 import com.android.car.settings.R;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.enterprise.BaseEnterprisePreferenceControllerTestCase.DummyPreferenceGroup;
-import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settingslib.applications.UserAppInfo;
 import com.android.car.settingslib.enterprise.EnterpriseDefaultApps;
 
@@ -48,9 +47,6 @@ import org.junit.Test;
 import java.util.ArrayList;
 import java.util.List;
 
-@SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
-        details = "Static mocking: class android.os.UserManager is already mocked")
 public final class EnterpriseSetDefaultAppsListPreferenceControllerTest
         extends BaseEnterprisePrivacyPreferenceControllerTestCase {
 

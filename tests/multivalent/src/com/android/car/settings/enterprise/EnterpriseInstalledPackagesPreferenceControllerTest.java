@@ -30,7 +30,6 @@ import android.util.Log;
 import androidx.preference.Preference;
 
 import com.android.car.settings.common.PreferenceControllerTestUtil;
-import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settingslib.applications.ApplicationFeatureProvider;
 import com.android.car.settingslib.applications.ApplicationFeatureProvider.NumberOfAppsCallback;
 
@@ -38,9 +37,6 @@ import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mock;
 
-@SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
-        details = "Static mocking: class android.os.UserManager is already mocked")
 public class EnterpriseInstalledPackagesPreferenceControllerTest extends
         BaseEnterprisePrivacyPreferenceControllerTestCase {
 

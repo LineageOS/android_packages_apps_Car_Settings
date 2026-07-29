@@ -33,7 +33,6 @@ import androidx.preference.Preference;
 
 import com.android.car.settings.R;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
-import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import com.google.common.collect.ImmutableList;
 
@@ -43,9 +42,6 @@ import org.mockito.Mock;
 
 import java.util.Collections;
 
-@SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
-        details = "Inherits failures from BaseEnterpriseTestCase")
 public final class CaCertsCurrentUserPreferenceControllerTest extends
         BaseEnterprisePrivacyPreferenceControllerTestCase {
     private CaCertsCurrentUserPreferenceController mCaCertsCurrentUserPreferenceController;
@@ -56,6 +52,7 @@ public final class CaCertsCurrentUserPreferenceControllerTest extends
 
     @Before
     public void setUp() {
+        mockHasDeviceAdminFeature();
         when(mSpiedContext.getSystemService(ConnectivityManager.class))
                 .thenReturn(mConnectivityManager);
         mPreference = new Preference(mSpiedContext);
