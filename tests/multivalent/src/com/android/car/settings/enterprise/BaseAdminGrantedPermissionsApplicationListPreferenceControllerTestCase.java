@@ -75,6 +75,7 @@ abstract class BaseAdminGrantedPermissionsApplicationListPreferenceControllerTes
     @Before
     @UiThreadTest // Needed to instantiate DummyPreferenceGroup
     public void setExtraFixtures() {
+        mockHasDeviceAdminFeature();
         mSpiedController = spy(newController(mApplicationFeatureProvider));
         mPreferenceGroup = new DummyPreferenceGroup(new ContextWrapper(mSpiedContext) {
             @Override
