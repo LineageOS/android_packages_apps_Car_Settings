@@ -23,6 +23,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 
+import com.android.car.settings.common.CarSettingActivities.WifiTetherActivity;
+
 /**
  *  {@link HotspotRow} with a primary action.
  */
@@ -41,8 +43,7 @@ public class HotspotRowWithAction extends HotspotRow {
 
     @Override
     protected PendingIntent getPrimaryAction() {
-        Intent intent = new Intent(mContext,
-                com.android.car.settings.common.CarSettingActivities.WifiTetherActivity.class);
+        Intent intent = new Intent(mContext, WifiTetherActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_MULTIPLE_TASK | Intent.FLAG_ACTIVITY_NEW_DOCUMENT);
         return PendingIntent.getActivity(mContext, /* requestCode= */ 0, intent,
                 /* flags= */ PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);

@@ -16,11 +16,14 @@
 
 package com.android.car.settings.applications
 
+import android.Manifest
 import android.app.INotificationManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Process
 import android.os.ServiceManager
 import com.android.car.settings.common.Logger
 import com.android.car.settings.preferenceservice.ItemizableStore
@@ -52,7 +55,7 @@ class AppNotificationStore @JvmOverloads constructor(
         return try {
             context.packageManager.getPackageUid(packageName, 0)
         } catch (e: PackageManager.NameNotFoundException) {
-            android.os.Process.INVALID_UID
+            Process.INVALID_UID
         }
     }
 
@@ -62,7 +65,7 @@ class AppNotificationStore @JvmOverloads constructor(
         }
         val packageName = packageCoder.decodePackageName(key) ?: return null
         val uid = getUidForPackage(packageName)
-        if (uid == android.os.Process.INVALID_UID) {
+        if (uid == Process.INVALID_UID) {
             @Suppress("UNCHECKED_CAST")
             return false as T
         }
@@ -97,7 +100,7 @@ class AppNotificationStore @JvmOverloads constructor(
         val packageName = packageCoder.decodePackageName(key)
             ?: throw IllegalArgumentException("Invalid key or parameters in setValue: $key")
         val uid = getUidForPackage(packageName)
-        if (uid == android.os.Process.INVALID_UID) {
+        if (uid == Process.INVALID_UID) {
             throw IllegalStateException("Package not found: $packageName")
         }
         logger.d("setValue key=$key, package=$packageName, value=$value")
@@ -145,9 +148,9 @@ class AppNotificationStore @JvmOverloads constructor(
             val appInfo = pkg.applicationInfo ?: continue
             val packageName = pkg.packageName
             val requestsPermission = pkg.requestedPermissions?.contains(
-                android.Manifest.permission.POST_NOTIFICATIONS
+                Manifest.permission.POST_NOTIFICATIONS
             ) == true
-            val isLegacy = appInfo.targetSdkVersion < android.os.Build.VERSION_CODES.TIRAMISU
+            val isLegacy = appInfo.targetSdkVersion < Build.VERSION_CODES.TIRAMISU
             if (requestsPermission || isLegacy) {
                 val label = pm.getApplicationLabel(appInfo).toString()
                 items.add(ItemizableStore.Item(packageName, label))

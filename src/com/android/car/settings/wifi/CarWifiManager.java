@@ -22,6 +22,7 @@ import android.net.wifi.WifiManager;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Looper;
+import android.os.Process;
 
 import androidx.annotation.MainThread;
 import androidx.annotation.Nullable;
@@ -80,7 +81,7 @@ public class CarWifiManager implements WifiPickerTracker.WifiPickerTrackerCallba
         mWifiManager = mContext.getSystemService(WifiManager.class);
         mWorkerThread = new HandlerThread(TAG
                 + "{" + Integer.toHexString(System.identityHashCode(this)) + "}",
-                android.os.Process.THREAD_PRIORITY_BACKGROUND);
+                Process.THREAD_PRIORITY_BACKGROUND);
         mWorkerThread.start();
         if (mWifiManager != null) {
             mWifiTracker = WifiUtil.createWifiPickerTracker(lifecycle, context,

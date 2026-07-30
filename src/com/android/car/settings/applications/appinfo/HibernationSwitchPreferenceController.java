@@ -27,6 +27,7 @@ import android.app.AppOpsManager;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
 import android.content.pm.PackageManager;
+import android.os.Build;
 import android.text.TextUtils;
 import android.util.Slog;
 
@@ -89,7 +90,7 @@ public final class HibernationSwitchPreferenceController
         PackageManager packageManager = getContext().getPackageManager();
 
         // Q- packages exempt by default, except R- on Auto since Auto-Revoke was skipped in R
-        int maxTargetSdkVersionForExemptApps = android.os.Build.VERSION_CODES.R;
+        int maxTargetSdkVersionForExemptApps = Build.VERSION_CODES.R;
         try {
             mPackageUid = packageManager.getPackageUid(packageName, /* flags= */ 0);
             mIsPackageExemptByDefault = packageManager.getTargetSdkVersion(packageName)

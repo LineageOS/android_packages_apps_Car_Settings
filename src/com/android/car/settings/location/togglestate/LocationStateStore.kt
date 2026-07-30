@@ -52,12 +52,13 @@ class LocationStateStore(private val context: Context) :
         }
     }
 
+    @Suppress("UNCHECKED_CAST")
     override fun <T : Any> getValue(key: String, valueType: Class<T>): T? {
         if (KEY != key) return null
-        val lm = locationManager ?: return java.lang.Boolean.FALSE as? T
+        val lm = locationManager ?: return false as? T
         val isEnabled = lm.isLocationEnabled &&
                 !hasUserRestrictionByDpm(context, DISALLOW_SHARE_LOCATION)
-        return java.lang.Boolean.valueOf(isEnabled) as? T
+        return isEnabled as? T
     }
 
     override fun contains(key: String): Boolean = KEY == key

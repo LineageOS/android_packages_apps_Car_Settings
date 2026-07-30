@@ -130,7 +130,7 @@ public class CredentialStorageActivity extends FragmentActivity {
      */
     private boolean checkCallerIsSelf() {
         try {
-            return Process.myUid() == android.app.ActivityManager.getService()
+            return Process.myUid() == ActivityManager.getService()
                     .getLaunchedFromUid(getActivityToken());
         } catch (RemoteException re) {
             // Error talking to ActivityManager, just give up
@@ -152,7 +152,7 @@ public class CredentialStorageActivity extends FragmentActivity {
 
         int launchedFromUserId;
         try {
-            int launchedFromUid = android.app.ActivityManager.getService().getLaunchedFromUid(
+            int launchedFromUid = ActivityManager.getService().getLaunchedFromUid(
                     getActivityToken());
             if (launchedFromUid == -1) {
                 LOG.e(ACTION_INSTALL + " must be started with startActivityForResult");
