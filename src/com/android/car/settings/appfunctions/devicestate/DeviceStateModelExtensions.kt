@@ -43,6 +43,7 @@ fun DeviceStateItemMetadata.toPublicModel(): SettingMetadata {
         name = this.name,
         sensitivity = this.sensitivity,
         possibleValues = this.possibleValues,
-        hint = this.hint
+        hint = this.hint,
+        resourceId = this.resourceId
     )
 }

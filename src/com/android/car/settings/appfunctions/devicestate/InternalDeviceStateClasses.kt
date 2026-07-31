@@ -41,7 +41,9 @@ data class DeviceStateItemMetadata(
     /** A JSON-formatted string representing the possible values this setting can accept. */
     val possibleValues: String?,
     /** Hint text providing more context about the setting. */
-    val hint: String?
+    val hint: String?,
+    /** Optional resource ID string for UI testing and focus navigation. */
+    val resourceId: String? = null
 )
 
 /**

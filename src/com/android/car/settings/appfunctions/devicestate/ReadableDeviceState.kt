@@ -66,7 +66,8 @@ abstract class ReadableDeviceState(
                         purpose = context.getString(meta.purpose),
                         name = toLocalizedString(context.getString(meta.title)),
                         jsonValue = jsonValue,
-                        hintText = if (meta.hint != 0) context.getString(meta.hint) else ""
+                        hintText = if (meta.hint != 0) context.getString(meta.hint) else "",
+                        resourceId = meta.keyIdEntryName
                     )
                 }
                 statesList.add(
@@ -97,7 +98,8 @@ abstract class ReadableDeviceState(
                         name = toLocalizedString(context.getString(meta.title)),
                         sensitivity = null,
                         possibleValues = meta.possibleValues,
-                        hint = if (meta.hint != 0) context.getString(meta.hint) else ""
+                        hint = if (meta.hint != 0) context.getString(meta.hint) else "",
+                        resourceId = meta.keyIdEntryName
                     )
                 }
                 metadataList.add(

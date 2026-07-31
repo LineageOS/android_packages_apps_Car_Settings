@@ -43,7 +43,9 @@ data class DeviceStateItem(
     /** The current value of the setting, represented as a JSON string. */
     val jsonValue: String?,
     /** Optional hint text providing more context about the setting's state or effects. */
-    val hintText: String?
+    val hintText: String?,
+    /** Optional resource ID string for UI testing and focus navigation. */
+    val resourceId: String? = null
 )
 
 /**
@@ -77,7 +79,9 @@ data class SettingMetadata(
     /** A JSON-formatted string describing the possible values for this setting. */
     val possibleValues: String? = null,
     /** Optional hint text providing more context about the setting. */
-    val hint: String? = null
+    val hint: String? = null,
+    /** Optional resource ID string for UI testing and focus navigation. */
+    val resourceId: String? = null
 )
 
 /**
