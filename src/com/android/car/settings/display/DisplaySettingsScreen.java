@@ -26,16 +26,10 @@ import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategor
  * PreferenceScreen implementation for Display Settings.
  */
 public class DisplaySettingsScreen extends PreferenceScreen {
-    private final String mKey;
 
     public DisplaySettingsScreen(Context context) {
         super(context);
-        mKey = context.getString(R.string.pk_display_settings_entry);
-
-        // Register the display brightness preference
         registerPreference(new DisplayBrightnessPreference(context));
-
-        // Register the theme toggle preference
         registerPreference(new ThemeTogglePreference(context));
     }
 
@@ -45,12 +39,12 @@ public class DisplaySettingsScreen extends PreferenceScreen {
     }
 
     @Override
-    public String getScreenKey() {
-        return mKey;
+    public int getScreenKeyStringRes() {
+        return R.string.psk_display_settings;
     }
 
     @Override
-    public int getTitleResId() {
+    public int getTitleStringRes() {
         return R.string.display_settings;
     }
 

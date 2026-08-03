@@ -74,7 +74,7 @@ abstract class ReadableDeviceState(
                 statesList.add(
                     PerScreenDeviceStates(
                         id = screenKey,
-                        description = context.getString(exportedScreen.titleResId),
+                        description = context.getString(exportedScreen.titleStringRes),
                         deviceStateItems = deviceStateItems,
                         intentUri = exportedScreen.intentUri ?: ""
                     )
@@ -105,7 +105,7 @@ abstract class ReadableDeviceState(
                 metadataList.add(
                     InternalPerScreenMetadata(
                         id = screenKey,
-                        description = context.getString(exportedScreen.titleResId),
+                        description = context.getString(exportedScreen.titleStringRes),
                         type = getScreenItemizationType(screenKey),
                         deviceStateItemsMetadata = deviceStateItemsMetadata,
                         intentUri = exportedScreen.intentUri ?: ""

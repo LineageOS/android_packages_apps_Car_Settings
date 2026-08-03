@@ -26,18 +26,17 @@ import com.android.car.settings.privacy.MicrophoneAccessFragment
  * PreferenceScreen implementation for Microphone Access settings.
  */
 class MicrophoneAccessScreen(context: Context) : PreferenceScreen(context) {
-    private val screenKey = context.getString(R.string.psk_microphone_access)
 
     init {
         registerPreference(MicrophoneStateSwitchPreference(context))
         registerPreference(MicrophoneInfotainmentAppsPreference(context))
     }
 
-    override fun getScreenKey(): String = screenKey
-
-    override fun getTitleResId(): Int = R.string.microphone_access_settings_title
+    override fun getTitleStringRes(): Int = R.string.microphone_access_settings_title
 
     override fun getFragmentClass(): Class<*>? = MicrophoneAccessFragment::class.java
+
+    override fun getScreenKeyStringRes(): Int = R.string.psk_microphone_access
 
     override fun getScreenCategory(): ScreenCategory = ScreenCategory.PRIVACY
 }

@@ -26,16 +26,15 @@ import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategor
  * PreferenceScreen implementation for Location Access settings.
  */
 class LocationAccessScreen(context: Context) : PreferenceScreen(context) {
-    private val screenKey = context.getString(R.string.psk_location_access)
 
     init {
         registerPreference(LocationStateSwitchPreference(context))
         registerPreference(LocationInfotainmentAppsPreference(context))
     }
 
-    override fun getScreenKey(): String = screenKey
+    override fun getScreenKeyStringRes(): Int = R.string.psk_location_access
 
-    override fun getTitleResId(): Int = R.string.location_access_settings_title
+    override fun getTitleStringRes(): Int = R.string.location_access_settings_title
 
     override fun getFragmentClass(): Class<*>? = LocationAccessFragment::class.java
 
