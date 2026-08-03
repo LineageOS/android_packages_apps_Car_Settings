@@ -23,7 +23,6 @@ import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assume.assumeTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
@@ -57,7 +56,6 @@ import com.android.car.settings.common.MultiActionPreference;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.common.ToggleButtonActionItem;
 import com.android.car.settings.testutils.BluetoothTestUtils;
-import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.settingslib.bluetooth.CachedBluetoothDevice;
@@ -80,9 +78,6 @@ import java.util.List;
 import java.util.Set;
 
 @RunWith(AndroidJUnit4.class)
-@SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
-        details = "InvalidUseOfMatchersException in setUp")
 public class BluetoothBondedDevicesPreferenceControllerTest {
     private static final String TEST_RESTRICTION = UserManager.DISALLOW_CONFIG_BLUETOOTH;
 
@@ -115,15 +110,15 @@ public class BluetoothBondedDevicesPreferenceControllerTest {
     @Before
     @UiThreadTest
     public void setUp() {
+        // Ensure bluetooth is available and enabled.
+        assumeTrue(mContext.getPackageManager().hasSystemFeature(PackageManager.FEATURE_BLUETOOTH));
+
         mSession = ExtendedMockito.mockitoSession()
                 .initMocks(this)
                 .mockStatic(Toast.class)
                 .strictness(Strictness.LENIENT)
                 .startMocking();
-        ExtendedMockito.when(Toast.makeText(any(), anyString(), anyInt())).thenReturn(mMockToast);
-
-        // Ensure bluetooth is available and enabled.
-        assumeTrue(mContext.getPackageManager().hasSystemFeature(PackageManager.FEATURE_BLUETOOTH));
+        ExtendedMockito.when(Toast.makeText(eq(mContext), any(), anyInt())).thenReturn(mMockToast);
         BluetoothTestUtils.setBluetoothState(mContext, /* enable= */ true);
 
         Context mSpiedContext = spy(mContext);
