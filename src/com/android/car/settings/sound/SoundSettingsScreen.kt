@@ -21,7 +21,6 @@ import com.android.car.settings.CarSettingsApplication
 import com.android.car.settings.R
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen
 import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategory
-import com.android.car.settings.trampoline.SettingsLaunchpadActivity
 
 /**
  * PreferenceScreen implementation for Sound Settings.
@@ -52,8 +51,6 @@ class SoundSettingsScreen(context: Context) : PreferenceScreen(context) {
     }
 
     override fun getFragmentClass(): Class<*>? = SoundSettingsFragment::class.java
-
-    override fun getIntentUri(): String? = SettingsLaunchpadActivity.createIntentUri(screenKey)
 
     override fun getScreenKey(): String {
         return key
