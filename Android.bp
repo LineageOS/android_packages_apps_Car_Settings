@@ -48,6 +48,10 @@ android_library {
         "appfunctions-schema",
         "com.android.extensions.appfunctions.impl",
     ],
+    resource_dirs: [
+        "res",
+        "res-preferences",
+    ],
     libs: [
         "android.car",
         "CarSettings-core",
