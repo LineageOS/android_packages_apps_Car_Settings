@@ -27,9 +27,9 @@ import static com.android.car.settings.testutils.BluetoothTestUtils.TestLocalBlu
 
 import static com.google.common.truth.Truth.assertThat;
 
+import static org.junit.Assume.assumeTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
@@ -42,6 +42,7 @@ import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothManager;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.os.UserManager;
 import android.widget.Toast;
 
@@ -60,7 +61,6 @@ import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.enterprise.ActionDisabledByAdminDialogFragment;
 import com.android.car.settings.testutils.BluetoothTestUtils;
 import com.android.car.settings.testutils.EnterpriseTestUtils;
-import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.settingslib.bluetooth.CachedBluetoothDevice;
@@ -77,9 +77,6 @@ import org.mockito.quality.Strictness;
 import java.util.List;
 
 @RunWith(AndroidJUnit4.class)
-@SkipOnRobolectric(
-        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
-        details = "InvalidUseOfMatchersException in setUp")
 public final class BluetoothDeviceProfilesPreferenceControllerMockTest {
     private static final String TEST_RESTRICTION =
             android.os.UserManager.DISALLOW_CONFIG_BLUETOOTH;
@@ -106,6 +103,9 @@ public final class BluetoothDeviceProfilesPreferenceControllerMockTest {
     @Before
     @UiThreadTest
     public void setUp() {
+        // Ensure bluetooth is available and enabled.
+        assumeTrue(mContext.getPackageManager().hasSystemFeature(PackageManager.FEATURE_BLUETOOTH));
+
         mSession = ExtendedMockito.mockitoSession()
                 .initMocks(this)
                 .mockStatic(Toast.class)
@@ -113,7 +113,7 @@ public final class BluetoothDeviceProfilesPreferenceControllerMockTest {
                 .startMocking();
         doReturn(mMockUserManager).when(mContext).getSystemService(UserManager.class);
 
-        when(Toast.makeText(any(), anyString(), anyInt())).thenReturn(mMockToast);
+        ExtendedMockito.when(Toast.makeText(eq(mContext), any(), anyInt())).thenReturn(mMockToast);
         BluetoothTestUtils.setBluetoothState(mContext, /* enable= */ true);
         BluetoothAdapter mockBluetoothAdapter = mock(BluetoothAdapter.class);
         when(mockBluetoothAdapter.isEnabled()).thenReturn(true);

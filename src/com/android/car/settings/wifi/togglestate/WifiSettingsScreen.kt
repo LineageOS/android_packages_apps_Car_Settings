@@ -20,7 +20,6 @@ import android.content.Context
 import com.android.car.settings.R
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen
 import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategory
-import com.android.car.settings.trampoline.SettingsLaunchpadActivity
 import com.android.car.settings.wifi.WifiSettingsFragment
 
 /**
@@ -34,8 +33,6 @@ class WifiSettingsScreen(context: Context) : PreferenceScreen(context) {
     }
 
     override fun getFragmentClass(): Class<*> = WifiSettingsFragment::class.java
-
-    override fun getIntentUri(): String = SettingsLaunchpadActivity.createIntentUri(screenKey)
 
     override fun getScreenKey(): String = screenKey
 

@@ -23,7 +23,6 @@ import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategor
 import com.android.car.settings.profiles.details.ProfileAddPreference
 import com.android.car.settings.profiles.details.ProfileRenamePreference
 import com.android.car.settings.profiles.details.ProfileSelectionPreference
-import com.android.car.settings.trampoline.SettingsLaunchpadActivity
 
 /**
  * PreferenceScreen implementation for Profile Management settings.
@@ -38,8 +37,6 @@ class ProfileManagementScreen(context: Context) : PreferenceScreen(context) {
     }
 
     override fun getFragmentClass(): Class<*>? = ProfileDetailsFragment::class.java
-
-    override fun getIntentUri(): String? = SettingsLaunchpadActivity.createIntentUri(screenKey)
 
     override fun getScreenKey(): String = screenKey
 

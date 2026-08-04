@@ -97,11 +97,6 @@ public class PreferenceScreenRegistryTest {
             }
 
             @Override
-            public String getIntentUri() {
-                return null;
-            }
-
-            @Override
             public String getScreenKey() {
                 return "mock_screen_key";
             }

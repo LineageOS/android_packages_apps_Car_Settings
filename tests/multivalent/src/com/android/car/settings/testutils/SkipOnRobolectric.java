@@ -40,7 +40,13 @@ public @interface SkipOnRobolectric {
         /**
          * Test fails or crashes due to Mockito usage errors or unsupported mocking in Robolectric.
          */
-        MOCK_INCOMPATIBILITY
+        MOCK_INCOMPATIBILITY,
+
+        /**
+         * Test requires Activity or UI layout inflation (e.g. CarUi) which is not supported in
+         * Robolectric.
+         */
+        REQUIRE_ACTIVITY_UI
     }
 
     /** Required Reason enum value. */

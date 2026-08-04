@@ -76,7 +76,7 @@ abstract class ReadableDeviceState(
                         id = screenKey,
                         description = context.getString(exportedScreen.titleResId),
                         deviceStateItems = deviceStateItems,
-                        intentUri = exportedScreen.intentUri
+                        intentUri = exportedScreen.intentUri ?: ""
                     )
                 )
             }
@@ -108,7 +108,7 @@ abstract class ReadableDeviceState(
                         description = context.getString(exportedScreen.titleResId),
                         type = getScreenItemizationType(screenKey),
                         deviceStateItemsMetadata = deviceStateItemsMetadata,
-                        intentUri = exportedScreen.intentUri
+                        intentUri = exportedScreen.intentUri ?: ""
                     )
                 )
             }
