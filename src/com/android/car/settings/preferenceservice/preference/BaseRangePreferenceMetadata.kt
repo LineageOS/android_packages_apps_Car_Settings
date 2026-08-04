@@ -16,7 +16,6 @@
 
 package com.android.car.settings.preferenceservice.preference
 
-import android.content.Context
 import com.android.car.settings.R
 
 /**
@@ -28,15 +27,12 @@ interface BaseRangePreferenceMetadata : BasePreferenceMetadata {
     val max: Int
     val step: Int
 
-    override fun getValueType(): Class<*> {
-        return Int::class.javaObjectType
-    }
+    override val valueType: Class<*>
+        get() = Int::class.javaObjectType
 
-    override fun getPossibleValues(context: Context): String? {
-        return context.getString(R.string.base_range_values, min, max, step)
-    }
+    override val possibleValues: String?
+        get() = context.getString(R.string.base_range_values, min, max, step)
 
-    override fun getHint(): Int {
-        return R.string.base_range_hint
-    }
+    override val hint: Int
+        get() = R.string.base_range_hint
 }

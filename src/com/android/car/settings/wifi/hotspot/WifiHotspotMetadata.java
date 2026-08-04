@@ -26,9 +26,17 @@ import com.android.car.settings.preferenceservice.preference.BaseTogglePreferenc
  * Metadata for Wi-Fi hotspot preferences.
  */
 public class WifiHotspotMetadata implements BaseTogglePreferenceMetadata {
+    private final Context mContext;
     private final String mKey;
     public WifiHotspotMetadata(Context context) {
+        mContext = context;
         mKey = context.getString(R.string.pk_wifi_tether_state_switch);
+    }
+
+    @NonNull
+    @Override
+    public Context getContext() {
+        return mContext;
     }
 
     @NonNull

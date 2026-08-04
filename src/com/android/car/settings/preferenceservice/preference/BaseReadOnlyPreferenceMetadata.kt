@@ -15,20 +15,19 @@
  */
 package com.android.car.settings.preferenceservice.preference
 
+import com.android.car.settings.R
+
 /**
  * Base metadata interface for all read-only preferences.
  */
 interface BaseReadOnlyPreferenceMetadata : BasePreferenceMetadata {
 
-    override fun isReadOnly(): Boolean {
-        return true
-    }
+    override val readOnly: Boolean
+        get() = true
 
-    override fun getHint(): Int {
-        return com.android.car.settings.R.string.base_read_only_hint
-    }
+    override val hint: Int
+        get() = R.string.base_read_only_hint
 
-    override fun getValueType(): Class<*> {
-        return String::class.javaObjectType
-    }
+    override val valueType: Class<*>
+        get() = String::class.javaObjectType
 }

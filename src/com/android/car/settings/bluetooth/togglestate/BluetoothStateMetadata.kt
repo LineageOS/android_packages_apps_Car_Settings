@@ -24,7 +24,7 @@ import com.android.car.settings.preferenceservice.preference.BaseTogglePreferenc
  * Metadata for Bluetooth state preferences.
  */
 class BluetoothStateMetadata @JvmOverloads constructor(
-    context: Context,
+    override val context: Context,
     override val key: String = context.getString(R.string.pk_bluetooth_state_switch)
 ) : BaseTogglePreferenceMetadata {
 

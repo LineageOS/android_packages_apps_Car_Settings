@@ -26,7 +26,7 @@ import com.android.settingslib.metadata.preferencesapi.types.AnyString
  * Metadata for Bluetooth connection preferences.
  */
 class BluetoothConnectionMetadata @JvmOverloads constructor(
-    context: Context,
+    override val context: Context,
     override val key: String = context.getString(R.string.pk_bluetooth_device_connection_state)
 ) : BaseTogglePreferenceMetadata {
 
@@ -36,9 +36,8 @@ class BluetoothConnectionMetadata @JvmOverloads constructor(
     override val title: Int
         get() = R.string.connect
 
-    override fun getKeyParametersSchema(): KeyParametersSchema {
-        return KEY_PARAMETERS_SCHEMA
-    }
+    override val keyParametersSchema: KeyParametersSchema
+        get() = KEY_PARAMETERS_SCHEMA
 
     companion object {
         val KEY_PARAMETERS_SCHEMA = KeyParametersSchema {

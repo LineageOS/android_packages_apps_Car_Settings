@@ -25,7 +25,7 @@ import com.android.settingslib.metadata.KeyParametersSchema
  * Metadata for Bluetooth Internet Access profile preference.
  */
 class BluetoothProfileInternetAccessMetadata @JvmOverloads constructor(
-    context: Context,
+    override val context: Context,
     override val key: String = context.getString(R.string.pk_bluetooth_profile_internet_access)
 ) : BaseTogglePreferenceMetadata {
 
@@ -35,7 +35,6 @@ class BluetoothProfileInternetAccessMetadata @JvmOverloads constructor(
     override val title: Int
         get() = R.string.bluetooth_profile_internet_access
 
-    override fun getKeyParametersSchema(): KeyParametersSchema {
-        return BluetoothConnectionMetadata.KEY_PARAMETERS_SCHEMA
-    }
+    override val keyParametersSchema: KeyParametersSchema
+        get() = BluetoothConnectionMetadata.KEY_PARAMETERS_SCHEMA
 }

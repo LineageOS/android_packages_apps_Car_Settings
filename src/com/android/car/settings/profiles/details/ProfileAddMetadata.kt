@@ -24,7 +24,7 @@ import com.android.car.settings.preferenceservice.preference.BasePreferenceMetad
  * Metadata for profile creation/addition settings.
  */
 class ProfileAddMetadata @JvmOverloads constructor(
-    context: Context,
+    override val context: Context,
     override val key: String = context.getString(R.string.pk_profile_add)
 ) : BasePreferenceMetadata {
 
@@ -34,9 +34,9 @@ class ProfileAddMetadata @JvmOverloads constructor(
     override val title: Int
         get() = R.string.add_profile_text
 
-    override fun getValueType(): Class<*>? = null
+    override val readOnly: Boolean
+        get() = true
 
-    override fun isReadOnly(): Boolean = true
-
-    override fun getHint(): Int = R.string.profile_add_hint
+    override val hint: Int
+        get() = R.string.profile_add_hint
 }

@@ -16,7 +16,6 @@
 
 package com.android.car.settings.preferenceservice.preference
 
-import android.content.Context
 import com.android.car.settings.R
 
 /**
@@ -24,13 +23,11 @@ import com.android.car.settings.R
  */
 interface BaseTogglePreferenceMetadata : BasePreferenceMetadata {
 
-    override fun getValueType(): Class<*> {
-        return Boolean::class.javaObjectType
-    }
+    override val valueType: Class<*>
+        get() = Boolean::class.javaObjectType
 
-    override fun getPossibleValues(context: Context): String? {
-        return context.getString(R.string.base_toggle_values)
-    }
+    override val possibleValues: String?
+        get() = context.getString(R.string.base_toggle_values)
 
     /**
      * The default switch hint. Subclasses should fine-tune this value to describe the behavior
@@ -39,7 +36,6 @@ interface BaseTogglePreferenceMetadata : BasePreferenceMetadata {
      *
      * @return The hint string for a generic toggle switch.
      */
-    override fun getHint(): Int {
-        return R.string.base_toggle_switch_hint
-    }
+    override val hint: Int
+        get() = R.string.base_toggle_switch_hint
 }

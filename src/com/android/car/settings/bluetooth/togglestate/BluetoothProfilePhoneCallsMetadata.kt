@@ -25,7 +25,7 @@ import com.android.settingslib.metadata.KeyParametersSchema
  * Metadata for Bluetooth Phone Calls profile preference.
  */
 class BluetoothProfilePhoneCallsMetadata @JvmOverloads constructor(
-    context: Context,
+    override val context: Context,
     override val key: String = context.getString(R.string.pk_bluetooth_profile_phone_calls)
 ) : BaseTogglePreferenceMetadata {
 
@@ -35,7 +35,6 @@ class BluetoothProfilePhoneCallsMetadata @JvmOverloads constructor(
     override val title: Int
         get() = R.string.bluetooth_profile_phone_calls
 
-    override fun getKeyParametersSchema(): KeyParametersSchema {
-        return BluetoothConnectionMetadata.KEY_PARAMETERS_SCHEMA
-    }
+    override val keyParametersSchema: KeyParametersSchema
+        get() = BluetoothConnectionMetadata.KEY_PARAMETERS_SCHEMA
 }

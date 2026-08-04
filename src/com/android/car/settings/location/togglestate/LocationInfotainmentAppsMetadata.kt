@@ -26,7 +26,7 @@ import com.android.settingslib.metadata.KeyParametersSchema
  * Metadata implementation for Location Infotainment Apps list preference.
  */
 class LocationInfotainmentAppsMetadata @JvmOverloads constructor(
-    context: Context,
+    override val context: Context,
     override val key: String = context.getString(R.string.pk_location_infotainment_apps_group)
 ) : BasePreferenceGroupMetadata {
 
@@ -36,7 +36,6 @@ class LocationInfotainmentAppsMetadata @JvmOverloads constructor(
     override val title: Int
         get() = R.string.preference_group_empty_title
 
-    override fun getKeyParametersSchema(): KeyParametersSchema {
-        return CommonKeyParameters.PACKAGE_NAME_SCHEMA
-    }
+    override val keyParametersSchema: KeyParametersSchema
+        get() = CommonKeyParameters.PACKAGE_NAME_SCHEMA
 }

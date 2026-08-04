@@ -16,22 +16,7 @@
 
 package com.android.car.settings.preferenceservice.preference
 
-import com.android.car.settings.R
-
 /**
  * Base metadata interface for preference group (list/group of sub-preferences) metadata.
  */
-interface BasePreferenceGroupMetadata : BaseReadOnlyPreferenceMetadata {
-
-    override fun isReadOnly(): Boolean {
-        return true
-    }
-
-    override fun getHint(): Int {
-        return R.string.base_read_only_hint
-    }
-
-    override fun getValueType(): Class<*> {
-        return String::class.javaObjectType
-    }
-}
+interface BasePreferenceGroupMetadata : BaseReadOnlyPreferenceMetadata

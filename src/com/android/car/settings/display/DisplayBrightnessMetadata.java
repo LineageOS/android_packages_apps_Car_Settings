@@ -27,10 +27,18 @@ import com.android.car.settings.preferenceservice.preference.BaseRangePreference
  * Metadata for Display Brightness preference.
  */
 public class DisplayBrightnessMetadata implements BaseRangePreferenceMetadata {
+    private final Context mContext;
     private final String mKey;
 
     public DisplayBrightnessMetadata(Context context) {
+        mContext = context;
         mKey = context.getString(R.string.display_settings_screen_brightness_key);
+    }
+
+    @NonNull
+    @Override
+    public Context getContext() {
+        return mContext;
     }
 
     @NonNull

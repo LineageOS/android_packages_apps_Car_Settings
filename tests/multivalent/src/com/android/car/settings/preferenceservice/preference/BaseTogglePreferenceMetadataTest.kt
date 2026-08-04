@@ -31,12 +31,13 @@ class BaseTogglePreferenceMetadataTest {
     fun getPossibleValues_returnsValidJsonEnumForToggles() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val metadata = object : BaseTogglePreferenceMetadata {
+            override val context: Context = context
             override val key = "test_toggle_key"
             override val title = 0
             override val purpose = 0
         }
 
-        val possibleValuesJson = metadata.getPossibleValues(context)
+        val possibleValuesJson = metadata.possibleValues
         assertThat(possibleValuesJson).isNotNull()
 
         // Verify it parses as a valid JSON Object
@@ -53,12 +54,14 @@ class BaseTogglePreferenceMetadataTest {
 
     @Test
     fun getValueType_returnsBooleanClass() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
         val metadata = object : BaseTogglePreferenceMetadata {
+            override val context: Context = context
             override val key = "test_toggle_key"
             override val title = 0
             override val purpose = 0
         }
 
-        assertThat(metadata.getValueType()).isEqualTo(Boolean::class.javaObjectType)
+        assertThat(metadata.valueType).isEqualTo(Boolean::class.javaObjectType)
     }
 }

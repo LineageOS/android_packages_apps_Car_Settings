@@ -26,7 +26,7 @@ import com.android.settingslib.metadata.KeyParametersSchema
  * Metadata for Wi-Fi details connection state preference.
  */
 class WifiDetailsConnectionMetadata @JvmOverloads constructor(
-    context: Context,
+    override val context: Context,
     override val key: String = context.getString(R.string.pk_wifi_details_action_buttons)
 ) : BaseTogglePreferenceMetadata {
 
@@ -36,7 +36,6 @@ class WifiDetailsConnectionMetadata @JvmOverloads constructor(
     override val title: Int
         get() = R.string.wifi_network_detail
 
-    override fun getKeyParametersSchema(): KeyParametersSchema {
-        return CommonKeyParameters.WIFI_KEY_SCHEMA
-    }
+    override val keyParametersSchema: KeyParametersSchema
+        get() = CommonKeyParameters.WIFI_KEY_SCHEMA
 }
