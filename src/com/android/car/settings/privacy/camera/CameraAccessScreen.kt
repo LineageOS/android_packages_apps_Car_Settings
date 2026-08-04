@@ -21,7 +21,6 @@ import com.android.car.settings.R
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen
 import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategory
 import com.android.car.settings.privacy.CameraAccessFragment
-import com.android.car.settings.trampoline.SettingsLaunchpadActivity
 
 /**
  * PreferenceScreen implementation for Camera Access settings.
@@ -39,8 +38,6 @@ class CameraAccessScreen(context: Context) : PreferenceScreen(context) {
     override fun getTitleResId(): Int = R.string.camera_access_settings_title
 
     override fun getFragmentClass(): Class<*>? = CameraAccessFragment::class.java
-
-    override fun getIntentUri(): String? = SettingsLaunchpadActivity.createIntentUri(screenKey)
 
     override fun getScreenCategory(): ScreenCategory = ScreenCategory.PRIVACY
 }

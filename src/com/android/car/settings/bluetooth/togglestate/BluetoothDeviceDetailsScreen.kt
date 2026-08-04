@@ -21,7 +21,6 @@ import com.android.car.settings.R
 import com.android.car.settings.bluetooth.BluetoothDeviceDetailsFragment
 import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen
 import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategory
-import com.android.car.settings.trampoline.SettingsLaunchpadActivity
 
 /**
  * PreferenceScreen implementation for Bluetooth Device Details.
@@ -41,8 +40,6 @@ class BluetoothDeviceDetailsScreen(context: Context) : PreferenceScreen(context)
     }
 
     override fun getFragmentClass(): Class<*> = BluetoothDeviceDetailsFragment::class.java
-
-    override fun getIntentUri(): String = SettingsLaunchpadActivity.createIntentUri(screenKey)
 
     override fun getScreenKey(): String = screenKey
 

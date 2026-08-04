@@ -24,6 +24,7 @@ import com.android.car.settings.preferenceservice.ItemizableStore;
 import com.android.car.settings.preferenceservice.compositekey.OpaqueKeyCoder;
 import com.android.car.settings.preferenceservice.preference.BasePreferenceMetadata;
 import com.android.car.settings.preferenceservice.preference.ExportedPreference;
+import com.android.car.settings.trampoline.SettingsLaunchpadActivity;
 import com.android.settingslib.datastore.KeyValueStore;
 
 import java.util.ArrayList;
@@ -59,12 +60,21 @@ public abstract class PreferenceScreen {
      * a launchable Intent (e.g certain Security screens), or PreferenceScreen is a background
      * only screen without a dedicated UI.
      */
+
     @Nullable
-    public abstract String getIntentUri();
+    public final String getIntentUri() {
+        // This method is set to `final` to prepare for migration to Kotlin. In the future if
+        // getIntentUri() will require arguments we may drop the `final` key word.
+        if (getScreenKey() == null) {
+            return null;
+        }
+        return SettingsLaunchpadActivity.createIntentUri(getScreenKey());
+    }
 
     /**
      * Return the unique preference screen key.
      */
+    @Nullable
     public abstract String getScreenKey();
 
     /**
