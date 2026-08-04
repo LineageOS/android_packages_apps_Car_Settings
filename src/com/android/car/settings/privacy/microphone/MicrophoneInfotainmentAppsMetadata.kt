@@ -19,7 +19,7 @@ package com.android.car.settings.privacy.microphone
 import android.content.Context
 import com.android.car.settings.R
 import com.android.car.settings.preferenceservice.compositekey.CommonKeyParameters
-import com.android.car.settings.preferenceservice.preference.BasePreferenceGroupMetadata
+import com.android.car.settings.preferenceservice.preference.BaseReadOnlyPreferenceMetadata
 import com.android.settingslib.metadata.KeyParametersSchema
 
 /**
@@ -28,7 +28,7 @@ import com.android.settingslib.metadata.KeyParametersSchema
 class MicrophoneInfotainmentAppsMetadata @JvmOverloads constructor(
     override val context: Context,
     override val key: String = context.getString(R.string.pk_microphone_infotainment_apps_list)
-) : BasePreferenceGroupMetadata {
+) : BaseReadOnlyPreferenceMetadata {
 
     override val purpose: Int
         get() = R.string.microphone_infotainment_apps_list_purpose
