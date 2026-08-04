@@ -24,26 +24,31 @@ import android.os.UserManager
 import android.os.UserManager.DISALLOW_SHARE_LOCATION
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.android.car.settings.R
+import com.android.car.settings.preferenceservice.preference.storage.BaseKeyValueStoreTestCase
 import com.google.common.truth.Truth.assertThat
 import java.util.concurrent.Executor
 import org.junit.After
-import org.junit.Assert.assertThrows
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito
-import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
 import org.mockito.MockitoSession
 import org.mockito.quality.Strictness
 
 @RunWith(AndroidJUnit4::class)
-class LocationStateStoreTest {
+class LocationStateStoreTest : BaseKeyValueStoreTestCase<Boolean, LocationStateStore>() {
 
-    private lateinit var context: Context
-    private lateinit var store: LocationStateStore
+    override lateinit var context: Context
+    override lateinit var store: LocationStateStore
+    override val sampleValue: Boolean = true
+    override val unsupportedKey: Int = R.string.pk_show_captions_switch
+    override val mismatchedValueType: Class<*> = String::class.java
+    override val mismatchedSampleValue: Any = "not a valid type"
+
     private var session: MockitoSession? = null
 
     @Mock
@@ -70,27 +75,21 @@ class LocationStateStoreTest {
     }
 
     /**
-     * TODO (b/513009288): Investigate using BaseKeyValueStoreTest.
-     * Invalid key should return null instead of raising exception.
-     */
-    @Test
-    fun getValue_invalidKey_returnsNull() {
-        val value = store.getValue("invalid_key", java.lang.Boolean::class.java)
-        assertThat(value).isNull()
-    }
-
-    /**
      * Return false to indicate that location is not available. This test should be updated if
      * we decide to raise Exception later instead.
      */
     @Test
     fun getValue_locationManagerNull_returnsFalse() {
-        val mockContext = mock(Context::class.java)
-        `when`(mockContext.getSystemService(LocationManager::class.java)).thenReturn(null)
-        val locationStore = LocationStateStore(mockContext)
+        val nullLmContext = object : ContextWrapper(ApplicationProvider.getApplicationContext()) {
+            override fun getSystemService(name: String): Any? {
+                if (Context.LOCATION_SERVICE == name) return null
+                return super.getSystemService(name)
+            }
+        }
+        val locationStore = LocationStateStore(nullLmContext)
 
         val value = locationStore.getValue(
-            LocationStateStore.KEY,
+            locationStore.key,
             java.lang.Boolean::class.java
         ) as Boolean?
         assertThat(value).isFalse()
@@ -103,7 +102,7 @@ class LocationStateStoreTest {
         `when`(mockUserManager.hasUserRestriction(DISALLOW_SHARE_LOCATION)).thenReturn(false)
 
         val value = store.getValue(
-            LocationStateStore.KEY,
+            store.key,
             java.lang.Boolean::class.java
         ) as Boolean?
         assertThat(value).isTrue()
@@ -115,7 +114,7 @@ class LocationStateStoreTest {
         `when`(mockLocationManager.isLocationEnabled).thenReturn(false)
 
         val value = store.getValue(
-            LocationStateStore.KEY,
+            store.key,
             java.lang.Boolean::class.java
         ) as Boolean?
         assertThat(value).isFalse()
@@ -130,43 +129,17 @@ class LocationStateStoreTest {
         `when`(mockUserManager.hasUserRestriction(DISALLOW_SHARE_LOCATION)).thenReturn(true)
 
         val value = store.getValue(
-            LocationStateStore.KEY,
+            store.key,
             java.lang.Boolean::class.java
         ) as Boolean?
         assertThat(value).isFalse()
-    }
-
-    /**
-     * TODO (b/513009288): Investigate using BaseKeyValueStoreTest.
-     * Invalid key on SET should raise Exceptions.
-     */
-    @Test
-    fun setValue_invalidKey_throwsIllegalArgumentException() {
-        assertThrows(IllegalArgumentException::class.java) {
-            store.setValue(
-                "invalid_key",
-                java.lang.Boolean::class.java,
-                true as Any as java.lang.Boolean
-            )
-        }
-    }
-
-    /**
-     * TODO (b/513009288): Investigate using BaseKeyValueStoreTest.
-     * Invalid type on SET should raise Exceptions.
-     */
-    @Test
-    fun setValue_invalidType_throwsIllegalArgumentException() {
-        assertThrows(IllegalArgumentException::class.java) {
-            store.setValue(LocationStateStore.KEY, String::class.java, "not a boolean")
-        }
     }
 
     /** Core functionality of data store. When set true is called, enable location. */
     @Test
     fun setValue_enableTrue_enablesLocation() {
         store.setValue(
-            LocationStateStore.KEY,
+            store.key,
             java.lang.Boolean::class.java,
             true as Any as java.lang.Boolean
         )
@@ -180,7 +153,7 @@ class LocationStateStoreTest {
     @Test
     fun setValue_enableFalse_disablesLocation() {
         store.setValue(
-            LocationStateStore.KEY,
+            store.key,
             java.lang.Boolean::class.java,
             false as Any as java.lang.Boolean
         )
@@ -188,21 +161,6 @@ class LocationStateStoreTest {
             false,
             UserHandle.of(UserHandle.myUserId())
         )
-    }
-
-    /** Tests that contains returns true on predefined key */
-    @Test
-    fun contains_validKey_returnsTrue() {
-        assertThat(store.contains(LocationStateStore.KEY)).isTrue()
-    }
-
-    /**
-     * TODO (b/513009288): Investigate using BaseKeyValueStoreTest.
-     * Invalid key should return false instead of raising exception.
-     */
-    @Test
-    fun contains_invalidKey_returnsFalse() {
-        assertThat(store.contains("invalid_key")).isFalse()
     }
 
     private inner class TestContext(base: Context) : ContextWrapper(base) {

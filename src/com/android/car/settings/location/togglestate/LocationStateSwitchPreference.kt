@@ -17,6 +17,7 @@
 package com.android.car.settings.location.togglestate
 
 import android.content.Context
+import androidx.annotation.StringRes
 import com.android.car.settings.R
 import com.android.car.settings.preferenceservice.preference.BasePreferenceMetadata
 import com.android.car.settings.preferenceservice.preference.ExportedPreference
@@ -27,11 +28,12 @@ import com.android.settingslib.datastore.KeyValueStore
  */
 class LocationStateSwitchPreference @JvmOverloads constructor(
     context: Context,
-    key: String = context.getString(R.string.pk_location_state_switch)
+    @StringRes preferenceKey: Int = R.string.pk_location_state_switch,
+    key: String = context.getString(preferenceKey)
 ) : ExportedPreference {
 
     private val metadata = LocationStateMetadata(context, key)
-    private val storage = LocationStateStore(context)
+    private val storage = LocationStateStore(context, preferenceKey)
 
     override fun getMetadata(): BasePreferenceMetadata = metadata
 

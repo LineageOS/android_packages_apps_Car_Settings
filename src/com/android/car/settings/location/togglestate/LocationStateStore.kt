@@ -24,20 +24,26 @@ import android.location.LocationManager
 import android.os.UserHandle
 import android.os.UserManager.DISALLOW_SHARE_LOCATION
 import android.provider.Settings
-import com.android.car.settings.common.Logger
+import androidx.annotation.StringRes
+import com.android.car.settings.R
 import com.android.car.settings.enterprise.EnterpriseUtils.hasUserRestrictionByDpm
+import com.android.car.settings.preferenceservice.preference.storage.BaseKeyValueStore
 import com.android.settingslib.Utils
-import com.android.settingslib.datastore.AbstractKeyedDataObservable
-import com.android.settingslib.datastore.KeyValueStore
 import com.android.settingslib.metadata.PreferenceChangeReason
+import java.lang.Boolean.FALSE
 
 /**
  * KeyValueStore implementation for Location State (on/off).
  */
-class LocationStateStore(private val context: Context) :
-    AbstractKeyedDataObservable<String>(), KeyValueStore {
+class LocationStateStore @JvmOverloads constructor(
+    context: Context,
+    @StringRes preferenceKey: Int = R.string.pk_location_state_switch
+) : BaseKeyValueStore<Boolean>(context, preferenceKey, Boolean::class.javaObjectType) {
 
-    private val logger = Logger(LocationStateStore::class.java)
+    override val supportedPreferenceKeys: List<Int> get() = listOf(
+        R.string.pk_location_state_switch
+    )
+
     private val locationManager: LocationManager? by lazy {
         context.getSystemService(LocationManager::class.java)
     }
@@ -47,38 +53,25 @@ class LocationStateStore(private val context: Context) :
             val action = intent.action
             if (LocationManager.MODE_CHANGED_ACTION == action) {
                 logger.d("MODE_CHANGED_ACTION: $intent")
-                notifyChange(KEY, PreferenceChangeReason.VALUE)
+                notifyChange(key, PreferenceChangeReason.VALUE)
             }
         }
     }
 
     @Suppress("UNCHECKED_CAST")
-    override fun <T : Any> getValue(key: String, valueType: Class<T>): T? {
-        if (KEY != key) return null
-        val lm = locationManager ?: return false as? T
+    override fun <T : Any> getValueInternal(key: String, valueType: Class<T>): T? {
+        val lm = locationManager ?: return FALSE as? T
         val isEnabled = lm.isLocationEnabled &&
                 !hasUserRestrictionByDpm(context, DISALLOW_SHARE_LOCATION)
         return isEnabled as? T
     }
 
-    override fun contains(key: String): Boolean = KEY == key
-
-    override fun <T : Any> setValue(key: String, valueType: Class<T>, value: T?) {
-        if (KEY != key) {
-            throw IllegalArgumentException("Invalid key: $key. Expected: $KEY")
-        }
-        if (value == null) {
-            throw IllegalArgumentException("Value cannot be null")
-        }
-        if (value !is Boolean) {
-            throw IllegalArgumentException(
-                "Invalid value type: ${valueType.name}. Expected Boolean."
-            )
-        }
-        logger.d("LocationStateStore setValue: $value")
+    override fun <T : Any> setValueInternal(key: String, valueType: Class<T>, value: T?) {
+        val enabled = value as? Boolean ?: return
+        logger.d("LocationStateStore setValue: $enabled")
         Utils.updateLocationEnabled(
             context,
-            value,
+            enabled,
             UserHandle.myUserId(),
             Settings.Secure.LOCATION_CHANGER_SYSTEM_SETTINGS
         )
@@ -94,9 +87,5 @@ class LocationStateStore(private val context: Context) :
 
     override fun onLastObserverRemoved() {
         context.unregisterReceiver(receiver)
-    }
-
-    companion object {
-        const val KEY = "location_state_switch"
     }
 }
