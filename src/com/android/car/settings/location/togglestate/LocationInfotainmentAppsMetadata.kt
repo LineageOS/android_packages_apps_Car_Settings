@@ -19,7 +19,7 @@ package com.android.car.settings.location.togglestate
 import android.content.Context
 import com.android.car.settings.R
 import com.android.car.settings.preferenceservice.compositekey.CommonKeyParameters
-import com.android.car.settings.preferenceservice.preference.BasePreferenceGroupMetadata
+import com.android.car.settings.preferenceservice.preference.BaseReadOnlyPreferenceMetadata
 import com.android.settingslib.metadata.KeyParametersSchema
 
 /**
@@ -28,7 +28,7 @@ import com.android.settingslib.metadata.KeyParametersSchema
 class LocationInfotainmentAppsMetadata @JvmOverloads constructor(
     override val context: Context,
     override val key: String = context.getString(R.string.pk_location_infotainment_apps_group)
-) : BasePreferenceGroupMetadata {
+) : BaseReadOnlyPreferenceMetadata {
 
     override val purpose: Int
         get() = R.string.location_infotainment_apps_list_purpose

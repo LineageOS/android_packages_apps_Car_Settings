@@ -31,7 +31,7 @@
 
     <!-- Read-only Preference Hint -->
     <string name="base_read_only_hint" translatable="false">
-        This is a read-only setting that can only be viewed and not directly modified.
+        This is a read-only preference or preference group. The value(s) can only be viewed, but not directly modified.
     </string>
 
     <!-- Single Selection Menus, Radio Buttons, Dropdowns, or "Multi-Action" buttons -->
