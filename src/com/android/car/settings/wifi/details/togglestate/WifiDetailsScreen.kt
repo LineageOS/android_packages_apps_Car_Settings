@@ -26,18 +26,16 @@ import com.android.car.settings.wifi.details.WifiDetailsFragment
  * PreferenceScreen implementation for Wi-Fi Network Details.
  */
 class WifiDetailsScreen(context: Context) : PreferenceScreen(context) {
-    private val screenKey = context.getString(R.string.psk_wifi_detail)
-    private val connectionPreference = WifiDetailsConnectionPreference(context)
 
     init {
-        registerPreference(connectionPreference)
+        registerPreference(WifiDetailsConnectionPreference(context))
     }
 
     override fun getFragmentClass(): Class<*> = WifiDetailsFragment::class.java
 
-    override fun getScreenKey(): String = screenKey
+    override fun getScreenKeyStringRes(): Int = R.string.psk_wifi_detail
 
     override fun getScreenCategory(): ScreenCategory = ScreenCategory.NETWORK
 
-    override fun getTitleResId(): Int = R.string.wifi_network_detail
+    override fun getTitleStringRes(): Int = R.string.wifi_network_detail
 }

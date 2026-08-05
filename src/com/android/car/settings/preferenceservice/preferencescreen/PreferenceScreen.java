@@ -17,8 +17,10 @@
 package com.android.car.settings.preferenceservice.preferencescreen;
 
 import android.content.Context;
+import android.content.res.Resources;
 
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 
 import com.android.car.settings.preferenceservice.ItemizableStore;
 import com.android.car.settings.preferenceservice.compositekey.OpaqueKeyCoder;
@@ -72,15 +74,29 @@ public abstract class PreferenceScreen {
     }
 
     /**
+     * Return the screen key string resource ID for the screen.
+     */
+    @StringRes
+    public abstract int getScreenKeyStringRes();
+
+    /**
      * Return the unique preference screen key.
      */
     @Nullable
-    public abstract String getScreenKey();
+    public final String getScreenKey() {
+        // This method is set to `final` to prepare for migration to Kotlin. In the future it will
+        // be retrieved via screenKey : Int = context.getString(titleStringRes);
+        if (getScreenKeyStringRes() == Resources.ID_NULL) {
+            return null;
+        }
+        return mContext.getString(getScreenKeyStringRes());
+    }
 
     /**
-     * Return the title resource ID for the screen.
+     * Return the title string resource ID for the screen.
      */
-    public abstract int getTitleResId();
+    @StringRes
+    public abstract int getTitleStringRes();
 
     /**
      * Return the category of the preference screen.

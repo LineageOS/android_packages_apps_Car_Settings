@@ -16,7 +16,6 @@
 
 package com.android.car.settings.preferenceservice.preference
 
-import android.content.Context
 import com.android.car.settings.R
 
 /**
@@ -31,30 +30,32 @@ interface BaseSelectionPreferenceMetadata<T : Any> : BasePreferenceMetadata {
     /** Returns the list of possible values for this preference. The returned list must not be empty. */
     fun getPossibleValueList(): List<T>
 
-    override fun getValueType(): Class<*> {
-        val firstVal = getPossibleValueList().firstOrNull()
-            ?: throw IllegalStateException("Possible value list must not be empty")
-        return firstVal.javaClass
-    }
+    override val valueType: Class<*>
+        get() {
+            val firstVal = getPossibleValueList().firstOrNull()
+                ?: throw IllegalStateException("Possible value list must not be empty")
+            return firstVal.javaClass
+        }
 
-    override fun getPossibleValues(context: Context): String? {
-        val list = getPossibleValueList()
-        if (list.isEmpty()) {
-            throw IllegalStateException("Possible value list must not be empty")
+    override val possibleValues: String?
+        get() {
+            val list = getPossibleValueList()
+            if (list.isEmpty()) {
+                throw IllegalStateException("Possible value list must not be empty")
+            }
+            val valuesString = list.joinToString(
+                prefix = "[",
+                postfix = "]",
+                separator = ", "
+            ) {
+                if (it is String) "\"$it\"" else it.toString()
+            }
+            return context.getString(R.string.base_selection_values, valuesString)
         }
-        val valuesString = list.joinToString(
-            prefix = "[",
-            postfix = "]",
-            separator = ", "
-        ) {
-            if (it is String) "\"$it\"" else it.toString()
-        }
-        return context.getString(R.string.base_selection_values, valuesString)
-    }
 
     /**
      * Abstract method to provide the resource ID for the hint.
      * This method is left abstract to be implemented by the preference-specific subclass.
      */
-    override fun getHint(): Int
+    override val hint: Int
 }

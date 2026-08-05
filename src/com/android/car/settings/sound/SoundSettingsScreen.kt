@@ -27,8 +27,6 @@ import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategor
  */
 class SoundSettingsScreen(context: Context) : PreferenceScreen(context) {
 
-    private val key: String = context.getString(R.string.psk_sound_settings)
-
     init {
         val carSettingsApp = context.applicationContext as? CarSettingsApplication
         val carAudioManager = carSettingsApp?.carAudioManager
@@ -52,13 +50,9 @@ class SoundSettingsScreen(context: Context) : PreferenceScreen(context) {
 
     override fun getFragmentClass(): Class<*>? = SoundSettingsFragment::class.java
 
-    override fun getScreenKey(): String {
-        return key
-    }
+    override fun getScreenKeyStringRes(): Int = R.string.psk_sound_settings
 
-    override fun getTitleResId(): Int {
-        return R.string.sound_settings
-    }
+    override fun getTitleStringRes(): Int = R.string.sound_settings
 
     override fun getScreenCategory(): ScreenCategory = ScreenCategory.SOUND
 }

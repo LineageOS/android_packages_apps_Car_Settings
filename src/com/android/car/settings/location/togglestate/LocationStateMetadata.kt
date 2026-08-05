@@ -24,7 +24,7 @@ import com.android.car.settings.preferenceservice.preference.BaseTogglePreferenc
  * Metadata for Location state preference.
  */
 class LocationStateMetadata @JvmOverloads constructor(
-    context: Context,
+    override val context: Context,
     override val key: String = context.getString(R.string.pk_location_state_switch)
 ) : BaseTogglePreferenceMetadata {
 

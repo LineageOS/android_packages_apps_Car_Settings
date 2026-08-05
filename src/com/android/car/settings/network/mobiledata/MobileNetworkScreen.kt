@@ -26,7 +26,6 @@ import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategor
  * PreferenceScreen implementation for Mobile Network.
  */
 class MobileNetworkScreen(context: Context) : PreferenceScreen(context) {
-    private val screenKey: String = context.getString(R.string.psk_mobile_network)
 
     init {
         registerPreference(MobileDataTogglePreference(context))
@@ -35,9 +34,9 @@ class MobileNetworkScreen(context: Context) : PreferenceScreen(context) {
 
     override fun getFragmentClass(): Class<*> = MobileNetworkFragment::class.java
 
-    override fun getScreenKey(): String = screenKey
+    override fun getScreenKeyStringRes(): Int = R.string.psk_mobile_network
 
-    override fun getTitleResId(): Int = R.string.mobile_network_settings
+    override fun getTitleStringRes(): Int = R.string.mobile_network_settings
 
     override fun getScreenCategory(): ScreenCategory = ScreenCategory.NETWORK
 }

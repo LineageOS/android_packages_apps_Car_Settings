@@ -26,7 +26,7 @@ import com.android.settingslib.metadata.KeyParametersSchema
  * Metadata for profile rename settings.
  */
 class ProfileRenameMetadata @JvmOverloads constructor(
-    context: Context,
+    override val context: Context,
     override val key: String = context.getString(R.string.pk_profile_rename)
 ) : BasePreferenceMetadata {
 
@@ -36,13 +36,12 @@ class ProfileRenameMetadata @JvmOverloads constructor(
     override val title: Int
         get() = R.string.edit_user_name_title
 
-    override fun getValueType(): Class<*>? = null
+    override val readOnly: Boolean
+        get() = true
 
-    override fun isReadOnly(): Boolean = true
+    override val hint: Int
+        get() = R.string.profile_rename_hint
 
-    override fun getHint(): Int = R.string.profile_rename_hint
-
-    override fun getKeyParametersSchema(): KeyParametersSchema {
-        return CommonKeyParameters.PROFILE_ID_SCHEMA
-    }
+    override val keyParametersSchema: KeyParametersSchema
+        get() = CommonKeyParameters.PROFILE_ID_SCHEMA
 }

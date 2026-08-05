@@ -19,16 +19,16 @@ package com.android.car.settings.privacy.camera
 import android.content.Context
 import com.android.car.settings.R
 import com.android.car.settings.preferenceservice.compositekey.CommonKeyParameters
-import com.android.car.settings.preferenceservice.preference.BasePreferenceGroupMetadata
+import com.android.car.settings.preferenceservice.preference.BaseReadOnlyPreferenceMetadata
 import com.android.settingslib.metadata.KeyParametersSchema
 
 /**
  * Metadata implementation for Camera Infotainment Apps list preference.
  */
 class CameraInfotainmentAppsMetadata @JvmOverloads constructor(
-    context: Context,
-    override val key: String = context.getString(R.string.pk_camera_infotainment_apps_list)
-) : BasePreferenceGroupMetadata {
+    override val context: Context,
+    override val key: String = context.getString(R.string.pk_camera_infotainment_apps_list),
+) : BaseReadOnlyPreferenceMetadata {
 
     override val purpose: Int
         get() = R.string.camera_infotainment_apps_list_purpose
@@ -36,7 +36,6 @@ class CameraInfotainmentAppsMetadata @JvmOverloads constructor(
     override val title: Int
         get() = R.string.preference_group_empty_title
 
-    override fun getKeyParametersSchema(): KeyParametersSchema {
-        return CommonKeyParameters.PACKAGE_NAME_SCHEMA
-    }
+    override val keyParametersSchema: KeyParametersSchema
+        get() = CommonKeyParameters.PACKAGE_NAME_SCHEMA
 }

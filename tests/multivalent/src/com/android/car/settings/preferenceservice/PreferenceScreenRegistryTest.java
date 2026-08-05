@@ -22,6 +22,7 @@ import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.when;
 
 import android.content.Context;
+import android.content.res.Resources;
 import android.net.TetheringManager;
 import android.net.wifi.WifiManager;
 import android.platform.test.flag.junit.SetFlagsRule;
@@ -97,13 +98,14 @@ public class PreferenceScreenRegistryTest {
             }
 
             @Override
-            public String getScreenKey() {
-                return "mock_screen_key";
+            public int getScreenKeyStringRes() {
+                // Returning a ID_NULL resource since it is not requested in this test
+                return Resources.ID_NULL;
             }
 
             @Override
-            public int getTitleResId() {
-                return 0;
+            public int getTitleStringRes() {
+                return Resources.ID_NULL;
             }
 
             @Override

@@ -32,6 +32,7 @@ class BaseRangePreferenceMetadataTest {
     @Test
     fun getPossibleValues_returnsValidJsonRange() {
         val metadata = object : BaseRangePreferenceMetadata {
+            override val context: Context = this@BaseRangePreferenceMetadataTest.context
             override val key: String = "test_key"
             override val title: Int = 0
             override val purpose: Int = 0
@@ -40,7 +41,7 @@ class BaseRangePreferenceMetadataTest {
             override val step: Int = 5
         }
 
-        val possibleValues = metadata.getPossibleValues(context)
+        val possibleValues = metadata.possibleValues
         assertThat(possibleValues).isNotNull()
 
         val json = JSONObject(possibleValues!!)

@@ -23,7 +23,7 @@ import com.android.car.settings.preferenceservice.preference.BaseReadOnlyPrefere
 /**
  * Metadata implementation for the default ringtone preference.
  */
-class RingtoneMetadata(private val context: Context) : BaseReadOnlyPreferenceMetadata {
+class RingtoneMetadata(override val context: Context) : BaseReadOnlyPreferenceMetadata {
 
     override val key: String = context.getString(R.string.pk_default_ringtone)
 

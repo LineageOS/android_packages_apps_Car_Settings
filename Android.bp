@@ -109,9 +109,6 @@ android_library {
     // TODO(b/319708040): re-enable use_resource_processor
     use_resource_processor: false,
     lint: {
-        warning_checks: [
-            "FlaggedApi",
-        ],
         baseline_filename: "lint-baseline.xml",
     },
 }
@@ -206,9 +203,6 @@ android_app {
     // TODO(b/319708040): re-enable use_resource_processor
     use_resource_processor: false,
     lint: {
-        warning_checks: [
-            "FlaggedApi",
-        ],
         baseline_filename: "lint-baseline.xml",
     },
 }
@@ -265,9 +259,6 @@ android_app {
     // TODO(b/319708040): re-enable use_resource_processor
     use_resource_processor: false,
     lint: {
-        warning_checks: [
-            "FlaggedApi",
-        ],
         baseline_filename: "lint-baseline.xml",
     },
 }
@@ -341,9 +332,6 @@ android_library {
     // TODO(b/319708040): re-enable use_resource_processor
     use_resource_processor: false,
     lint: {
-        warning_checks: [
-            "FlaggedApi",
-        ],
         baseline_filename: "lint-baseline.xml",
     },
 }

@@ -26,24 +26,19 @@ import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategor
  * PreferenceScreen implementation for Bluetooth Device Details.
  */
 class BluetoothDeviceDetailsScreen(context: Context) : PreferenceScreen(context) {
-    private val screenKey = context.getString(R.string.psk_bluetooth_device_details)
-    private val connectionPreference = BluetoothConnectionPreference(context)
-    private val phoneCallsPreference = BluetoothProfilePhoneCallsPreference(context)
-    private val mediaAudioPreference = BluetoothProfileMediaAudioPreference(context)
-    private val internetAccessPreference = BluetoothProfileInternetAccessPreference(context)
 
     init {
-        registerPreference(connectionPreference)
-        registerPreference(phoneCallsPreference)
-        registerPreference(mediaAudioPreference)
-        registerPreference(internetAccessPreference)
+        registerPreference(BluetoothConnectionPreference(context))
+        registerPreference(BluetoothProfilePhoneCallsPreference(context))
+        registerPreference(BluetoothProfileMediaAudioPreference(context))
+        registerPreference(BluetoothProfileInternetAccessPreference(context))
     }
 
     override fun getFragmentClass(): Class<*> = BluetoothDeviceDetailsFragment::class.java
 
-    override fun getScreenKey(): String = screenKey
+    override fun getScreenKeyStringRes(): Int = R.string.psk_bluetooth_device_details
 
-    override fun getTitleResId(): Int = R.string.bluetooth_settings_title
+    override fun getTitleStringRes(): Int = R.string.bluetooth_settings_title
 
     override fun getScreenCategory(): ScreenCategory = ScreenCategory.NETWORK
 }
