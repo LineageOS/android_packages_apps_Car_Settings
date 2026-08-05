@@ -39,6 +39,7 @@ import androidx.annotation.DrawableRes;
 import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
 import androidx.annotation.XmlRes;
+import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
 
 import com.android.car.settings.CarSettingsApplication;
@@ -48,6 +49,7 @@ import com.android.car.settings.common.Logger;
 import com.android.car.settings.enterprise.EnterpriseUtils;
 import com.android.car.settings.preferenceservice.preference.ExportedPreferenceController;
 import com.android.settingslib.datastore.KeyedObserver;
+import com.android.settingslib.metadata.PreferenceChangeReason;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -180,13 +182,13 @@ public class VolumeSettingsPreferenceController extends
 
     @VisibleForTesting
     void triggerObserverForKey(String key) {
-        mObserver.onKeyChanged(key, com.android.settingslib.metadata.PreferenceChangeReason.VALUE);
+        mObserver.onKeyChanged(key, PreferenceChangeReason.VALUE);
     }
 
     @VisibleForTesting
     void triggerConfigObserver() {
         mConfigObserver.onKeyChanged(VolumeStore.KEY_VOLUME_CONFIG_CHANGED,
-                com.android.settingslib.metadata.PreferenceChangeReason.VALUE);
+                PreferenceChangeReason.VALUE);
     }
 
     @VisibleForTesting
@@ -237,8 +239,8 @@ public class VolumeSettingsPreferenceController extends
         preferenceGroup.removeAll();
         CarAudioManager carAudioManager = getCarAudioManager();
         if (carAudioManager == null) {
-            androidx.preference.Preference errorPreference =
-                    new androidx.preference.Preference(getContext());
+            Preference errorPreference =
+                    new Preference(getContext());
             errorPreference.setTitle("Sound settings are currently unavailable");
             errorPreference.setKey("sound_settings_unavailable");
             errorPreference.setSelectable(false);

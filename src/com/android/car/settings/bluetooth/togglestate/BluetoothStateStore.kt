@@ -53,13 +53,14 @@ class BluetoothStateStore(private val context: Context) :
         }
     }
 
+    @Suppress("UNCHECKED_CAST")
     override fun <T : Any> getValue(key: String, valueType: Class<T>): T? {
         if (KEY != key) return null
-        val ba = bluetoothAdapter ?: return java.lang.Boolean.FALSE as? T
+        val ba = bluetoothAdapter ?: return false as? T
         val state = ba.state
         val value = state == BluetoothAdapter.STATE_TURNING_ON ||
                 state == BluetoothAdapter.STATE_ON
-        return java.lang.Boolean.valueOf(value) as? T
+        return value as? T
     }
 
     override fun contains(key: String): Boolean = KEY == key

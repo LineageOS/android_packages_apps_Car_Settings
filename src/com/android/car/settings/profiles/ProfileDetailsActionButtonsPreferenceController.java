@@ -29,6 +29,7 @@ import android.os.UserManager;
 
 import androidx.annotation.VisibleForTesting;
 
+import com.android.car.internal.user.UserHelper;
 import com.android.car.settings.R;
 import com.android.car.settings.common.ActionButtonInfo;
 import com.android.car.settings.common.ActionButtonsPreference;
@@ -67,7 +68,7 @@ public final class ProfileDetailsActionButtonsPreferenceController
             arguments -> {
                 UserInfo profileToMakeAdmin =
                         (UserInfo) arguments.get(ProfilesDialogProvider.KEY_PROFILE_TO_MAKE_ADMIN);
-                com.android.car.internal.user.UserHelper.grantAdminPermissions(getContext(),
+                UserHelper.grantAdminPermissions(getContext(),
                         profileToMakeAdmin.getUserHandle());
                 getFragmentController().goBack();
             };

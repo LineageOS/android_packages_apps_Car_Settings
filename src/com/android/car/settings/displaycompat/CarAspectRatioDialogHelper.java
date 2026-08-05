@@ -25,6 +25,7 @@ import static android.content.pm.PackageManager.USER_MIN_ASPECT_RATIO_FULLSCREEN
 import static android.content.pm.PackageManager.USER_MIN_ASPECT_RATIO_SPLIT_SCREEN;
 import static android.content.pm.PackageManager.USER_MIN_ASPECT_RATIO_UNSET;
 
+import android.Manifest;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -100,7 +101,7 @@ public class CarAspectRatioDialogHelper extends TwoColumnRadioDialogHelper {
         updateRadioGroupBasedOnCurrentAspectRatio(radioGroup);
     }
 
-    @RequiresPermission(android.Manifest.permission.INTERACT_ACROSS_USERS)
+    @RequiresPermission(Manifest.permission.INTERACT_ACROSS_USERS)
     @Override
     protected void submitResult(@NonNull RadioGroup radioGroup, @Nullable String selectedTagValue) {
         if (selectedTagValue == null) {

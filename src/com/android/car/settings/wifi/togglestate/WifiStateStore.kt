@@ -51,13 +51,14 @@ class WifiStateStore(private val context: Context) :
         }
     }
 
+    @Suppress("UNCHECKED_CAST")
     override fun <T : Any> getValue(key: String, valueType: Class<T>): T? {
         if (KEY != key) return null
-        val wm = wifiManager ?: return java.lang.Boolean.FALSE as? T
+        val wm = wifiManager ?: return false as? T
         val state = wm.wifiState
         val value = state == WifiManager.WIFI_STATE_ENABLING ||
                 state == WifiManager.WIFI_STATE_ENABLED
-        return java.lang.Boolean.valueOf(value) as? T
+        return value as? T
     }
 
     override fun contains(key: String): Boolean = KEY == key

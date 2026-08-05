@@ -25,6 +25,7 @@ import static com.android.car.settings.common.ActionButtonsPreference.ActionButt
 import static com.android.car.settings.enterprise.ActionDisabledByAdminDialogFragment.DISABLED_BY_ADMIN_CONFIRM_DIALOG_TAG;
 import static com.android.car.settings.enterprise.EnterpriseUtils.BLOCKED_UNINSTALL_APP;
 
+import android.Manifest;
 import android.app.Activity;
 import android.app.ActivityManager;
 import android.app.admin.DevicePolicyManager;
@@ -363,7 +364,7 @@ public class ApplicationActionButtonsPreferenceController extends
             LOG.d("Sending broadcast to query restart status for " + mPackageName);
             getContext().sendOrderedBroadcastAsUser(intent,
                     UserHandle.CURRENT,
-                    android.Manifest.permission.HANDLE_QUERY_PACKAGE_RESTART,
+                    Manifest.permission.HANDLE_QUERY_PACKAGE_RESTART,
                     mCheckKillProcessesReceiver,
                     /* scheduler= */ null,
                     Activity.RESULT_CANCELED,

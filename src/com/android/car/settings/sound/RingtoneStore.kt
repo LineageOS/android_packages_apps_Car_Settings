@@ -19,6 +19,7 @@ package com.android.car.settings.sound
 import android.content.Context
 import android.media.Ringtone
 import android.media.RingtoneManager
+import com.android.car.settings.R
 import com.android.settingslib.datastore.AbstractKeyedDataObservable
 import com.android.settingslib.datastore.KeyValueStore
 
@@ -31,7 +32,7 @@ class RingtoneStore @JvmOverloads constructor(
 ) : AbstractKeyedDataObservable<String>(), KeyValueStore {
 
     override fun <T : Any> getValue(key: String, valueType: Class<T>): T? {
-        if (key != context.getString(com.android.car.settings.R.string.pk_default_ringtone)) {
+        if (key != context.getString(R.string.pk_default_ringtone)) {
             return null
         }
         val ringtoneUri = RingtoneManager.getActualDefaultRingtoneUri(context, ringtoneType)
@@ -45,7 +46,7 @@ class RingtoneStore @JvmOverloads constructor(
     }
 
     override fun contains(key: String): Boolean {
-        return key == context.getString(com.android.car.settings.R.string.pk_default_ringtone)
+        return key == context.getString(R.string.pk_default_ringtone)
     }
 
     override fun <T : Any> setValue(key: String, valueType: Class<T>, value: T?) {

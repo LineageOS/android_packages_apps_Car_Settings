@@ -18,6 +18,7 @@ package com.android.car.settings.bluetooth.audiosharing.audiostreaming;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.ImageView;
@@ -68,7 +69,7 @@ public class AudioStreamQrPreference extends CarUiPreference {
         }
         TextView passwordView = (TextView) holder.findViewById(R.id.audio_sharing_password);
         if (passwordView != null) {
-            if (android.text.TextUtils.isEmpty(mPassword)) {
+            if (TextUtils.isEmpty(mPassword)) {
                 passwordView.setVisibility(View.GONE);
             } else {
                 String passwordText = getContext().getString(

@@ -39,13 +39,14 @@ class MicrophoneStateStore(private val context: Context) :
         notifyChange(KEY, PreferenceChangeReason.VALUE)
     }
 
+    @Suppress("UNCHECKED_CAST")
     override fun <T : Any> getValue(key: String, valueType: Class<T>): T? {
         if (KEY != key) return null
-        val spm = sensorPrivacyManager ?: return java.lang.Boolean.FALSE as? T
+        val spm = sensorPrivacyManager ?: return false as? T
         val isEnabled = !spm.isSensorPrivacyEnabled(
             SensorPrivacyManager.Sensors.MICROPHONE
         )
-        return java.lang.Boolean.valueOf(isEnabled) as? T
+        return isEnabled as? T
     }
 
     override fun contains(key: String): Boolean = KEY == key
