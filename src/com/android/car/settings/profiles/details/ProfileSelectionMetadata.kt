@@ -26,7 +26,7 @@ import com.android.settingslib.metadata.KeyParametersSchema
  * Metadata for profile selection/switching settings.
  */
 class ProfileSelectionMetadata @JvmOverloads constructor(
-    context: Context,
+    override val context: Context,
     override val key: String = context.getString(R.string.pk_profile_selection)
 ) : BaseTogglePreferenceMetadata {
 
@@ -36,9 +36,9 @@ class ProfileSelectionMetadata @JvmOverloads constructor(
     override val title: Int
         get() = R.string.profiles_list_title
 
-    override fun getValueType(): Class<*> = Boolean::class.javaObjectType
+    override val valueType: Class<*>
+        get() = Boolean::class.javaObjectType
 
-    override fun getKeyParametersSchema(): KeyParametersSchema {
-        return CommonKeyParameters.PROFILE_ID_SCHEMA
-    }
+    override val keyParametersSchema: KeyParametersSchema
+        get() = CommonKeyParameters.PROFILE_ID_SCHEMA
 }

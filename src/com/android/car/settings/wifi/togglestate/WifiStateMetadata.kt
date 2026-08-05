@@ -24,7 +24,7 @@ import com.android.car.settings.preferenceservice.preference.BaseTogglePreferenc
  * Metadata for Wi-Fi state preferences.
  */
 class WifiStateMetadata @JvmOverloads constructor(
-    context: Context,
+    override val context: Context,
     override val key: String = context.getString(R.string.pk_wifi_state_switch)
 ) : BaseTogglePreferenceMetadata {
 

@@ -24,7 +24,7 @@ import com.android.car.settings.preferenceservice.preference.BaseTogglePreferenc
  * Metadata for Camera state preference.
  */
 class CameraStateMetadata @JvmOverloads constructor(
-    context: Context,
+    override val context: Context,
     override val key: String = context.getString(R.string.pk_camera_infotainment_apps_switch)
 ) : BaseTogglePreferenceMetadata {
 

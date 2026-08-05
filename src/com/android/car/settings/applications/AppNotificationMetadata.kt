@@ -26,7 +26,7 @@ import com.android.settingslib.metadata.KeyParametersSchema
  * Metadata for per-app notification preference.
  */
 class AppNotificationMetadata @JvmOverloads constructor(
-    context: Context,
+    override val context: Context,
     override val key: String = context.getString(R.string.pk_application_details_notifications)
 ) : BaseTogglePreferenceMetadata {
 
@@ -36,9 +36,8 @@ class AppNotificationMetadata @JvmOverloads constructor(
     override val title: Int
         get() = R.string.notifications_label
 
-    override fun getKeyParametersSchema(): KeyParametersSchema {
-        return KEY_PARAMETERS_SCHEMA
-    }
+    override val keyParametersSchema: KeyParametersSchema
+        get() = KEY_PARAMETERS_SCHEMA
 
     companion object {
         @JvmField

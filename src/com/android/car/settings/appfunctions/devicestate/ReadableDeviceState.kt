@@ -56,10 +56,8 @@ abstract class ReadableDeviceState(
                 Log.d(TAG, "Found exported screen for key: $screenKey")
                 val deviceStateItems = exportedScreen.preferenceHierarchy.map { meta ->
                     val store = exportedScreen.getStore(meta.key)
-                    val value = if (meta.valueType != null) {
-                        store?.getValue(meta.key, meta.valueType)
-                    } else {
-                        null
+                    val value = meta.valueType?.let { type ->
+                        store?.getValue(meta.key, type)
                     }
                     val jsonValue = value?.toString()
 
@@ -98,7 +96,7 @@ abstract class ReadableDeviceState(
                         purpose = context.getString(meta.purpose),
                         name = toLocalizedString(context.getString(meta.title)),
                         sensitivity = null,
-                        possibleValues = meta.getPossibleValues(context),
+                        possibleValues = meta.possibleValues,
                         hint = if (meta.hint != 0) context.getString(meta.hint) else ""
                     )
                 }

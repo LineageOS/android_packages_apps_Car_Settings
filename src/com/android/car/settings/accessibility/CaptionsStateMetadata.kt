@@ -24,7 +24,7 @@ import com.android.car.settings.preferenceservice.preference.BaseTogglePreferenc
  * Metadata for Captions state preferences.
  */
 class CaptionsStateMetadata @JvmOverloads constructor(
-    context: Context,
+    override val context: Context,
     override val key: String = context.getString(R.string.pk_show_captions_switch)
 ) : BaseTogglePreferenceMetadata {
 

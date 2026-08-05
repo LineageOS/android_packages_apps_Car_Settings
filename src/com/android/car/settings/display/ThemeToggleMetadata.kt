@@ -23,7 +23,7 @@ import com.android.car.settings.preferenceservice.preference.BaseSelectionPrefer
 /**
  * Metadata for the Theme Toggle preference.
  */
-class ThemeToggleMetadata(context: Context) : BaseSelectionPreferenceMetadata<Int> {
+class ThemeToggleMetadata(override val context: Context) : BaseSelectionPreferenceMetadata<Int> {
     override val key: String = context.getString(R.string.pk_theme_toggle)
     override val purpose: Int = R.string.display_theme_toggle_purpose
     override val title: Int = R.string.theme_toggle_title
@@ -33,7 +33,6 @@ class ThemeToggleMetadata(context: Context) : BaseSelectionPreferenceMetadata<In
         return listOf(0, 1, 2)
     }
 
-    override fun getHint(): Int {
-        return R.string.display_theme_selection_hint
-    }
+    override val hint: Int
+        get() = R.string.display_theme_selection_hint
 }

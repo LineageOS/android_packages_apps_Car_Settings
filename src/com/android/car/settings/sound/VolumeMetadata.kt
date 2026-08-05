@@ -27,7 +27,7 @@ import com.android.car.settings.sound.VolumeItemParser.VolumeItem
  * Metadata for a volume preference, identified by its audio usage.
  */
 class VolumeMetadata(
-    private val context: Context,
+    override val context: Context,
     val volumeItem: VolumeItem
 ) : BaseRangePreferenceMetadata {
 
@@ -72,7 +72,8 @@ class VolumeMetadata(
             else -> volumeItem.title
         }
 
-    override fun getHint(): Int = R.string.volume_slider_hint
+    override val hint: Int
+        get() = R.string.volume_slider_hint
 
     /**
      * Minimum volume index. If the CarAudioManager is not connected or available, defaults to 0.
