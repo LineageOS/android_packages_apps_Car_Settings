@@ -27,7 +27,6 @@ import com.android.car.settings.wifi.togglestate.WifiStateSwitchPreference
  * PreferenceScreen implementation for Network and Internet settings.
  */
 class NetworkAndInternetScreen(context: Context) : PreferenceScreen(context) {
-    private val screenKey = context.getString(R.string.psk_network_and_internet)
 
     init {
         registerPreference(
@@ -40,9 +39,9 @@ class NetworkAndInternetScreen(context: Context) : PreferenceScreen(context) {
 
     override fun getFragmentClass(): Class<*> = NetworkAndInternetFragment::class.java
 
-    override fun getScreenKey(): String = screenKey
+    override fun getScreenKeyStringRes(): Int = R.string.psk_network_and_internet
 
-    override fun getTitleResId(): Int = R.string.network_and_internet
+    override fun getTitleStringRes(): Int = R.string.network_and_internet
 
     override fun getScreenCategory(): ScreenCategory = ScreenCategory.NETWORK
 }

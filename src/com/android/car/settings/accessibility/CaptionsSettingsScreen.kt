@@ -23,7 +23,6 @@ import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategor
 
 /** PreferenceScreen implementation for Captions settings. */
 class CaptionsSettingsScreen(context: Context) : PreferenceScreen(context) {
-    private val screenKey = context.getString(R.string.psk_captions_settings)
 
     init {
         registerPreference(CaptionsSwitchPreference(context))
@@ -31,9 +30,9 @@ class CaptionsSettingsScreen(context: Context) : PreferenceScreen(context) {
 
     override fun getFragmentClass(): Class<*>? = CaptionsSettingsFragment::class.java
 
-    override fun getScreenKey(): String = screenKey
+    override fun getScreenKeyStringRes(): Int = R.string.psk_captions_settings
 
-    override fun getTitleResId(): Int = R.string.captions_settings_title
+    override fun getTitleStringRes(): Int = R.string.captions_settings_title
 
     override fun getScreenCategory(): ScreenCategory = ScreenCategory.ACCESSIBILITY
 }

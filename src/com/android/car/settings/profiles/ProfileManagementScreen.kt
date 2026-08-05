@@ -28,7 +28,6 @@ import com.android.car.settings.profiles.details.ProfileSelectionPreference
  * PreferenceScreen implementation for Profile Management settings.
  */
 class ProfileManagementScreen(context: Context) : PreferenceScreen(context) {
-    private val screenKey = context.getString(R.string.psk_profile_management)
 
     init {
         registerPreference(ProfileSelectionPreference(context))
@@ -38,9 +37,9 @@ class ProfileManagementScreen(context: Context) : PreferenceScreen(context) {
 
     override fun getFragmentClass(): Class<*>? = ProfileDetailsFragment::class.java
 
-    override fun getScreenKey(): String = screenKey
+    override fun getScreenKeyStringRes(): Int = R.string.psk_profile_management
 
-    override fun getTitleResId(): Int = R.string.profiles_and_accounts_settings_title
+    override fun getTitleStringRes(): Int = R.string.profiles_and_accounts_settings_title
 
     override fun getScreenCategory(): ScreenCategory = ScreenCategory.PROFILE_MANAGEMENT
 }

@@ -26,16 +26,15 @@ import com.android.car.settings.privacy.CameraAccessFragment
  * PreferenceScreen implementation for Camera Access settings.
  */
 class CameraAccessScreen(context: Context) : PreferenceScreen(context) {
-    private val screenKey = context.getString(R.string.psk_camera_access)
 
     init {
         registerPreference(CameraStateSwitchPreference(context))
         registerPreference(CameraInfotainmentAppsPreference(context))
     }
 
-    override fun getScreenKey(): String = screenKey
+    override fun getScreenKeyStringRes(): Int = R.string.psk_camera_access
 
-    override fun getTitleResId(): Int = R.string.camera_access_settings_title
+    override fun getTitleStringRes(): Int = R.string.camera_access_settings_title
 
     override fun getFragmentClass(): Class<*>? = CameraAccessFragment::class.java
 

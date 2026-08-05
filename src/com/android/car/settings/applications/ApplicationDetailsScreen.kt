@@ -25,16 +25,14 @@ import com.android.car.settings.preferenceservice.preferencescreen.ScreenCategor
  * PreferenceScreen implementation for Application Details.
  */
 class ApplicationDetailsScreen(context: Context) : PreferenceScreen(context) {
-    private val screenKey = context.getString(R.string.psk_application_details)
-    private val appNotificationPreference = AppNotificationPreference(context)
 
     init {
-        registerPreference(appNotificationPreference)
+        registerPreference(AppNotificationPreference(context))
     }
 
-    override fun getScreenKey(): String = screenKey
+    override fun getScreenKeyStringRes(): Int = R.string.psk_application_details
 
-    override fun getTitleResId(): Int = R.string.applications_settings
+    override fun getTitleStringRes(): Int = R.string.applications_settings
 
     override fun getFragmentClass(): Class<*> = ApplicationDetailsFragment::class.java
 

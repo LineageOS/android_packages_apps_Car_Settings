@@ -28,13 +28,9 @@ import com.android.car.settings.wifi.WifiTetherFragment;
  * PreferenceScreen implementation for Wi-Fi Hotspot.
  */
 public class WifiHotspotScreen extends PreferenceScreen {
-    private final String mKey;
 
     public WifiHotspotScreen(Context context) {
         super(context);
-        mKey = context.getString(R.string.psk_wifi_tether);
-
-        // Register the preference using the standalone definition class
         registerPreference(new WifiHotspotStateSwitchPreference(context));
     }
 
@@ -44,12 +40,12 @@ public class WifiHotspotScreen extends PreferenceScreen {
     }
 
     @Override
-    public String getScreenKey() {
-        return mKey;
+    public int getScreenKeyStringRes() {
+        return R.string.psk_wifi_tether;
     }
 
     @Override
-    public int getTitleResId() {
+    public int getTitleStringRes() {
         return R.string.tether_settings_title_all;
     }
 

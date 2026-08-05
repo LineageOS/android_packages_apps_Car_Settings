@@ -26,7 +26,6 @@ import com.android.car.settings.wifi.WifiSettingsFragment
  * PreferenceScreen implementation for Wi-Fi settings (list).
  */
 class WifiSettingsScreen(context: Context) : PreferenceScreen(context) {
-    private val screenKey = context.getString(R.string.psk_wifi_list)
 
     init {
         registerPreference(WifiStateSwitchPreference(context))
@@ -34,9 +33,9 @@ class WifiSettingsScreen(context: Context) : PreferenceScreen(context) {
 
     override fun getFragmentClass(): Class<*> = WifiSettingsFragment::class.java
 
-    override fun getScreenKey(): String = screenKey
+    override fun getScreenKeyStringRes(): Int = R.string.psk_wifi_list
 
-    override fun getTitleResId(): Int = R.string.wifi_settings
+    override fun getTitleStringRes(): Int = R.string.wifi_settings
 
     override fun getScreenCategory(): ScreenCategory = ScreenCategory.NETWORK
 }
