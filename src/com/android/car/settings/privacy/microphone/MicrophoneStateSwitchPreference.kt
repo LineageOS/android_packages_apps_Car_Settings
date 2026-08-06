@@ -29,11 +29,6 @@ class MicrophoneStateSwitchPreference @JvmOverloads constructor(
     context: Context,
     key: String = context.getString(R.string.pk_microphone_infotainment_apps_switch)
 ) : ExportedPreference {
-
-    private val metadata = MicrophoneStateMetadata(context, key)
-    private val storage = MicrophoneStateStore(context)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
+    override val metadata: BasePreferenceMetadata = MicrophoneStateMetadata(context, key)
+    override val storage: KeyValueStore = MicrophoneStateStore(context)
 }

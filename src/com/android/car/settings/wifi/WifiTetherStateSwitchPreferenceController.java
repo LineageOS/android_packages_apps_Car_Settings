@@ -71,7 +71,7 @@ public class WifiTetherStateSwitchPreferenceController extends
         return true;
     }
     protected KeyValueStore getPreferenceStorage() {
-        return mPreference.getPreferenceStorage();
+        return mPreference.getStorage();
     }
 
     @Override

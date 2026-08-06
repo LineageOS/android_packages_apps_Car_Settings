@@ -25,15 +25,6 @@ import com.android.settingslib.datastore.KeyValueStore
  * Exported preference definition for Phone Ringtone.
  */
 class RingtoneExportedPreference(context: Context) : ExportedPreference {
-
-    private val metadata = RingtoneMetadata(context)
-    private val storage = RingtoneStore(context)
-
-    override fun getMetadata(): BasePreferenceMetadata {
-        return metadata
-    }
-
-    override fun getPreferenceStorage(): KeyValueStore {
-        return storage
-    }
+    override val metadata: BasePreferenceMetadata = RingtoneMetadata(context)
+    override val storage: KeyValueStore = RingtoneStore(context)
 }

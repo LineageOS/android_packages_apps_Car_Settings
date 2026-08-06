@@ -61,7 +61,7 @@ abstract class WritableDeviceState(
         val exportedPref = getExportedPreference(key)
             ?: return ActionSummary(id = key, result = "Setting $key to $value is not supported")
         try {
-            val store = exportedPref.preferenceStorage
+            val store = exportedPref.storage
             val meta = exportedPref.metadata
             if (meta.readOnly) {
                 return ActionSummary(
@@ -105,7 +105,7 @@ abstract class WritableDeviceState(
                 result = "Offsetting $key by $offset is not supported"
             )
         try {
-            val store = exportedPref.preferenceStorage
+            val store = exportedPref.storage
             val meta = exportedPref.metadata
             if (meta.readOnly) {
                 return ActionSummary(
@@ -160,7 +160,7 @@ abstract class WritableDeviceState(
                 result = "Adjusting $key by $percentage% is not supported"
             )
         try {
-            val store = exportedPref.preferenceStorage
+            val store = exportedPref.storage
             val meta = exportedPref.metadata
             if (meta.readOnly) {
                 return ActionSummary(

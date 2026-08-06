@@ -97,7 +97,7 @@ public class WifiStateSwitchPreferenceController extends
     }
 
     protected KeyValueStore getPreferenceStorage() {
-        return mPreference.getPreferenceStorage();
+        return mPreference.getStorage();
     }
 
     @Override

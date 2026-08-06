@@ -87,7 +87,7 @@ public class LocationStateSwitchPreferenceController extends
     }
 
     protected KeyValueStore getPreferenceStorage() {
-        return mPreference.getPreferenceStorage();
+        return mPreference.getStorage();
     }
 
     @Override

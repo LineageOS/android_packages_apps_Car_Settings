@@ -89,7 +89,7 @@ public class ThemeTogglePreferenceControllerTest {
                 CarUxRestrictions.UX_RESTRICTIONS_BASELINE, /* timestamp= */ 0).build();
         ExportedPreference mockExportedPreference = mock(ExportedPreference.class);
         ThemeToggleStore themeToggleStore = new ThemeToggleStore(mContext);
-        when(mockExportedPreference.getPreferenceStorage()).thenReturn(themeToggleStore);
+        when(mockExportedPreference.getStorage()).thenReturn(themeToggleStore);
 
         mPreferenceController = new ThemeTogglePreferenceController(mContext,
                 /* preferenceKey= */ "key", mFragmentController, carUxRestrictions) {

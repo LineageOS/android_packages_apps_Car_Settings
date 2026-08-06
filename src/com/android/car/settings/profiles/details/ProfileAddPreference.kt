@@ -30,11 +30,6 @@ class ProfileAddPreference @JvmOverloads constructor(
     context: Context,
     key: String = context.getString(R.string.pk_profile_add)
 ) : ExportedPreference {
-
-    private val metadata = ProfileAddMetadata(context, key)
-    private val storage = ProfileStore(context, key)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
+    override val metadata: BasePreferenceMetadata = ProfileAddMetadata(context, key)
+    override val storage: KeyValueStore = ProfileStore(context, key)
 }

@@ -84,7 +84,7 @@ public class BluetoothDeviceProfilePreference extends CarUiSwitchPreference {
             String dynamicKey = BluetoothProfileStore.getKeyForDevice(
                     exportedPref.getKey(), mCachedDevice.getAddress());
             setChecked(Boolean.TRUE.equals(
-                    exportedPref.getPreferenceStorage().getValue(dynamicKey, Boolean.class)));
+                    exportedPref.getStorage().getValue(dynamicKey, Boolean.class)));
         } else {
             if (mProfile instanceof PanProfile) {
                 setChecked(

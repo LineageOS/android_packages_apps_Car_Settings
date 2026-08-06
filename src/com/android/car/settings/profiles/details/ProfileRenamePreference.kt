@@ -30,11 +30,6 @@ class ProfileRenamePreference @JvmOverloads constructor(
     context: Context,
     key: String = context.getString(R.string.pk_profile_rename)
 ) : ExportedPreference {
-
-    private val metadata = ProfileRenameMetadata(context, key)
-    private val storage = ProfileStore(context, key)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
+    override val metadata: BasePreferenceMetadata = ProfileRenameMetadata(context, key)
+    override val storage: KeyValueStore = ProfileStore(context, key)
 }

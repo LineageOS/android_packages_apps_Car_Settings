@@ -29,13 +29,6 @@ class CameraInfotainmentAppsPreference @JvmOverloads constructor(
     context: Context,
     key: String = context.getString(R.string.pk_camera_infotainment_apps_list)
 ) : ExportedPreference {
-
-    private val metadata = CameraInfotainmentAppsMetadata(context, key)
-    private val storage = CameraInfotainmentAppsStore(context)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
-
-    override fun getKey(): String = metadata.key
+    override val metadata: BasePreferenceMetadata = CameraInfotainmentAppsMetadata(context, key)
+    override val storage: KeyValueStore = CameraInfotainmentAppsStore(context)
 }

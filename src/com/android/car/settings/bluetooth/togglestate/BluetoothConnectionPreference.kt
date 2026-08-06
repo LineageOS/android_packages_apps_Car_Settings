@@ -29,11 +29,6 @@ class BluetoothConnectionPreference @JvmOverloads constructor(
     context: Context,
     key: String = context.getString(R.string.pk_bluetooth_device_connection_state)
 ) : ExportedPreference {
-
-    private val metadata = BluetoothConnectionMetadata(context, key)
-    private val storage = BluetoothConnectionStore(context, key)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
+    override val metadata: BasePreferenceMetadata = BluetoothConnectionMetadata(context, key)
+    override val storage: KeyValueStore = BluetoothConnectionStore(context, key)
 }

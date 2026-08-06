@@ -29,11 +29,6 @@ class WifiStateSwitchPreference @JvmOverloads constructor(
     context: Context,
     key: String = context.getString(R.string.pk_wifi_state_switch)
 ) : ExportedPreference {
-
-    private val metadata = WifiStateMetadata(context, key)
-    private val storage = WifiStateStore(context)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
+    override val metadata: BasePreferenceMetadata = WifiStateMetadata(context, key)
+    override val storage: KeyValueStore = WifiStateStore(context)
 }
