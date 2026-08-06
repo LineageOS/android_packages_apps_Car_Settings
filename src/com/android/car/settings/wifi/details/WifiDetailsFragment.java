@@ -21,6 +21,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Looper;
+import android.os.Process;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -149,7 +150,7 @@ public class WifiDetailsFragment extends PreferenceScreenFragment {
 
         mWorkerThread = new HandlerThread(TAG
                 + "{" + Integer.toHexString(System.identityHashCode(this)) + "}",
-                android.os.Process.THREAD_PRIORITY_BACKGROUND);
+                Process.THREAD_PRIORITY_BACKGROUND);
         mWorkerThread.start();
         mNetworkDetailsTracker = WifiUtil.createNetworkDetailsTracker(getLifecycle(),
                 getContext(), new Handler(Looper.getMainLooper()), mWorkerThread.getThreadHandler(),

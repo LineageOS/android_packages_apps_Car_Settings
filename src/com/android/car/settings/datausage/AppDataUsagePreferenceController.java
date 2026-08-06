@@ -25,6 +25,7 @@ import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
 import android.content.pm.UserInfo;
 import android.net.NetworkTemplate;
+import android.os.Process;
 import android.os.UserHandle;
 import android.util.SparseArray;
 
@@ -134,7 +135,7 @@ public class AppDataUsagePreferenceController extends
         }
 
         if (!UserHandle.isApp(uid)) {
-            collapseKey = android.os.Process.SYSTEM_UID;
+            collapseKey = Process.SYSTEM_UID;
             category = AppItem.CATEGORY_APP;
             return accumulate(collapseKey, knownItems, entry, category, items);
         }

@@ -20,6 +20,7 @@ import static android.app.admin.DevicePolicyManager.NOTIFICATION_BUGREPORT_ACCEP
 import static android.app.admin.DevicePolicyManager.NOTIFICATION_BUGREPORT_FINISHED_NOT_ACCEPTED;
 import static android.app.admin.DevicePolicyManager.NOTIFICATION_BUGREPORT_STARTED;
 
+import android.Manifest;
 import android.app.admin.DevicePolicyManager;
 import android.content.Intent;
 import android.os.Bundle;
@@ -62,7 +63,7 @@ public final class RemoteRequestBugreportActivity extends FragmentActivity {
 
         Intent intent = new Intent(action);
         RemoteRequestBugreportActivity.this.sendBroadcastAsUser(intent,
-                UserHandle.SYSTEM, android.Manifest.permission.DUMP);
+                UserHandle.SYSTEM, Manifest.permission.DUMP);
         finish();
     }
 

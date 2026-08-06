@@ -21,7 +21,6 @@
 -->
 <resources>
     <!-- Homepage -->
-    <string name="pk_display_settings_entry" translatable="false">display_settings_entry</string>
     <string name="pk_sound_settings_entry" translatable="false">sound_settings_entry</string>
     <string name="pk_network_and_internet_entry" translatable="false">network_and_internet_entry
     </string>
@@ -109,8 +108,6 @@
     <string name="pk_wifi_tether_keep_on" translatable="false">wifi_tether_keep_on</string>
     <string name="pk_wifi_tether_password" translatable="false">wifi_tether_password</string>
     <string name="pk_wifi_tether_name" translatable="false">wifi_tether_name</string>
-    <string name="pk_wifi_tether_state_switch" translatable="false">wifi_tether_state_switch
-    </string>
     <string name="pk_wifi_tether_qr_code" translatable="false">wifi_tether_qr_code</string>
 
     <!-- WIFI -->
@@ -134,7 +131,6 @@
     <string name="pk_wifi_preferences" translatable="false">wifi_preferences</string>
     <string name="pk_wifi_cellular_fallback" translatable="false">wifi_cellular_fallback</string>
     <string name="pk_enable_wifi_wakeup" translatable="false">enable_wifi_wakeup</string>
-    <string name="pk_wifi_state_switch" translatable="false">wifi_state_switch</string>
     <string name="pk_wifi_details_header" translatable="false">wifi_details_header
     </string>
     <string name="pk_wifi_details_action_buttons" translatable="false">wifi_details_action_buttons
@@ -385,7 +381,6 @@
     <string name="pk_mute_mic_switch" translatable="false">privacy_mute_mic</string>
     <string name="pk_vehicle_data" translatable="false">vehicle_data_entry</string>
     <string name="pk_vehicle_data_delete_profile" translatable="false">vehicle_data_delete_profile</string>
-    <string name="pk_microphone_access_fragment" translatable="false">microphone_access_fragment</string>
     <string name="pk_microphone_infotainment_apps_switch" translatable="false">
         microphone_infotainment_apps_switch
     </string>
@@ -393,7 +388,6 @@
         microphone_infotainment_apps_list
     </string>
     <string name="pk_privacy_app_function_entry" translatable="false">privacy_app_function_entry</string>
-    <string name="pk_camera_access_fragment" translatable="false">camera_access_fragment</string>
     <string name="pk_camera_required_apps_list" translatable="false">
         camera_required_apps_list
     </string>
@@ -456,8 +450,6 @@
     <!-- Display Settings -->
     <string name="pk_adaptive_brightness_switch" translatable="false">adaptive_brightness_switch
     </string>
-    <string name="pk_brightness_level" translatable="false">brightness_level</string>
-    <string name="pk_theme_toggle" translatable="false">theme_toggle</string>
     <string name="pk_display_extra_settings" translatable="false">display_extra_settings</string>
     <!-- DateTime Settings -->
     <string name="pk_auto_datetime_switch" translatable="false">auto_datetime_switch</string>
@@ -471,12 +463,9 @@
 
     <!-- Sound Settings -->
     <string name="pk_audio_destination" translatable="false">audio_destination</string>
-    <string name="pk_volume_settings" translatable="false">volume_settings</string>
-    <string name="pk_default_ringtone" translatable="false">default_ringtone</string>
     <string name="pk_default_notification" translatable="false">default_notification</string>
     <string name="pk_default_alarm" translatable="false">default_alarm</string>
     <string name="pk_sounds_extra_settings" translatable="false">sounds_extra_settings</string>
-    <string name="pk_ringtone_picker" translatable="false">ringtone_picker</string>
 
     <!-- Audio casting settings -->
     <string name="pk_audio_route_preference_group" translatable="false">audio_route_preference_group</string>
@@ -501,7 +490,6 @@
     <string name="pk_location_app_permissions" translatable="false">location_app_permissions
     </string>
     <string name="pk_location_services" translatable="false">location_services</string>
-    <string name="pk_location_state_switch" translatable="false">location_state_switch</string>
     <string name="pk_adas_location_state_switch" translatable="false">
         adas_location_state_switch
     </string>
@@ -540,9 +528,6 @@
     <!-- Profiles and Accounts Settings -->
     <string name="pk_profiles_list" translatable="false">profiles_list</string>
     <string name="pk_add_profile" translatable="false">add_profile</string>
-    <string name="pk_profile_selection" translatable="false">profile_selection</string>
-    <string name="pk_profile_rename" translatable="false">profile_rename</string>
-    <string name="pk_profile_add" translatable="false">profile_add</string>
     <string name="pk_choose_new_admin" translatable="false">choose_new_admin</string>
     <string name="pk_profile_details_header" translatable="false">profile_details_header</string>
     <string name="pk_profile_details_action_buttons" translatable="false">
@@ -689,7 +674,6 @@
     <!-- Accessibility -->
     <string name="pk_accessibility_settings_entry" translatable="false">accessibility_settings_entry</string>
     <string name="pk_captions_settings_header" translatable="false">captions_settings_header</string>
-    <string name="pk_show_captions_switch" translatable="false">show_captions_switch</string>
     <string name="pk_captions_settings_style_subheader" translatable="false">captions_settings_style_subheader</string>
     <string name="pk_captions_size_settings_entry" translatable="false">captions_size_settings_entry</string>
     <string name="pk_captions_style_settings_entry" translatable="false">captions_style_settings_entry</string>

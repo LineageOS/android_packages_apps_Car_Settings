@@ -16,6 +16,7 @@
 
 package com.android.car.settings.applications.specialaccess.computercontrol;
 
+import android.Manifest;
 import android.car.drivingstate.CarUxRestrictions;
 import android.companion.virtual.VirtualDeviceManager;
 import android.content.Context;
@@ -74,7 +75,7 @@ public class ComputerControlSpecialAccessPreferenceController
 
         PackageManager pm = getContext().getPackageManager();
         List<PackageInfo> holdingPackages = pm.getPackagesHoldingPermissions(
-                new String[]{android.Manifest.permission.ACCESS_COMPUTER_CONTROL}, 0);
+                new String[]{Manifest.permission.ACCESS_COMPUTER_CONTROL}, 0);
 
         for (PackageInfo packageInfo : holdingPackages) {
             ApplicationInfo appInfo = packageInfo.applicationInfo;

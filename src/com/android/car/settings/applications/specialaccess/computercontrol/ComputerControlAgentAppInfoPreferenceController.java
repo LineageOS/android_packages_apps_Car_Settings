@@ -16,6 +16,7 @@
 
 package com.android.car.settings.applications.specialaccess.computercontrol;
 
+import android.Manifest;
 import android.car.drivingstate.CarUxRestrictions;
 import android.companion.virtual.VirtualDeviceManager;
 import android.companion.virtual.computercontrol.ComputerControlConsentManager;
@@ -54,7 +55,7 @@ public class ComputerControlAgentAppInfoPreferenceController
 
     @Override
     protected boolean isValidPackage(ApplicationInfo appInfo) {
-        if (mPackageManager.checkPermission(android.Manifest.permission.ACCESS_COMPUTER_CONTROL,
+        if (mPackageManager.checkPermission(Manifest.permission.ACCESS_COMPUTER_CONTROL,
                 appInfo.packageName) != PackageManager.PERMISSION_GRANTED) {
             return false;
         }

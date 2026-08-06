@@ -54,7 +54,8 @@ class CaptionsStateStore(private val context: Context) :
             Settings.Secure.ACCESSIBILITY_CAPTIONING_ENABLED,
             0
         ) != 0
-        return java.lang.Boolean.valueOf(enabled) as? T
+        @Suppress("UNCHECKED_CAST")
+        return enabled as? T
     }
 
     override fun contains(key: String): Boolean = this.key == key

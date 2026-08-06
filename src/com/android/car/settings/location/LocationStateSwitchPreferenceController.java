@@ -30,7 +30,6 @@ import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.Logger;
 import com.android.car.settings.enterprise.EnterpriseUtils;
-import com.android.car.settings.location.togglestate.LocationStateStore;
 import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
 import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.ui.preference.CarUiSwitchPreference;
@@ -93,12 +92,12 @@ public class LocationStateSwitchPreferenceController extends
 
     @Override
     public Boolean getPreferenceValue() {
-        return getPreferenceStorage().getValue(LocationStateStore.KEY, Boolean.class);
+        return getPreferenceStorage().getBoolean(getPreferenceKey());
     }
 
     @Override
     public boolean setPreferenceValue(Boolean value) {
-        getPreferenceStorage().setValue(LocationStateStore.KEY, Boolean.class, value);
+        getPreferenceStorage().setBoolean(getPreferenceKey(), value);
         return true;
     }
 
@@ -129,13 +128,13 @@ public class LocationStateSwitchPreferenceController extends
     protected void onStartInternal() {
         super.onStartInternal();
         getPreferenceStorage().addObserver(
-                LocationStateStore.KEY, mObserver, getContext().getMainExecutor());
+                getPreferenceKey(), mObserver, getContext().getMainExecutor());
     }
 
     @Override
     protected void onStopInternal() {
         super.onStopInternal();
-        getPreferenceStorage().removeObserver(LocationStateStore.KEY, mObserver);
+        getPreferenceStorage().removeObserver(getPreferenceKey(), mObserver);
     }
 
     private void showActionDisabledByAdminDialog(String restrictionType) {

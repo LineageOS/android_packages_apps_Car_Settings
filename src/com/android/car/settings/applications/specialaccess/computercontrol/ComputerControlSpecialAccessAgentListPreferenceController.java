@@ -16,6 +16,7 @@
 
 package com.android.car.settings.applications.specialaccess.computercontrol;
 
+import android.Manifest;
 import android.app.role.RoleManager;
 import android.car.drivingstate.CarUxRestrictions;
 import android.companion.virtual.VirtualDeviceManager;
@@ -105,7 +106,7 @@ public class ComputerControlSpecialAccessAgentListPreferenceController
 
         List<PackageInfo> packagesHoldingPermissions =
                 mPackageManager.getPackagesHoldingPermissions(
-                        new String[]{android.Manifest.permission.ACCESS_COMPUTER_CONTROL},
+                        new String[]{Manifest.permission.ACCESS_COMPUTER_CONTROL},
                         /* flags= */ 0);
 
         UserHandle currentUser = UserHandle.of(UserHandle.myUserId());

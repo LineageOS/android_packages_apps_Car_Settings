@@ -24,6 +24,13 @@ java_stats_log_library {
     sdk_version: "system_current",
 }
 
+java_library_host {
+    name: "CarSettingsLint",
+    srcs: ["tools/lint/src/**/*.java"],
+    manifest: "tools/lint/manifest.mf",
+    libs: ["lint_api"],
+}
+
 carsettings_srcs = [
     "src/**/*.kt",
     "src/**/*.java",
@@ -40,6 +47,10 @@ android_library {
         "androidx.appfunctions_appfunctions",
         "appfunctions-schema",
         "com.android.extensions.appfunctions.impl",
+    ],
+    resource_dirs: [
+        "res",
+        "res-preferences",
     ],
     libs: [
         "android.car",
@@ -109,6 +120,7 @@ android_library {
     // TODO(b/319708040): re-enable use_resource_processor
     use_resource_processor: false,
     lint: {
+        extra_check_modules: ["CarSettingsLint"],
         baseline_filename: "lint-baseline.xml",
     },
 }

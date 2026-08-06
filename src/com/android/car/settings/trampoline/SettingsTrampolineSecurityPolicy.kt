@@ -19,6 +19,7 @@ package com.android.car.settings.trampoline
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Process
 import androidx.annotation.VisibleForTesting
 import com.android.car.settings.common.Logger
@@ -62,7 +63,7 @@ open class SettingsTrampolineSecurityPolicy {
      */
     @VisibleForTesting
     open fun isDebuggableBuild(): Boolean {
-        return android.os.Build.IS_DEBUGGABLE
+        return Build.IS_DEBUGGABLE
     }
 
     companion object {
