@@ -50,6 +50,8 @@ class SoundSettingsScreen(context: Context) : PreferenceScreen(context) {
 
     override fun getFragmentClass(): Class<*>? = SoundSettingsFragment::class.java
 
+    override fun getScreenKeyIdRes(): Int = R.id.psk_sound_settings
+
     override fun getScreenKeyStringRes(): Int = R.string.psk_sound_settings
 
     override fun getTitleStringRes(): Int = R.string.sound_settings

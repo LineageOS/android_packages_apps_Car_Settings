@@ -33,6 +33,8 @@ class BluetoothSettingsScreen(context: Context) : PreferenceScreen(context) {
 
     override fun getFragmentClass(): Class<*> = BluetoothSettingsFragment::class.java
 
+    override fun getScreenKeyIdRes(): Int = R.id.psk_bluetooth_settings
+
     override fun getScreenKeyStringRes(): Int = R.string.psk_bluetooth_settings
 
     override fun getTitleStringRes(): Int = R.string.bluetooth_settings_title

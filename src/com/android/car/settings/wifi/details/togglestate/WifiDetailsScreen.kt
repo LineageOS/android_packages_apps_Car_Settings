@@ -33,6 +33,8 @@ class WifiDetailsScreen(context: Context) : PreferenceScreen(context) {
 
     override fun getFragmentClass(): Class<*> = WifiDetailsFragment::class.java
 
+    override fun getScreenKeyIdRes(): Int = R.id.psk_wifi_detail
+
     override fun getScreenKeyStringRes(): Int = R.string.psk_wifi_detail
 
     override fun getScreenCategory(): ScreenCategory = ScreenCategory.NETWORK

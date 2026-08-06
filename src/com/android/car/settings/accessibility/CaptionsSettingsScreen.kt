@@ -30,6 +30,8 @@ class CaptionsSettingsScreen(context: Context) : PreferenceScreen(context) {
 
     override fun getFragmentClass(): Class<*>? = CaptionsSettingsFragment::class.java
 
+    override fun getScreenKeyIdRes(): Int = R.id.psk_captions_settings
+
     override fun getScreenKeyStringRes(): Int = R.string.psk_captions_settings
 
     override fun getTitleStringRes(): Int = R.string.captions_settings_title

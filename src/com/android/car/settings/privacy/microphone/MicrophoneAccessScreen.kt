@@ -36,6 +36,8 @@ class MicrophoneAccessScreen(context: Context) : PreferenceScreen(context) {
 
     override fun getFragmentClass(): Class<*>? = MicrophoneAccessFragment::class.java
 
+    override fun getScreenKeyIdRes(): Int = R.id.psk_microphone_access
+
     override fun getScreenKeyStringRes(): Int = R.string.psk_microphone_access
 
     override fun getScreenCategory(): ScreenCategory = ScreenCategory.PRIVACY

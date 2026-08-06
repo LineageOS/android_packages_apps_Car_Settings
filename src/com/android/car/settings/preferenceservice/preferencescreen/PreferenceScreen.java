@@ -19,10 +19,12 @@ package com.android.car.settings.preferenceservice.preferencescreen;
 import android.content.Context;
 import android.content.res.Resources;
 
+import androidx.annotation.IdRes;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 
 import com.android.car.settings.preferenceservice.ItemizableStore;
+import com.android.car.settings.preferenceservice.KeyResourcePolicy;
 import com.android.car.settings.preferenceservice.compositekey.OpaqueKeyCoder;
 import com.android.car.settings.preferenceservice.preference.BasePreferenceMetadata;
 import com.android.car.settings.preferenceservice.preference.ExportedPreference;
@@ -41,6 +43,10 @@ public abstract class PreferenceScreen {
 
     public PreferenceScreen(Context context) {
         mContext = context;
+        // TODO: calling a validation method in constructor is risky. Consider making constructor
+        // private and use a PreferenceScreen.create() that will ensure the validations are always
+        // called.
+        validateScreenKeyResources();
     }
 
     /**
@@ -74,7 +80,17 @@ public abstract class PreferenceScreen {
     }
 
     /**
-     * Return the screen key string resource ID for the screen.
+     * Return the screen key string resource ID for the screen. It should follow the pattern of
+     * 1. With name space R.id.psk_sundried_cabbage_details.
+     * 2. Must match in name with getScreenKeyIdRes (psk_sundried_cabbage_details).
+     */
+    @IdRes
+    public abstract int getScreenKeyIdRes();
+
+    /**
+     * Return the unique preference screen key for the screen. It should follow the pattern of
+     * 1. With name space R.string.psk_sundried_cabbage_details.
+     * 2. Must match in resource name with getScreenKeyIdRes (psk_sundried_cabbage_details).
      */
     @StringRes
     public abstract int getScreenKeyStringRes();
@@ -85,7 +101,7 @@ public abstract class PreferenceScreen {
     @Nullable
     public final String getScreenKey() {
         // This method is set to `final` to prepare for migration to Kotlin. In the future it will
-        // be retrieved via screenKey : Int = context.getString(titleStringRes);
+        // be retrieved via screenKey : String = context.getString(titleStringRes);
         if (getScreenKeyStringRes() == Resources.ID_NULL) {
             return null;
         }
@@ -170,5 +186,10 @@ public abstract class PreferenceScreen {
     public BasePreferenceMetadata getMetadata(String preferenceKey) {
         ExportedPreference record = getPreference(preferenceKey);
         return record != null ? record.getMetadata() : null;
+    }
+
+    private void validateScreenKeyResources() {
+        KeyResourcePolicy.validate(mContext, getScreenKeyIdRes(), getScreenKeyStringRes(),
+                KeyResourcePolicy.PREFIX_PSK);
     }
 }

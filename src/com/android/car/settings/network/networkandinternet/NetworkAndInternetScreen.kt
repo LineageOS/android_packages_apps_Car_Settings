@@ -39,6 +39,8 @@ class NetworkAndInternetScreen(context: Context) : PreferenceScreen(context) {
 
     override fun getFragmentClass(): Class<*> = NetworkAndInternetFragment::class.java
 
+    override fun getScreenKeyIdRes(): Int = R.id.psk_network_and_internet
+
     override fun getScreenKeyStringRes(): Int = R.string.psk_network_and_internet
 
     override fun getTitleStringRes(): Int = R.string.network_and_internet

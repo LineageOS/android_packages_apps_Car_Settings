@@ -32,6 +32,8 @@ class CameraAccessScreen(context: Context) : PreferenceScreen(context) {
         registerPreference(CameraInfotainmentAppsPreference(context))
     }
 
+    override fun getScreenKeyIdRes(): Int = R.id.psk_camera_access
+
     override fun getScreenKeyStringRes(): Int = R.string.psk_camera_access
 
     override fun getTitleStringRes(): Int = R.string.camera_access_settings_title
