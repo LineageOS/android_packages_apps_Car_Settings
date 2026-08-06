@@ -32,6 +32,8 @@ class LocationAccessScreen(context: Context) : PreferenceScreen(context) {
         registerPreference(LocationInfotainmentAppsPreference(context))
     }
 
+    override fun getScreenKeyIdRes(): Int = R.id.psk_location_access
+
     override fun getScreenKeyStringRes(): Int = R.string.psk_location_access
 
     override fun getTitleStringRes(): Int = R.string.location_access_settings_title

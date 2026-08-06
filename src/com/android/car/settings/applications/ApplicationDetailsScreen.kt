@@ -30,6 +30,8 @@ class ApplicationDetailsScreen(context: Context) : PreferenceScreen(context) {
         registerPreference(AppNotificationPreference(context))
     }
 
+    override fun getScreenKeyIdRes(): Int = R.id.psk_application_details
+
     override fun getScreenKeyStringRes(): Int = R.string.psk_application_details
 
     override fun getTitleStringRes(): Int = R.string.applications_settings

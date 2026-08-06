@@ -39,6 +39,11 @@ public class DisplaySettingsScreen extends PreferenceScreen {
     }
 
     @Override
+    public int getScreenKeyIdRes() {
+        return R.id.psk_display_settings;
+    }
+
+    @Override
     public int getScreenKeyStringRes() {
         return R.string.psk_display_settings;
     }
