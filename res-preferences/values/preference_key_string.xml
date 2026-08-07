@@ -15,12 +15,25 @@
     limitations under the License.
 -->
 <resources>
+    <string name="pk_application_details_notifications" translatable="false">application_details_notifications</string>
+    <string name="pk_bluetooth_device_connection_state" translatable="false">bluetooth_device_connection_state</string>
+    <string name="pk_bluetooth_profile_internet_access" translatable="false">bluetooth_profile_internet_access</string>
+    <string name="pk_bluetooth_profile_media_audio" translatable="false">bluetooth_profile_media_audio</string>
+    <string name="pk_bluetooth_profile_phone_calls" translatable="false">bluetooth_profile_phone_calls</string>
+    <string name="pk_bluetooth_state_switch" translatable="false">bluetooth_state_switch</string>
     <string name="pk_brightness_level" translatable="false">brightness_level</string>
     <string name="pk_camera_access_fragment" translatable="false">camera_access_fragment</string>
+    <string name="pk_camera_infotainment_apps_list" translatable="false">camera_infotainment_apps_list</string>
+    <string name="pk_camera_infotainment_apps_switch" translatable="false">camera_infotainment_apps_switch</string>
     <string name="pk_default_ringtone" translatable="false">default_ringtone</string>
     <string name="pk_display_settings_entry" translatable="false">display_settings_entry</string>
+    <string name="pk_location_infotainment_apps_group" translatable="false">location_infotainment_apps_group</string>
     <string name="pk_location_state_switch" translatable="false">location_state_switch</string>
     <string name="pk_microphone_access_fragment" translatable="false">microphone_access_fragment</string>
+    <string name="pk_microphone_infotainment_apps_list" translatable="false">microphone_infotainment_apps_list</string>
+    <string name="pk_microphone_infotainment_apps_switch" translatable="false">microphone_infotainment_apps_switch</string>
+    <string name="pk_mobile_data_toggle" translatable="false">mobile_data_toggle</string>
+    <string name="pk_mobile_roaming_toggle" translatable="false">mobile_roaming_toggle</string>
     <string name="pk_profile_add" translatable="false">profile_add</string>
     <string name="pk_profile_rename" translatable="false">profile_rename</string>
     <string name="pk_profile_selection" translatable="false">profile_selection</string>
@@ -28,6 +41,7 @@
     <string name="pk_show_captions_switch" translatable="false">show_captions_switch</string>
     <string name="pk_theme_toggle" translatable="false">theme_toggle</string>
     <string name="pk_volume_settings" translatable="false">volume_settings</string>
+    <string name="pk_wifi_details_action_buttons" translatable="false">wifi_details_action_buttons</string>
     <string name="pk_wifi_state_switch" translatable="false">wifi_state_switch</string>
     <string name="pk_wifi_tether_state_switch" translatable="false">wifi_tether_state_switch</string>
 </resources>
