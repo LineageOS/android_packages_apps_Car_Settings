@@ -37,6 +37,8 @@ class ProfileManagementScreen(context: Context) : PreferenceScreen(context) {
 
     override fun getFragmentClass(): Class<*>? = ProfileDetailsFragment::class.java
 
+    override fun getScreenKeyIdRes(): Int = R.id.psk_profile_management
+
     override fun getScreenKeyStringRes(): Int = R.string.psk_profile_management
 
     override fun getTitleStringRes(): Int = R.string.profiles_and_accounts_settings_title

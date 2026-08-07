@@ -98,6 +98,11 @@ public class PreferenceScreenRegistryTest {
             }
 
             @Override
+            public int getScreenKeyIdRes() {
+                return Resources.ID_NULL;
+            }
+
+            @Override
             public int getScreenKeyStringRes() {
                 // Returning a ID_NULL resource since it is not requested in this test
                 return Resources.ID_NULL;

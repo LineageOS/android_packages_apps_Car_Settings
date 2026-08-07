@@ -34,6 +34,8 @@ class MobileNetworkScreen(context: Context) : PreferenceScreen(context) {
 
     override fun getFragmentClass(): Class<*> = MobileNetworkFragment::class.java
 
+    override fun getScreenKeyIdRes(): Int = R.id.psk_mobile_network
+
     override fun getScreenKeyStringRes(): Int = R.string.psk_mobile_network
 
     override fun getTitleStringRes(): Int = R.string.mobile_network_settings
