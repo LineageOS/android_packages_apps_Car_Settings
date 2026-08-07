@@ -30,6 +30,12 @@ class LocationInfotainmentAppsMetadata @JvmOverloads constructor(
     override val key: String = context.getString(R.string.pk_location_infotainment_apps_group)
 ) : BaseReadOnlyPreferenceMetadata {
 
+    override val keyIdRes: Int
+        get() = R.id.pk_location_infotainment_apps_group
+
+    override val keyStringRes: Int
+        get() = R.string.pk_location_infotainment_apps_group
+
     override val purpose: Int
         get() = R.string.location_infotainment_apps_list_purpose
 

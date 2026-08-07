@@ -36,6 +36,8 @@ class BaseSelectionPreferenceMetadataTest {
     fun getPossibleValues_returnsValidJsonEnum() {
         val metadata = object : BaseSelectionPreferenceMetadata<Int> {
             override val context: Context = this@BaseSelectionPreferenceMetadataTest.context
+            override val keyIdRes: Int = 0
+            override val keyStringRes: Int = 0
             override val key: String = "test_key"
             override val title: Int = 0
             override val purpose: Int = 0
@@ -64,6 +66,8 @@ class BaseSelectionPreferenceMetadataTest {
     fun getPossibleValues_withStringGenericType_returnsValidJsonEnum() {
         val metadata = object : BaseSelectionPreferenceMetadata<String> {
             override val context: Context = this@BaseSelectionPreferenceMetadataTest.context
+            override val keyIdRes: Int = 0
+            override val keyStringRes: Int = 0
             override val key: String = "test_key_str"
             override val title: Int = 0
             override val purpose: Int = 0

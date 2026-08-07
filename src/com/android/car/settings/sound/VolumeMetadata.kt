@@ -51,11 +51,33 @@ class VolumeMetadata(
         null
     }
 
+    private val usageStr: String get() {
+        return VolumeUsageMapper.getUsageString(volumeItem.usage)
+            ?: volumeItem.usage.toString()
+    }
+
+    override val keyIdRes: Int
+        get() = R.id.pk_volume_settings
+
+    override val keyStringRes: Int
+        get() = R.string.pk_volume_settings
+
+    /**
+     * Preference key string of this preference. Dynamically since [usageStr] is different across
+     * devices.
+     */
     override val key: String
         get() {
-            val usageStr = VolumeUsageMapper.getUsageString(volumeItem.usage)
-                ?: volumeItem.usage.toString()
-            return "volume_$usageStr"
+            return "${super.key}_$usageStr"
+        }
+
+    /**
+     * Key id of this preference, used for tagging in UI. Dynamically generated since [usageStr] is
+     * different across devices.
+     */
+    override val keyIdEntryName: String
+        get() {
+            return "${super.keyIdEntryName}_$usageStr"
         }
 
     override val title: Int

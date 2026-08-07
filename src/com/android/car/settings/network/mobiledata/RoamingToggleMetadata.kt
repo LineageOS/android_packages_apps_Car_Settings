@@ -24,6 +24,10 @@ import com.android.car.settings.preferenceservice.preference.BaseTogglePreferenc
  * Metadata for roaming toggle preference.
  */
 class RoamingToggleMetadata(override val context: Context) : BaseTogglePreferenceMetadata {
+    override val keyIdRes: Int
+        get() = R.id.pk_mobile_roaming_toggle
+    override val keyStringRes: Int
+        get() = R.string.pk_mobile_roaming_toggle
     override val key: String = context.getString(R.string.pk_mobile_roaming_toggle)
     override val purpose: Int = R.string.mobile_roaming_toggle_purpose
     override val title: Int = R.string.roaming_title

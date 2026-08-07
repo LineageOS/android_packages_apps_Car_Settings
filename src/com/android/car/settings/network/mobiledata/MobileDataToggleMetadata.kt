@@ -24,6 +24,10 @@ import com.android.car.settings.preferenceservice.preference.BaseTogglePreferenc
  * Metadata for mobile data toggle preference.
  */
 class MobileDataToggleMetadata(override val context: Context) : BaseTogglePreferenceMetadata {
+    override val keyIdRes: Int
+        get() = R.id.pk_mobile_data_toggle
+    override val keyStringRes: Int
+        get() = R.string.pk_mobile_data_toggle
     override val key: String = context.getString(R.string.pk_mobile_data_toggle)
     override val purpose: Int = R.string.mobile_data_toggle_purpose
     override val title: Int = R.string.mobile_network_toggle_title

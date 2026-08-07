@@ -30,6 +30,12 @@ class ProfileRenameMetadata @JvmOverloads constructor(
     override val key: String = context.getString(R.string.pk_profile_rename)
 ) : BasePreferenceMetadata {
 
+    override val keyIdRes: Int
+        get() = R.id.pk_profile_rename
+
+    override val keyStringRes: Int
+        get() = R.string.pk_profile_rename
+
     override val purpose: Int
         get() = R.string.profile_rename_purpose
 
