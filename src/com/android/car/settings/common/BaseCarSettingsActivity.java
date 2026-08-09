@@ -16,8 +16,6 @@
 
 package com.android.car.settings.common;
 
-import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
-
 import static com.android.car.settings.activityembedding.ActivityEmbeddingUtils.EXTRA_IS_PLACEHOLDER_ACTIVITY;
 import static com.android.car.settings.deeplink.DeepLinkHomepageActivity.EXTRA_TARGET_SECONDARY_CONTAINER;
 import static com.android.car.settings.deeplink.DeepLinkHomepageActivity.convertToDeepLinkHomepageIntent;
@@ -32,7 +30,6 @@ import android.os.Bundle;
 import android.os.UserManager;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -115,8 +112,7 @@ public abstract class BaseCarSettingsActivity extends FragmentActivity implement
             return;
         }
         getLifecycle().addObserver(new HideNonSystemOverlayMixin(this));
-        setContentView(this instanceof CarSettingActivities.HomepageActivity
-                ? R.layout.homepage_activity : R.layout.car_setting_activity);
+        setContentView(R.layout.car_setting_activity);
 
         // We do this so that the insets are not automatically sent to the fragments.
         // The fragments have their own insets handled by the installBaseLayoutAround() method.
@@ -378,8 +374,7 @@ public abstract class BaseCarSettingsActivity extends FragmentActivity implement
     }
 
     private int getFragmentContainerId() {
-        return this instanceof CarSettingActivities.HomepageActivity
-                ? R.id.top_level_menu_container : R.id.fragment_container;
+        return R.id.fragment_container;
     }
 
 
@@ -402,16 +397,13 @@ public abstract class BaseCarSettingsActivity extends FragmentActivity implement
     }
 
     private void setUpToolbarAndDivider() {
-        boolean isHomepageActivity = this instanceof CarSettingActivities.HomepageActivity;
-        if (isHomepageActivity) {
-            findViewById(R.id.top_level_menu_container).setLayoutParams(
-                    new LinearLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT));
-            if (!ActivityEmbeddingUtils.isEmbeddingActivityEnabled(this)) {
-                findViewById(R.id.top_level_divider).setVisibility(View.GONE);
-            }
+        boolean showDivider = (this instanceof CarSettingActivities.HomepageActivity)
+                && ActivityEmbeddingUtils.isEmbeddingActivityEnabled(this);
+        View divider = findViewById(R.id.top_level_divider);
+        if (divider != null) {
+            divider.setVisibility(showDivider ? View.VISIBLE : View.GONE);
         }
-        View globalToolbarWrappedView = findViewById(isHomepageActivity
-                ? R.id.top_level_menu_container : R.id.fragment_container_wrapper);
+        View globalToolbarWrappedView = findViewById(R.id.fragment_container_wrapper);
         mToolbar = CarUi.installBaseLayoutAround(
                 globalToolbarWrappedView,
                 insets -> globalToolbarWrappedView.setPadding(
