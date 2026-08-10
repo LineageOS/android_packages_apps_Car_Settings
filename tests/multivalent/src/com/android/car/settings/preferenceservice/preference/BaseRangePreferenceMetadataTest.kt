@@ -33,6 +33,8 @@ class BaseRangePreferenceMetadataTest {
     fun getPossibleValues_returnsValidJsonRange() {
         val metadata = object : BaseRangePreferenceMetadata {
             override val context: Context = this@BaseRangePreferenceMetadataTest.context
+            override val keyIdRes: Int = 0
+            override val keyStringRes: Int = 0
             override val key: String = "test_key"
             override val title: Int = 0
             override val purpose: Int = 0

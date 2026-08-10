@@ -30,6 +30,12 @@ class BluetoothConnectionMetadata @JvmOverloads constructor(
     override val key: String = context.getString(R.string.pk_bluetooth_device_connection_state)
 ) : BaseTogglePreferenceMetadata {
 
+    override val keyIdRes: Int
+        get() = R.id.pk_bluetooth_device_connection_state
+
+    override val keyStringRes: Int
+        get() = R.string.pk_bluetooth_device_connection_state
+
     override val purpose: Int
         get() = R.string.bluetooth_connection_state_purpose
 

@@ -28,6 +28,12 @@ class MicrophoneStateMetadata @JvmOverloads constructor(
     override val key: String = context.getString(R.string.pk_microphone_infotainment_apps_switch)
 ) : BaseTogglePreferenceMetadata {
 
+    override val keyIdRes: Int
+        get() = R.id.pk_microphone_infotainment_apps_switch
+
+    override val keyStringRes: Int
+        get() = R.string.pk_microphone_infotainment_apps_switch
+
     override val purpose: Int
         get() = R.string.microphone_state_switch_purpose
 

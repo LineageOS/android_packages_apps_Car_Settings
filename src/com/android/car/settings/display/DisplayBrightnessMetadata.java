@@ -48,6 +48,16 @@ public class DisplayBrightnessMetadata implements BaseRangePreferenceMetadata {
     }
 
     @Override
+    public int getKeyIdRes() {
+        return R.id.pk_brightness_level;
+    }
+
+    @Override
+    public int getKeyStringRes() {
+        return R.string.pk_brightness_level;
+    }
+
+    @Override
     public int getPurpose() {
         return R.string.display_settings_screen_brightness_purpose;
     }

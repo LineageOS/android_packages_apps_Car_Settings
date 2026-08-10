@@ -29,6 +29,12 @@ class BluetoothProfileInternetAccessMetadata @JvmOverloads constructor(
     override val key: String = context.getString(R.string.pk_bluetooth_profile_internet_access)
 ) : BaseTogglePreferenceMetadata {
 
+    override val keyIdRes: Int
+        get() = R.id.pk_bluetooth_profile_internet_access
+
+    override val keyStringRes: Int
+        get() = R.string.pk_bluetooth_profile_internet_access
+
     override val purpose: Int
         get() = R.string.bluetooth_profile_internet_access_purpose
 

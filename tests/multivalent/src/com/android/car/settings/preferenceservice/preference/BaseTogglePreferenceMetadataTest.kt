@@ -32,6 +32,8 @@ class BaseTogglePreferenceMetadataTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val metadata = object : BaseTogglePreferenceMetadata {
             override val context: Context = context
+            override val keyIdRes = 0
+            override val keyStringRes = 0
             override val key = "test_toggle_key"
             override val title = 0
             override val purpose = 0
@@ -57,6 +59,8 @@ class BaseTogglePreferenceMetadataTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val metadata = object : BaseTogglePreferenceMetadata {
             override val context: Context = context
+            override val keyIdRes = 0
+            override val keyStringRes = 0
             override val key = "test_toggle_key"
             override val title = 0
             override val purpose = 0

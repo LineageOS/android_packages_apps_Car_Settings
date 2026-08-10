@@ -29,6 +29,12 @@ class BluetoothProfileMediaAudioMetadata @JvmOverloads constructor(
     override val key: String = context.getString(R.string.pk_bluetooth_profile_media_audio)
 ) : BaseTogglePreferenceMetadata {
 
+    override val keyIdRes: Int
+        get() = R.id.pk_bluetooth_profile_media_audio
+
+    override val keyStringRes: Int
+        get() = R.string.pk_bluetooth_profile_media_audio
+
     override val purpose: Int
         get() = R.string.bluetooth_profile_media_audio_purpose
 

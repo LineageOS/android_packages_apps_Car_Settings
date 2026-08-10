@@ -30,6 +30,12 @@ class WifiDetailsConnectionMetadata @JvmOverloads constructor(
     override val key: String = context.getString(R.string.pk_wifi_details_action_buttons)
 ) : BaseTogglePreferenceMetadata {
 
+    override val keyIdRes: Int
+        get() = R.id.pk_wifi_details_action_buttons
+
+    override val keyStringRes: Int
+        get() = R.string.pk_wifi_details_action_buttons
+
     override val purpose: Int
         get() = R.string.wifi_connection_state_purpose
 

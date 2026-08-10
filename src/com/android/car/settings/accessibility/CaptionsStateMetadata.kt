@@ -28,6 +28,12 @@ class CaptionsStateMetadata @JvmOverloads constructor(
     override val key: String = context.getString(R.string.pk_show_captions_switch)
 ) : BaseTogglePreferenceMetadata {
 
+    override val keyIdRes: Int
+        get() = R.id.pk_show_captions_switch
+
+    override val keyStringRes: Int
+        get() = R.string.pk_show_captions_switch
+
     override val purpose: Int
         get() = R.string.captions_state_switch_purpose
 

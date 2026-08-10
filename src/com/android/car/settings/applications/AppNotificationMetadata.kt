@@ -30,6 +30,12 @@ class AppNotificationMetadata @JvmOverloads constructor(
     override val key: String = context.getString(R.string.pk_application_details_notifications)
 ) : BaseTogglePreferenceMetadata {
 
+    override val keyIdRes: Int
+        get() = R.id.pk_application_details_notifications
+
+    override val keyStringRes: Int
+        get() = R.string.pk_application_details_notifications
+
     override val purpose: Int
         get() = R.string.app_notification_purpose
 

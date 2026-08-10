@@ -124,6 +124,9 @@ public abstract class PreferenceScreen {
     /**
      * Registers a preference with its metadata and store. Subclasses should call this in their
      * constructor to build the screen.
+     *
+     * TODO(b/543954876) raise exception during registerPreference() if it's not properly defined
+     * such as having mismatching preference screen key ID and String resource names.
      */
     protected void registerPreference(ExportedPreference record) {
         mPreferenceHierarchy.add(record);
