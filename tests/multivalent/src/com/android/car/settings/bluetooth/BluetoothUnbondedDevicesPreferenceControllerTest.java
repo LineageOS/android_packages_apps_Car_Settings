@@ -32,6 +32,7 @@ import static org.mockito.Mockito.withSettings;
 
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothClass;
+import android.bluetooth.BluetoothCsipSetCoordinator;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothManager;
 import android.car.drivingstate.CarUxRestrictions;
@@ -122,6 +123,8 @@ public class BluetoothUnbondedDevicesPreferenceControllerTest {
         when(mUnbondedDevice.getBondState()).thenReturn(BluetoothDevice.BOND_NONE);
         when(mUnbondedCachedDevice.getBondState()).thenReturn(BluetoothDevice.BOND_NONE);
         when(mUnbondedCachedDevice.getDevice()).thenReturn(mUnbondedDevice);
+        when(mUnbondedCachedDevice.getGroupId()).thenReturn(
+                BluetoothCsipSetCoordinator.GROUP_ID_INVALID);
         when(mBluetoothClass.getMajorDeviceClass()).thenReturn(BluetoothClass.Device.Major.PHONE);
         when(mUnbondedDevice.getBluetoothClass()).thenReturn(mBluetoothClass);
         BluetoothDevice bondedDevice = mock(BluetoothDevice.class);
@@ -133,6 +136,8 @@ public class BluetoothUnbondedDevicesPreferenceControllerTest {
         when(mContext.getSystemService(UserManager.class)).thenReturn(mUserManager);
         CachedBluetoothDevice bondedCachedDevice = mock(CachedBluetoothDevice.class);
         when(bondedCachedDevice.getDevice()).thenReturn(bondedDevice);
+        when(bondedCachedDevice.getGroupId()).thenReturn(
+                BluetoothCsipSetCoordinator.GROUP_ID_INVALID);
         when(mCachedDeviceManager.getCachedDevicesCopy()).thenReturn(
                 Arrays.asList(mUnbondedCachedDevice, bondedCachedDevice));
         mSession = ExtendedMockito.mockitoSession().mockStatic(

@@ -18,6 +18,7 @@ package com.android.car.settings.bluetooth;
 
 import android.annotation.CallSuper;
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothCsipSetCoordinator;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
 import android.os.UserManager;
@@ -30,11 +31,13 @@ import com.android.car.settings.common.FragmentController;
 import com.android.settingslib.bluetooth.BluetoothCallback;
 import com.android.settingslib.bluetooth.BluetoothDeviceFilter;
 import com.android.settingslib.bluetooth.CachedBluetoothDevice;
+import com.android.settingslib.bluetooth.CachedBluetoothDeviceManager;
 import com.android.settingslib.bluetooth.LocalBluetoothManager;
 
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -121,8 +124,10 @@ public abstract class BluetoothDevicesGroupPreferenceController extends
     @Override
     @CallSuper
     protected void updateState(PreferenceGroup preferenceGroup) {
-        Collection<CachedBluetoothDevice> cachedDevices =
-                getBluetoothManager().getCachedDeviceManager().getCachedDevicesCopy();
+        CachedBluetoothDeviceManager cachedDeviceManager =
+                getBluetoothManager().getCachedDeviceManager();
+        Collection<CachedBluetoothDevice> cachedDevices = cachedDeviceManager != null
+                ? cachedDeviceManager.getCachedDevicesCopy() : List.of();
 
         Set<CachedBluetoothDevice> devicesToRemove = new HashSet<>(mPreferenceMap.keySet());
         devicesToRemove.removeAll(cachedDevices);
@@ -130,8 +135,17 @@ public abstract class BluetoothDevicesGroupPreferenceController extends
             removePreference(deviceToRemove);
         }
 
+        Set<Integer> seenGroupIds = new HashSet<>();
         for (CachedBluetoothDevice cachedDevice : cachedDevices) {
-            if (getDeviceFilter().matches(cachedDevice.getDevice())) {
+            boolean isSubDevice = cachedDeviceManager != null
+                    && cachedDeviceManager.isSubDevice(cachedDevice.getDevice());
+            int groupId = cachedDevice.getGroupId();
+            boolean isDuplicateGroupDevice =
+                    groupId != BluetoothCsipSetCoordinator.GROUP_ID_INVALID
+                            && !seenGroupIds.add(groupId);
+
+            if (getDeviceFilter().matches(cachedDevice.getDevice())
+                    && !isSubDevice && !isDuplicateGroupDevice) {
                 addPreference(cachedDevice);
             } else {
                 removePreference(cachedDevice);

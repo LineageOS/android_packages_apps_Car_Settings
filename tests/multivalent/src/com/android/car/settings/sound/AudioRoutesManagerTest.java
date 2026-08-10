@@ -37,6 +37,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import android.bluetooth.BluetoothCsipSetCoordinator;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothLeBroadcast;
 import android.bluetooth.BluetoothLeBroadcastAssistant;
@@ -2343,6 +2344,77 @@ public class AudioRoutesManagerTest {
         return mockZoneInfo;
     }
 
+    @Test
+    public void createAudioRoutes_subDevice_isFilteredOut() {
+        String mainAddress = "5C:DC:49:35:D6:90";
+        CachedBluetoothDevice mainDevice = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", mainAddress, null,
+                /* isConnectedA2dp= */ true, /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ false);
+
+        String subAddress = "5C:DC:49:35:D7:81";
+        CachedBluetoothDevice subDevice = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", subAddress, null,
+                /* isConnectedA2dp= */ true, /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ false);
+
+        when(mCachedBluetoothDeviceManager.isSubDevice(subDevice.getDevice())).thenReturn(true);
+
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(),
+                /* cachedDevices= */ List.of(mainDevice, subDevice)
+        );
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+        mAudioRoutesManager.updateAndNotifyAudioRouteItemsIfChanged();
+
+        verify(mListener).onAudioRoutesUpdated(mAudioRoutesCaptor.capture());
+        List<AudioRouteItem> routes = mAudioRoutesCaptor.getValue();
+
+        List<AudioRouteItem> budsRoutes = routes.stream()
+                .filter(item -> item.getName().equals("Galaxy Buds3 (D690)"))
+                .toList();
+        assertThat(budsRoutes).hasSize(1);
+        assertThat(budsRoutes.get(0).getAddress()).isEqualTo(mainAddress);
+    }
+
+    @Test
+    public void createAudioRoutes_duplicateCsipGroupDevice_isFilteredOut() {
+        String address1 = "5C:DC:49:35:D6:90";
+        CachedBluetoothDevice device1 = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", address1, null,
+                /* isConnectedA2dp= */ true, /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ false);
+
+        String address2 = "5C:DC:49:35:D7:81";
+        CachedBluetoothDevice device2 = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", address2, null,
+                /* isConnectedA2dp= */ true, /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ false);
+
+        when(device1.getGroupId()).thenReturn(5);
+        when(device2.getGroupId()).thenReturn(5);
+
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(),
+                /* cachedDevices= */ List.of(device1, device2)
+        );
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+        mAudioRoutesManager.updateAndNotifyAudioRouteItemsIfChanged();
+
+        verify(mListener).onAudioRoutesUpdated(mAudioRoutesCaptor.capture());
+        List<AudioRouteItem> routes = mAudioRoutesCaptor.getValue();
+
+        List<AudioRouteItem> budsRoutes = routes.stream()
+                .filter(item -> item.getName().equals("Galaxy Buds3 (D690)"))
+                .toList();
+        assertThat(budsRoutes).hasSize(1);
+        assertThat(budsRoutes.get(0).getAddress()).isEqualTo(address1);
+    }
+
     private CachedBluetoothDevice createCachedBluetoothDevice(String name, String address,
             BluetoothDevice device, boolean isConnectedA2dp, boolean isConnectedLeAudio,
             boolean isActiveA2dp, boolean isActiveLeAudio) {
@@ -2353,6 +2425,7 @@ public class AudioRoutesManagerTest {
         when(mockDevice.isConnectedLeAudioDevice()).thenReturn(isConnectedLeAudio);
         when(mockDevice.isActiveDevice(BluetoothProfile.A2DP)).thenReturn(isActiveA2dp);
         when(mockDevice.isActiveDevice(BluetoothProfile.LE_AUDIO)).thenReturn(isActiveLeAudio);
+        when(mockDevice.getGroupId()).thenReturn(BluetoothCsipSetCoordinator.GROUP_ID_INVALID);
         if (device != null) {
             when(mockDevice.getDevice()).thenReturn(device);
         } else {
