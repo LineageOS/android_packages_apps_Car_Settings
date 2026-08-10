@@ -73,8 +73,6 @@
     <string name="pk_mobile_network_list_add_more" translatable="false">
         mobile_network_list_add_more
     </string>
-    <string name="pk_mobile_data_toggle" translatable="false">mobile_data_toggle</string>
-    <string name="pk_mobile_roaming_toggle" translatable="false">mobile_roaming_toggle</string>
     <string name="pk_data_usage_settings_entry" translatable="false">data_usage_settings</string>
     <string name="pk_data_usage_summary" translatable="false">data_usage_summary</string>
     <string name="pk_data_warning_and_limit" translatable="false">data_warning_and_limit</string>
@@ -133,8 +131,6 @@
     <string name="pk_enable_wifi_wakeup" translatable="false">enable_wifi_wakeup</string>
     <string name="pk_wifi_details_header" translatable="false">wifi_details_header
     </string>
-    <string name="pk_wifi_details_action_buttons" translatable="false">wifi_details_action_buttons
-    </string>
     <string name="pk_wifi_entry_group" translatable="false">wifi_entry_group</string>
     <string name="pk_wifi_entry_state_switch" translatable="false">wifi_entry_state_switch</string>
     <string name="pk_limited_wifi_list" translatable="false">limited_wifi_list</string>
@@ -154,11 +150,6 @@
     <string name="pk_bluetooth_device_address" translatable="false">bluetooth_device_address
     </string>
     <string name="pk_bluetooth_device_picker" translatable="false">bluetooth_device_picker</string>
-    <string name="pk_bluetooth_state_switch" translatable="false">bluetooth_state_switch</string>
-    <string name="pk_bluetooth_device_connection_state" translatable="false">bluetooth_device_connection_state</string>
-    <string name="pk_bluetooth_profile_phone_calls" translatable="false">bluetooth_profile_phone_calls</string>
-    <string name="pk_bluetooth_profile_media_audio" translatable="false">bluetooth_profile_media_audio</string>
-    <string name="pk_bluetooth_profile_internet_access" translatable="false">bluetooth_profile_internet_access</string>
 
     <!-- Notifications Settings -->
     <string name="pk_notifications_settings_recently_sent" translatable="false">
@@ -195,9 +186,6 @@
         application_details_action_buttons
     </string>
     <string name="pk_all_services_settings" translatable="false">all_services_settings</string>
-    <string name="pk_application_details_notifications" translatable="false">
-        application_details_notifications
-    </string>
     <string name="pk_application_details_permissions" translatable="false">
         application_details_permissions
     </string>
@@ -381,12 +369,6 @@
     <string name="pk_mute_mic_switch" translatable="false">privacy_mute_mic</string>
     <string name="pk_vehicle_data" translatable="false">vehicle_data_entry</string>
     <string name="pk_vehicle_data_delete_profile" translatable="false">vehicle_data_delete_profile</string>
-    <string name="pk_microphone_infotainment_apps_switch" translatable="false">
-        microphone_infotainment_apps_switch
-    </string>
-    <string name="pk_microphone_infotainment_apps_list" translatable="false">
-        microphone_infotainment_apps_list
-    </string>
     <string name="pk_privacy_app_function_entry" translatable="false">privacy_app_function_entry</string>
     <string name="pk_camera_required_apps_list" translatable="false">
         camera_required_apps_list
@@ -399,12 +381,6 @@
     </string>
     <string name="pk_camera_infotainment_apps_group" translatable="false">
         camera_infotainment_apps_group
-    </string>
-    <string name="pk_camera_infotainment_apps_switch" translatable="false">
-        camera_infotainment_apps_switch
-    </string>
-    <string name="pk_camera_infotainment_apps_list" translatable="false">
-        camera_infotainment_apps_list
     </string>
     <string name="pk_camera_required_apps_switch" translatable="false">
         camera_required_apps_switch
@@ -508,9 +484,6 @@
     </string>
     <string name="pk_location_required_apps_group" translatable="false">
         location_required_apps_group
-    </string>
-    <string name="pk_location_infotainment_apps_group" translatable="false">
-        location_infotainment_apps_group
     </string>
     <string name="pk_auto_local_time_disclaimer" translatable="false">auto_local_time_disclaimer</string>
 
