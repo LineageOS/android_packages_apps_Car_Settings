@@ -30,6 +30,12 @@ class ProfileSelectionMetadata @JvmOverloads constructor(
     override val key: String = context.getString(R.string.pk_profile_selection)
 ) : BaseTogglePreferenceMetadata {
 
+    override val keyIdRes: Int
+        get() = R.id.pk_profile_selection
+
+    override val keyStringRes: Int
+        get() = R.string.pk_profile_selection
+
     override val purpose: Int
         get() = R.string.profile_selection_purpose
 

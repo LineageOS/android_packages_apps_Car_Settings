@@ -30,6 +30,12 @@ class MicrophoneInfotainmentAppsMetadata @JvmOverloads constructor(
     override val key: String = context.getString(R.string.pk_microphone_infotainment_apps_list)
 ) : BaseReadOnlyPreferenceMetadata {
 
+    override val keyIdRes: Int
+        get() = R.id.pk_microphone_infotainment_apps_list
+
+    override val keyStringRes: Int
+        get() = R.string.pk_microphone_infotainment_apps_list
+
     override val purpose: Int
         get() = R.string.microphone_infotainment_apps_list_purpose
 

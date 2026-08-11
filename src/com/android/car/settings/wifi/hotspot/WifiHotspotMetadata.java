@@ -46,6 +46,16 @@ public class WifiHotspotMetadata implements BaseTogglePreferenceMetadata {
     }
 
     @Override
+    public int getKeyIdRes() {
+        return R.id.pk_wifi_tether_state_switch;
+    }
+
+    @Override
+    public int getKeyStringRes() {
+        return R.string.pk_wifi_tether_state_switch;
+    }
+
+    @Override
     public int getPurpose() {
         return R.string.wifi_hotspot_switch_purpose;
     }

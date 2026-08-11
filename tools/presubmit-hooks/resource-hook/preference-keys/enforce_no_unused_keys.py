@@ -11,9 +11,6 @@ EXEMPT_KEYS = {
     "pk_data_usage_radio_mb",
     "pk_storage_music_audio_files",
     "pk_data_usage_settings_entry",
-    "pk_bluetooth_profile_phone_calls",
-    "pk_bluetooth_profile_media_audio",
-    "pk_bluetooth_profile_internet_access"
 }
 
 def get_defined_keys(directory):

@@ -29,6 +29,12 @@ class BluetoothProfilePhoneCallsMetadata @JvmOverloads constructor(
     override val key: String = context.getString(R.string.pk_bluetooth_profile_phone_calls)
 ) : BaseTogglePreferenceMetadata {
 
+    override val keyIdRes: Int
+        get() = R.id.pk_bluetooth_profile_phone_calls
+
+    override val keyStringRes: Int
+        get() = R.string.pk_bluetooth_profile_phone_calls
+
     override val purpose: Int
         get() = R.string.bluetooth_profile_phone_calls_purpose
 
