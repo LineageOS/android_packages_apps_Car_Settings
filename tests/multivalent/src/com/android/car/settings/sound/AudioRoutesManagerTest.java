@@ -30,8 +30,10 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -150,6 +152,7 @@ public class AudioRoutesManagerTest {
     private ArgumentCaptor<BluetoothVolumeControl.Callback> mVolumeControlCallbackCaptor;
     private ArgumentCaptor<CarAudioManager.CarVolumeCallback> mCarVolumeCallbackCaptor;
     private ArgumentCaptor<BluetoothCallback> mBluetoothCallbackCaptor;
+    private ArgumentCaptor<LocalBluetoothProfileManager.ServiceListener> mServiceListenerCaptor;
 
     @Mock
     private BluetoothDevice mReceivingBroadcastBluetoothDevice1;
@@ -180,6 +183,8 @@ public class AudioRoutesManagerTest {
                 BluetoothVolumeControl.Callback.class);
         mCarVolumeCallbackCaptor = ArgumentCaptor.forClass(CarAudioManager.CarVolumeCallback.class);
         mBluetoothCallbackCaptor = ArgumentCaptor.forClass(BluetoothCallback.class);
+        mServiceListenerCaptor = ArgumentCaptor.forClass(
+                LocalBluetoothProfileManager.ServiceListener.class);
         initMocks();
 
         AudioZoneConfigObservable mockObservable = mock(AudioZoneConfigObservable.class);
@@ -2163,6 +2168,7 @@ public class AudioRoutesManagerTest {
                 .thenReturn(mLocalBluetoothLeBroadcastAssistant);
         when(mLocalBluetoothProfileManager.getVolumeControlProfile())
                 .thenReturn(mVolumeControlProfile);
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
         when(mLocalBluetoothProfileManager.getLeAudioProfile())
                 .thenReturn(mLeAudioProfile);
         when(mBluetoothManager.getCachedDeviceManager()).thenReturn(mCachedBluetoothDeviceManager);
@@ -2368,5 +2374,62 @@ public class AudioRoutesManagerTest {
         ExtendedMockito.verify(
                 () -> Toast.makeText(any(), eq(message), anyInt()));
         verify(mMockToast).show();
+    }
+
+    @Test
+    public void init_volumeControlProfileNotReady_doesNotRegisterCallbackOnInit() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(false);
+
+        mAudioRoutesManager = createAudioRoutesManager();
+
+        verify(mVolumeControlProfile, never()).registerCallback(any(), any());
+        verify(mLocalBluetoothProfileManager).addServiceListener(any());
+    }
+
+    @Test
+    public void onServiceConnected_volumeControlProfileBecomesReady_registersCallback() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(false);
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        verify(mVolumeControlProfile, never()).registerCallback(any(), any());
+        verify(mLocalBluetoothProfileManager).addServiceListener(mServiceListenerCaptor.capture());
+
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+        mServiceListenerCaptor.getValue().onServiceConnected();
+
+        verify(mVolumeControlProfile).registerCallback(any(), any());
+    }
+
+    @Test
+    public void tearDown_volumeControlProfileNotReady_doesNotUnregisterCallback() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(false);
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.tearDown();
+
+        verify(mVolumeControlProfile, never()).unregisterCallback(any());
+        verify(mLocalBluetoothProfileManager).removeServiceListener(any());
+    }
+
+    @Test
+    public void tearDown_volumeControlProfileReady_unregistersCallback() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.tearDown();
+
+        verify(mVolumeControlProfile).unregisterCallback(any());
+        verify(mLocalBluetoothProfileManager).removeServiceListener(any());
+    }
+
+    @Test
+    public void tearDown_volumeControlProfileUnregisterThrows_caughtSafely() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+        doThrow(new IllegalArgumentException("This callback has not been registered"))
+                .when(mVolumeControlProfile).unregisterCallback(any());
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        // Should not throw exception
+        mAudioRoutesManager.tearDown();
     }
 }
