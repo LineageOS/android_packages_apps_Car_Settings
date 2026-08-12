@@ -156,7 +156,7 @@ public abstract class PreferenceScreen {
         }
         // Delegate opaque decoding to itemized domain stores
         for (ExportedPreference record : mPreferenceHierarchy) {
-            KeyValueStore store = record.getPreferenceStorage();
+            KeyValueStore store = record.getStorage();
             if (store instanceof ItemizableStore) {
                 OpaqueKeyCoder coder = ((ItemizableStore) store).getKeyCoder();
                 if (coder != null && coder.decode(preferenceKey) != null) {
@@ -176,7 +176,7 @@ public abstract class PreferenceScreen {
     @Nullable
     public KeyValueStore getStore(String preferenceKey) {
         ExportedPreference record = getPreference(preferenceKey);
-        return record != null ? record.getPreferenceStorage() : null;
+        return record != null ? record.getStorage() : null;
     }
 
     /**

@@ -29,11 +29,6 @@ class AppNotificationPreference @JvmOverloads constructor(
     context: Context,
     key: String = context.getString(R.string.pk_application_details_notifications)
 ) : ExportedPreference {
-
-    private val metadata = AppNotificationMetadata(context, key)
-    private val storage = AppNotificationStore(context, key)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
+    override val metadata: BasePreferenceMetadata = AppNotificationMetadata(context, key)
+    override val storage: KeyValueStore = AppNotificationStore(context, key)
 }

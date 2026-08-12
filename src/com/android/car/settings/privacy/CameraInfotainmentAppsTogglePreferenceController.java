@@ -150,7 +150,7 @@ public class CameraInfotainmentAppsTogglePreferenceController
     }
 
     private KeyValueStore getPreferenceStorage() {
-        return mPreference != null ? mPreference.getPreferenceStorage() : null;
+        return mPreference != null ? mPreference.getStorage() : null;
     }
 
     private ExportedPreference createExportedPreference() {

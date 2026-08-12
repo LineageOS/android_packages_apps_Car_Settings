@@ -148,7 +148,7 @@ public class MicTogglePreferenceController extends
     }
 
     private KeyValueStore getPreferenceStorage() {
-        return mPreference != null ? mPreference.getPreferenceStorage() : null;
+        return mPreference != null ? mPreference.getStorage() : null;
     }
 
     private ExportedPreference createExportedPreference() {

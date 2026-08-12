@@ -29,11 +29,6 @@ class BluetoothProfileMediaAudioPreference @JvmOverloads constructor(
     context: Context,
     key: String = context.getString(R.string.pk_bluetooth_profile_media_audio)
 ) : ExportedPreference {
-
-    private val metadata = BluetoothProfileMediaAudioMetadata(context, key)
-    private val storage = BluetoothProfileStore(context, key)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
+    override val metadata: BasePreferenceMetadata = BluetoothProfileMediaAudioMetadata(context, key)
+    override val storage: KeyValueStore = BluetoothProfileStore(context, key)
 }

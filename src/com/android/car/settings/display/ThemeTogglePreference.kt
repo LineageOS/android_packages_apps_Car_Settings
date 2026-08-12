@@ -25,10 +25,6 @@ import com.android.settingslib.datastore.KeyValueStore
  * Preference definition for the Theme Toggle.
  */
 class ThemeTogglePreference(context: Context) : ExportedPreference {
-    private val metadata = ThemeToggleMetadata(context)
-    private val storage = ThemeToggleStore(context)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
+    override val metadata: BasePreferenceMetadata = ThemeToggleMetadata(context)
+    override val storage: KeyValueStore = ThemeToggleStore(context)
 }

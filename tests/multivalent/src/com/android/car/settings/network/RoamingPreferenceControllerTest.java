@@ -107,7 +107,7 @@ public class RoamingPreferenceControllerTest {
         mPreference = new SwitchPreference(mContext);
 
         DataRoamingStore roamingStore = new DataRoamingStore(mContext);
-        when(mMockExportedPreference.getPreferenceStorage()).thenReturn(roamingStore);
+        when(mMockExportedPreference.getStorage()).thenReturn(roamingStore);
 
         mPreferenceController = new RoamingPreferenceController(mContext,
                 "key", mMockFragmentController, mCarUxRestrictions) {

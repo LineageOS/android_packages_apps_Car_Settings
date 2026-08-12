@@ -119,7 +119,7 @@ public class MobileDataTogglePreferenceControllerTest {
                 CarUxRestrictions.UX_RESTRICTIONS_BASELINE, /* timestamp= */ 0).build();
         mPreference = new SwitchPreference(mContext);
         MobileDataStore mobileDataStore = new MobileDataStore(mContext);
-        when(mMockExportedPreference.getPreferenceStorage()).thenReturn(mobileDataStore);
+        when(mMockExportedPreference.getStorage()).thenReturn(mobileDataStore);
 
         mPreferenceController = new MobileDataTogglePreferenceController(mContext,
                 "key", mMockFragmentController, mCarUxRestrictions,

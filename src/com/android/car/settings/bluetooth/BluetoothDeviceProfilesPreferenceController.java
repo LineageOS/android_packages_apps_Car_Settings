@@ -109,7 +109,7 @@ public class BluetoothDeviceProfilesPreferenceController extends
         if (exportedPref != null) {
             String dynamicKey = BluetoothProfileStore.getKeyForDevice(
                     exportedPref.getKey(), cachedDevice.getAddress());
-            exportedPref.getPreferenceStorage().setValue(
+            exportedPref.getStorage().setValue(
                     dynamicKey, Boolean.class, enabled);
         } else {
             profile.setEnabled(cachedDevice.getDevice(), enabled);

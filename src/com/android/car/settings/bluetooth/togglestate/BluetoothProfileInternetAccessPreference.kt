@@ -29,11 +29,7 @@ class BluetoothProfileInternetAccessPreference @JvmOverloads constructor(
     context: Context,
     key: String = context.getString(R.string.pk_bluetooth_profile_internet_access)
 ) : ExportedPreference {
-
-    private val metadata = BluetoothProfileInternetAccessMetadata(context, key)
-    private val storage = BluetoothProfileStore(context, key)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
+    override val metadata: BasePreferenceMetadata =
+        BluetoothProfileInternetAccessMetadata(context, key)
+    override val storage: KeyValueStore = BluetoothProfileStore(context, key)
 }

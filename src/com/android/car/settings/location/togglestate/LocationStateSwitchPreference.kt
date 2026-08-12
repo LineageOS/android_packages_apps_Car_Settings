@@ -31,11 +31,6 @@ class LocationStateSwitchPreference @JvmOverloads constructor(
     @StringRes preferenceKey: Int = R.string.pk_location_state_switch,
     key: String = context.getString(preferenceKey)
 ) : ExportedPreference {
-
-    private val metadata = LocationStateMetadata(context, key)
-    private val storage = LocationStateStore(context, preferenceKey)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
+    override val metadata: BasePreferenceMetadata = LocationStateMetadata(context, key)
+    override val storage: KeyValueStore = LocationStateStore(context, preferenceKey)
 }

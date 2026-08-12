@@ -195,7 +195,7 @@ public class WifiDetailsActionButtonsPreferenceController
     }
 
     protected KeyValueStore getPreferenceStorage() {
-        return mPreference.getPreferenceStorage();
+        return mPreference.getStorage();
     }
 
     @Override

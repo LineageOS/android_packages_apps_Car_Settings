@@ -25,10 +25,6 @@ import com.android.settingslib.datastore.KeyValueStore
  * Preference definition for Mobile Data Toggle.
  */
 class MobileDataTogglePreference(context: Context) : ExportedPreference {
-    private val metadata = MobileDataToggleMetadata(context)
-    private val storage = MobileDataStore(context)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
+    override val metadata: BasePreferenceMetadata = MobileDataToggleMetadata(context)
+    override val storage: KeyValueStore = MobileDataStore(context)
 }

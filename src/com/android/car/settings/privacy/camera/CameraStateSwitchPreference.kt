@@ -29,11 +29,6 @@ class CameraStateSwitchPreference @JvmOverloads constructor(
     context: Context,
     key: String = context.getString(R.string.pk_camera_infotainment_apps_switch)
 ) : ExportedPreference {
-
-    private val metadata = CameraStateMetadata(context, key)
-    private val storage = CameraStateStore(context)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
+    override val metadata: BasePreferenceMetadata = CameraStateMetadata(context, key)
+    override val storage: KeyValueStore = CameraStateStore(context)
 }

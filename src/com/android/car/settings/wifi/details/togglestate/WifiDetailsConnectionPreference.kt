@@ -29,11 +29,6 @@ class WifiDetailsConnectionPreference @JvmOverloads constructor(
     context: Context,
     key: String = context.getString(R.string.pk_wifi_details_action_buttons)
 ) : ExportedPreference {
-
-    private val metadata = WifiDetailsConnectionMetadata(context, key)
-    private val storage = WifiDetailsConnectionStore(context, key)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
+    override val metadata: BasePreferenceMetadata = WifiDetailsConnectionMetadata(context, key)
+    override val storage: KeyValueStore = WifiDetailsConnectionStore(context, key)
 }
