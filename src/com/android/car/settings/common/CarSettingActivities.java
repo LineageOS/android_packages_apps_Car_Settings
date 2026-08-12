@@ -111,6 +111,11 @@ public class CarSettingActivities {
             }
         }
 
+        @Override
+        protected boolean shouldShowPaneDivider() {
+            return ActivityEmbeddingUtils.isEmbeddingActivityEnabled(this);
+        }
+
         @Nullable
         @Override
         protected Fragment getInitialFragment() {
