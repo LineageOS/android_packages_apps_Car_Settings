@@ -27,6 +27,7 @@ import static com.android.car.settings.qc.QCUtils.getAvailabilityStatusForZoneFr
 import android.app.PendingIntent;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothClass;
+import android.bluetooth.BluetoothCsipSetCoordinator;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothProfile;
 import android.content.Context;
@@ -49,6 +50,7 @@ import com.android.car.settings.bluetooth.BluetoothUtils;
 import com.android.car.settings.common.Logger;
 import com.android.car.settings.enterprise.EnterpriseUtils;
 import com.android.settingslib.bluetooth.CachedBluetoothDevice;
+import com.android.settingslib.bluetooth.CachedBluetoothDeviceManager;
 import com.android.settingslib.bluetooth.HidProfile;
 import com.android.settingslib.bluetooth.LocalBluetoothManager;
 import com.android.settingslib.bluetooth.LocalBluetoothProfile;
@@ -56,6 +58,7 @@ import com.android.settingslib.bluetooth.LocalBluetoothProfile;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -110,16 +113,27 @@ public class PairedBluetoothDevices extends SettingsQCItem {
             return listBuilder.build();
         }
 
-        Collection<CachedBluetoothDevice> cachedDevices =
-                mBluetoothManager.getCachedDeviceManager().getCachedDevicesCopy();
+        CachedBluetoothDeviceManager cachedDeviceManager =
+                mBluetoothManager.getCachedDeviceManager();
+        Collection<CachedBluetoothDevice> cachedDevices = cachedDeviceManager != null
+                ? cachedDeviceManager.getCachedDevicesCopy() : List.of();
 
         //TODO(b/198339129): Use BluetoothDeviceFilter.BONDED_DEVICE_FILTER
         Set<BluetoothDevice> bondedDevices = mBluetoothManager.getBluetoothAdapter()
                 .getBondedDevices();
 
         List<CachedBluetoothDevice> filteredDevices = new ArrayList<>();
+        Set<Integer> seenGroupIds = new HashSet<>();
         for (CachedBluetoothDevice cachedDevice : cachedDevices) {
-            if (bondedDevices != null && bondedDevices.contains(cachedDevice.getDevice())) {
+            boolean isBonded = bondedDevices != null
+                    && bondedDevices.contains(cachedDevice.getDevice());
+            boolean isSubDevice = cachedDeviceManager != null
+                    && cachedDeviceManager.isSubDevice(cachedDevice.getDevice());
+            int groupId = cachedDevice.getGroupId();
+            boolean isDuplicateGroup = groupId != BluetoothCsipSetCoordinator.GROUP_ID_INVALID
+                    && !seenGroupIds.add(groupId);
+
+            if (isBonded && !isSubDevice && !isDuplicateGroup) {
                 filteredDevices.add(cachedDevice);
             }
         }

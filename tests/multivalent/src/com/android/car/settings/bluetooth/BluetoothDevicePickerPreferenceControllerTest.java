@@ -29,6 +29,7 @@ import static org.mockito.Mockito.when;
 import static org.testng.Assert.assertThrows;
 
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothCsipSetCoordinator;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothDevicePicker;
 import android.bluetooth.BluetoothManager;
@@ -124,9 +125,13 @@ public class BluetoothDevicePickerPreferenceControllerTest {
         when(mUnbondedDevice.getBondState()).thenReturn(BluetoothDevice.BOND_NONE);
         when(mUnbondedCachedDevice.getBondState()).thenReturn(BluetoothDevice.BOND_NONE);
         when(mUnbondedCachedDevice.getDevice()).thenReturn(mUnbondedDevice);
+        when(mUnbondedCachedDevice.getGroupId()).thenReturn(
+                BluetoothCsipSetCoordinator.GROUP_ID_INVALID);
         when(mBondedDevice.getBondState()).thenReturn(BluetoothDevice.BOND_BONDED);
         when(mBondedCachedDevice.getBondState()).thenReturn(BluetoothDevice.BOND_BONDED);
         when(mBondedCachedDevice.getDevice()).thenReturn(mBondedDevice);
+        when(mBondedCachedDevice.getGroupId()).thenReturn(
+                BluetoothCsipSetCoordinator.GROUP_ID_INVALID);
         when(mCachedDeviceManager.getCachedDevicesCopy()).thenReturn(
                 Arrays.asList(mUnbondedCachedDevice, mBondedCachedDevice));
         // Make bonded device appear first in the list.

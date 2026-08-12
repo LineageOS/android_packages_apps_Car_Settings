@@ -31,6 +31,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothCsipSetCoordinator;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothManager;
 import android.bluetooth.BluetoothProfile;
@@ -128,6 +129,8 @@ public class BluetoothBondedDevicesPreferenceControllerTest {
 
         when(mBondedDevice.getBondState()).thenReturn(BluetoothDevice.BOND_BONDED);
         when(mBondedCachedDevice.getDevice()).thenReturn(mBondedDevice);
+        when(mBondedCachedDevice.getGroupId()).thenReturn(
+                BluetoothCsipSetCoordinator.GROUP_ID_INVALID);
 
         mPhoneProfile = new TestLocalBluetoothProfile(BluetoothProfile.HEADSET_CLIENT);
         mMediaProfile = new TestLocalBluetoothProfile(BluetoothProfile.A2DP_SINK);
@@ -137,6 +140,8 @@ public class BluetoothBondedDevicesPreferenceControllerTest {
         when(unbondedDevice.getBondState()).thenReturn(BluetoothDevice.BOND_NONE);
         CachedBluetoothDevice unbondedCachedDevice = mock(CachedBluetoothDevice.class);
         when(unbondedCachedDevice.getDevice()).thenReturn(unbondedDevice);
+        when(unbondedCachedDevice.getGroupId()).thenReturn(
+                BluetoothCsipSetCoordinator.GROUP_ID_INVALID);
 
         mCachedDevices = Arrays.asList(mBondedCachedDevice, unbondedCachedDevice);
 
