@@ -72,9 +72,4 @@ public class AudioSharingStreamNameController extends
         fc.showDialog(dialogFragment, StreamNameEditDialogFragment.TAG);
         return true;
     }
-
-    @Override
-    protected int getDefaultAvailabilityStatus() {
-        return isBroadcastAvailable() ? AVAILABLE : CONDITIONALLY_UNAVAILABLE;
-    }
 }

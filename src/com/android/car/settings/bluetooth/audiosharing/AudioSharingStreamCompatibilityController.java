@@ -91,9 +91,4 @@ public class AudioSharingStreamCompatibilityController extends
             mLeBroadcastProfile.startBroadcast(getContext().getPackageName(), null);
         }
     }
-
-    @Override
-    protected int getDefaultAvailabilityStatus() {
-        return isBroadcastAvailable() ? AVAILABLE : CONDITIONALLY_UNAVAILABLE;
-    }
 }
