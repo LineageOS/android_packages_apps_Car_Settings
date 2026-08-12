@@ -116,7 +116,7 @@ public class BluetoothStateSwitchPreferenceController extends
     }
 
     protected KeyValueStore getPreferenceStorage() {
-        return mPreference.getPreferenceStorage();
+        return mPreference.getStorage();
     }
 
     @Override

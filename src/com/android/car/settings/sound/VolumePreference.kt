@@ -30,15 +30,6 @@ class VolumePreference(
     volumeItem: VolumeItem,
     store: VolumeStore
 ) : ExportedPreference {
-
-    private val metadata = VolumeMetadata(context, volumeItem)
-    private val storage = store
-
-    override fun getMetadata(): BasePreferenceMetadata {
-        return metadata
-    }
-
-    override fun getPreferenceStorage(): KeyValueStore {
-        return storage
-    }
+    override val metadata: BasePreferenceMetadata = VolumeMetadata(context, volumeItem)
+    override val storage: KeyValueStore = store
 }

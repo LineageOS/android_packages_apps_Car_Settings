@@ -40,7 +40,7 @@ public class DisplayBrightnessPreference implements ExportedPreference {
     }
 
     @Override
-    public KeyValueStore getPreferenceStorage() {
+    public KeyValueStore getStorage() {
         return mStorage;
     }
 }

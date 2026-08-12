@@ -36,8 +36,9 @@ import static org.mockito.Mockito.when;
 
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothClass;
-import android.bluetooth.BluetoothManager;
+import android.bluetooth.BluetoothCsipSetCoordinator;
 import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothManager;
 import android.bluetooth.BluetoothProfile;
 import android.content.Intent;
 import android.os.UserManager;
@@ -91,6 +92,8 @@ public class PairedBluetoothDevicesTest extends BaseSettingsQCItemTestCase {
     private LocalBluetoothAdapter mLocalBluetoothAdapter;
     @Mock
     private LocalBluetoothManager mBluetoothManager;
+    @Mock
+    private CachedBluetoothDeviceManager mCachedDeviceManager;
 
     @Before
     public void setUp() {
@@ -108,9 +111,8 @@ public class PairedBluetoothDevicesTest extends BaseSettingsQCItemTestCase {
         when(mBluetoothManager.getBluetoothAdapter()).thenReturn(mLocalBluetoothAdapter);
         when(mLocalBluetoothAdapter.getBondedDevices()).thenReturn(mBondedDevices);
 
-        CachedBluetoothDeviceManager deviceManager = mock(CachedBluetoothDeviceManager.class);
-        when(mBluetoothManager.getCachedDeviceManager()).thenReturn(deviceManager);
-        when(deviceManager.getCachedDevicesCopy()).thenReturn(mCachedDevices);
+        when(mBluetoothManager.getCachedDeviceManager()).thenReturn(mCachedDeviceManager);
+        when(mCachedDeviceManager.getCachedDevicesCopy()).thenReturn(mCachedDevices);
 
         mPairedBluetoothDevices = new PairedBluetoothDevices(mContext);
     }
@@ -429,6 +431,37 @@ public class PairedBluetoothDevicesTest extends BaseSettingsQCItemTestCase {
         assertThat(list).isNull();
     }
 
+    @Test
+    public void getQCItem_subDevice_isFilteredOut() {
+        addBluetoothDevice("Device1", /* connected= */ true, /* busy= */ false,
+                /* phoneEnabled= */ true, /* mediaEnabled= */ true,
+                /* hasHumanReadableName= */ true);
+        addBluetoothDevice("Device2", /* connected= */ true, /* busy= */ false,
+                /* phoneEnabled= */ true, /* mediaEnabled= */ true,
+                /* hasHumanReadableName= */ true);
+        when(mCachedDeviceManager.isSubDevice(mCachedDevices.get(1).getDevice())).thenReturn(true);
+
+        QCList list = (QCList) mPairedBluetoothDevices.getQCItem();
+        assertThat(list.getRows().size()).isEqualTo(1);
+        assertThat(list.getRows().get(0).getTitle()).isEqualTo("Device1");
+    }
+
+    @Test
+    public void getQCItem_duplicateCsipGroupDevice_isFilteredOut() {
+        addBluetoothDevice("Galaxy Buds3 Pro (05B9)", /* connected= */ true, /* busy= */ false,
+                /* phoneEnabled= */ true, /* mediaEnabled= */ true,
+                /* hasHumanReadableName= */ true);
+        addBluetoothDevice("Galaxy Buds3 Pro (05B9)", /* connected= */ true, /* busy= */ false,
+                /* phoneEnabled= */ true, /* mediaEnabled= */ true,
+                /* hasHumanReadableName= */ true);
+        when(mCachedDevices.get(0).getGroupId()).thenReturn(2);
+        when(mCachedDevices.get(1).getGroupId()).thenReturn(2);
+
+        QCList list = (QCList) mPairedBluetoothDevices.getQCItem();
+        assertThat(list.getRows().size()).isEqualTo(1);
+        assertThat(list.getRows().get(0).getTitle()).isEqualTo("Galaxy Buds3 Pro (05B9)");
+    }
+
     private void addBluetoothDevice(String name, boolean connected, boolean busy,
             boolean phoneEnabled, boolean mediaEnabled, boolean hasHumanReadableName) {
         CachedBluetoothDevice cachedDevice = mock(CachedBluetoothDevice.class);
@@ -441,6 +474,7 @@ public class PairedBluetoothDevicesTest extends BaseSettingsQCItemTestCase {
         when(cachedDevice.isBusy()).thenReturn(busy);
         when(cachedDevice.getCarConnectionSummary(anyBoolean())).thenReturn(DEFAULT_SUMMARY);
         when(cachedDevice.hasHumanReadableName()).thenReturn(hasHumanReadableName);
+        when(cachedDevice.getGroupId()).thenReturn(BluetoothCsipSetCoordinator.GROUP_ID_INVALID);
         BluetoothClass btClass = mock(BluetoothClass.class);
         when(cachedDevice.getBtClass()).thenReturn(btClass);
         when(btClass.getMajorDeviceClass()).thenReturn(BluetoothClass.Device.Major.PHONE);

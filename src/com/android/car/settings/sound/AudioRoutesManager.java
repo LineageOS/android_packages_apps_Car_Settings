@@ -48,6 +48,7 @@ import static com.android.car.settings.sound.AudioRouteItem.State.UNICAST_READY;
 
 import static java.util.stream.Collectors.toList;
 
+import android.bluetooth.BluetoothCsipSetCoordinator;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothLeBroadcast;
 import android.bluetooth.BluetoothLeBroadcastMetadata;
@@ -76,13 +77,16 @@ import com.android.car.settings.sound.audiozone.AudioZoneConfigObservable;
 import com.android.car.settings.sound.audiozone.AudioZoneConfigObservableFactory;
 import com.android.settingslib.bluetooth.BluetoothCallback;
 import com.android.settingslib.bluetooth.CachedBluetoothDevice;
+import com.android.settingslib.bluetooth.CachedBluetoothDeviceManager;
 import com.android.settingslib.bluetooth.LeAudioProfile;
 import com.android.settingslib.bluetooth.LocalBluetoothLeBroadcast;
 import com.android.settingslib.bluetooth.LocalBluetoothLeBroadcastAssistant;
 import com.android.settingslib.bluetooth.LocalBluetoothManager;
+import com.android.settingslib.bluetooth.LocalBluetoothProfileManager;
 import com.android.settingslib.bluetooth.VolumeControlProfile;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -188,15 +192,13 @@ public class AudioRoutesManager implements
         if (isAudioRoutingEnabled()) {
             if (mBluetoothManager != null) {
                 mBluetoothManager.getEventManager().registerCallback(mBluetoothCallback);
+                mBluetoothManager.getProfileManager().addServiceListener(mServiceListener);
             }
             if (mLeBroadcastProfile != null && mLeBroadcastAssistantProfile != null) {
                 mLeBroadcastAssistantProfile.registerServiceCallBack(mExecutor,
                         mBaseLeBroadcastAssistantCallback);
             }
-            if (mVolumeControlProfile != null) {
-                mVolumeControlProfile.registerCallback(mExecutor,
-                        mVolumeControlCallback);
-            }
+            registerVolumeControlCallback();
             if (mLeBroadcastProfile != null) {
                 mLeBroadcastProfile.registerServiceCallBack(mExecutor, mBroadcastCallback);
             }
@@ -233,9 +235,7 @@ public class AudioRoutesManager implements
             AudioZoneConfigObservableFactory.get(mContext).removeObserver(this);
             mCarAudioManager.unregisterCarVolumeCallback(mCarVolumeCallback);
         }
-        if (mVolumeControlProfile != null) {
-            mVolumeControlProfile.unregisterCallback(mVolumeControlCallback);
-        }
+        unregisterVolumeControlCallback();
         if (mLeBroadcastAssistantProfile != null) {
             mLeBroadcastAssistantProfile.unregisterServiceCallBack(
                     mBaseLeBroadcastAssistantCallback);
@@ -244,6 +244,7 @@ public class AudioRoutesManager implements
             mLeBroadcastProfile.unregisterServiceCallBack(mBroadcastCallback);
         }
         if (mBluetoothManager != null) {
+            mBluetoothManager.getProfileManager().removeServiceListener(mServiceListener);
             mBluetoothManager.getEventManager().unregisterCallback(mBluetoothCallback);
         }
         mExecutor.shutdown();
@@ -332,6 +333,37 @@ public class AudioRoutesManager implements
             }
         });
     }
+
+    private void registerVolumeControlCallback() {
+        if (mVolumeControlProfile != null && mVolumeControlProfile.isProfileReady()) {
+            mVolumeControlProfile.registerCallback(mExecutor, mVolumeControlCallback);
+        }
+    }
+
+    private void unregisterVolumeControlCallback() {
+        if (mVolumeControlProfile != null && mVolumeControlProfile.isProfileReady()) {
+            try {
+                mVolumeControlProfile.unregisterCallback(mVolumeControlCallback);
+            } catch (IllegalArgumentException e) {
+                LOG.w("[unregisterVolumeControlCallback] Callback was not registered", e);
+            }
+        }
+    }
+
+    private final LocalBluetoothProfileManager.ServiceListener mServiceListener =
+            new LocalBluetoothProfileManager.ServiceListener() {
+                @Override
+                public void onServiceConnected() {
+                    LOG.i("[mServiceListener] onServiceConnected");
+                    registerVolumeControlCallback();
+                    updateAndNotifyAudioRouteItemsIfChanged();
+                }
+
+                @Override
+                public void onServiceDisconnected() {
+                    LOG.i("[mServiceListener] onServiceDisconnected");
+                }
+            };
 
     private final BluetoothVolumeControl.Callback mVolumeControlCallback =
             new BluetoothVolumeControl.Callback() {
@@ -1258,10 +1290,26 @@ public class AudioRoutesManager implements
         Set<String> activeConfigDevices = newAudioRoutes.keySet();
 
         // Register for all connected Bluetooth devices.
-        List<CachedBluetoothDevice> bluetoothDevices =
-                mBluetoothManager.getCachedDeviceManager().getCachedDevicesCopy().stream().filter(
-                        device -> device.isConnectedA2dpDevice()
-                                || device.isConnectedLeAudioDevice()).toList();
+        CachedBluetoothDeviceManager cachedDeviceManager =
+                mBluetoothManager.getCachedDeviceManager();
+        Collection<CachedBluetoothDevice> cachedDevices = cachedDeviceManager != null
+                ? cachedDeviceManager.getCachedDevicesCopy() : List.of();
+        List<CachedBluetoothDevice> bluetoothDevices = new ArrayList<>();
+        Set<Integer> seenGroupIds = new HashSet<>();
+        for (CachedBluetoothDevice device : cachedDevices) {
+            boolean isConnectedAudio = device.isConnectedA2dpDevice()
+                    || device.isConnectedLeAudioDevice();
+            boolean isSubDevice = cachedDeviceManager != null
+                    && cachedDeviceManager.isSubDevice(device.getDevice());
+            int csipGroupId = device.getGroupId();
+            boolean isDuplicateGroup = csipGroupId != BluetoothCsipSetCoordinator.GROUP_ID_INVALID
+                    && !seenGroupIds.add(csipGroupId);
+
+            if (isConnectedAudio && !isSubDevice && !isDuplicateGroup) {
+                bluetoothDevices.add(device);
+            }
+        }
+
         for (CachedBluetoothDevice device : bluetoothDevices) {
             AudioRouteItem.Builder builder = new AudioRouteItem.Builder(device);
             if (mCachedAudioRoutes.containsKey(device.getAddress())) {

@@ -120,7 +120,7 @@ public class LocationStateSwitchPreferenceControllerTest {
                 .thenReturn(mMockRegistry);
         when(mMockRegistry.getExportedPreference(any(), any()))
                 .thenReturn(mMockExportedPreference);
-        when(mMockExportedPreference.getPreferenceStorage()).thenReturn(locationStateStore);
+        when(mMockExportedPreference.getStorage()).thenReturn(locationStateStore);
 
         mCarUxRestrictions = new CarUxRestrictions.Builder(/* reqOpt= */ true,
                 CarUxRestrictions.UX_RESTRICTIONS_BASELINE, /* timestamp= */ 0).build();

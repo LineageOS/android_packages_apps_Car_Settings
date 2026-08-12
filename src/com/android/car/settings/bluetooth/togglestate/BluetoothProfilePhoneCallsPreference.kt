@@ -29,11 +29,6 @@ class BluetoothProfilePhoneCallsPreference @JvmOverloads constructor(
     context: Context,
     key: String = context.getString(R.string.pk_bluetooth_profile_phone_calls)
 ) : ExportedPreference {
-
-    private val metadata = BluetoothProfilePhoneCallsMetadata(context, key)
-    private val storage = BluetoothProfileStore(context, key)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
+    override val metadata: BasePreferenceMetadata = BluetoothProfilePhoneCallsMetadata(context, key)
+    override val storage: KeyValueStore = BluetoothProfileStore(context, key)
 }

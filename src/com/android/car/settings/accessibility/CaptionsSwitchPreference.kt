@@ -29,11 +29,6 @@ class CaptionsSwitchPreference @JvmOverloads constructor(
     context: Context,
     key: String = context.getString(R.string.pk_show_captions_switch)
 ) : ExportedPreference {
-
-    private val metadata = CaptionsStateMetadata(context, key)
-    private val storage = CaptionsStateStore(context)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
+    override val metadata: BasePreferenceMetadata = CaptionsStateMetadata(context, key)
+    override val storage: KeyValueStore = CaptionsStateStore(context)
 }

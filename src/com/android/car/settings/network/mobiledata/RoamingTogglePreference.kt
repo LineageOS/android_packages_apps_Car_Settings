@@ -25,10 +25,6 @@ import com.android.settingslib.datastore.KeyValueStore
  * Preference definition for Roaming Toggle.
  */
 class RoamingTogglePreference(context: Context) : ExportedPreference {
-    private val metadata = RoamingToggleMetadata(context)
-    private val storage = DataRoamingStore(context)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
+    override val metadata: BasePreferenceMetadata = RoamingToggleMetadata(context)
+    override val storage: KeyValueStore = DataRoamingStore(context)
 }

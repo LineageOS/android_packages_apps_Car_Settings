@@ -211,7 +211,7 @@ abstract class ReadableDeviceState(
         val exportedPref = getExportedPreference(key)
             ?: throw IllegalArgumentException("Setting $key is not supported")
 
-        val store = exportedPref.preferenceStorage
+        val store = exportedPref.storage
         val meta = exportedPref.metadata
 
         val value = getValueFromStore(store, meta, key, itemizationKeys)

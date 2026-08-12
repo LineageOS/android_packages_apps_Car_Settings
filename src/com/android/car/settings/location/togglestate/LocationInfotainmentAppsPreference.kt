@@ -29,13 +29,6 @@ class LocationInfotainmentAppsPreference @JvmOverloads constructor(
     context: Context,
     key: String = context.getString(R.string.pk_location_infotainment_apps_group)
 ) : ExportedPreference {
-
-    private val metadata = LocationInfotainmentAppsMetadata(context, key)
-    private val storage = LocationInfotainmentAppsStore(context)
-
-    override fun getMetadata(): BasePreferenceMetadata = metadata
-
-    override fun getPreferenceStorage(): KeyValueStore = storage
-
-    override fun getKey(): String = metadata.key
+    override val metadata: BasePreferenceMetadata = LocationInfotainmentAppsMetadata(context, key)
+    override val storage: KeyValueStore = LocationInfotainmentAppsStore(context)
 }

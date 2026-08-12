@@ -216,7 +216,7 @@ public class MobileDataTogglePreferenceController extends
     }
 
     protected KeyValueStore getPreferenceStorage() {
-        return mPreference.getPreferenceStorage();
+        return mPreference.getStorage();
     }
 
     @Override

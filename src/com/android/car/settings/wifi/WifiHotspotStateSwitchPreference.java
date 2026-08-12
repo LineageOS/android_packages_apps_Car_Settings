@@ -42,7 +42,7 @@ public class WifiHotspotStateSwitchPreference implements ExportedPreference {
     }
 
     @Override
-    public KeyValueStore getPreferenceStorage() {
+    public KeyValueStore getStorage() {
         return mStorage;
     }
 }
