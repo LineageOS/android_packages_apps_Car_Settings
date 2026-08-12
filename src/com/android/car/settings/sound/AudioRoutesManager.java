@@ -80,6 +80,7 @@ import com.android.settingslib.bluetooth.LeAudioProfile;
 import com.android.settingslib.bluetooth.LocalBluetoothLeBroadcast;
 import com.android.settingslib.bluetooth.LocalBluetoothLeBroadcastAssistant;
 import com.android.settingslib.bluetooth.LocalBluetoothManager;
+import com.android.settingslib.bluetooth.LocalBluetoothProfileManager;
 import com.android.settingslib.bluetooth.VolumeControlProfile;
 
 import java.util.ArrayList;
@@ -188,15 +189,13 @@ public class AudioRoutesManager implements
         if (isAudioRoutingEnabled()) {
             if (mBluetoothManager != null) {
                 mBluetoothManager.getEventManager().registerCallback(mBluetoothCallback);
+                mBluetoothManager.getProfileManager().addServiceListener(mServiceListener);
             }
             if (mLeBroadcastProfile != null && mLeBroadcastAssistantProfile != null) {
                 mLeBroadcastAssistantProfile.registerServiceCallBack(mExecutor,
                         mBaseLeBroadcastAssistantCallback);
             }
-            if (mVolumeControlProfile != null) {
-                mVolumeControlProfile.registerCallback(mExecutor,
-                        mVolumeControlCallback);
-            }
+            registerVolumeControlCallback();
             if (mLeBroadcastProfile != null) {
                 mLeBroadcastProfile.registerServiceCallBack(mExecutor, mBroadcastCallback);
             }
@@ -233,9 +232,7 @@ public class AudioRoutesManager implements
             AudioZoneConfigObservableFactory.get(mContext).removeObserver(this);
             mCarAudioManager.unregisterCarVolumeCallback(mCarVolumeCallback);
         }
-        if (mVolumeControlProfile != null) {
-            mVolumeControlProfile.unregisterCallback(mVolumeControlCallback);
-        }
+        unregisterVolumeControlCallback();
         if (mLeBroadcastAssistantProfile != null) {
             mLeBroadcastAssistantProfile.unregisterServiceCallBack(
                     mBaseLeBroadcastAssistantCallback);
@@ -244,6 +241,7 @@ public class AudioRoutesManager implements
             mLeBroadcastProfile.unregisterServiceCallBack(mBroadcastCallback);
         }
         if (mBluetoothManager != null) {
+            mBluetoothManager.getProfileManager().removeServiceListener(mServiceListener);
             mBluetoothManager.getEventManager().unregisterCallback(mBluetoothCallback);
         }
         mExecutor.shutdown();
@@ -332,6 +330,37 @@ public class AudioRoutesManager implements
             }
         });
     }
+
+    private void registerVolumeControlCallback() {
+        if (mVolumeControlProfile != null && mVolumeControlProfile.isProfileReady()) {
+            mVolumeControlProfile.registerCallback(mExecutor, mVolumeControlCallback);
+        }
+    }
+
+    private void unregisterVolumeControlCallback() {
+        if (mVolumeControlProfile != null && mVolumeControlProfile.isProfileReady()) {
+            try {
+                mVolumeControlProfile.unregisterCallback(mVolumeControlCallback);
+            } catch (IllegalArgumentException e) {
+                LOG.w("[unregisterVolumeControlCallback] Callback was not registered", e);
+            }
+        }
+    }
+
+    private final LocalBluetoothProfileManager.ServiceListener mServiceListener =
+            new LocalBluetoothProfileManager.ServiceListener() {
+                @Override
+                public void onServiceConnected() {
+                    LOG.i("[mServiceListener] onServiceConnected");
+                    registerVolumeControlCallback();
+                    updateAndNotifyAudioRouteItemsIfChanged();
+                }
+
+                @Override
+                public void onServiceDisconnected() {
+                    LOG.i("[mServiceListener] onServiceDisconnected");
+                }
+            };
 
     private final BluetoothVolumeControl.Callback mVolumeControlCallback =
             new BluetoothVolumeControl.Callback() {
