@@ -2432,7 +2432,7 @@
     <string name="dialog_create_button_text">Create</string>
 
     <string name="aspect_ratio_dialog_title">Aspect Ratio Settings</string>
-    <string name="aspect_ratio_dialog_message">The app will restart when you change the aspect ratio. You may lose unsaved changes. Some apps may not be optimized for certain aspect ratios.</string>
+    <string name="aspect_ratio_dialog_message">The app will restart when you change the aspect ratio. You may lose unsaved changes. Some apps may not be optimized for or support certain aspect ratios.</string>
     <string name="aspect_ratio_dialog_app_default_text">App default</string>
     <string name="aspect_ratio_dialog_full_screen_text">Full screen</string>
     <string name="aspect_ratio_dialog_half_screen_text">Half screen</string>

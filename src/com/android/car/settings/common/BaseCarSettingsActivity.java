@@ -49,6 +49,8 @@ import com.android.car.ui.baselayout.Insets;
 import com.android.car.ui.baselayout.InsetsChangedListener;
 import com.android.car.ui.core.CarUi;
 import com.android.car.ui.toolbar.ToolbarController;
+import com.android.internal.annotations.VisibleForTesting;
+import com.android.internal.annotations.VisibleForTesting.Visibility;
 import com.android.settingslib.core.lifecycle.HideNonSystemOverlayMixin;
 
 /**
@@ -396,15 +398,33 @@ public abstract class BaseCarSettingsActivity extends FragmentActivity implement
         imm.hideSoftInputFromWindow(getWindow().getDecorView().getWindowToken(), 0);
     }
 
+    /**
+     * Returns {@code true} if this activity should show the vertical pane divider.
+     * Defaults to {@code false}; subclasses such as {@link HomepageActivity} override this.
+     */
+    protected boolean shouldShowPaneDivider() {
+        return false;
+    }
+
+    /**
+     * Wrapper around {@link CarUi.installBaseLayoutAround} to testing purposes. The reason this is
+     * used is to avoid the alternatives (1) using Robolectric Shadows, which diverges test suite
+     * logic, and (2) using ExtendedMockito to mock static directly, which is not possible currently
+     * with car-ui-lib.
+     */
+    @VisibleForTesting(visibility = Visibility.PROTECTED)
+    protected ToolbarController installBaseLayoutAround(
+            View contentView, InsetsChangedListener insetsChangedListener, boolean hasToolbar) {
+        return CarUi.installBaseLayoutAround(contentView, insetsChangedListener, hasToolbar);
+    }
+
     private void setUpToolbarAndDivider() {
-        boolean showDivider = (this instanceof CarSettingActivities.HomepageActivity)
-                && ActivityEmbeddingUtils.isEmbeddingActivityEnabled(this);
         View divider = findViewById(R.id.top_level_divider);
         if (divider != null) {
-            divider.setVisibility(showDivider ? View.VISIBLE : View.GONE);
+            divider.setVisibility(shouldShowPaneDivider() ? View.VISIBLE : View.GONE);
         }
         View globalToolbarWrappedView = findViewById(R.id.fragment_container_wrapper);
-        mToolbar = CarUi.installBaseLayoutAround(
+        mToolbar = installBaseLayoutAround(
                 globalToolbarWrappedView,
                 insets -> globalToolbarWrappedView.setPadding(
                         insets.getLeft(), insets.getTop(), insets.getRight(),
