@@ -1010,7 +1010,8 @@
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Aplicar"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"Crear"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Ajustes de la relación de aspecto"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"La app se reiniciará cuando cambies la relación de aspecto. Puede que pierdas los cambios sin guardar. Puede que algunas apps no estén optimizadas para determinadas relaciones de aspecto."</string>
+    <!-- no translation found for aspect_ratio_dialog_message (569400952148572178) -->
+    <skip />
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Predeterminada de la app"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Pantalla completa"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Media pantalla"</string>
