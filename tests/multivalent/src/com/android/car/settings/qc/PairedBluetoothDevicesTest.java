@@ -30,6 +30,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -104,7 +105,7 @@ public class PairedBluetoothDevicesTest extends BaseSettingsQCItemTestCase {
                 .mockStatic(LocalBluetoothManager.class)
                 .startMocking();
         BluetoothManager bluetoothManager = mock(BluetoothManager.class);
-        when(mContext.getSystemService(BluetoothManager.class)).thenReturn(bluetoothManager);
+        doReturn(bluetoothManager).when(mContext).getSystemService(BluetoothManager.class);
         when(bluetoothManager.getAdapter()).thenReturn(mBluetoothAdapter);
         when(mBluetoothAdapter.isEnabled()).thenReturn(true);
         when(LocalBluetoothManager.getInstance(any(), any())).thenReturn(mBluetoothManager);
@@ -462,8 +463,68 @@ public class PairedBluetoothDevicesTest extends BaseSettingsQCItemTestCase {
         assertThat(list.getRows().get(0).getTitle()).isEqualTo("Galaxy Buds3 Pro (05B9)");
     }
 
+    @Test
+    public void getQCItem_a2dpDevice_displaysAllTogglesWithPhoneAndMediaUnavailable() {
+        LocalBluetoothProfile a2dpProfile = mock(LocalBluetoothProfile.class);
+        when(a2dpProfile.getProfileId()).thenReturn(BluetoothProfile.A2DP);
+        addBluetoothDeviceWithProfiles("A2DP Headset", /* connected= */ true, /* busy= */ false,
+                Arrays.asList(a2dpProfile), /* hasHumanReadableName= */ true);
+
+        QCList list = (QCList) mPairedBluetoothDevices.getQCItem();
+        assertThat(list.getRows().size()).isEqualTo(1);
+        QCRow row = list.getRows().get(0);
+        assertThat(row.getEndItems().size()).isEqualTo(3);
+        assertThat(row.getEndItems().get(0).isChecked()).isTrue();
+        assertThat(row.getEndItems().get(1).isAvailable()).isFalse();
+        assertThat(row.getEndItems().get(2).isAvailable()).isFalse();
+    }
+
+    @Test
+    public void getQCItem_leAudioDevice_displaysAllTogglesWithPhoneAndMediaUnavailable() {
+        LocalBluetoothProfile leAudioProfile = mock(LocalBluetoothProfile.class);
+        when(leAudioProfile.getProfileId()).thenReturn(BluetoothProfile.LE_AUDIO);
+        addBluetoothDeviceWithProfiles("Galaxy Buds3 Pro", /* connected= */ true,
+                /* busy= */ false, Arrays.asList(leAudioProfile), /* hasHumanReadableName= */ true);
+
+        QCList list = (QCList) mPairedBluetoothDevices.getQCItem();
+        assertThat(list.getRows().size()).isEqualTo(1);
+        QCRow row = list.getRows().get(0);
+        assertThat(row.getEndItems().size()).isEqualTo(3);
+        assertThat(row.getEndItems().get(0).isChecked()).isTrue();
+        assertThat(row.getEndItems().get(1).isAvailable()).isFalse();
+        assertThat(row.getEndItems().get(2).isAvailable()).isFalse();
+    }
+
+    @Test
+    public void getQCItem_hidDevice_displaysAllTogglesWithPhoneAndMediaUnavailable() {
+        LocalBluetoothProfile hidProfile = mock(LocalBluetoothProfile.class);
+        when(hidProfile.getProfileId()).thenReturn(BluetoothProfile.HID_HOST);
+        addBluetoothDeviceWithProfiles("Bluetooth Keyboard", /* connected= */ true,
+                /* busy= */ false, Arrays.asList(hidProfile), /* hasHumanReadableName= */ true);
+
+        QCList list = (QCList) mPairedBluetoothDevices.getQCItem();
+        assertThat(list.getRows().size()).isEqualTo(1);
+        QCRow row = list.getRows().get(0);
+        assertThat(row.getEndItems().size()).isEqualTo(3);
+        assertThat(row.getEndItems().get(0).isChecked()).isTrue();
+        assertThat(row.getEndItems().get(1).isAvailable()).isFalse();
+        assertThat(row.getEndItems().get(2).isAvailable()).isFalse();
+    }
+
     private void addBluetoothDevice(String name, boolean connected, boolean busy,
             boolean phoneEnabled, boolean mediaEnabled, boolean hasHumanReadableName) {
+        LocalBluetoothProfile phoneProfile = mock(LocalBluetoothProfile.class);
+        LocalBluetoothProfile mediaProfile = mock(LocalBluetoothProfile.class);
+        when(phoneProfile.getProfileId()).thenReturn(BluetoothProfile.HEADSET_CLIENT);
+        when(mediaProfile.getProfileId()).thenReturn(BluetoothProfile.A2DP_SINK);
+        when(phoneProfile.isEnabled(any())).thenReturn(phoneEnabled);
+        when(mediaProfile.isEnabled(any())).thenReturn(mediaEnabled);
+        addBluetoothDeviceWithProfiles(name, connected, busy,
+                Arrays.asList(phoneProfile, mediaProfile), hasHumanReadableName);
+    }
+
+    private void addBluetoothDeviceWithProfiles(String name, boolean connected, boolean busy,
+            java.util.List<LocalBluetoothProfile> profiles, boolean hasHumanReadableName) {
         CachedBluetoothDevice cachedDevice = mock(CachedBluetoothDevice.class);
         BluetoothDevice device = mock(BluetoothDevice.class);
         when(cachedDevice.getDevice()).thenReturn(device);
@@ -478,13 +539,7 @@ public class PairedBluetoothDevicesTest extends BaseSettingsQCItemTestCase {
         BluetoothClass btClass = mock(BluetoothClass.class);
         when(cachedDevice.getBtClass()).thenReturn(btClass);
         when(btClass.getMajorDeviceClass()).thenReturn(BluetoothClass.Device.Major.PHONE);
-        LocalBluetoothProfile phoneProfile = mock(LocalBluetoothProfile.class);
-        LocalBluetoothProfile mediaProfile = mock(LocalBluetoothProfile.class);
-        when(phoneProfile.getProfileId()).thenReturn(BluetoothProfile.HEADSET_CLIENT);
-        when(mediaProfile.getProfileId()).thenReturn(BluetoothProfile.A2DP_SINK);
-        when(phoneProfile.isEnabled(any())).thenReturn(phoneEnabled);
-        when(mediaProfile.isEnabled(any())).thenReturn(mediaEnabled);
-        when(cachedDevice.getProfiles()).thenReturn(Arrays.asList(phoneProfile, mediaProfile));
+        when(cachedDevice.getProfiles()).thenReturn(profiles);
         mCachedDevices.add(cachedDevice);
         mBondedDevices.add(device);
     }

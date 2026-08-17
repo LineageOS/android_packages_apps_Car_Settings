@@ -197,28 +197,19 @@ public class PairedBluetoothDevices extends SettingsQCItem {
         boolean newState = intent.getBooleanExtra(QC_ACTION_TOGGLE_STATE, true);
         if (BLUETOOTH_BUTTON.equals(buttonType)) {
             if (newState) {
-                LocalBluetoothProfile phoneProfile = getProfile(device,
-                        BluetoothProfile.HEADSET_CLIENT);
-                LocalBluetoothProfile mediaProfile = getProfile(device, BluetoothProfile.A2DP_SINK);
-                // If trying to connect and both phone and media are disabled, connecting will
-                // always fail. In this case force both profiles on.
-                if (phoneProfile != null && mediaProfile != null
-                        && !phoneProfile.isEnabled(device.getDevice())
-                        && !mediaProfile.isEnabled(device.getDevice())) {
-                    phoneProfile.setEnabled(device.getDevice(), true);
-                    mediaProfile.setEnabled(device.getDevice(), true);
-                }
-                device.connect();
+                BluetoothUtils.connectDevice(device);
             } else if (device.isConnected()) {
                 device.disconnect();
             }
         } else if (PHONE_BUTTON.equals(buttonType)) {
-            LocalBluetoothProfile profile = getProfile(device, BluetoothProfile.HEADSET_CLIENT);
+            LocalBluetoothProfile profile = BluetoothUtils.getProfile(device,
+                    BluetoothProfile.HEADSET_CLIENT);
             if (profile != null) {
                 profile.setEnabled(device.getDevice(), newState);
             }
         } else if (MEDIA_BUTTON.equals(buttonType)) {
-            LocalBluetoothProfile profile = getProfile(device, BluetoothProfile.A2DP_SINK);
+            LocalBluetoothProfile profile = BluetoothUtils.getProfile(device,
+                    BluetoothProfile.A2DP_SINK);
             if (profile != null) {
                 profile.setEnabled(device.getDevice(), newState);
             }
@@ -326,18 +317,9 @@ public class PairedBluetoothDevices extends SettingsQCItem {
                 .build();
     }
 
-    private LocalBluetoothProfile getProfile(CachedBluetoothDevice device, int profileId) {
-        for (LocalBluetoothProfile profile : device.getProfiles()) {
-            if (profile.getProfileId() == profileId) {
-                return profile;
-            }
-        }
-        return null;
-    }
-
     private BluetoothProfileToggleState getBluetoothProfileToggleState(CachedBluetoothDevice device,
             int profileId) {
-        LocalBluetoothProfile profile = getProfile(device, profileId);
+        LocalBluetoothProfile profile = BluetoothUtils.getProfile(device, profileId);
         if (!device.isConnected() || profile == null) {
             return new BluetoothProfileToggleState(false, false, false, false);
         }

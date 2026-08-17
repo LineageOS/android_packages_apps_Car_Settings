@@ -449,4 +449,130 @@ public class BluetoothBondedDevicesPreferenceControllerTest {
 
         verify(mFragmentController).showDialog(any(), any());
     }
+
+    @Test
+    public void a2dpHeadset_phoneAndMediaButtonsDisabled() {
+        LocalBluetoothProfile a2dpProfile = new TestLocalBluetoothProfile(BluetoothProfile.A2DP);
+        when(mBondedCachedDevice.getProfiles()).thenReturn(List.of(a2dpProfile));
+        when(mBondedCachedDevice.isConnected()).thenReturn(true);
+
+        mPreferenceController.onCreate(mLifecycleOwner);
+        mPreferenceController.onStart(mLifecycleOwner);
+
+        BluetoothDevicePreference devicePreference =
+                (BluetoothDevicePreference) mPreferenceGroup.getPreference(0);
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM1).isVisible()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM1).isEnabled()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM2).isVisible()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM2).isEnabled()).isFalse();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM3).isVisible()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM3).isEnabled()).isFalse();
+    }
+
+    @Test
+    public void leAudioHeadset_phoneAndMediaButtonsDisabled() {
+        LocalBluetoothProfile leAudioProfile = new TestLocalBluetoothProfile(
+                BluetoothProfile.LE_AUDIO);
+        when(mBondedCachedDevice.getProfiles()).thenReturn(List.of(leAudioProfile));
+        when(mBondedCachedDevice.isConnected()).thenReturn(true);
+
+        mPreferenceController.onCreate(mLifecycleOwner);
+        mPreferenceController.onStart(mLifecycleOwner);
+
+        BluetoothDevicePreference devicePreference =
+                (BluetoothDevicePreference) mPreferenceGroup.getPreference(0);
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM1).isVisible()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM1).isEnabled()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM2).isVisible()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM2).isEnabled()).isFalse();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM3).isVisible()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM3).isEnabled()).isFalse();
+    }
+
+    @Test
+    public void hidDevice_phoneAndMediaButtonsDisabled() {
+        LocalBluetoothProfile hidProfile = new TestLocalBluetoothProfile(
+                BluetoothProfile.HID_HOST);
+        when(mBondedCachedDevice.getProfiles()).thenReturn(List.of(hidProfile));
+        when(mBondedCachedDevice.isConnected()).thenReturn(true);
+
+        mPreferenceController.onCreate(mLifecycleOwner);
+        mPreferenceController.onStart(mLifecycleOwner);
+
+        BluetoothDevicePreference devicePreference =
+                (BluetoothDevicePreference) mPreferenceGroup.getPreference(0);
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM1).isVisible()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM1).isEnabled()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM2).isVisible()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM2).isEnabled()).isFalse();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM3).isVisible()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM3).isEnabled()).isFalse();
+    }
+
+    @Test
+    public void initialPairing_emptyProfiles_phoneAndMediaDisabled_dynamicUpdateEnablesThem() {
+        // 1. Initial bonding: profiles list is empty
+        when(mBondedCachedDevice.getProfiles()).thenReturn(List.of());
+        when(mBondedCachedDevice.isConnected()).thenReturn(false);
+
+        mPreferenceController.onCreate(mLifecycleOwner);
+        mPreferenceController.onStart(mLifecycleOwner);
+
+        BluetoothDevicePreference devicePreference =
+                (BluetoothDevicePreference) mPreferenceGroup.getPreference(0);
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM1).isVisible()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM2).isVisible()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM2).isEnabled()).isFalse();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM3).isVisible()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM3).isEnabled()).isFalse();
+
+        // 2. Profile discovery completes: phone & media profiles become available
+        when(mBondedCachedDevice.getProfiles()).thenReturn(List.of(mPhoneProfile, mMediaProfile));
+        when(mBondedCachedDevice.isConnected()).thenReturn(true);
+
+        mPreferenceController.updateToggleButtonState(devicePreference);
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM1).isVisible()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM2).isVisible()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM2).isEnabled()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM3).isVisible()).isTrue();
+        assertThat(devicePreference.getActionItem(
+                MultiActionPreference.ActionItem.ACTION_ITEM3).isEnabled()).isTrue();
+    }
 }
