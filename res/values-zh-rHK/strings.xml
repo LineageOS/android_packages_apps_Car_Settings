@@ -1010,7 +1010,8 @@
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"套用"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"建立"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"長寬比設定"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"變更長寬比後，應用程式會重新啟動。你可能會遺失未儲存的變更內容。部分應用程式可能並未針對特定長寬比進行優化。"</string>
+    <!-- no translation found for aspect_ratio_dialog_message (569400952148572178) -->
+    <skip />
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"應用程式預設"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"全螢幕"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"半螢幕"</string>

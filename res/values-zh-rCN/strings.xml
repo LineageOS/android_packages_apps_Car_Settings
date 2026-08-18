@@ -66,7 +66,7 @@
     <string name="cycle_reset_day_of_month_picker_title" msgid="1374568502823735361">"流量用量周期重置日期"</string>
     <string name="cycle_reset_day_of_month_picker_subtitle" msgid="5361061448258189846">"每月重置日期："</string>
     <string name="cycle_reset_day_of_month_picker_positive_button" msgid="6919858010423269305">"设置"</string>
-    <string name="data_warning_limit_title" msgid="4950868241810828601">"数据流量警告和上限"</string>
+    <string name="data_warning_limit_title" msgid="4950868241810828601">"流量用量警告和上限"</string>
     <string name="app_usage_cycle" msgid="8445927080245880296">"应用流量用量周期"</string>
     <string name="mobile_data_usage" msgid="8171519864391091861">"移动流量消耗"</string>
     <string name="set_data_warning" msgid="6628236612886588097">"设置数据流量警告"</string>
@@ -1010,7 +1010,8 @@
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"应用"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"创建"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"宽高比设置"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"更改宽高比后，应用将重启。未保存的更改可能会丢失。某些应用可能无法针对特定宽高比进行优化。"</string>
+    <!-- no translation found for aspect_ratio_dialog_message (569400952148572178) -->
+    <skip />
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"应用默认设置"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"全屏"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"半屏"</string>
