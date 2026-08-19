@@ -1022,8 +1022,7 @@
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Použiť"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"Vytvoriť"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Nastavenia pomeru strán"</string>
-    <!-- no translation found for aspect_ratio_dialog_message (569400952148572178) -->
-    <skip />
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"Keď zmeníte pomer strán, aplikácia sa reštartuje. Môžete prísť o neuložené zmeny. Niektoré aplikácie sa nemusia dať optimalizovať na určité pomery strán, prípadne ich nepodporujú."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Predvolené nastavenie aplikácie"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Celá obrazovka"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Polovica obrazovky"</string>

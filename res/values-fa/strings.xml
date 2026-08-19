@@ -267,7 +267,7 @@
     <string name="numbering_format_default" msgid="9119974072877475096">"پیش‌فرض"</string>
     <string name="numbering_format_latn" msgid="4853021713831806613">"لاتین"</string>
     <string name="numbering_format_arab" msgid="2652017037282453208">"عربی"</string>
-    <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"پیشنهادی"</string>
+    <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"پیشنهادشده"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"همه زبان‌ها"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"صفحه‌کلید"</string>
     <string name="manage_keyboard" msgid="4045394766282200132">"مدیریت صفحه‌کلیدها"</string>
@@ -1010,8 +1010,7 @@
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"اعمال کردن"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"ایجاد کردن"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"تنظیمات نسبت ابعادی"</string>
-    <!-- no translation found for aspect_ratio_dialog_message (569400952148572178) -->
-    <skip />
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"وقتی که نسبت ابعادی را تغییر می‌دهید، برنامه بازراه‌اندازی خواهد شد. ممکن است تغییرات ذخیره‌نشده را ازدست بدهید. ممکن است برخی برنامه‌ها برای نسبت‌های ابعادی خاص بهینه‌سازی نشده باشند یا از آن‌ها پشتیبانی نکنند."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"پیش‌فرض برنامه"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"تمام‌صفحه"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"نیم‌صفحه"</string>
