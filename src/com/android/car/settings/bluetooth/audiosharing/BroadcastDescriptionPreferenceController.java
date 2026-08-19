@@ -21,7 +21,6 @@ import android.content.Context;
 
 import androidx.preference.PreferenceCategory;
 
-import com.android.car.settings.Flags;
 import com.android.car.settings.common.FragmentController;
 
 /**
@@ -37,13 +36,5 @@ public class BroadcastDescriptionPreferenceController extends
     @Override
     protected Class<PreferenceCategory> getPreferenceType() {
         return PreferenceCategory.class;
-    }
-
-    @Override
-    protected int getDefaultAvailabilityStatus() {
-        if (Flags.newAudioRoutingUi() && isBroadcastAvailable()) {
-            return AVAILABLE;
-        }
-        return CONDITIONALLY_UNAVAILABLE;
     }
 }

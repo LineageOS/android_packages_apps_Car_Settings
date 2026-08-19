@@ -184,7 +184,7 @@ public abstract class BaseAudioSharingPreferenceController<T extends Preference>
 
     @Override
     protected int getDefaultAvailabilityStatus() {
-        if (Flags.newAudioRoutingUi() && isUserEnabled() && isBroadcasting()) {
+        if (Flags.newAudioRoutingUi() && isBroadcastAvailable()) {
             return AVAILABLE;
         }
         return CONDITIONALLY_UNAVAILABLE;

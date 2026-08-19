@@ -38,10 +38,12 @@ public class PlaySoundPreferenceController extends
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
         mRingtone = RingtoneManager.getRingtone(context, DEFAULT_NOTIFICATION_URI);
-        mRingtone.setAudioAttributes(new AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_MEDIA)
-                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                .build());
+        if (mRingtone != null) {
+            mRingtone.setAudioAttributes(new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .build());
+        }
     }
 
     @Override
@@ -58,7 +60,7 @@ public class PlaySoundPreferenceController extends
 
     @Override
     protected void onPauseInternal() {
-        super.onResumeInternal();
+        super.onPauseInternal();
         if (mRingtone != null) {
             mRingtone.stop();
         }
