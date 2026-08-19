@@ -1010,8 +1010,7 @@
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Anvend"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"Opret"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Indstillinger for billedformat"</string>
-    <!-- no translation found for aspect_ratio_dialog_message (569400952148572178) -->
-    <skip />
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"Denne app genstartes, når du ændrer billedformatet. Du mister muligvis ændringer, der ikke er gemt. Visse apps er muligvis ikke optimeret til eller understøtter ikke bestemte billedformater."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Standardindstilling for appen"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Fuld skærm"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Halv skærm"</string>

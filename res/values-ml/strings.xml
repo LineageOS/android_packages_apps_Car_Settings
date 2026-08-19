@@ -1010,8 +1010,7 @@
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"ബാധകമാക്കുക"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"സൃഷ്ടിക്കുക"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"വീക്ഷണ അനുപാത ക്രമീകരണം"</string>
-    <!-- no translation found for aspect_ratio_dialog_message (569400952148572178) -->
-    <skip />
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"നിങ്ങൾ വീക്ഷണ അനുപാതം മാറ്റുകയാണെങ്കിൽ ആപ്പ് റീസ്റ്റാർട്ട് ചെയ്യും. സംരക്ഷിക്കാത്ത മാറ്റങ്ങൾ നഷ്‌ടമായേക്കാം. ചില ആപ്പുകൾ ചില വീക്ഷണ അനുപാതങ്ങൾക്കായി ഒപ്റ്റിമൈസ് ചെയ്തേക്കില്ല അല്ലെങ്കിൽ അവയെ പിന്തുണച്ചേക്കില്ല."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"ആപ്പ് ഡിഫോൾട്ട്"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"പൂർണ്ണ സ്ക്രീൻ"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"പകുതി സ്ക്രീൻ"</string>

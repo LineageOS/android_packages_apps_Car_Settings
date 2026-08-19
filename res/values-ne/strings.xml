@@ -1010,8 +1010,7 @@
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"लागू गर्नुहोस्"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"बनाउनुहोस्"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"एस्पेक्ट रेसियोसम्बन्धी सेटिङ"</string>
-    <!-- no translation found for aspect_ratio_dialog_message (569400952148572178) -->
-    <skip />
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"तपाईंले एस्पेक्ट रेसियो बदल्नुभयो भने एप रिस्टार्ट हुने छ। तपाईंले सेभ नगरेका परिवर्तनहरू गुम्न सक्छन्। केही एपहरू निश्चित एस्पेक्ट रेसियोका लागि अप्टिमाइज नगरिएका वा ती एपमा निश्चित एस्पेक्ट रेसियो प्रयोग गर्न नमिल्ने हुन सक्छन्।"</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"एपको डिफल्ट एस्पेक्ट रेसियो"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"फुल स्क्रिन"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"आधा स्क्रिन"</string>

@@ -1022,8 +1022,7 @@
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Uporabi"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"Ustvari"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Nastavitve razmerja stranic"</string>
-    <!-- no translation found for aspect_ratio_dialog_message (569400952148572178) -->
-    <skip />
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"Aplikacija se bo znova zagnala, ko boste spremenili razmerje stranic. Morda boste izgubili neshranjene spremembe. Nekatere aplikacije morda niso optimizirane za nekatera razmerja stranic ali jih ne podpirajo."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Privzeto za aplikacijo"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Celozaslonski način"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Način polovice zaslona"</string>
