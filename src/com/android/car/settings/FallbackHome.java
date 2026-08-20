@@ -165,7 +165,7 @@ public class FallbackHome extends Activity {
             } else {
                 String homePackageName = homeInfo.activityInfo.packageName;
                 boolean isMultiUserNoDriver =
-                        userManager.isVisibleBackgroundUsersOnDefaultDisplaySupported();
+                        userManager.isVisibleBackgroundFullUsersOnDefaultDisplaySupported();
                 if (UserHelperLite.isHeadlessSystemUser(getUserId()) && !isMultiUserNoDriver) {
                     // This is the transient state in HeadlessSystemMode to boot for user 10+.
                     LOG.d("User 0 unlocked, but will not launch real home: " + homePackageName);
