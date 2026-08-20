@@ -48,7 +48,8 @@ public class ChooseLockTypeFragment extends SettingsFragment {
         super.onCreate(savedInstanceState);
         Bundle args = getArguments();
         if (args != null) {
-            mLockscreenCredential = args.getParcelable(PasswordHelper.EXTRA_CURRENT_SCREEN_LOCK);
+            mLockscreenCredential = args.getParcelable(PasswordHelper.EXTRA_CURRENT_SCREEN_LOCK,
+                    LockscreenCredential.class);
             int passwordQuality = args.getInt(PasswordHelper.EXTRA_CURRENT_PASSWORD_QUALITY);
 
             PreferenceScreen preferenceScreen = getPreferenceScreen();

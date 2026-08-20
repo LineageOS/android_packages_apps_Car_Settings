@@ -169,7 +169,8 @@ public class ChooseLockPatternFragment extends BaseFragment {
 
         Bundle args = getArguments();
         if (args != null) {
-            mCurrentCredential = args.getParcelable(PasswordHelper.EXTRA_CURRENT_SCREEN_LOCK);
+            mCurrentCredential = args.getParcelable(PasswordHelper.EXTRA_CURRENT_SCREEN_LOCK,
+                    LockscreenCredential.class);
             if (mCurrentCredential != null) {
                 mCurrentCredential = mCurrentCredential.duplicate();
             }
@@ -177,7 +178,8 @@ public class ChooseLockPatternFragment extends BaseFragment {
 
         if (savedInstanceState != null) {
             mUiStage = Stage.values()[savedInstanceState.getInt(STATE_UI_STAGE)];
-            mChosenPattern = savedInstanceState.getParcelable(STATE_CHOSEN_PATTERN);
+            mChosenPattern = savedInstanceState.getParcelable(STATE_CHOSEN_PATTERN,
+                    LockscreenCredential.class);
         }
 
         mPrimaryButton = new MenuItem.Builder(getContext())
