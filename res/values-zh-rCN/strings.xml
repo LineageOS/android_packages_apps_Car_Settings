@@ -1010,8 +1010,7 @@
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"应用"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"创建"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"宽高比设置"</string>
-    <!-- no translation found for aspect_ratio_dialog_message (569400952148572178) -->
-    <skip />
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"更改宽高比后，应用将重启。未保存的更改可能会丢失。某些应用可能无法针对特定宽高比进行优化，或不支持特定宽高比。"</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"应用默认设置"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"全屏"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"半屏"</string>

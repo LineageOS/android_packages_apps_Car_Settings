@@ -2505,4 +2505,74 @@ public class AudioRoutesManagerTest {
         // Should not throw exception
         mAudioRoutesManager.tearDown();
     }
+
+    @Test
+    public void onServiceConnected_calledMultipleTimes_registersCallbackOnlyOnce() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(false);
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        verify(mVolumeControlProfile, never()).registerCallback(any(), any());
+        verify(mLocalBluetoothProfileManager).addServiceListener(mServiceListenerCaptor.capture());
+
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+        mServiceListenerCaptor.getValue().onServiceConnected();
+        mServiceListenerCaptor.getValue().onServiceConnected();
+
+        verify(mVolumeControlProfile, times(1)).registerCallback(any(), any());
+    }
+
+    @Test
+    public void onServiceConnected_profileReadyAtInit_doesNotRegisterAgain() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        verify(mLocalBluetoothProfileManager).addServiceListener(mServiceListenerCaptor.capture());
+        verify(mVolumeControlProfile, times(1)).registerCallback(any(), any());
+
+        mServiceListenerCaptor.getValue().onServiceConnected();
+
+        verify(mVolumeControlProfile, times(1)).registerCallback(any(), any());
+    }
+
+    @Test
+    public void onServiceDisconnected_profileNotReady_resetsRegistrationFlag() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        verify(mLocalBluetoothProfileManager).addServiceListener(mServiceListenerCaptor.capture());
+        verify(mVolumeControlProfile, times(1)).registerCallback(any(), any());
+
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(false);
+        mServiceListenerCaptor.getValue().onServiceDisconnected();
+
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+        mServiceListenerCaptor.getValue().onServiceConnected();
+
+        verify(mVolumeControlProfile, times(2)).registerCallback(any(), any());
+    }
+
+    @Test
+    public void onServiceDisconnected_profileStillReady_keepsRegistrationFlag() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        verify(mLocalBluetoothProfileManager).addServiceListener(mServiceListenerCaptor.capture());
+        verify(mVolumeControlProfile, times(1)).registerCallback(any(), any());
+
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+        mServiceListenerCaptor.getValue().onServiceDisconnected();
+        mServiceListenerCaptor.getValue().onServiceConnected();
+
+        verify(mVolumeControlProfile, times(1)).registerCallback(any(), any());
+    }
+
+    @Test
+    public void init_volumeControlProfileRegisterThrows_caughtSafely() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+        doThrow(new IllegalArgumentException("This callback has already been registered"))
+                .when(mVolumeControlProfile).registerCallback(any(), any());
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        // Should not throw exception
+    }
 }

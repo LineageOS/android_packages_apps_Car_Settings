@@ -145,6 +145,7 @@ public class AudioRoutesManager implements
     // Volume is scaled with Car Audio's min / max volumes.
     private final Map<String, Integer> mAudioVolumeCache = new ConcurrentHashMap<>();
     private boolean mUseTimeout = true;
+    private boolean mIsVolumeControlCallbackRegistered = false;
 
     private record AudioRouteEvent(String address, AudioRouteItem.Command command,
                                    AudioRouteItem.State state) {
@@ -334,20 +335,28 @@ public class AudioRoutesManager implements
         });
     }
 
-    private void registerVolumeControlCallback() {
-        if (mVolumeControlProfile != null && mVolumeControlProfile.isProfileReady()) {
-            mVolumeControlProfile.registerCallback(mExecutor, mVolumeControlCallback);
+    private synchronized void registerVolumeControlCallback() {
+        if (mVolumeControlProfile != null && mVolumeControlProfile.isProfileReady()
+                && !mIsVolumeControlCallbackRegistered) {
+            try {
+                mVolumeControlProfile.registerCallback(mExecutor, mVolumeControlCallback);
+                mIsVolumeControlCallbackRegistered = true;
+            } catch (IllegalArgumentException e) {
+                LOG.w("[registerVolumeControlCallback] Callback was already registered", e);
+            }
         }
     }
 
-    private void unregisterVolumeControlCallback() {
-        if (mVolumeControlProfile != null && mVolumeControlProfile.isProfileReady()) {
+    private synchronized void unregisterVolumeControlCallback() {
+        if (mVolumeControlProfile != null && mVolumeControlProfile.isProfileReady()
+                && mIsVolumeControlCallbackRegistered) {
             try {
                 mVolumeControlProfile.unregisterCallback(mVolumeControlCallback);
             } catch (IllegalArgumentException e) {
                 LOG.w("[unregisterVolumeControlCallback] Callback was not registered", e);
             }
         }
+        mIsVolumeControlCallbackRegistered = false;
     }
 
     private final LocalBluetoothProfileManager.ServiceListener mServiceListener =
@@ -362,6 +371,9 @@ public class AudioRoutesManager implements
                 @Override
                 public void onServiceDisconnected() {
                     LOG.i("[mServiceListener] onServiceDisconnected");
+                    if (mVolumeControlProfile != null && !mVolumeControlProfile.isProfileReady()) {
+                        mIsVolumeControlCallbackRegistered = false;
+                    }
                 }
             };
 

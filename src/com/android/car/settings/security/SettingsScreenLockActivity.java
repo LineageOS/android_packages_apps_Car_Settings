@@ -25,6 +25,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.android.car.settings.common.BaseCarSettingsActivity;
+import com.android.internal.widget.LockscreenCredential;
 
 /**
  * Full screen wrapper activity for setting screen locks. Intended to be used by external intents
@@ -64,7 +65,8 @@ public class SettingsScreenLockActivity extends BaseCarSettingsActivity {
         }
         if (data != null) {
             bundle.putParcelable(PasswordHelper.EXTRA_CURRENT_SCREEN_LOCK,
-                    data.getParcelableExtra(PasswordHelper.EXTRA_CURRENT_SCREEN_LOCK));
+                    data.getParcelableExtra(PasswordHelper.EXTRA_CURRENT_SCREEN_LOCK,
+                            LockscreenCredential.class));
             bundle.putInt(PasswordHelper.EXTRA_CURRENT_PASSWORD_QUALITY,
                     data.getIntExtra(PasswordHelper.EXTRA_CURRENT_PASSWORD_QUALITY,
                             DevicePolicyManager.PASSWORD_QUALITY_UNSPECIFIED));
