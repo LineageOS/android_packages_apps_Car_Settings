@@ -142,6 +142,8 @@ public class AllowBindAppWidgetActivity extends ComponentActivity implements
                 new boolean[]{mAlwaysUse}, (dialog, which, checkStatus) -> {
                     mAlwaysUse = checkStatus;
                 });
+        builder.setOnDismissListener(dialog -> finish());
+        builder.setOnCancelListener(dialog -> finish());
 
         mDialog = builder.create();
         mDialog.show();
