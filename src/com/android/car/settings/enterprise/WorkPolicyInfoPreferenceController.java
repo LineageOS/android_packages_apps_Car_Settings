@@ -99,9 +99,9 @@ public final class WorkPolicyInfoPreferenceController extends PreferenceControll
     private void updateState() {
         resetState();
 
-        ComponentName admin = mDpm.getProfileOwner();
+        ComponentName admin = getAdmin();
         if (admin == null) {
-            LOG.d("no profile owner for user " + MY_USER_ID + ")");
+            LOG.d("no profile owner or device owner for user " + MY_USER_ID + ")");
             return;
         }
         String adminPkgName = admin.getPackageName();
@@ -127,6 +127,15 @@ public final class WorkPolicyInfoPreferenceController extends PreferenceControll
         }
 
         LOG.d("updateState(): name=" + mAdminName + ", admin=" + admin.flattenToShortString());
+    }
+
+    @Nullable
+    private ComponentName getAdmin() {
+        ComponentName admin = mDpm.getProfileOwner();
+        if (admin != null) {
+            return admin;
+        }
+        return mDpm.getDeviceOwnerComponentOnAnyUser();
     }
 
     private void resetState() {
