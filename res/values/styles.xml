@@ -36,9 +36,10 @@
     <style name="CarSettingsActivityDividerStyle" parent="@style/Preference.CarUi.Divider" />
 
     <style name="LockPattern">
-        <item name="*android:regularColor">@*android:color/car_body1</item>
-        <item name="*android:successColor">@*android:color/car_blue_500</item>
-        <item name="*android:errorColor">?android:attr/colorError</item>
+        <item name="*android:regularColor">?attr/oemColorPrimary</item>
+        <item name="*android:successColor">?attr/oemColorPrimary</item>
+        <item name="*android:errorColor">?attr/oemColorError</item>
+        <item name="*android:dotColor">?attr/oemColorSecondaryContainer</item>
     </style>
 
     <style name="PinPadKey">
