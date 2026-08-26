@@ -60,7 +60,10 @@ import android.car.media.CarAudioZoneConfigInfo;
 import android.car.media.CarVolumeGroupInfo;
 import android.car.media.SwitchAudioZoneConfigCallback;
 import android.content.Context;
+import android.media.AudioAttributes;
 import android.media.AudioDeviceAttributes;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
 import android.util.ArrayMap;
 import android.widget.Toast;
 
@@ -111,7 +114,7 @@ import java.util.stream.Stream;
 public class AudioRoutesManager implements
         AudioZoneConfigObservable.AudioZoneConfigObserver {
     private static final Logger LOG = new Logger(AudioRoutesManager.class);
-    public static final int TIMEOUT_IN_SECS = 5;
+    public static final int TIMEOUT_IN_SECS = 10;
     public static final int DEBOUNCE_INTERVAL_IN_MILLIS = 1_000;
     public static final int MIN_LE_AUDIO_VOLUME = 0;
     public static final int MAX_LE_AUDIO_VOLUME = 255;
@@ -119,6 +122,8 @@ public class AudioRoutesManager implements
     private final ScheduledExecutorService mExecutor;
     private CarAudioManager mCarAudioManager = null;
     private final LocalBluetoothManager mBluetoothManager;
+    private AudioManager mAudioManager;
+    private AudioFocusRequest mActiveFocusRequest;
     private LocalBluetoothLeBroadcast mLeBroadcastProfile;
     private LocalBluetoothLeBroadcastAssistant mLeBroadcastAssistantProfile;
     private VolumeControlProfile mVolumeControlProfile;
@@ -179,6 +184,7 @@ public class AudioRoutesManager implements
         mCarAudioManager =
                 ((CarSettingsApplication) mContext.getApplicationContext()).getCarAudioManager();
         mAudioZone = ((CarSettingsApplication) mContext.getApplicationContext()).getMyAudioZoneId();
+        mAudioManager = mContext.getSystemService(AudioManager.class);
         mBluetoothManager = LocalBluetoothManager.getInstance(context, /* onInitCallback= */ null);
         if (mBluetoothManager != null) {
             mLeBroadcastProfile =
@@ -232,6 +238,7 @@ public class AudioRoutesManager implements
 
     /** Clears the callback so other classes in CarSettings can register it later. */
     public void tearDown() {
+        abandonTransientAudioFocus();
         if (mCarAudioManager != null) {
             AudioZoneConfigObservableFactory.get(mContext).removeObserver(this);
             mCarAudioManager.unregisterCarVolumeCallback(mCarVolumeCallback);
@@ -249,6 +256,50 @@ public class AudioRoutesManager implements
             mBluetoothManager.getEventManager().unregisterCallback(mBluetoothCallback);
         }
         mExecutor.shutdown();
+    }
+
+    // Short-term mitigation to pause media during route transitions.
+    // Minor audio leakage may still occur if apps delay pausing or focus is preempted.
+    private synchronized void requestTransientAudioFocus() {
+        if (mAudioManager == null) {
+            LOG.w("[requestTransientAudioFocus] AudioManager is null");
+            return;
+        }
+        if (mActiveFocusRequest != null) {
+            LOG.i("[requestTransientAudioFocus] Audio focus already requested");
+            return;
+        }
+
+        AudioAttributes mediaAttributes = new AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                .build();
+
+        mActiveFocusRequest = new AudioFocusRequest.Builder(
+                AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE)
+                .setAudioAttributes(mediaAttributes)
+                .setAcceptsDelayedFocusGain(false)
+                .setWillPauseWhenDucked(true)
+                .setOnAudioFocusChangeListener(focusChange -> { /* no-op */ })
+                .build();
+
+        int result = mAudioManager.requestAudioFocus(mActiveFocusRequest);
+        if (result != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+            LOG.w("[requestTransientAudioFocus] Could not acquire transient focus, continuing "
+                    + "with caution...");
+        } else {
+            LOG.i("[requestTransientAudioFocus] Transient exclusive audio focus acquired");
+        }
+    }
+
+    private synchronized void abandonTransientAudioFocus() {
+        if (mActiveFocusRequest != null) {
+            if (mAudioManager != null) {
+                LOG.i("[abandonTransientAudioFocus] Abandoning transient exclusive audio focus");
+                mAudioManager.abandonAudioFocusRequest(mActiveFocusRequest);
+            }
+            mActiveFocusRequest = null;
+        }
     }
 
     @VisibleForTesting
@@ -658,6 +709,7 @@ public class AudioRoutesManager implements
 
     @VisibleForTesting
     void cancelStartingUnicast() {
+        abandonTransientAudioFocus();
         Stream<AudioRouteEvent> cancelStream = mCachedAudioRoutes.values().stream()
                 .filter(item -> item.getState() == STARTING_UNICAST
                         && (Objects.equals(item.getAddress(), mActivatingAddress)
@@ -673,6 +725,7 @@ public class AudioRoutesManager implements
     }
 
     private void cancelStartingBroadcast() {
+        abandonTransientAudioFocus();
         Stream<AudioRouteEvent> cancelStream = mCachedAudioRoutes.values().stream()
                 .filter(item -> item.getState() == STARTING_BROADCAST)
                 .findFirst()
@@ -876,6 +929,7 @@ public class AudioRoutesManager implements
                                     + audioRoute.getName());
                             break;
                         }
+                        requestTransientAudioFocus();
                         newState = STARTING_UNICAST;
                         addNewCheckEventWithNewState = true;
                     }
@@ -883,6 +937,7 @@ public class AudioRoutesManager implements
 
                 case STARTING_UNICAST:
                     if (command == CANCEL_STARTING_UNICAST) {
+                        abandonTransientAudioFocus();
                         newState = CREATED;
                         addNewCheckEventWithNewState = true;
                         mActivatingAddress = null;
@@ -955,6 +1010,7 @@ public class AudioRoutesManager implements
 
                     mSelectingAddress = null;
                     cancelSelectTimeout();
+                    abandonTransientAudioFocus();
 
                     // Unicast becomes active.
                     if (isBroadcastReady
@@ -982,6 +1038,7 @@ public class AudioRoutesManager implements
                     } else if (command == STOP_UNICAST) {
                         newState = UNICAST_READY;
                     } else if (command == JOIN_BROADCAST) {
+                        requestTransientAudioFocus();
                         newState = STARTING_BROADCAST;
                         addNewCheckEventWithNewState = true;
                     }
@@ -994,6 +1051,7 @@ public class AudioRoutesManager implements
                     } else if (command == STOP_UNICAST) {
                         newState = MULTICAST_READY_UNICAST_READY;
                     } else if (command == JOIN_BROADCAST) {
+                        requestTransientAudioFocus();
                         newState = STARTING_BROADCAST;
                         addNewCheckEventWithNewState = true;
                     }
@@ -1008,6 +1066,7 @@ public class AudioRoutesManager implements
                     // STARTING_BROADCAST is initiated by the audio route for the selected LE Audio
                     // device.
                     if (command == CANCEL_STARTING_BROADCAST) {
+                        abandonTransientAudioFocus();
                         newState = CREATED;
                         addNewCheckEventWithNewState = true;
                         mBroadcastTransitionState.reset();
@@ -1104,6 +1163,7 @@ public class AudioRoutesManager implements
 
                 case JOINING_BROADCAST:
                     if (command == CANCEL_JOINING_BROADCAST) {
+                        abandonTransientAudioFocus();
                         if (mJoiningBroadcastAddresses.contains(audioRoute.getAddress())) {
                             mJoiningBroadcastAddresses.remove(audioRoute.getAddress());
                         }
@@ -1142,6 +1202,7 @@ public class AudioRoutesManager implements
                     } else {
                         mJoiningBroadcastAddresses.remove(audioRoute.getAddress());
                         LOG.i("[handleEvents] <JOINING_BROADCAST> JOINED");
+                        abandonTransientAudioFocus();
                         newState = MULTICAST_ACTIVE;
 
                         chainEvents.addAll(audioRouteItems.values().stream()
@@ -1160,6 +1221,7 @@ public class AudioRoutesManager implements
                         newState = CREATED;
                         addNewCheckEventWithNewState = true;
                     } else if (command == JOIN_BROADCAST) {
+                        requestTransientAudioFocus();
                         newState = STARTING_BROADCAST;
                         addNewCheckEventWithNewState = true;
                     } else if (command == START_UNICAST) {
@@ -1168,6 +1230,7 @@ public class AudioRoutesManager implements
                                 .map(item -> new AudioRouteEvent(item.getAddress(),
                                         LEAVE_BROADCAST))
                                 .toList());
+                        requestTransientAudioFocus();
                         newState = STARTING_UNICAST;
                         addNewCheckEventWithNewState = true;
                     }
