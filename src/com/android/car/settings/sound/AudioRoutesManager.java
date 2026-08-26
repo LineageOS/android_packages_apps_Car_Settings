@@ -138,8 +138,8 @@ public class AudioRoutesManager implements
     private ScheduledFuture<?> mCallbackDebouncer = null;
     private ScheduledFuture<?> mActiveTimeout = null;
     private ScheduledFuture<?> mSelectTimeout = null;
-    private boolean mActivatingBroadcast = false;
-    private boolean mSelectingBroadcast = false;
+    private final BroadcastTransitionState mBroadcastTransitionState =
+            new BroadcastTransitionState();
     private final Set<String> mJoiningBroadcastAddresses = new HashSet<>();
     private final Set<String> mLeavingBroadcastAddresses = new HashSet<>();
     // Volume is scaled with Car Audio's min / max volumes.
@@ -455,27 +455,28 @@ public class AudioRoutesManager implements
     private final BaseLeBroadcastAssistantCallback mBaseLeBroadcastAssistantCallback =
             new BaseLeBroadcastAssistantCallback() {
                 @Override
-                public void onSourceAdded(@NonNull BluetoothDevice sink, int sourceId, int reason) {
-                    LOG.i(("[BaseLeBroadcastAssistantCallback#onSourceAdded] %s <%s>, sourceId: "
-                            + "%s, reason: %s")
-                            .formatted(sink.getName(), sink.getAddress(), sourceId, reason));
+                public void onSourceAdded(@NonNull BluetoothDevice sink, int sourceId,
+                        int reason) {
+                    LOG.i(("[BaseLeBroadcastAssistantCallback#onSourceAdded] %s <%s>, "
+                            + "sourceId: %s, reason: %s").formatted(sink.getName(),
+                            sink.getAddress(), sourceId, reason));
                     updateAndNotifyAudioRouteItemsIfChanged();
                 }
 
                 @Override
                 public void onSourceRemoved(@NonNull BluetoothDevice sink, int sourceId,
                         int reason) {
-                    LOG.i(("[BaseLeBroadcastAssistantCallback#onSourceRemoved] %s <%s>, sourceId: "
-                            + "%s, reason: %s")
-                            .formatted(sink.getName(), sink.getAddress(), sourceId, reason));
+                    LOG.i(("[BaseLeBroadcastAssistantCallback#onSourceRemoved] %s <%s>, "
+                            + "sourceId: %s, reason: %s").formatted(sink.getName(),
+                            sink.getAddress(), sourceId, reason));
                     updateAndNotifyAudioRouteItemsIfChanged();
                 }
 
                 @Override
                 public void onSourceAddFailed(@NonNull BluetoothDevice sink,
                         @NonNull BluetoothLeBroadcastMetadata source, int reason) {
-                    LOG.e(("[BaseLeBroadcastAssistantCallback#onSourceAddFailed] sink: %s, reason:"
-                            + " %d").formatted(sink.getAddress(), reason));
+                    LOG.e(("[BaseLeBroadcastAssistantCallback#onSourceAddFailed] sink: %s, "
+                            + "reason: %d").formatted(sink.getAddress(), reason));
                     requestAudioRouteEvent(
                             new AudioRouteEvent(sink.getAddress(), CANCEL_JOINING_BROADCAST));
                 }
@@ -530,27 +531,31 @@ public class AudioRoutesManager implements
                 public void onBroadcastStarted(int reason, int broadcastId) {
                     // AudioRoutesManager monitors AudioZoneConfigurationsChangeCallback.
                     // no-op here.
-                    LOG.i("[mBroadcastCallback] onBroadcastStarted: reason: %d, broadcastId: %d"
+                    LOG.i(("[mBroadcastCallback] onBroadcastStarted: reason: %d, broadcastId: %d")
                             .formatted(reason, broadcastId));
                 }
 
                 @Override
                 public void onBroadcastStartFailed(int reason) {
-                    LOG.e("[mBroadcastCallback] onBroadcastStartFailed: reason: " + reason);
+                    LOG.e(("[mBroadcastCallback] onBroadcastStartFailed: reason: %d")
+                            .formatted(reason));
                     cancelStartingBroadcast();
                 }
 
                 @Override
                 public void onBroadcastStopped(int reason, int broadcastId) {
-                    // AudioRoutesManager monitors AudioZoneConfigurationsChangeCallback.
-                    // no-op here.
-                    LOG.i("[mBroadcastCallback] onBroadcastStopped: reason: %d, broadcastId: %d"
+                    LOG.i(("[mBroadcastCallback] onBroadcastStopped: reason: %d, broadcastId: %d")
                             .formatted(reason, broadcastId));
+                    mBroadcastTransitionState.setStoppingBroadcast(false);
+                    updateAndNotifyAudioRouteItemsIfChanged();
                 }
 
                 @Override
                 public void onBroadcastStopFailed(int reason) {
-                    LOG.w("[mBroadcastCallback] onBroadcastStopFailed: reason: " + reason);
+                    LOG.w(("[mBroadcastCallback] onBroadcastStopFailed: reason: %d")
+                            .formatted(reason));
+                    mBroadcastTransitionState.setStoppingBroadcast(false);
+                    updateAndNotifyAudioRouteItemsIfChanged();
                 }
 
                 @Override
@@ -578,12 +583,8 @@ public class AudioRoutesManager implements
 
     private final SwitchAudioZoneConfigCallback mSwitchAudioZoneConfigCallback =
             (zoneConfig, isSuccessful) -> {
-                LOG.i("[SwitchAudioZoneConfigCallback] Audio zone switch to [%s] successful: %s"
+                LOG.i(("[SwitchAudioZoneConfigCallback] Audio zone switch to [%s] successful: %s")
                         .formatted(zoneConfigInfoToString(zoneConfig), isSuccessful));
-                List<CarAudioZoneConfigInfo> configs = mCarAudioManager.getAudioZoneConfigInfos(
-                        mAudioZone);
-                LOG.i("[SwitchAudioZoneConfigCallback] Audio zone configs: "
-                        + zoneConfigInfosToString(configs));
                 cancelActiveTimeout();
                 cancelSelectTimeout();
                 cancelTimeout(mCallbackDebouncer);
@@ -898,6 +899,29 @@ public class AudioRoutesManager implements
 
                     if (command != CHECK_CONDITIONS) break;
 
+                    // Sync LeAudioService's broadcast-to-unicast fallback group with target
+                    // route to prevent LeAudioService from overriding the active device upon
+                    // broadcast teardown.
+                    if (mLeAudioProfile != null) {
+                        if (audioRoute.isBluetoothAudioRoute()
+                                && audioRoute.getBluetoothDevice() != null
+                                && audioRoute.getBluetoothDevice().isConnectedLeAudioDevice()) {
+                            int groupId = audioRoute.getBluetoothDevice().getGroupId();
+                            if (groupId != BluetoothCsipSetCoordinator.GROUP_ID_INVALID) {
+                                LOG.i(("[handleEvents] <STARTING_UNICAST> Setting fallback group "
+                                        + "to %d for LE device %s").formatted(groupId,
+                                        audioRoute.getName()));
+                                mLeAudioProfile.setBroadcastToUnicastFallbackGroup(groupId);
+                            }
+                        } else if (!audioRoute.isBluetoothAudioRoute()) {
+                            LOG.i(("[handleEvents] <STARTING_UNICAST> Clearing fallback group "
+                                    + "for non-Bluetooth route: %s").formatted(
+                                    audioRoute.getName()));
+                            mLeAudioProfile.setBroadcastToUnicastFallbackGroup(
+                                    BluetoothCsipSetCoordinator.GROUP_ID_INVALID);
+                        }
+                    }
+
                     if (!audioRoute.getAudioZoneConfigState().isActive()) {
                         if (Objects.equals(mActivatingAddress, audioRoute.getAddress())) {
                             LOG.i("[handleEvents] <STARTING_UNICAST> setActive already requested "
@@ -986,8 +1010,7 @@ public class AudioRoutesManager implements
                     if (command == CANCEL_STARTING_BROADCAST) {
                         newState = CREATED;
                         addNewCheckEventWithNewState = true;
-                        mActivatingBroadcast = false;
-                        mSelectingBroadcast = false;
+                        mBroadcastTransitionState.reset();
                         ContextCompat.getMainExecutor(mContext).execute(() -> {
                             Toast.makeText(mContext, mContext.getString(
                                     R.string.audio_route_preference_starting_broadcast_failed),
@@ -1004,19 +1027,35 @@ public class AudioRoutesManager implements
                         break;
                     }
 
-                    // Step 1. Start the broadcast.
+                    // Step 1. Ensure broadcast is ready: stop inactive broadcast to
+                    // restart, or start fresh if none exists.
                     if (!isBroadcastReady) {
-                        LOG.i("[handleEvents] <STARTING_BROADCAST> Starting broadcast...");
-                        if (!mActivatingBroadcast) {
-                            startBroadcast();
-                            mActivatingBroadcast = true;
+                        if (broadcastMetadata != null) {
+                            LOG.i(("[handleEvents] <STARTING_BROADCAST> Inactive broadcast id=%d "
+                                    + "found. Stopping inactive broadcast before restart...")
+                                    .formatted(broadcastMetadata.getBroadcastId()));
+                            if (!mBroadcastTransitionState.isStoppingBroadcast()) {
+                                stopBroadcast();
+                                mBroadcastTransitionState.setStoppingBroadcast(true);
+                            } else {
+                                LOG.i("[handleEvents] <STARTING_BROADCAST> Skip stopBroadcast: "
+                                        + "already stopping");
+                            }
                         } else {
-                            LOG.i("[handleEvents] <STARTING_BROADCAST> Skip startBroadcast: "
-                                    + "already called");
+                            LOG.i("[handleEvents] <STARTING_BROADCAST> No existing broadcast. "
+                                    + "Starting broadcast...");
+                            if (!mBroadcastTransitionState.isStartingBroadcast()) {
+                                startBroadcast();
+                                mBroadcastTransitionState.setStartingBroadcast(true);
+                            } else {
+                                LOG.i("[handleEvents] <STARTING_BROADCAST> Skip startBroadcast: "
+                                        + "already activating");
+                            }
                         }
                         break;
                     }
-                    mActivatingBroadcast = false;
+                    mBroadcastTransitionState.setStartingBroadcast(false);
+                    mBroadcastTransitionState.setStoppingBroadcast(false);
 
                     if (!isBroadcasting) {
                         // Step 2. Switch the current audio route to the broadcast.
@@ -1026,34 +1065,40 @@ public class AudioRoutesManager implements
                                                 == TYPE_BLE_BROADCAST).findFirst();
 
                         if (changeRoute.isPresent()) {
-                            if (!mSelectingBroadcast) {
-                                LOG.i("[handleEvents] <STARTING_BROADCAST> "
-                                        + "requestRouteSwitchInternal"
-                                        + " for " + changeRoute.get().getAnonymizedAddress());
+                            if (!mBroadcastTransitionState.isSelectingBroadcast()) {
+                                LOG.i("[handleEvents] <STARTING_BROADCAST> Broadcast route ready. "
+                                        + "requestRouteSwitchInternal for "
+                                        + changeRoute.get().getAnonymizedAddress());
                                 requestRouteSwitchInternal(changeRoute.get());
-                                mSelectingBroadcast = true;
+                                mBroadcastTransitionState.setSelectingBroadcast(true);
                             } else {
                                 LOG.i("[handleEvents] <STARTING_BROADCAST> Skip "
-                                        + "requestRouteSwitchInternal: already called");
+                                        + "requestRouteSwitchInternal: already selecting");
                             }
+                        } else {
+                            LOG.w("[handleEvents] <STARTING_BROADCAST> isBroadcastReady is true "
+                                    + "but no TYPE_BLE_BROADCAST item in audioRouteItems. "
+                                    + "Waiting for zone update.");
                         }
                     } else {
-                        mSelectingBroadcast = false;
+                        mBroadcastTransitionState.setSelectingBroadcast(false);
                         // Step 3. Let the selected unicast device join the broadcast.
-                        LOG.i("[handleEvents] <STARTING_BROADCAST> Broadcasting...");
+                        LOG.i("[handleEvents] <STARTING_BROADCAST> Broadcast is active and "
+                                + "selected. Broadcasting... Transitioning to "
+                                + "JOINING_BROADCAST.");
                         chainEvents.addAll(audioRouteItems.values().stream()
                                 .filter(item -> item.getState() == UNICAST_ACTIVE
                                         && item.getBluetoothDevice().isConnectedLeAudioDevice())
                                 .map(item -> new AudioRouteEvent(item.getAddress(), JOIN_BROADCAST))
                                 .toList());
-                        // Step 4. Let the broadcast audio route transition to BROADCAST_ACTIVE.
+                        // Step 4. Let the broadcast audio route transition to BROADCAST_READY.
                         chainEvents.addAll(audioRouteItems.values().stream()
                                 .filter(item -> item.getState() == BROADCAST_READY)
                                 .map(item -> new AudioRouteEvent(item.getAddress(), RESET))
                                 .toList());
                         newState = JOINING_BROADCAST;
                         addNewCheckEventWithNewState = true;
-                        mActivatingBroadcast = false;
+                        mBroadcastTransitionState.setStartingBroadcast(false);
                     }
                     break;
 
@@ -1087,8 +1132,10 @@ public class AudioRoutesManager implements
                             break;
                         }
                         mJoiningBroadcastAddresses.add(audioRoute.getAddress());
-                        LOG.i("[handleEvents] <JOINING_BROADCAST> addSource %s to broadcast"
-                                .formatted(audioRoute.getName()));
+                        LOG.i(("[handleEvents] <JOINING_BROADCAST> addSource %s to broadcast "
+                                + "(broadcastId=%d)").formatted(audioRoute.getName(),
+                                broadcastMetadata != null
+                                        ? broadcastMetadata.getBroadcastId() : -1));
                         mLeBroadcastAssistantProfile.addSource(
                                 audioRoute.getBluetoothDevice().getDevice(),
                                 broadcastMetadata, /* isGroupOp= */ true);
@@ -1156,10 +1203,12 @@ public class AudioRoutesManager implements
                     if (!mLeavingBroadcastAddresses.contains(audioRoute.getAddress())) {
                         List<BluetoothLeBroadcastReceiveState> deviceSources =
                                 mLeBroadcastAssistantProfile.getAllSources(
-                                        audioRoute.getBluetoothDevice().getDevice());
+                                         audioRoute.getBluetoothDevice().getDevice());
 
                         for (BluetoothLeBroadcastReceiveState source : deviceSources) {
-                            if (broadcastMetadata.getBroadcastId() == source.getBroadcastId()) {
+                            if (broadcastMetadata != null
+                                    && broadcastMetadata.getBroadcastId()
+                                            == source.getBroadcastId()) {
                                 mLeBroadcastAssistantProfile.removeSource(
                                         audioRoute.getBluetoothDevice().getDevice(),
                                         /* sourceId */ source.getSourceId());
@@ -1181,7 +1230,7 @@ public class AudioRoutesManager implements
                         if (!isAnyReceivingBroadcast) {
                             LOG.i("[handleEvents] <LEAVING_BROADCAST> All left. Stopping "
                                     + "broadcast");
-                            mLeBroadcastProfile.stopLatestBroadcast();
+                            stopBroadcast();
                         }
 
                         newState = MULTICAST_READY_UNICAST_READY;
@@ -1481,15 +1530,17 @@ public class AudioRoutesManager implements
                 && mLeBroadcastAssistantProfile != null);
     }
 
+    @Nullable
     private BluetoothLeBroadcastMetadata getCurrentBroadcast() {
-        // do not check broadcast profiles before accessing broadcast metadata, as an NPE would
-        // indicate this method was called somewhere where BLE profile check should have been done
-        // prior to getting current broadcast
-        List<BluetoothLeBroadcastMetadata> metadata = mLeBroadcastProfile.getAllBroadcastMetadata();
-        if (metadata.isEmpty()) {
+        if (mLeBroadcastProfile == null) {
             return null;
         }
-        return metadata.getFirst();
+        List<BluetoothLeBroadcastMetadata> metadataList =
+                mLeBroadcastProfile.getAllBroadcastMetadata();
+        if (metadataList == null || metadataList.isEmpty()) {
+            return null;
+        }
+        return metadataList.get(0);
     }
 
     private boolean isReceivingBroadcast(BluetoothDevice device,
@@ -1511,10 +1562,15 @@ public class AudioRoutesManager implements
     }
 
     private void startBroadcast() {
-        mLeBroadcastProfile.stopLatestBroadcast();
+        LOG.i("[startBroadcast] Requesting LocalBluetoothLeBroadcast.startBroadcast");
         mLeBroadcastProfile.startBroadcast(CarSettingsApplication.CAR_SETTINGS_PACKAGE_NAME,
                 /* language= */ null);
         mLeBroadcastProfile.setBroadcastCode(new byte[0]);
+    }
+
+    private void stopBroadcast() {
+        LOG.i("[stopBroadcast] Requesting LocalBluetoothLeBroadcast.stopLatestBroadcast");
+        mLeBroadcastProfile.stopLatestBroadcast();
     }
 
     private boolean isVolumeControlSupported(BluetoothDevice device) {

@@ -258,10 +258,40 @@ public final class WorkPolicyInfoPreferenceControllerTest
         verifyPreferenceTitleNotSet();
     }
 
+    /**
+     * Verifies that the controller returns AVAILABLE when the device is managed by a Device Owner
+     * with an activity responding to SHOW_WORK_POLICY_INFO.
+     */
+    @Test
+    public void testGetAvailabilityStatus_deviceOwnerWithReceiver() {
+        WorkPolicyInfoPreferenceController controller = newControllerWithFeatureEnabled();
+        mockDeviceOwner();
+        mockHasIntent();
+
+        PreferenceControllerTestUtil.assertAvailability(controller.getAvailabilityStatus(),
+                AVAILABLE);
+    }
+
     @Test
     public void testUpdateStatus_adminWithReceiver() throws Exception {
         WorkPolicyInfoPreferenceController controller = newControllerWithFeatureEnabled();
         mockProfileOwner();
+        mockHasIntent();
+
+        controller.updateState(mPreference);
+
+        verifyPreferenceIntentSet();
+        verifyPreferenceTitleSet();
+    }
+
+    /**
+     * Verifies that the preference title and intent are correctly set when the device is managed
+     * by a Device Owner with an activity responding to SHOW_WORK_POLICY_INFO.
+     */
+    @Test
+    public void testUpdateStatus_deviceOwnerWithReceiver() throws Exception {
+        WorkPolicyInfoPreferenceController controller = newControllerWithFeatureEnabled();
+        mockDeviceOwner();
         mockHasIntent();
 
         controller.updateState(mPreference);
