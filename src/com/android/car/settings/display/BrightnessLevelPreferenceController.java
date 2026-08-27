@@ -80,7 +80,7 @@ public class BrightnessLevelPreferenceController extends PreferenceController<Se
         mMinimumBacklight = powerManager.getMinimumScreenBrightnessSetting();
         UserManager userManager = context.getSystemService(UserManager.class);
         mIsVisibleBackgroundUsersSupported =
-                userManager != null && userManager.isVisibleBackgroundUsersSupported();
+                userManager != null && userManager.isVisibleBackgroundFullUsersSupported();
         if (mIsVisibleBackgroundUsersSupported) {
             mDisplayManager = context.getSystemService(DisplayManager.class);
         }
