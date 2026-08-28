@@ -75,7 +75,7 @@ public class DisplayBrightnessStore extends AbstractKeyedDataObservable<String>
 
         UserManager userManager = context.getSystemService(UserManager.class);
         mIsVisibleBackgroundUsersSupported =
-                userManager != null && userManager.isVisibleBackgroundUsersSupported();
+                userManager != null && userManager.isVisibleBackgroundFullUsersSupported();
         if (mIsVisibleBackgroundUsersSupported) {
             mDisplayManager = context.getSystemService(DisplayManager.class);
         }
