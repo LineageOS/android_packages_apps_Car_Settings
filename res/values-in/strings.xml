@@ -140,7 +140,7 @@
     <string name="wifi_settings_scanning_required_turn_on" msgid="4464931023377210050">"Aktifkan"</string>
     <string name="wifi_settings_scanning_required_enabled" msgid="5457372118991438313">"Pemindaian Wi-Fi diaktifkan"</string>
     <string name="wifi_cellular_fallback_title" msgid="8322675436784870862">"Beralih ke kuota secara otomatis"</string>
-    <string name="wifi_cellular_fallback_summary" msgid="2433848528924203758">"Gunakan kuota saat Wi-Fi tidak memiliki akses internet. Mungkin dikenakan biaya penggunaan data."</string>
+    <string name="wifi_cellular_fallback_summary" msgid="2433848528924203758">"Gunakan kuota saat Wi-Fi tidak memiliki akses internet. Mungkin dikenai biaya penggunaan data."</string>
     <string name="wifi_network_state_switch_subtitle" msgid="7462322882046013762">"Temukan dan hubungkan ke jaringan Wi-Fi"</string>
     <string name="learn_more" msgid="8214605928933358604">"Pelajari lebih lanjut"</string>
     <string name="wifi_hotspot_name_title" msgid="8844779338692535356">"Nama hotspot"</string>
@@ -426,7 +426,7 @@
     <string name="app_list_preference_none" msgid="7753357799926715901">"Tidak Ada"</string>
     <string name="default_app_selected_app" msgid="5289396663745484773">"Dipilih"</string>
     <string name="assistant_security_warning" msgid="1844807956967428012">"Asisten dapat membaca informasi tentang aplikasi yang sedang digunakan di sistem, termasuk informasi yang terlihat di layar atau dapat diakses dalam aplikasi."</string>
-    <string name="autofill_confirmation_message" msgid="1832984461556991378">"&lt;b&gt;Pastikan Anda memercayai aplikasi ini&lt;/b&gt; &lt;br/&gt; &lt;br/&gt; &lt;xliff:g id=app_name example=Google IsiOtomatis&gt;%1$s&lt;/xliff:g&gt; menggunakan item yang ada di layar untuk menentukan item apa saja yang dapat diisi otomatis."</string>
+    <string name="autofill_confirmation_message" msgid="1832984461556991378">"&lt;b&gt;Pastikan Anda memercayai aplikasi ini&lt;/b&gt; &lt;br/&gt; &lt;br/&gt; &lt;xliff:g id=app_name example=Isi Otomatis Google&gt;%1$s&lt;/xliff:g&gt; menggunakan item yang ada di layar untuk menentukan item apa saja yang dapat diisi otomatis."</string>
     <string name="autofill_add_service" msgid="6413893366443609951">"Tambahkan layanan"</string>
     <string name="app_launch_domain_links_title" msgid="774480184927726651">"Membuka link"</string>
     <string name="domain_url_section_title" msgid="9070403140947787214">"Aplikasi terinstal"</string>
