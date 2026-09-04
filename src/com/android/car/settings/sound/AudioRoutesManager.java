@@ -960,7 +960,7 @@ public class AudioRoutesManager implements
                     if (mLeAudioProfile != null) {
                         if (audioRoute.isBluetoothAudioRoute()
                                 && audioRoute.getBluetoothDevice() != null
-                                && audioRoute.getBluetoothDevice().isConnectedLeAudioDevice()) {
+                                && audioRoute.getBluetoothDeviceState().isConnectedLeAudio()) {
                             int groupId = audioRoute.getBluetoothDevice().getGroupId();
                             if (groupId != BluetoothCsipSetCoordinator.GROUP_ID_INVALID) {
                                 LOG.i(("[handleEvents] <STARTING_UNICAST> Setting fallback group "
@@ -1147,7 +1147,7 @@ public class AudioRoutesManager implements
                                 + "JOINING_BROADCAST.");
                         chainEvents.addAll(audioRouteItems.values().stream()
                                 .filter(item -> item.getState() == UNICAST_ACTIVE
-                                        && item.getBluetoothDevice().isConnectedLeAudioDevice())
+                                        && item.getBluetoothDeviceState().isConnectedLeAudio())
                                 .map(item -> new AudioRouteEvent(item.getAddress(), JOIN_BROADCAST))
                                 .toList());
                         // Step 4. Let the broadcast audio route transition to BROADCAST_READY.
@@ -1184,7 +1184,7 @@ public class AudioRoutesManager implements
                         break;
                     }
 
-                    if (!isReceivingBroadcast(audioRoute.getBluetoothDevice().getDevice(),
+                    if (!isReceivingBroadcast(audioRoute.getBluetoothDevice(),
                             broadcastMetadata)) {
                         if (mJoiningBroadcastAddresses.contains(audioRoute.getAddress())) {
                             LOG.i("[handleEvents] <JOINING_BROADCAST> Skip addSource: already "
@@ -1422,7 +1422,7 @@ public class AudioRoutesManager implements
         Set<Integer> seenGroupIds = new HashSet<>();
         for (CachedBluetoothDevice device : cachedDevices) {
             boolean isConnectedAudio = device.isConnectedA2dpDevice()
-                    || device.isConnectedLeAudioDevice();
+                    || AudioRouteItem.isConnectedLeAudio(device);
             boolean isSubDevice = cachedDeviceManager != null
                     && cachedDeviceManager.isSubDevice(device.getDevice());
             int csipGroupId = device.getGroupId();
@@ -1469,13 +1469,13 @@ public class AudioRoutesManager implements
             boolean isReceivingBroadcast = false;
             if (isBroadcastAudioEnabled() && isAudioSharingEnabled()) {
                 isReceivingBroadcast =
-                        isReceivingBroadcast(device.getDevice(), getCurrentBroadcast());
+                        isReceivingBroadcast(device, getCurrentBroadcast());
             }
 
             AudioRouteItem.BluetoothDeviceState bluetoothDeviceState =
                     new AudioRouteItem.BluetoothDeviceState.Builder()
                             .setIsConnectedA2dp(device.isConnectedA2dpDevice())
-                            .setIsConnectedLeAudio(device.isConnectedLeAudioDevice())
+                            .setIsConnectedLeAudio(AudioRouteItem.isConnectedLeAudio(device))
                             .setIsActiveA2dp(device.isActiveDevice(BluetoothProfile.A2DP))
                             .setIsActiveLeAudio(device.isActiveDevice(BluetoothProfile.LE_AUDIO))
                             .setIsReceivingBroadcast(isReceivingBroadcast)
@@ -1493,7 +1493,7 @@ public class AudioRoutesManager implements
                 volumeStateBuilder.setUseVolumeControlProfile(false);
             } else {
                 volumeStateBuilder.setUseVolumeControlProfile(
-                        isVolumeControlSupported(device.getDevice()));
+                        isVolumeControlSupported(device));
             }
 
             builder.setVolumeState(volumeStateBuilder.build());
@@ -1606,15 +1606,18 @@ public class AudioRoutesManager implements
         return metadataList.get(0);
     }
 
-    private boolean isReceivingBroadcast(BluetoothDevice device,
+    private boolean isReceivingBroadcast(CachedBluetoothDevice cachedDevice,
             BluetoothLeBroadcastMetadata broadcastMetadata) {
-        if (broadcastMetadata == null || device == null) {
+        if (broadcastMetadata == null || cachedDevice == null
+                || mLeBroadcastAssistantProfile == null) {
             return false;
         }
-        for (BluetoothLeBroadcastReceiveState state : mLeBroadcastAssistantProfile.getAllSources(
-                device)) {
-            if (state.getSourceDevice().equals(broadcastMetadata.getSourceDevice())) {
-                return true;
+        for (CachedBluetoothDevice device : getAllDevices(cachedDevice)) {
+            for (BluetoothLeBroadcastReceiveState state :
+                    mLeBroadcastAssistantProfile.getAllSources(device.getDevice())) {
+                if (state.getSourceDevice().equals(broadcastMetadata.getSourceDevice())) {
+                    return true;
+                }
             }
         }
         return false;
@@ -1636,12 +1639,29 @@ public class AudioRoutesManager implements
         mLeBroadcastProfile.stopLatestBroadcast();
     }
 
-    private boolean isVolumeControlSupported(BluetoothDevice device) {
-        if (mVolumeControlProfile == null) {
+    private boolean isVolumeControlSupported(CachedBluetoothDevice cachedDevice) {
+        if (mVolumeControlProfile == null || cachedDevice == null) {
             return false;
         }
-        return mVolumeControlProfile.getConnectionStatus(device)
-                == BluetoothProfile.STATE_CONNECTED;
+        for (CachedBluetoothDevice device : getAllDevices(cachedDevice)) {
+            if (mVolumeControlProfile.getConnectionStatus(device.getDevice())
+                    == BluetoothProfile.STATE_CONNECTED) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static List<CachedBluetoothDevice> getAllDevices(CachedBluetoothDevice cachedDevice) {
+        Set<CachedBluetoothDevice> memberDevices = cachedDevice.getMemberDevice();
+        if (memberDevices == null || memberDevices.isEmpty()) {
+            return List.of(cachedDevice);
+        }
+        List<CachedBluetoothDevice> devices =
+                new ArrayList<>(memberDevices.size() + 1);
+        devices.add(cachedDevice);
+        devices.addAll(memberDevices);
+        return devices;
     }
 
     private static int scaleVolume(int value, int inMin, int inMax, int outMin, int outMax) {

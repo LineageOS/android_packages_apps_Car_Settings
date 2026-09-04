@@ -2407,6 +2407,57 @@ public class AudioRoutesManagerTest {
         assertThat(unifiedRoute.getAudioZoneConfigState().isSelected()).isTrue();
     }
 
+    /**
+     * Tests that createAudioRoutes includes the main CSIP route when only its member device is
+     * connected via LE Audio and the primary device is not directly connected.
+     */
+    @Test
+    public void createAudioRoutes_withCoordinatedSet_memberConnectedOnly_includesRoute() {
+        // Main device (Buds3 Pro main/Classic address, not directly connected on LeAudio)
+        String mainAddress = "5C:DC:49:35:D6:90";
+        CachedBluetoothDevice mainDevice = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", mainAddress, null,
+                /* isConnectedA2dp= */ false, /* isConnectedLeAudio= */ false,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ false);
+
+        // Member device (Buds3 Pro member/LE address, connected)
+        String memberAddress = "5C:DC:49:35:D7:81";
+        CachedBluetoothDevice memberDevice = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", memberAddress, null,
+                /* isConnectedA2dp= */ false, /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ false);
+
+        // Set up the coordinated set relationship
+        when(mainDevice.getMemberDevice()).thenReturn(Set.of(memberDevice));
+        when(mainDevice.hasConnectedLeAudioMemberDevice()).thenReturn(true);
+        when(mCachedBluetoothDeviceManager.isSubDevice(memberDevice.getDevice())).thenReturn(true);
+
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(),
+                /* cachedDevices= */ List.of(mainDevice, memberDevice)
+        );
+
+        // Initial state and listener setup
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+
+        // Trigger AudioRoutesManager updates
+        mAudioRoutesManager.updateAndNotifyAudioRouteItemsIfChanged();
+
+        verify(mListener).onAudioRoutesUpdated(mAudioRoutesCaptor.capture());
+        List<AudioRouteItem> routes = mAudioRoutesCaptor.getValue();
+
+        List<AudioRouteItem> budsRoutes = routes.stream()
+                .filter(item -> item.getName().equals("Galaxy Buds3 (D690)"))
+                .toList();
+
+        assertThat(budsRoutes).hasSize(1);
+        AudioRouteItem unifiedRoute = budsRoutes.get(0);
+        assertThat(unifiedRoute.getAddress()).isEqualTo(mainAddress);
+        assertThat(unifiedRoute.getAudioRouteType()).isEqualTo(TYPE_BLE_HEADSET);
+        assertThat(unifiedRoute.getBluetoothDeviceState().isConnectedLeAudio()).isTrue();
+    }
+
     @Test
     public void setUnicast_withCoordinatedSet_switchesToMemberAddress() {
         CarAudioZoneConfigInfo deviceZoneConfig = createZoneConfig(

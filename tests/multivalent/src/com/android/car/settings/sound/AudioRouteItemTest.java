@@ -148,6 +148,41 @@ public class AudioRouteItemTest {
         assertThat(audioRouteItem.getVolumeState()).isEqualTo(mDefaultVolumeState);
     }
 
+    /**
+     * Tests that an AudioRouteItem is initialized with TYPE_BLE_HEADSET when only a CSIP member
+     * device is connected via LE Audio.
+     */
+    @Test
+    public void init_withCachedBluetoothBleDevice_memberDeviceConnected() {
+        String name = "bluetooth";
+        String address = "bluetoothAddress";
+        when(mCachedBluetoothDevice.getName()).thenReturn(name);
+        when(mCachedBluetoothDevice.getAddress()).thenReturn(address);
+        when(mCachedBluetoothDevice.isConnectedA2dpDevice()).thenReturn(false);
+        when(mCachedBluetoothDevice.isConnectedLeAudioDevice()).thenReturn(false);
+        when(mCachedBluetoothDevice.hasConnectedLeAudioMemberDevice()).thenReturn(true);
+        BluetoothDevice mockDevice = org.mockito.Mockito.mock(
+                android.bluetooth.BluetoothDevice.class);
+        when(mCachedBluetoothDevice.getDevice()).thenReturn(mockDevice);
+
+        AudioRouteItem audioRouteItem =
+                new AudioRouteItem.Builder(mCachedBluetoothDevice)
+                        .setAudioZoneConfigState(mDefaultAudioZoneConfigState)
+                        .setBluetoothDeviceState(mDefaultBluetoothDeviceState)
+                        .setVolumeState(mDefaultVolumeState)
+                        .build();
+
+        assertThat(audioRouteItem.getName()).isEqualTo(name);
+        assertThat(audioRouteItem.getAddress()).isEqualTo(address);
+        assertThat(audioRouteItem.getAudioRouteType()).isEqualTo(TYPE_BLE_HEADSET);
+        assertThat(audioRouteItem.getBluetoothDevice()).isEqualTo(mCachedBluetoothDevice);
+        assertThat(audioRouteItem.getAudioZoneConfigState())
+                .isEqualTo(mDefaultAudioZoneConfigState);
+        assertThat(audioRouteItem.getBluetoothDeviceState())
+                .isEqualTo(mDefaultBluetoothDeviceState);
+        assertThat(audioRouteItem.getVolumeState()).isEqualTo(mDefaultVolumeState);
+    }
+
     @Test
     public void testAudioZoneConfigStateBuilder() {
         boolean isActive = true;
@@ -243,6 +278,26 @@ public class AudioRouteItemTest {
         when(mAudioDeviceAttributes.getType()).thenReturn(TYPE_BUILTIN_SPEAKER);
         AudioRouteItem speakerItem = new AudioRouteItem.Builder(mAudioDeviceAttributes).build();
         assertThat(speakerItem.isBluetoothAudioRoute()).isFalse();
+    }
+
+    /**
+     * Tests that {@link AudioRouteItem#isConnectedLeAudio(CachedBluetoothDevice)} correctly
+     * checks both direct and member LE Audio connection status.
+     */
+    @Test
+    public void testIsConnectedLeAudio() {
+        assertThat(AudioRouteItem.isConnectedLeAudio(null)).isFalse();
+
+        when(mCachedBluetoothDevice.isConnectedLeAudioDevice()).thenReturn(false);
+        when(mCachedBluetoothDevice.hasConnectedLeAudioMemberDevice()).thenReturn(false);
+        assertThat(AudioRouteItem.isConnectedLeAudio(mCachedBluetoothDevice)).isFalse();
+
+        when(mCachedBluetoothDevice.isConnectedLeAudioDevice()).thenReturn(true);
+        assertThat(AudioRouteItem.isConnectedLeAudio(mCachedBluetoothDevice)).isTrue();
+
+        when(mCachedBluetoothDevice.isConnectedLeAudioDevice()).thenReturn(false);
+        when(mCachedBluetoothDevice.hasConnectedLeAudioMemberDevice()).thenReturn(true);
+        assertThat(AudioRouteItem.isConnectedLeAudio(mCachedBluetoothDevice)).isTrue();
     }
 
     @Test
