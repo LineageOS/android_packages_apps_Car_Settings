@@ -151,7 +151,7 @@ public class StorageSettingsManagerTest {
         when(storageVolumeProvider.getTotalBytes(any(), any())).thenReturn(10000L);
         when(storageVolumeProvider.getFreeBytes(any(), any())).thenReturn(1000L);
 
-        PrivateStorageInfo storageInfo = new VolumeSizesLoader(mContext, storageVolumeProvider,
+        new VolumeSizesLoader(mContext, storageVolumeProvider,
                 null, mVolumeInfo).loadInBackground();
 
         verify(mVolumeListener1, never()).onDataLoaded(data, 9000L, 10000L);

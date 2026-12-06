@@ -33,6 +33,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.datausage.DataUsageUtils;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
 import org.junit.After;
@@ -44,6 +45,9 @@ import org.mockito.MockitoAnnotations;
 import org.mockito.MockitoSession;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Mock conflict: org.mockito.exceptions.misusing.WrongTypeOfReturnValue")
 public class NetworkBasePreferenceControllerTest {
 
     private static final int SUB_ID = 1;

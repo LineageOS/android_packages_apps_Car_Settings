@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 The Android Open Source Project
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+         http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+<resources>
+    <!-- Screen Category: NETWORK -->
+    <string name="wifi_connection_state_purpose" translatable="false">
+        Wi-Fi network connection state
+    </string>
+
+    <string name="wifi_network_key_purpose" translatable="false">
+        Wi-Fi network key
+    </string>
+
+    <string name="wifi_state_switch_purpose" translatable="false">
+        Turning on and off overall Wi\u2011Fi usage. Change will enable or disable all Wi-Fi connections in the car.
+    </string>
+
+    <string name="wifi_hotspot_switch_purpose" translatable="false">
+        Turning on and off the hotspot (wifi tethering) to share the car\'s internet connection with other devices.
+    </string>
+
+    <string name="mobile_data_toggle_purpose" translatable="false">
+        Turning on and off overall data access using mobile network, such as data plans provided by the OEMs or other carriers.
+    </string>
+
+    <string name="mobile_roaming_toggle_purpose" translatable="false">
+        Turning on and off data services when roaming. When on, the device can connect to data services outside the carrier\'s network.
+    </string>
+
+    <string name="bluetooth_state_switch_purpose" translatable="false">
+        Turning on and off overall bluetooth. Turning this off will disconnect all paired devices.
+    </string>
+
+    <!-- TODO: move these from Network to Bluetooth-->
+    <string name="bluetooth_connection_state_purpose" translatable="false">
+        Bluetooth connection state
+    </string>
+
+    <string name="bluetooth_profile_internet_access_purpose" translatable="false">
+        Internet access profile toggle
+    </string>
+
+    <string name="bluetooth_profile_media_audio_purpose" translatable="false">
+        Media audio profile toggle
+    </string>
+
+    <string name="bluetooth_profile_phone_calls_purpose" translatable="false">
+        Phone calls profile toggle
+    </string>
+
+    <!-- Screen Category: SOUND -->
+    <string name="volume_media_purpose" translatable="false">
+        Controls the volume of media playback, such as music, videos, and podcasts.
+    </string>
+
+    <string name="volume_assistance_navigation_guidance_purpose" translatable="false">
+        Controls the volume of navigation voice announcements and guidance instructions.
+    </string>
+
+    <string name="volume_voice_communication_purpose" translatable="false">
+        Controls the volume of voice calls and active phone conversations.
+    </string>
+
+    <string name="volume_alarm_purpose" translatable="false">
+        Controls the volume of clock alarms.
+    </string>
+
+    <string name="ringtone_purpose" translatable="false">
+        Controls the default phone ringtone for incoming calls. When selected, the title of the active ringtone such as Chirp, Jingle, or Girtab will be displayed.
+    </string>
+
+    <!-- Screen Category: DISPLAY -->
+    <string name="display_settings_screen_brightness_purpose" translatable="false">
+        Property to control the brightness of the display.
+    </string>
+    <string name="display_theme_toggle_purpose" translatable="false">
+        Controls the display theme mode by switching between Auto/Sensor (0), Day (1), or Night (2) modes.
+    </string>
+
+    <!-- App Notifications -->
+    <string name="app_notification_purpose" translatable="false">
+        Enable or disable showing notifications for an application.
+    </string>
+
+
+    <!-- Screen Category: LOCATION -->
+    <string name="location_state_switch_purpose" translatable="false">
+        Turning on and off overall location access in the car. This will enable or disable the ability for apps to access the device\'s geographic location.
+    </string>
+
+    <!-- Screen Category: PRIVACY -->
+    <string name="microphone_state_switch_purpose" translatable="false">
+        Turning on and off overall microphone access in the car. This will enable or disable the ability for infotainment apps to record audio.
+    </string>
+
+    <string name="microphone_infotainment_apps_list_purpose" translatable="false">
+        List of infotainment applications that have requested microphone permissions, along with their permission status.
+    </string>
+
+    <string name="camera_state_switch_purpose" translatable="false">
+        Turning on and off overall camera access in the car. This will enable or disable the ability for infotainment apps to use the camera.
+    </string>
+
+    <string name="camera_infotainment_apps_list_purpose" translatable="false">
+        List of infotainment applications that have requested camera permissions, along with their permission status.
+    </string>
+
+    <string name="location_infotainment_apps_list_purpose" translatable="false">
+        List of infotainment applications that have requested location permissions, along with their permission status.
+    </string>
+
+    <!-- Screen Category: ACCESSIBILITY -->
+    <string name="captions_state_switch_purpose" translatable="false">
+        Turning on and off closed captions for video apps.
+    </string>
+
+    <!-- Profile Management -->
+    <string name="profile_id_purpose" translatable="false">
+        The unique identifier (user ID) of the profile.
+    </string>
+    <string name="profile_selection_purpose" translatable="false">
+        Select or switch to a different user profile on the device.
+    </string>
+    <string name="profile_rename_purpose" translatable="false">
+        Indicates the support for profile renaming. This is a read-only setting (returns void) used to discover if renaming is supported.
+    </string>
+    <string name="profile_add_purpose" translatable="false">
+        Indicates the support for profile creation. This is a read-only setting (returns void) used to discover if profile creation is supported.
+    </string>
+    <string name="profile_rename_hint" translatable="false">
+        Read-only. To rename a profile, the model must confirm with user then open the profile management screen. Call getSettingsInfo for category PROFILE_MANAGEMENT to get the intentUri and launch it via launchIntent. Before launching this page, you MUST announce to the user: "I am not currently allowed to change your profile information, but I can open up the page for you. Would you like me to open up the Settings page?"
+    </string>
+    <string name="profile_add_hint" translatable="false">
+        Read-only. To create a profile, the model must confirm with user then open the profile management screen. Call getSettingsInfo for category PROFILE_MANAGEMENT to get the intentUri and launch it via launchIntent. Before launching this page, you MUST announce to the user: "I am not currently allowed to change your profile information, but I can open up the page for you. Would you like me to open up the Settings page?"
+    </string>
+</resources>

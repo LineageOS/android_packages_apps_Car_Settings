@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"Kenderaan anda akan diputuskan sambungannya daripada <xliff:g id="DEVICE_NAME">%1$s</xliff:g>."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"Alamat Bluetooth kenderaan: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"Alamat Bluetooth peranti: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"Alamat MAC peranti Bluetooth."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"Nama kenderaan"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"Namakan semula kenderaan ini"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"Namakan semula peranti"</string>
@@ -228,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Tetapan strim audio"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"Kod QR strim audio"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Imbas kod QR untuk membuat sambungan"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"Untuk mendengar strim audio, orang lain boleh menyambungkan fon kepala serasi kepada peranti Android mereka. Kemudian mereka boleh mengimbas kod QR ini."</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"Untuk mendengar <xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g>, orang lain boleh menyambungkan fon kepala yang serasi kepada peranti Android mereka. Kemudian mereka boleh mengimbas kod QR ini."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"Kata laluan: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"Nama"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"Masukkan nama strim"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"Kata Laluan"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"Masukkan kata laluan"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"Tingkatkan keserasian"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"Membantu sesetengah peranti, seperti alat bantu pendengaran, membuat sambungan dengan mengurangkan kualiti audio"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"Matikan perkongsian audio untuk menukar tetapan"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Permintaan penggandingan Bluetooth"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Gandingkan &amp; sambung"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Kod gandingan Bluetooth"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Telefon"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Media"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Panggilan telefon"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Audio media"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Akses Internet"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Togol profil panggilan telefon"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Togol profil audio media"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"Togol profil akses Internet"</string>
     <string name="language_settings" msgid="2079258598337245546">"Bahasa"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Bahasa &amp; input"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Format penomboran"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Lalai"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Latin"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Arab"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Dicadangkan"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Semua bahasa"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Papan kekunci"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"Kelantangan navigasi"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"Nada dering"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"Pemberitahuan"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"Pembesar Suara Kereta"</string>
+    <string name="media_title" msgid="7646236384411562311">"Bunyi"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"Media"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"Tetapkan kelantangan untuk muzik dan video"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"Penggera"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Kawalan Wi-Fi"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Kawalan Wi-Fi membenarkan apl menghidupkan atau mematikan Wi-Fi, mengimbas dan menyambung ke rangkaian Wi-Fi, menambah atau mengalih keluar rangkaian, atau memulakan tempat liputan setempat sahaja."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"Lagi"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"Automasi skrin"</string>
     <string name="location_settings_title" msgid="901334356682423679">"Lokasi"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Gunakan lokasi"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Gunakan lokasi kereta anda dengan mana-mana apl yang telah anda tentukan."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Apl maklumat hibur"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"Apl maklumat hibur"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Benarkan apl mengakses lokasi anda"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Jika anda mematikan ciri ini, akses lokasi akan dialih keluar untuk semua apl kecuali apl yang diperlukan untuk bantuan pemandu"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Jika anda mematikan ciri ini, apl bantuan pemandu yang bergantung pada maklumat lokasi akan dilumpuhkan"</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Dasar"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Pengilang kereta anda mungkin masih memiliki akses kepada kamera kereta anda"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Apl maklumat hibur"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Benarkan apl maklumat hibur mengambil gambar dan merakam video"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Dibenarkan"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"Sepanjang masa"</string>
@@ -981,13 +1005,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"Lihat pelan"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"Pelan Internet anda telah tamat tempoh"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Lihat pelan"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Selesai"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Kenderaan anda tidak menyokong ciri ini"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"Tutup"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Gunakan"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"Buat"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Tetapan Nisbah Bidang"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"Apl akan dimulakan semula apabila anda mengubah nisbah bidang. Anda mungkin kehilangan perubahan yang belum disimpan. Sesetengah apl mungkin tidak dioptimumkan untuk nisbah bidang tertentu."</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"Apl akan dimulakan semula apabila anda mengubah nisbah bidang. Anda mungkin kehilangan perubahan yang belum disimpan. Sesetengah apl mungkin tidak dioptimumkan untuk atau menyokong nisbah bidang tertentu."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Lalai apl"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Skrin penuh"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Skrin separuh"</string>
@@ -1002,4 +1025,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Buat widget dan benarkan akses?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Selepas anda membuat widget <xliff:g id="WIDGET_LABEL">%2$s</xliff:g>, <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> boleh mengakses semua perkara yang dipaparkan."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Sentiasa benarkan <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> untuk membuat widget dan mengakses datanya"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"Alih keluar semua"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"Dibenarkan"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"Tidak dibenarkan"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"Tanya setiap kali"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> dapat melihat dan berinteraksi dengan kandungan skrin apl yang telah anda benarkan untuk membantu anda menyelesaikan tugasan."</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"Apabila <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ditetapkan sebagai pembantu digital lalai anda, pembantu ini dapat melihat dan berinteraksi dengan kandungan skrin apl yang telah anda benarkan untuk membantu anda menyelesaikan tugasan."</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"Tetapkan <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> sebagai pembantu untuk menggunakan automasi skrin"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"Tetapan ini akan digunakan apabila <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ialah pembantu digital lalai anda"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"Apabila anda mengalih keluar apl pada skrin ini, <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> mungkin masih dapat berinteraksi dengan apl yang disambungkan kepada <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> melalui cara lain."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Hanya apl yang telah anda tetapkan sebagai pembantu digital lalai yang boleh menggunakan automasi skrin."</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Apl yang telah anda benarkan"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"Anda belum membenarkan <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> menggunakan automasi skrin dengan mana-mana apl lagi"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Apabila apl ditetapkan sebagai pembantu digital lalai anda, apl tersebut dapat melihat dan berinteraksi dengan kandungan skrin apl yang telah anda benarkan untuk membantu anda menyelesaikan tugasan."</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"Apabila apl ditetapkan sebagai pembantu digital lalai anda, apl tersebut dapat melihat dan berinteraksi dengan <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> untuk membantu anda menyelesaikan tugasan."</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"Anda tidak mempunyai sebarang apl yang dapat menggunakan automasi skrin dengan <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"Anda tidak mempunyai sebarang apl yang dapat menggunakan automasi skrin"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"Tiada apl yang sentiasa dibenarkan"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 apl sentiasa dibenarkan}other{# apl sentiasa dibenarkan}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Pembantu digital lalai"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Pembantu digital lain"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Pembantu digital"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"Apl dialih keluar"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"Tanya setiap kali"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"Benarkan pembantu digital melihat dan berinteraksi dengan kandungan skrin untuk membantu anda menyelesaikan tugasan"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"Tiada pembantu digital"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 pembantu digital}other{# pembantu digital}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"Sentiasa benarkan"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"Jangan benarkan"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"Menggunakan automasi skrin pada <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"Benarkan <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> melihat dan berinteraksi dengan <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"Walaupun anda memilih &lt;b&gt;Tanya setiap kali&lt;/b&gt; atau &lt;b&gt;Jangan benarkan&lt;/b&gt;, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> mungkin masih dapat berinteraksi dengan <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> melalui cara lain."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

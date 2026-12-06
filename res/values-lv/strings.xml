@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"Jūsu transportlīdzeklis tiks atvienots no ierīces <xliff:g id="DEVICE_NAME">%1$s</xliff:g>."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"Transportlīdzekļa Bluetooth adrese: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"Ierīces Bluetooth adrese: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"Bluetooth ierīces MAC adrese."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"Transportlīdzekļa nosaukums"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"Transportlīdzekļa pārdēvēšana"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"Ierīces pārdēvēšana"</string>
@@ -228,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Audio straumes iestatījumi"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"Audio straumes kvadrātkods"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Skenējiet kvadrātkodu, lai savienotu"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"Lai klausītos audio straumi, citi lietotāji savās Android ierīcēs var izveidot savienojumu ar saderīgām austiņām. Pēc tam viņi var skenēt šo kvadrātkodu."</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"Lai klausītos straumi <xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g>, citi lietotāji savās Android ierīcēs var izveidot savienojumu ar saderīgām austiņām. Pēc tam viņi var skenēt šo kvadrātkodu."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"Parole: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"Nosaukums"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"Ievadiet straumes nosaukumu"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"Parole"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"Ievadiet paroli"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"Uzlabot saderību"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"Noteiktām ierīcēm (piemēram, dzirdes aparātiem) palīdz izveidot savienojumu, samazinot audio kvalitāti."</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"Lai mainītu iestatījumus, izslēdziet audio kopīgošanu."</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Bluetooth pieprasījums savienošanai pārī"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Savienot pārī un izveidot savienojumu"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Bluetooth kods savienošanai pārī"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Tālrunis"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Multivide"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Tālruņa zvani"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Multivides audio"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Piekļuve internetam"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Tālruņa zvanu profila slēdzis"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Multivides audio profila slēdzis"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"Piekļuves internetam profila slēdzis"</string>
     <string name="language_settings" msgid="2079258598337245546">"Valodas"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Valodas un ievade"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Numerācijas formāts"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Noklusējums"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Latīņu"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Arābu"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Ieteiktās"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Visas valodas"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Tastatūra"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"Navigācijas skaļums"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"Zvana signāls"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"Paziņojums"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"Automašīnu skaļruņi"</string>
+    <string name="media_title" msgid="7646236384411562311">"Skaņa"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"Multivide"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"Iestatīt mūzikas un videoklipu skaļumu"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"Signāls"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Wi-Fi pārvaldība"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Wi-Fi pārvaldība ļauj lietotnei ieslēgt vai izslēgt Wi-Fi savienojumu, meklēt Wi-Fi tīklus un izveidot savienojumus ar tiem, pievienot vai noņemt tīklus, vai izveidot vietējo tīklāju."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"Vairāk"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"Ekrāna automatizācija"</string>
     <string name="location_settings_title" msgid="901334356682423679">"Atrašanās vieta"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Izmantot atrašanās vietu"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Atļaujiet visām jūsu norādītajām vietnēm izmantot jūsu automašīnas atrašanās vietas datus."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Inform. izklaidējošās sistēmas lietotnes"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"Inform. izklaidējošās sistēmas lietotnes"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Atļaujiet lietotnēm piekļūt jūsu atrašanās vietas informācijai."</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Ja izslēgsiet šo iestatījumu, piekļuve atrašanās vietai tiks noņemta visām lietotnēm, izņemot lietotnes, kas nepieciešamas autovadītāja palīdzības nodrošināšanai."</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Ja izslēgsiet šo iestatījumu, tiks atspējotas autovadītāja palīdzības lietotnes, kuru pamatā ir atrašanās vietas informācija."</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Politika"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Automašīnas ražotājam joprojām var būt piekļuve jūsu automašīnas kamerai."</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Inform. izklaidējošās sistēmas lietotnes"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Atļaut informatīvi izklaidējošās sistēmas lietotnēm uzņemt attēlus un ierakstīt videoklipus"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Atļauja piešķirta"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"Vienmēr"</string>
@@ -987,13 +1011,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"Skatīt plānus"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"Beidzies jūsu interneta plānu derīguma termiņš"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Skatīt plānus"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Gatavs"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Jūsu transportlīdzeklī šī funkcija netiek atbalstīta"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"Aizvērt"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Lietot"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"Izveidot"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Malu attiecības iestatījumi"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"Mainot malu attiecību, lietotne tiks restartēta. Iespējams, zaudēsiet nesaglabātas izmaiņas. Dažas lietotnes var nebūt optimizētas noteiktām malu attiecībām."</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"Mainot malu attiecību, lietotne tiks restartēta. Iespējams, zaudēsiet nesaglabātas izmaiņas. Dažas lietotnes var nebūt optimizētas noteiktām malu attiecībām vai neatbalstīt tās."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Lietotnes noklusējums"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Pilnekrāna"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Puse ekrāna"</string>
@@ -1008,4 +1031,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Vai izveidot logrīku un atļaut piekļuvi?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Kad būsiet izveidojis logrīku <xliff:g id="WIDGET_LABEL">%2$s</xliff:g>, <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> varēs piekļūt visam attēlotajam saturam."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Vienmēr ļaut <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> veidot logrīkus un piekļūt to datiem."</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"Noņemt visu"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"Atļauta"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"Nav atļauta"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"Vaicāt katru reizi"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> var skatīt jūsu atļauto lietotņu ekrāna saturu un mijiedarboties ar to, lai palīdzētu jums izpildīt uzdevumus."</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"Ja lietotne <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ir iestatīta kā jūsu noklusējuma digitālais asistents, tā var skatīt jūsu atļauto lietotņu ekrāna saturu un mijiedarboties ar to, lai palīdzētu jums izpildīt uzdevumus."</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"Ekrāna automatizācijai iestatiet <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> kā savu asistentu"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"Šie iestatījumi tiks lietoti, kad <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> būs jūsu noklusējuma digitālais asistents."</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"Ja noņemsiet lietotni šajā ekrānā, lietotne <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> joprojām varēs citādi mijiedarboties ar lietotnēm, kas ir saistītas ar lietotni <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Ekrāna automatizāciju var izmantot tikai lietotne, ko iestatījāt kā noklusējuma digitālo asistentu."</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Jūsu atļautās lietotnes"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"Jūs vēl neatļāvāt lietotnei <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> izmantot ekrāna automatizāciju nevienā lietotnē"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Ja kāda lietotne ir iestatīta kā jūsu noklusējuma digitālais asistents, tā var skatīt jūsu atļauto lietotņu ekrāna saturu un mijiedarboties ar to, lai palīdzētu jums izpildīt uzdevumus."</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"Ja kāda lietotne ir iestatīta kā jūsu noklusējuma digitālais asistents, tā var skatīt lietotnes <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> saturu un mijiedarboties ar to, lai palīdzētu jums izpildīt uzdevumus."</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"Jums nav nevienas lietotnes, kurā var izmantot ekrāna automatizāciju ar lietotni <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"Jums nav nevienas lietotnes, kurā var izmantot ekrāna automatizāciju"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"Neviena lietotne nav vienmēr atļauta"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 lietotne ir vienmēr atļauta}zero{# lietotnes ir vienmēr atļautas}one{# lietotne ir vienmēr atļauta}other{# lietotnes ir vienmēr atļautas}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Noklusējuma digitālais asistents"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Citi digitālie asistenti"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Digitālie asistenti"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"Noņemtas lietotnes"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"Vaicāt katru reizi"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"Atļaujiet digitālajiem asistentiem skatīt ekrāna saturu un mijiedarboties ar to, lai palīdzētu jums izpildīt uzdevumus."</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"Nav digitālo asistentu"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 digitālais asistents}zero{# digitālo asistentu}one{# digitālais asistents}other{# digitālie asistenti}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"Vienmēr atļaut"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"Neatļaut"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"Ekrāna automatizācijas izmantošana lietotnē <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"Atļaujiet lietotnei <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> skatīt lietotnes <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> saturu un mijiedarboties ar to."</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"Pat ja izvēlēsieties opciju &lt;b&gt;Vaicāt katru reizi&lt;/b&gt; vai &lt;b&gt;Neatļaut&lt;/b&gt;, lietotne <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> joprojām varēs mijiedarboties ar lietotni <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> citos veidos."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

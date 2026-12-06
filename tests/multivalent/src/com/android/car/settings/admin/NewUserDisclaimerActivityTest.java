@@ -37,6 +37,7 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.rule.ActivityTestRule;
 
 import com.android.car.settings.common.ConfirmationDialogFragment;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -45,6 +46,9 @@ import org.junit.runner.RunWith;
 import org.mockito.Mock;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "Static mocking: class android.car.Car is already mocked")
 public final class NewUserDisclaimerActivityTest extends AbstractExtendedMockitoTestCase {
     private static final String TAG = NewUserDisclaimerActivityTest.class.getSimpleName();
 
@@ -94,8 +98,32 @@ public final class NewUserDisclaimerActivityTest extends AbstractExtendedMockito
             button.performClick();
         });
 
-        verify(mCarDevicePolicyManager).setUserDisclaimerAcknowledged(mActivity.getUser());
         InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        verify(mCarDevicePolicyManager).setUserDisclaimerAcknowledged(mActivity.getUser());
+        assertWithMessage("activity is finishing").that(mActivity.isFinishing()).isTrue();
+    }
+
+    /**
+     * Tests that the user disclaimer can be successfully accepted and acknowledged even after
+     * the activity has been recreated (e.g. due to configuration changes).
+     */
+    @Test
+    public void testAccept_afterRecreate() throws Exception {
+        AndroidMockitoHelper.syncRunOnUiThread(mActivity, () -> {
+            mActivity.recreate();
+        });
+
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        mActivity = mActivityRule.getActivity();
+
+        AndroidMockitoHelper.syncRunOnUiThread(mActivity, () -> {
+            Button button = getConfirmationDialog().getButton(DialogInterface.BUTTON_POSITIVE);
+            Log.d(TAG, "Clicking accept button: " + button);
+            button.performClick();
+        });
+
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        verify(mCarDevicePolicyManager).setUserDisclaimerAcknowledged(mActivity.getUser());
         assertWithMessage("activity is finishing").that(mActivity.isFinishing()).isTrue();
     }
 

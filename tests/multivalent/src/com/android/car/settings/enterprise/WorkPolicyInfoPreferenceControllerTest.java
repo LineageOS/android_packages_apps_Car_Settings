@@ -46,6 +46,7 @@ import org.junit.Test;
 import org.mockito.Mock;
 
 import java.util.Arrays;
+import java.util.Collections;
 
 public final class WorkPolicyInfoPreferenceControllerTest
         extends BaseEnterprisePreferenceControllerTestCase {
@@ -142,7 +143,7 @@ public final class WorkPolicyInfoPreferenceControllerTest
     public void testGetAvailabilityStatus_adminWithoutReceiver() throws Exception {
         WorkPolicyInfoPreferenceController controller = newControllerWithFeatureEnabled();
         mockProfileOwner();
-        // Don't need to mock anything else
+        mockNoIntent();
 
         PreferenceControllerTestUtil.assertAvailability(controller.getAvailabilityStatus(),
                 DISABLED_FOR_PROFILE);
@@ -152,7 +153,7 @@ public final class WorkPolicyInfoPreferenceControllerTest
     public void testGetAvailabilityStatus_adminWithoutReceiver_zoneWrite() throws Exception {
         WorkPolicyInfoPreferenceController controller = newControllerWithFeatureEnabled();
         mockProfileOwner();
-        // Don't need to mock anything else
+        mockNoIntent();
         controller.setAvailabilityStatusForZone("write");
 
         PreferenceControllerTestUtil.assertAvailability(controller.getAvailabilityStatus(),
@@ -163,7 +164,7 @@ public final class WorkPolicyInfoPreferenceControllerTest
     public void testGetAvailabilityStatus_adminWithoutReceiver_zoneRead() throws Exception {
         WorkPolicyInfoPreferenceController controller = newControllerWithFeatureEnabled();
         mockProfileOwner();
-        // Don't need to mock anything else
+        mockNoIntent();
         controller.setAvailabilityStatusForZone("read");
 
         PreferenceControllerTestUtil.assertAvailability(controller.getAvailabilityStatus(),
@@ -174,7 +175,7 @@ public final class WorkPolicyInfoPreferenceControllerTest
     public void testGetAvailabilityStatus_adminWithoutReceiver_zoneHidden() throws Exception {
         WorkPolicyInfoPreferenceController controller = newControllerWithFeatureEnabled();
         mockProfileOwner();
-        // Don't need to mock anything else
+        mockNoIntent();
         controller.setAvailabilityStatusForZone("hidden");
 
         PreferenceControllerTestUtil.assertAvailability(controller.getAvailabilityStatus(),
@@ -249,7 +250,7 @@ public final class WorkPolicyInfoPreferenceControllerTest
     public void testUpdateStatus_adminWithoutReceiver() throws Exception {
         WorkPolicyInfoPreferenceController controller = newControllerWithFeatureEnabled();
         mockProfileOwner();
-        // Don't need to mock anything else
+        mockNoIntent();
 
         controller.updateState(mPreference);
 
@@ -257,10 +258,40 @@ public final class WorkPolicyInfoPreferenceControllerTest
         verifyPreferenceTitleNotSet();
     }
 
+    /**
+     * Verifies that the controller returns AVAILABLE when the device is managed by a Device Owner
+     * with an activity responding to SHOW_WORK_POLICY_INFO.
+     */
+    @Test
+    public void testGetAvailabilityStatus_deviceOwnerWithReceiver() {
+        WorkPolicyInfoPreferenceController controller = newControllerWithFeatureEnabled();
+        mockDeviceOwner();
+        mockHasIntent();
+
+        PreferenceControllerTestUtil.assertAvailability(controller.getAvailabilityStatus(),
+                AVAILABLE);
+    }
+
     @Test
     public void testUpdateStatus_adminWithReceiver() throws Exception {
         WorkPolicyInfoPreferenceController controller = newControllerWithFeatureEnabled();
         mockProfileOwner();
+        mockHasIntent();
+
+        controller.updateState(mPreference);
+
+        verifyPreferenceIntentSet();
+        verifyPreferenceTitleSet();
+    }
+
+    /**
+     * Verifies that the preference title and intent are correctly set when the device is managed
+     * by a Device Owner with an activity responding to SHOW_WORK_POLICY_INFO.
+     */
+    @Test
+    public void testUpdateStatus_deviceOwnerWithReceiver() throws Exception {
+        WorkPolicyInfoPreferenceController controller = newControllerWithFeatureEnabled();
+        mockDeviceOwner();
         mockHasIntent();
 
         controller.updateState(mPreference);
@@ -302,6 +333,12 @@ public final class WorkPolicyInfoPreferenceControllerTest
     private void mockHasIntent() {
         // Must use doReturn() instead of when() because it's a spy
         doReturn(Arrays.asList(mResolveInfo)).when(mSpiedPm)
+                .queryIntentActivities(showWorkPolicyInfoIntent(), eq(/* flags= */ 0));
+    }
+
+    private void mockNoIntent() {
+        // Must use doReturn() instead of when() because it's a spy
+        doReturn(Collections.emptyList()).when(mSpiedPm)
                 .queryIntentActivities(showWorkPolicyInfoIntent(), eq(/* flags= */ 0));
     }
 

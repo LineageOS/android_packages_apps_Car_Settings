@@ -1,25 +1,11 @@
 package: "com.android.car.settings"
-container: "system"
+container: "system_ext"
 
 flag {
     name: "ui_theme_toggle"
     namespace: "car_sys_exp"
     description: "Flag to show the new UI theme toggle within settings and quick controls"
     bug: "260762437"
-}
-
-flag {
-    name: "microphone_privacy_updates"
-    namespace: "car_sys_exp"
-    description: "Flag to display an updated privacy page for the microphone."
-    bug: "340636015"
-}
-
-flag {
-    name: "update_date_and_time_page"
-    namespace: "car_sys_exp"
-    description: "Flag to display a single toggle for automatic local time in date/time page."
-    bug: "326140783"
 }
 
 flag {
@@ -55,4 +41,18 @@ flag {
     namespace: "car_sys_exp"
     description: "Flag that enabled the AppFunctionService which serves device state LLM info"
     bug: "427789419"
+}
+
+flag {
+    name: "catalyst_preference_service"
+    namespace: "car_sys_exp"
+    description: "Flag to enable PreferenceService in CarSettings"
+    bug: "502675335"
+}
+
+flag {
+    name: "computer_control_permissions"
+    namespace: "car_sys_exp"
+    description: "Flag to show the Computer Control special app access and settings."
+    bug: "519723816"
 }

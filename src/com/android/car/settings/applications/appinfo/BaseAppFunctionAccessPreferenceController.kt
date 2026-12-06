@@ -15,7 +15,7 @@
  */
 package com.android.car.settings.applications.appinfo
 
-import android.app.appfunctions.AppFunctionManager
+import android.app.AppInteractionManager
 import android.car.drivingstate.CarUxRestrictions
 import android.content.Context
 import android.content.Intent
@@ -27,7 +27,7 @@ import com.android.car.settings.common.Logger
 import com.android.car.settings.common.PreferenceController
 
 /**
- * An abstract base controller for preferences that link to app function access screens.
+ * An abstract base controller for preferences that link to app interaction access screens.
  *
  * This class handles the shared logic for checking feature flag availability and launching the
  * appropriate settings screen when the preference is clicked. Subclasses are responsible for
@@ -38,15 +38,15 @@ import com.android.car.settings.common.PreferenceController
  * @param preferenceKey The key of the preference this controller manages.
  * @param fragmentController The controller for the parent fragment.
  * @param uxRestrictions Determines if the preference is actionable based on driving state.
- * @param appFunctionManager The system service used for package validation.
+ * @param appInteractionManager The system service used for package validation.
  */
 abstract class BaseAppFunctionAccessPreferenceController(
     context: Context,
     preferenceKey: String,
     fragmentController: FragmentController,
     uxRestrictions: CarUxRestrictions,
-    protected val appFunctionManager: AppFunctionManager? =
-        context.getSystemService(AppFunctionManager::class.java)
+    protected val appInteractionManager: AppInteractionManager? =
+        context.getSystemService(AppInteractionManager::class.java)
 ) : PreferenceController<Preference>(context, preferenceKey, fragmentController, uxRestrictions) {
 
     private lateinit var appInfo: ApplicationInfo
@@ -93,7 +93,7 @@ abstract class BaseAppFunctionAccessPreferenceController(
     }
 
     private fun featureFlagsEnabled(): Boolean {
-        return android.permission.flags.Flags.appFunctionAccessUiEnabled() &&
+        return android.permission.flags.Flags.appInteractionAccessControlEnabled() &&
                 Flags.appFunctionAccessPermissionsUi()
     }
 

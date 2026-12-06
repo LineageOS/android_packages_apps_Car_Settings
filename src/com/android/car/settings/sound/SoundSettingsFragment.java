@@ -16,18 +16,25 @@
 
 package com.android.car.settings.sound;
 
+import android.content.Context;
 import android.provider.Settings;
 
 import androidx.annotation.XmlRes;
 
 import com.android.car.settings.R;
-import com.android.car.settings.common.SettingsFragment;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreenFragment;
 import com.android.car.settings.search.CarBaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
 /** Fragment which shows the settings for sounds. */
 @SearchIndexable
-public class SoundSettingsFragment extends SettingsFragment {
+public class SoundSettingsFragment extends PreferenceScreenFragment {
+
+    @Override
+    protected PreferenceScreen createScreen(Context context) {
+        return new SoundSettingsScreen(context);
+    }
 
     @Override
     @XmlRes

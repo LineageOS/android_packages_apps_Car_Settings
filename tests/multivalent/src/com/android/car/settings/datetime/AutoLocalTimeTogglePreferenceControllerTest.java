@@ -57,6 +57,7 @@ import com.android.car.settings.common.ConfirmationDialogFragment;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.enterprise.ActionDisabledByAdminDialogFragment;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.car.ui.preference.CarUiSwitchPreference;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
@@ -73,6 +74,9 @@ import org.mockito.quality.Strictness;
 import java.util.List;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "InvalidUseOfMatchersException in setUp")
 public class AutoLocalTimeTogglePreferenceControllerTest {
     private static final String TEST_RESTRICTION = UserManager.DISALLOW_CONFIG_DATE_TIME;
 

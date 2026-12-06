@@ -26,6 +26,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
 import android.content.Context;
 import android.content.Intent;
 import android.os.UserHandle;
@@ -68,7 +69,8 @@ public class BluetoothNamePreferenceControllerTest {
         // Make sure controller is available.
         Shadows.shadowOf(context.getPackageManager()).setSystemFeature(
                 FEATURE_BLUETOOTH, /* supported= */ true);
-        BluetoothAdapter.getDefaultAdapter().enable();
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().enable();
         getShadowBluetoothAdapter().setState(BluetoothAdapter.STATE_ON);
 
         mPreference = new Preference(context);
@@ -85,7 +87,8 @@ public class BluetoothNamePreferenceControllerTest {
 
     @Test
     public void refreshUi_setsNameAsSummary() {
-        BluetoothAdapter.getDefaultAdapter().setName(NAME);
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().setName(NAME);
 
         mController.refreshUi();
 
@@ -111,11 +114,13 @@ public class BluetoothNamePreferenceControllerTest {
 
     @Test
     public void started_localNameChangedBroadcast_updatesSummary() {
-        BluetoothAdapter.getDefaultAdapter().setName(NAME);
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().setName(NAME);
         mControllerHelper.markState(Lifecycle.State.STARTED);
         assertThat(mPreference.getSummary()).isEqualTo(NAME);
 
-        BluetoothAdapter.getDefaultAdapter().setName(NAME_UPDATED);
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().setName(NAME_UPDATED);
         RuntimeEnvironment.application.sendBroadcast(
                 new Intent(BluetoothAdapter.ACTION_LOCAL_NAME_CHANGED));
         ShadowLooper.idleMainLooper();
@@ -125,12 +130,14 @@ public class BluetoothNamePreferenceControllerTest {
 
     @Test
     public void stopped_noUpdateOnLocalNameChangedBroadcast() {
-        BluetoothAdapter.getDefaultAdapter().setName(NAME);
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().setName(NAME);
         mControllerHelper.markState(Lifecycle.State.STARTED);
         assertThat(mPreference.getSummary()).isEqualTo(NAME);
 
         mControllerHelper.markState(Lifecycle.State.CREATED);
-        BluetoothAdapter.getDefaultAdapter().setName(NAME_UPDATED);
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().setName(NAME_UPDATED);
         RuntimeEnvironment.application.sendBroadcast(
                 new Intent(BluetoothAdapter.ACTION_LOCAL_NAME_CHANGED));
 
@@ -156,7 +163,9 @@ public class BluetoothNamePreferenceControllerTest {
     }
 
     private ShadowBluetoothAdapter getShadowBluetoothAdapter() {
-        return (ShadowBluetoothAdapter) Shadow.extract(BluetoothAdapter.getDefaultAdapter());
+        return (ShadowBluetoothAdapter) Shadow.extract(
+                RuntimeEnvironment.application.getSystemService(
+                        BluetoothManager.class).getAdapter());
     }
 
     private ShadowUserManager getShadowUserManager() {

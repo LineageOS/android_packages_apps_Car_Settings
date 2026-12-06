@@ -22,12 +22,10 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.provider.Settings;
 import android.text.format.DateFormat;
 
 import androidx.preference.Preference;
 
-import com.android.car.settings.Flags;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceController;
 
@@ -95,10 +93,6 @@ public class DatePickerPreferenceController extends PreferenceController<Prefere
     }
 
     private boolean autoDatetimeIsEnabled() {
-        if (!Flags.updateDateAndTimePage()) {
-            return Settings.Global.getInt(getContext().getContentResolver(),
-                    Settings.Global.AUTO_TIME, 0) > 0;
-        }
         return DatetimeUtils.isAutoLocalTimeDetectionEnabled(mTimeManager);
     }
 }

@@ -48,6 +48,7 @@ public class AudioSharingStateSwitchPreferenceController extends
 
     private void setAudioSharingState(boolean userEnabled) {
         if (userEnabled != isUserEnabled()) {
+            mUserAudioSharingEnabled = userEnabled;
             SharedPreferences.Editor editor = getContext().getSharedPreferences(
                     USER_ENABLE_AUDIO_SHARING_KEY, Context.MODE_PRIVATE).edit();
             editor.putBoolean(USER_ENABLE_AUDIO_SHARING_KEY, userEnabled);
@@ -56,8 +57,14 @@ public class AudioSharingStateSwitchPreferenceController extends
         if (getPreference().isChecked() != userEnabled) {
             getPreference().setChecked(userEnabled);
         }
-        if (!userEnabled) {
-            mLeBroadcastProfile.stopLatestBroadcast();
+        if (userEnabled) {
+            if (!isBroadcasting()) {
+                mLeBroadcastProfile.startBroadcast(getContext().getPackageName(), null);
+            }
+        } else {
+            if (isBroadcasting()) {
+                mLeBroadcastProfile.stopLatestBroadcast();
+            }
         }
     }
 

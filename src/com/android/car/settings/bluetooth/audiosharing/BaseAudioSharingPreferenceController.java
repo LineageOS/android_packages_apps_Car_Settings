@@ -16,18 +16,11 @@
 
 package com.android.car.settings.bluetooth.audiosharing;
 
-import static android.bluetooth.BluetoothAdapter.ERROR;
-import static android.bluetooth.BluetoothAdapter.EXTRA_STATE;
-import static android.bluetooth.BluetoothAdapter.STATE_OFF;
 import static android.bluetooth.BluetoothAdapter.STATE_ON;
 
-import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothLeBroadcastMetadata;
 import android.car.drivingstate.CarUxRestrictions;
-import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.SharedPreferences;
 
 import androidx.preference.Preference;
@@ -35,6 +28,8 @@ import androidx.preference.Preference;
 import com.android.car.settings.Flags;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceController;
+import com.android.settingslib.bluetooth.BluetoothCallback;
+import com.android.settingslib.bluetooth.CachedBluetoothDevice;
 import com.android.settingslib.bluetooth.LeAudioProfile;
 import com.android.settingslib.bluetooth.LocalBluetoothLeBroadcast;
 import com.android.settingslib.bluetooth.LocalBluetoothLeBroadcastAssistant;
@@ -52,25 +47,16 @@ import java.util.List;
  * @param <T> should match the typing of the preference controller.
  */
 public abstract class BaseAudioSharingPreferenceController<T extends Preference> extends
-        PreferenceController<T> {
+        PreferenceController<T> implements BluetoothCallback {
     public static final String USER_ENABLE_AUDIO_SHARING_KEY =
             "com.android.car.settings.bluetooth.audiosharing.USER_ENABLE_AUDIO_SHARING";
     protected final LocalBluetoothManager mBtManager;
     protected LeAudioProfile mLeAudioProfile;
     protected LocalBluetoothLeBroadcast mLeBroadcastProfile;
     protected LocalBluetoothLeBroadcastAssistant mLeBroadcastAssistantProfile;
-    private boolean mUserAudioSharingEnabled;
+    boolean mUserAudioSharingEnabled;
+    private SharedPreferences.OnSharedPreferenceChangeListener mSharedPrefListener;
 
-    // listener to update availability state bluetooth state is turned on and off
-    private final BroadcastReceiver mBluetoothStateReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            final int state = intent.getIntExtra(EXTRA_STATE, ERROR);
-            if (state == STATE_ON || state == STATE_OFF) {
-                refreshUi();
-            }
-        }
-    };
 
     /**
      * Static method for retrieving user preference for enabling or disabling of BLE.
@@ -111,32 +97,41 @@ public abstract class BaseAudioSharingPreferenceController<T extends Preference>
                         }
                     });
         }
-        // listener to update availability state when user toggles audio sharing
-        SharedPreferences sharedPrefs =
-                context.getSharedPreferences(USER_ENABLE_AUDIO_SHARING_KEY, Context.MODE_PRIVATE);
-        sharedPrefs.registerOnSharedPreferenceChangeListener(
-                (sharedPreferences, key) -> {
-                    if (key != null && key.equals(USER_ENABLE_AUDIO_SHARING_KEY)) {
-                        mUserAudioSharingEnabled = sharedPrefs.getBoolean(
-                                USER_ENABLE_AUDIO_SHARING_KEY, false);
-                        refreshUi();
-                    }
-                });
         mUserAudioSharingEnabled = isUserAudioSharingEnabled(context);
+        mSharedPrefListener = (sharedPreferences, key) -> {
+            if (USER_ENABLE_AUDIO_SHARING_KEY.equals(key)) {
+                mUserAudioSharingEnabled = sharedPreferences.getBoolean(
+                        USER_ENABLE_AUDIO_SHARING_KEY, false);
+                refreshUi();
+            }
+        };
     }
 
     @Override
-    protected void onResumeInternal() {
-        super.onResumeInternal();
-        getContext().registerReceiver(mBluetoothStateReceiver,
-                new IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED));
+    protected void onStartInternal() {
+        super.onStartInternal();
+        if (mBtManager != null) {
+            mBtManager.getEventManager().registerCallback(this);
+        }
+        mUserAudioSharingEnabled = isUserAudioSharingEnabled(getContext());
+        SharedPreferences sharedPrefs = getContext().getSharedPreferences(
+                USER_ENABLE_AUDIO_SHARING_KEY, Context.MODE_PRIVATE);
+        sharedPrefs.registerOnSharedPreferenceChangeListener(mSharedPrefListener);
     }
 
     @Override
-    protected void onPauseInternal() {
-        super.onPauseInternal();
-        getContext().unregisterReceiver(mBluetoothStateReceiver);
+    protected void onStopInternal() {
+        super.onStopInternal();
+        if (mBtManager != null) {
+            mBtManager.getEventManager().unregisterCallback(this);
+        }
+        SharedPreferences sharedPrefs = getContext().getSharedPreferences(
+                USER_ENABLE_AUDIO_SHARING_KEY, Context.MODE_PRIVATE);
+        sharedPrefs.unregisterOnSharedPreferenceChangeListener(mSharedPrefListener);
     }
+
+
+
 
 
     /**
@@ -189,9 +184,38 @@ public abstract class BaseAudioSharingPreferenceController<T extends Preference>
 
     @Override
     protected int getDefaultAvailabilityStatus() {
-        if (Flags.newAudioRoutingUi() && isUserEnabled() && isBroadcasting()) {
+        if (Flags.newAudioRoutingUi() && isBroadcastAvailable()) {
             return AVAILABLE;
         }
         return CONDITIONALLY_UNAVAILABLE;
     }
+
+    // BluetoothCallback implementations
+    @Override
+    public void onBluetoothStateChanged(int bluetoothState) {
+        refreshUi();
+    }
+
+    @Override
+    public void onConnectionStateChanged(CachedBluetoothDevice cachedDevice, int state) {
+        refreshUi();
+    }
+
+    @Override
+    public void onScanningStateChanged(boolean started) {}
+
+    @Override
+    public void onDeviceAdded(CachedBluetoothDevice cachedDevice) {}
+
+    @Override
+    public void onDeviceDeleted(CachedBluetoothDevice cachedDevice) {}
+
+    @Override
+    public void onDeviceBondStateChanged(CachedBluetoothDevice cachedDevice, int bondState) {}
+
+    @Override
+    public void onActiveDeviceChanged(CachedBluetoothDevice activeDevice, int bluetoothProfile) {}
+
+    @Override
+    public void onAudioModeChanged() {}
 }

@@ -32,7 +32,6 @@ import android.content.pm.UserInfo;
 import android.location.LocationManager;
 import android.os.Process;
 import android.os.RemoteException;
-import android.os.UserHandle;
 import android.os.UserManager;
 import android.service.euicc.EuiccService;
 import android.text.TextUtils;

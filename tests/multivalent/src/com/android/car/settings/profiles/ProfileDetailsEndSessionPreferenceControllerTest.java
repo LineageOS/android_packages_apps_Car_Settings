@@ -32,7 +32,6 @@ import android.content.Context;
 import android.content.pm.UserInfo;
 import android.os.UserHandle;
 
-import androidx.test.annotation.UiThreadTest;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
@@ -71,26 +70,22 @@ public final class ProfileDetailsEndSessionPreferenceControllerTest {
     private UserInfo mUserInfo;
 
     @Before
-    @UiThreadTest
     public void setUp() {
-        MockitoAnnotations.initMocks(this);
         mCarUxRestrictions = new CarUxRestrictions.Builder(/* reqOpt= */ true,
                 CarUxRestrictions.UX_RESTRICTIONS_BASELINE, /* timestamp= */ 0).build();
 
         mPreference = new CarUiPreference(mContext);
-    }
 
-    @Before
-    public void setUpStaticMocks() {
-      // TODO(b/394651425): Performe the same setup regardless if robolectric is used.
-      if (!RobolectricTestUtils.isRunningOnRobolectric()) {
-        mSession = ExtendedMockito.mockitoSession()
-                .initMocks(this)
-                .mockStatic(ProfileHelper.class, withSettings().lenient())
-                .startMocking();
+        if (RobolectricTestUtils.isRunningOnRobolectric()) {
+            MockitoAnnotations.initMocks(this);
+        } else {
+            mSession = ExtendedMockito.mockitoSession()
+                    .initMocks(this)
+                    .mockStatic(ProfileHelper.class, withSettings().lenient())
+                    .startMocking();
 
-        ExtendedMockito.when(ProfileHelper.getInstance(mContext)).thenReturn(mProfileHelper);
-      }
+            ExtendedMockito.when(ProfileHelper.getInstance(mContext)).thenReturn(mProfileHelper);
+        }
     }
 
     @After

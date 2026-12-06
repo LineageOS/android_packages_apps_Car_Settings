@@ -46,6 +46,7 @@ import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.common.SeekBarPreference;
 import com.android.car.settings.enterprise.ActionDisabledByAdminDialogFragment;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
@@ -58,6 +59,9 @@ import org.mockito.MockitoSession;
 import org.mockito.quality.Strictness;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "InvalidUseOfMatchersException in setUp")
 public final class BrightnessLevelPreferenceControllerMockTest {
     private static final String TEST_RESTRICTION =
             android.os.UserManager.DISALLOW_CONFIG_BRIGHTNESS;

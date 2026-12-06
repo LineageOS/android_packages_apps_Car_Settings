@@ -104,4 +104,16 @@ final class DeviceAdminStringProviderImpl implements DeviceAdminStringProvider {
         throw new UnsupportedOperationException(
                 "disabled_by_policy_content_biometric_parental_consent not used on automotive");
     }
+
+    @Override
+    public String getDisabledByOtherUserSupervisionTitle() {
+        throw new UnsupportedOperationException(
+                "disabled_by_policy_title_add_user_supervision not used on automotive");
+    }
+
+    @Override
+    public String getDisabledByOtherUserSupervisionContent() {
+        throw new UnsupportedOperationException(
+                "disabled_by_policy_content_add_user_supervision not used on automotive");
+    }
 }

@@ -27,6 +27,7 @@ import android.os.SystemProperties;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.rule.ActivityTestRule;
 
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
 import org.junit.After;
@@ -39,6 +40,9 @@ import org.mockito.MockitoSession;
 
 /** Unit test for {@link RegulatoryInfoDisplayActivity}. */
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve .system.RegulatoryInfoDisplayActivity")
 public class RegulatoryInfoDisplayActivityTest {
 
     private RegulatoryInfoDisplayActivity mActivity;

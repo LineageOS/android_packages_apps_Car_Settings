@@ -16,16 +16,11 @@
 
 package com.android.car.settings.testutils;
 
-import androidx.fragment.app.Fragment;
-
 import com.android.car.settings.common.SubSettingsActivity;
 
 /**
  * Example SubSettingsActivity class used for Testing secondary pane behavior.
  */
 public class TestSubSettingsActivity extends SubSettingsActivity {
-    @Override
-    protected Fragment getInitialFragment() {
-        return null;
-    }
+    // Override {@link #getActivityIntent} to test {@link #getInitialFragment}
 }

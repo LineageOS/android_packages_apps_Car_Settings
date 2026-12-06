@@ -38,9 +38,7 @@ import static org.mockito.Mockito.when;
 
 import android.app.admin.DeviceAdminInfo;
 import android.content.ComponentName;
-import android.os.UserManager;
-
-import com.android.dx.mockito.inline.extended.ExtendedMockito;
+import android.provider.Settings.Global;
 
 import org.junit.Test;
 
@@ -84,8 +82,7 @@ public final class EnterpriseUtilsTest extends BaseEnterpriseTestCase {
 
     @Test
     public void testIsDemoUser_notDemoMode_notDemoUser() {
-        ExtendedMockito.doReturn(false)
-                .when(() -> UserManager.isDeviceInDemoMode(mSpiedContext));
+        Global.putInt(mSpiedContext.getContentResolver(), Global.DEVICE_DEMO_MODE, 0);
         when(mUm.isDemoUser()).thenReturn(false);
 
         assertThat(isDemoUser(mSpiedContext)).isFalse();
@@ -93,8 +90,7 @@ public final class EnterpriseUtilsTest extends BaseEnterpriseTestCase {
 
     @Test
     public void testIsDemoUser_notDemoMode_demoUser() {
-        ExtendedMockito.doReturn(false)
-                .when(() -> UserManager.isDeviceInDemoMode(mSpiedContext));
+        Global.putInt(mSpiedContext.getContentResolver(), Global.DEVICE_DEMO_MODE, 0);
         when(mUm.isDemoUser()).thenReturn(true);
 
         assertThat(isDemoUser(mSpiedContext)).isFalse();
@@ -102,8 +98,7 @@ public final class EnterpriseUtilsTest extends BaseEnterpriseTestCase {
 
     @Test
     public void testIsDemoUser_demoMode_notDemoUser() {
-        ExtendedMockito.doReturn(false)
-                .when(() -> UserManager.isDeviceInDemoMode(mSpiedContext));
+        Global.putInt(mSpiedContext.getContentResolver(), Global.DEVICE_DEMO_MODE, 1);
         when(mUm.isDemoUser()).thenReturn(false);
 
         assertThat(isDemoUser(mSpiedContext)).isFalse();
@@ -111,8 +106,7 @@ public final class EnterpriseUtilsTest extends BaseEnterpriseTestCase {
 
     @Test
     public void testIsDemoUser_demoMode_demoUser() {
-        ExtendedMockito.doReturn(true)
-                .when(() -> UserManager.isDeviceInDemoMode(mSpiedContext));
+        Global.putInt(mSpiedContext.getContentResolver(), Global.DEVICE_DEMO_MODE, 1);
         when(mUm.isDemoUser()).thenReturn(true);
 
         assertThat(isDemoUser(mSpiedContext)).isTrue();

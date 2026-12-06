@@ -15,21 +15,19 @@
  */
 package com.android.car.settings.enterprise;
 
-import static android.car.test.mocks.AndroidMockitoHelper.syncCallOnMainThread;
-
 import static com.google.common.truth.Truth.assertWithMessage;
 
 import androidx.fragment.app.Fragment;
+import androidx.test.annotation.UiThreadTest;
 
 import org.junit.Test;
 
 public final class EnterprisePrivacySettingsActivityTest extends BaseEnterpriseTestCase {
 
     @Test
+    @UiThreadTest
     public void testGetFragment() throws Exception {
-        Fragment fragment = syncCallOnMainThread(() ->
-                // EnterprisePrivacySettingsActivity must be created in the main thread
-                new EnterprisePrivacySettingsActivity().getInitialFragment());
+        Fragment fragment = new EnterprisePrivacySettingsActivity().getInitialFragment();
         assertWithMessage("initial fragment class").that(fragment)
                 .isInstanceOf(EnterprisePrivacySettingsFragment.class);
     }

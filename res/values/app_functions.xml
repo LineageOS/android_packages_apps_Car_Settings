@@ -15,6 +15,18 @@
   limitations under the License.
 -->
 <resources>
+    <!-- SetDeviceState -->
+    <string name="set_device_state_current_value_unknown" translatable="false">
+        Unknown value</string>
+
+    <string name="set_device_state_controller_not_found" translatable="false">
+        Controller not found for key: %1$s. Make sure to query the metadata first and use the
+        correct key.
+    </string>
+    <string name="set_device_state_controller_read_ony" translatable="false">
+        A controller was found for key: %1$s but it is read only and can\'t change the value.
+    </string>
+    <!-- invisible_screen_fragment -->
     <string name="invisible_screen_id" translatable="false">Invisible Screen</string>
     <string name="invisible_screen_hint" translatable="false">
         This screen includes important information about the state of the car, like its driving
@@ -37,4 +49,15 @@
     <string name="invisible_screen_driving_state_parked" translatable="false">PARKED</string>
 
 
+    <!-- display_settings_fragment -->
+    <string name="display_settings_screen_id" translatable="false">Display Settings</string>
+    <string name="display_settings_screen_hint" translatable="false">
+        This screen shows display properties such as brightness and theme.
+    </string>
+    <string name="display_settings_screen_intent" translatable="false">
+        intent:#Intent;action=android.settings.DISPLAY_SETTINGS;end
+    </string>
+
+    <string name="display_settings_screen_brightness_name" translatable="false">Brightness</string>
+    <string name="display_settings_screen_brightness_key" translatable="false">brightness_level</string>
 </resources>

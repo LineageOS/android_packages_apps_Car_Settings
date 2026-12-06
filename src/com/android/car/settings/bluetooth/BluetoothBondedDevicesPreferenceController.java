@@ -35,13 +35,11 @@ import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.MultiActionPreference;
 import com.android.car.settings.common.ToggleButtonActionItem;
 import com.android.car.settings.enterprise.EnterpriseUtils;
-import com.android.settingslib.bluetooth.A2dpProfile;
 import com.android.settingslib.bluetooth.BluetoothDeviceFilter;
 import com.android.settingslib.bluetooth.CachedBluetoothDevice;
 import com.android.settingslib.bluetooth.LocalBluetoothManager;
 import com.android.settingslib.bluetooth.LocalBluetoothProfile;
 
-import java.util.List;
 import java.util.Set;
 
 /**
@@ -113,10 +111,6 @@ public class BluetoothBondedDevicesPreferenceController extends
         ToggleButtonActionItem phoneItem = pref.getActionItem(PHONE_BUTTON);
         ToggleButtonActionItem mediaItem = pref.getActionItem(MEDIA_BUTTON);
 
-        bluetoothItem.setVisible(true);
-        phoneItem.setVisible(!isA2dpDevice(cachedDevice));
-        mediaItem.setVisible(!isA2dpDevice(cachedDevice));
-
         bluetoothItem.setContentDescription(getContext(),
                 R.string.bluetooth_bonded_bluetooth_toggle_content_description);
         phoneItem.setContentDescription(getContext(),
@@ -173,16 +167,17 @@ public class BluetoothBondedDevicesPreferenceController extends
         mShowDeviceDetails = !mHasUxRestriction;
     }
 
-    private void toggleBluetoothConnectivity(boolean connect, CachedBluetoothDevice cachedDevice) {
-        if (connect) {
-            cachedDevice.connect();
-        } else if (cachedDevice.isConnected()) {
-            cachedDevice.disconnect();
-        }
-    }
-
     private void setButtonsCheckedAndListeners(BluetoothDevicePreference preference) {
         CachedBluetoothDevice cachedDevice = preference.getCachedDevice();
+
+        boolean phoneSupported = BluetoothUtils.supportsPhoneCalls(cachedDevice);
+        boolean mediaSupported = BluetoothUtils.supportsMediaAudioSink(cachedDevice);
+        boolean isConnected = cachedDevice.isConnected();
+
+        // Setup button visibility (always show all 3 action items for column alignment)
+        preference.getActionItem(BLUETOOTH_BUTTON).setVisible(true);
+        preference.getActionItem(PHONE_BUTTON).setVisible(true);
+        preference.getActionItem(MEDIA_BUTTON).setVisible(true);
 
         // If device is currently attempting to connect/disconnect, disable further actions
         if (cachedDevice.isBusy()) {
@@ -194,20 +189,7 @@ public class BluetoothBondedDevicesPreferenceController extends
             return;
         }
 
-        LocalBluetoothProfile phoneProfile = null;
-        LocalBluetoothProfile mediaProfile = null;
-        for (LocalBluetoothProfile profile : cachedDevice.getProfiles()) {
-            if (profile.getProfileId() == BluetoothProfile.HEADSET_CLIENT) {
-                phoneProfile = profile;
-            } else if (profile.getProfileId() == BluetoothProfile.A2DP_SINK) {
-                mediaProfile = profile;
-            }
-        }
-        LocalBluetoothProfile finalPhoneProfile = phoneProfile;
-        LocalBluetoothProfile finalMediaProfile = mediaProfile;
-        boolean isConnected = cachedDevice.isConnected();
-
-        // Setup up bluetooth button
+        // Setup bluetooth button
         updateBluetoothActionItemAvailability(preference);
         ToggleButtonActionItem bluetoothItem = preference.getActionItem(BLUETOOTH_BUTTON);
         bluetoothItem.setChecked(isConnected);
@@ -216,27 +198,22 @@ public class BluetoothBondedDevicesPreferenceController extends
                     if (cachedDevice.isBusy()) {
                         return;
                     }
-                    // If trying to connect and both phone and media are disabled, connecting will
-                    // always fail. In this case force both profiles on.
-                    if (isChecked && finalPhoneProfile != null && finalMediaProfile != null
-                            && !finalPhoneProfile.isEnabled(cachedDevice.getDevice())
-                            && !finalMediaProfile.isEnabled(cachedDevice.getDevice())) {
-                        finalPhoneProfile.setEnabled(cachedDevice.getDevice(), true);
-                        finalMediaProfile.setEnabled(cachedDevice.getDevice(), true);
+                    if (isChecked) {
+                        BluetoothUtils.connectDevice(cachedDevice);
+                    } else if (cachedDevice.isConnected()) {
+                        cachedDevice.disconnect();
                     }
-                    toggleBluetoothConnectivity(isChecked, cachedDevice);
                 });
 
-        if (isA2dpDevice(cachedDevice)) {
-            return;
-        }
-
-        if (phoneProfile == null || !isConnected || mHasUxRestriction) {
+        // Setup phone button
+        ToggleButtonActionItem phoneItem = preference.getActionItem(PHONE_BUTTON);
+        LocalBluetoothProfile phoneProfile = BluetoothUtils.getProfile(cachedDevice,
+                BluetoothProfile.HEADSET_CLIENT);
+        if (!phoneSupported || phoneProfile == null || !isConnected || mHasUxRestriction) {
             // Disable phone button
             updatePhoneActionItemAvailability(preference, /* isAvailable= */ false);
         } else {
             // Enable phone button
-            ToggleButtonActionItem phoneItem = preference.getActionItem(PHONE_BUTTON);
             updatePhoneActionItemAvailability(preference, /* isAvailable= */ true);
             boolean phoneEnabled = phoneProfile.isEnabled(cachedDevice.getDevice());
 
@@ -246,16 +223,19 @@ public class BluetoothBondedDevicesPreferenceController extends
                                 DISALLOW_CONFIG_BLUETOOTH));
             }
             phoneItem.setOnClickListener(isChecked ->
-                    finalPhoneProfile.setEnabled(cachedDevice.getDevice(), isChecked));
+                    phoneProfile.setEnabled(cachedDevice.getDevice(), isChecked));
             phoneItem.setChecked(phoneEnabled);
         }
 
-        if (mediaProfile == null || !isConnected || mHasUxRestriction) {
+        // Setup media button
+        ToggleButtonActionItem mediaItem = preference.getActionItem(MEDIA_BUTTON);
+        LocalBluetoothProfile mediaProfile = BluetoothUtils.getProfile(cachedDevice,
+                BluetoothProfile.A2DP_SINK);
+        if (!mediaSupported || mediaProfile == null || !isConnected || mHasUxRestriction) {
             // Disable media button
             updateMediaActionItemAvailability(preference, /* isAvailable= */ false);
         } else {
             // Enable media button
-            ToggleButtonActionItem mediaItem = preference.getActionItem(MEDIA_BUTTON);
             updateMediaActionItemAvailability(preference, /* isAvailable= */ true);
             boolean mediaEnabled = mediaProfile.isEnabled(cachedDevice.getDevice());
 
@@ -265,7 +245,7 @@ public class BluetoothBondedDevicesPreferenceController extends
                                 DISALLOW_CONFIG_BLUETOOTH));
             }
             mediaItem.setOnClickListener(isChecked ->
-                    finalMediaProfile.setEnabled(cachedDevice.getDevice(), isChecked));
+                    mediaProfile.setEnabled(cachedDevice.getDevice(), isChecked));
             mediaItem.setChecked(mediaEnabled);
         }
     }
@@ -306,20 +286,18 @@ public class BluetoothBondedDevicesPreferenceController extends
     private void disableAllActionItems(BluetoothDevicePreference preference) {
         // Run on main thread because recyclerview may still be computing layout
         getContext().getMainExecutor().execute(() -> {
-            preference.getActionItem(BLUETOOTH_BUTTON).setEnabled(false);
-            preference.getActionItem(PHONE_BUTTON).setEnabled(false);
-            preference.getActionItem(MEDIA_BUTTON).setEnabled(false);
-        });
-    }
+            ToggleButtonActionItem bluetoothItem = preference.getActionItem(BLUETOOTH_BUTTON);
+            bluetoothItem.setEnabled(false);
+            bluetoothItem.setDrawable(getContext(), R.drawable.ic_bluetooth_button);
 
-    private boolean isA2dpDevice(CachedBluetoothDevice bluetoothDevice) {
-        List<LocalBluetoothProfile> profileList =  bluetoothDevice.getProfiles();
-        for (LocalBluetoothProfile profile : profileList) {
-            if (profile instanceof A2dpProfile) {
-                return true;
-            }
-        }
-        return false;
+            ToggleButtonActionItem phoneItem = preference.getActionItem(PHONE_BUTTON);
+            phoneItem.setEnabled(false);
+            phoneItem.setDrawable(getContext(), R.drawable.ic_bluetooth_phone_unavailable);
+
+            ToggleButtonActionItem mediaItem = preference.getActionItem(MEDIA_BUTTON);
+            mediaItem.setEnabled(false);
+            mediaItem.setDrawable(getContext(), R.drawable.ic_bluetooth_media_unavailable);
+        });
     }
 
     private boolean hasDisallowConfigRestriction() {

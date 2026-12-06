@@ -35,6 +35,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.After;
 import org.junit.Before;
@@ -46,6 +47,9 @@ import org.mockito.MockitoSession;
 import org.mockito.quality.Strictness;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "java.lang.Integer cannot be cast to class android.location.LocationManager")
 public class LocationStateSwitchOuterPreferenceControllerTest {
     private Context mContext = spy(ApplicationProvider.getApplicationContext());
     private LocationStateSwitchOuterPreferenceController mPreferenceController;

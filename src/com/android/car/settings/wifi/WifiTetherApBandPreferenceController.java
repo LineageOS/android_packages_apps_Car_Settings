@@ -46,7 +46,7 @@ public class WifiTetherApBandPreferenceController extends
 
     /** Wi-Fi hotspot dual band for 2.4GHz and 5GHz. */
     @VisibleForTesting
-    static final int[] DUAL_BANDS = new int[] {
+    static final int[] DUAL_BANDS = {
             BAND_2GHZ,
             BAND_2GHZ_5GHZ };
 

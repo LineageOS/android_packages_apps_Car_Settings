@@ -70,7 +70,8 @@ public class BluetoothNamePreferenceController extends BluetoothPreferenceContro
     @Override
     protected void updateState(Preference preference) {
         preference.setSelectable(!getUserManager().hasUserRestriction(DISALLOW_CONFIG_BLUETOOTH));
-        preference.setSummary(BluetoothAdapter.getDefaultAdapter().getName());
+        BluetoothAdapter adapter = BluetoothUtils.getAdapter(getContext());
+        preference.setSummary(adapter != null ? adapter.getName() : null);
     }
 
     @Override

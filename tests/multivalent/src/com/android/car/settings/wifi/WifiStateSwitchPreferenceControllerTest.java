@@ -46,8 +46,10 @@ import com.android.car.settings.common.ColoredSwitchPreference;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.enterprise.ActionDisabledByAdminDialogFragment;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.testutils.EnterpriseTestUtils;
 import com.android.car.settings.testutils.TestLifecycleOwner;
+import com.android.car.settings.wifi.togglestate.WifiStateSwitchPreference;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -81,24 +83,30 @@ public class WifiStateSwitchPreferenceControllerTest {
     public void setUp() {
         MockitoAnnotations.initMocks(this);
 
+        when(mContext.getPackageManager()).thenReturn(mMockPackageManager);
+        when(mContext.getSystemService(WifiManager.class)).thenReturn(mMockWifiManager);
+        when(mContext.getSystemService(UserManager.class)).thenReturn(mMockUserManager);
+        when(mFragmentController.getSettingsLifecycle()).thenReturn(mMockLifecycle);
+
         mLifecycleOwner = new TestLifecycleOwner();
         mCarUxRestrictions = new CarUxRestrictions.Builder(/* reqOpt= */ true,
                 CarUxRestrictions.UX_RESTRICTIONS_BASELINE, /* timestamp= */ 0).build();
         mSwitchPreference = new ColoredSwitchPreference(mContext);
         mPreferenceController = new WifiStateSwitchPreferenceController(mContext,
-                /* preferenceKey= */ "key", mFragmentController, mCarUxRestrictions);
+                /* preferenceKey= */ "wifi_state_switch", mFragmentController, mCarUxRestrictions) {
+            @Override
+            public ExportedPreference createExportedPreference() {
+                return new WifiStateSwitchPreference(mContext, getPreferenceKey());
+            }
+        };
         PreferenceControllerTestUtil.assignPreference(mPreferenceController, mSwitchPreference);
-
-        when(mContext.getPackageManager()).thenReturn(mMockPackageManager);
-        when(mContext.getSystemService(WifiManager.class)).thenReturn(mMockWifiManager);
-        when(mContext.getSystemService(UserManager.class)).thenReturn(mMockUserManager);
-        when(mFragmentController.getSettingsLifecycle()).thenReturn(mMockLifecycle);
     }
 
     @Test
     public void onWifiStateChanged_disabled_setsSwitchUnchecked() {
         initializePreference(/* checked= */ true, /* enabled= */ true);
-        mPreferenceController.onWifiStateChanged(WifiManager.WIFI_STATE_DISABLED);
+        when(mMockWifiManager.getWifiState()).thenReturn(WifiManager.WIFI_STATE_DISABLED);
+        mPreferenceController.refreshUi();
 
         assertThat(mSwitchPreference.isChecked()).isFalse();
     }
@@ -106,7 +114,8 @@ public class WifiStateSwitchPreferenceControllerTest {
     @Test
     public void onWifiStateChanged_enabled_setsSwitchChecked() {
         initializePreference(/* checked= */ false, /* enabled= */ true);
-        mPreferenceController.onWifiStateChanged(WifiManager.WIFI_STATE_ENABLED);
+        when(mMockWifiManager.getWifiState()).thenReturn(WifiManager.WIFI_STATE_ENABLED);
+        mPreferenceController.refreshUi();
 
         assertThat(mSwitchPreference.isChecked()).isTrue();
     }
@@ -114,7 +123,8 @@ public class WifiStateSwitchPreferenceControllerTest {
     @Test
     public void onWifiStateChanged_enabling_setsSwitchChecked() {
         initializePreference(/* checked= */ false, /* enabled= */ true);
-        mPreferenceController.onWifiStateChanged(WifiManager.WIFI_STATE_ENABLING);
+        when(mMockWifiManager.getWifiState()).thenReturn(WifiManager.WIFI_STATE_ENABLING);
+        mPreferenceController.refreshUi();
 
         assertThat(mSwitchPreference.isChecked()).isTrue();
     }
@@ -293,6 +303,8 @@ public class WifiStateSwitchPreferenceControllerTest {
 
     private void initializePreference(boolean checked, boolean enabled) {
         when(mMockPackageManager.hasSystemFeature(PackageManager.FEATURE_WIFI)).thenReturn(true);
+        when(mMockWifiManager.getWifiState()).thenReturn(
+                enabled ? WifiManager.WIFI_STATE_ENABLED : WifiManager.WIFI_STATE_DISABLED);
         when(mMockWifiManager.isWifiEnabled()).thenReturn(enabled);
         mSwitchPreference.setChecked(checked);
         mSwitchPreference.setEnabled(enabled);

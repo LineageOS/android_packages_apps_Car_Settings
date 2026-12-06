@@ -133,7 +133,8 @@ public class ChooseLockPinPasswordFragment extends BaseFragment {
         Bundle args = getArguments();
         if (args != null) {
             mIsPin = args.getBoolean(EXTRA_IS_PIN);
-            mExistingCredential = args.getParcelable(PasswordHelper.EXTRA_CURRENT_SCREEN_LOCK);
+            mExistingCredential = args.getParcelable(PasswordHelper.EXTRA_CURRENT_SCREEN_LOCK,
+                    LockscreenCredential.class);
             if (mExistingCredential != null) {
                 mExistingCredential = mExistingCredential.duplicate();
             }
@@ -143,7 +144,8 @@ public class ChooseLockPinPasswordFragment extends BaseFragment {
 
         if (savedInstanceState != null) {
             mUiStage = Stage.values()[savedInstanceState.getInt(STATE_UI_STAGE)];
-            mFirstEntry = savedInstanceState.getParcelable(STATE_FIRST_ENTRY);
+            mFirstEntry = savedInstanceState.getParcelable(STATE_FIRST_ENTRY,
+                    LockscreenCredential.class);
         }
 
         mPrimaryButton = new MenuItem.Builder(getContext())

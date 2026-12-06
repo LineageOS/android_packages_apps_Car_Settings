@@ -63,7 +63,7 @@ public class ChooseNewAdminFragment extends SettingsFragment {
     public void onAttach(Context context) {
         super.onAttach(context);
         UserInfo adminInfo = requireNonNull(getArguments()).getParcelable(
-                Intent.EXTRA_USER);
+                Intent.EXTRA_USER, UserInfo.class);
         use(ChooseNewAdminPreferenceController.class, R.string.pk_choose_new_admin).setAdminInfo(
                 adminInfo);
     }

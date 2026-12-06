@@ -41,6 +41,7 @@ import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.Logger;
 import com.android.car.settings.common.PreferenceController;
 import com.android.internal.widget.LockPatternUtils;
+import com.android.internal.widget.LockscreenCredential;
 
 /**
  * Business logic for the choose lock type preference. This preference will launch a
@@ -123,7 +124,8 @@ public class ChooseLockTypePreferenceController extends PreferenceController<Pre
         }
         if (data != null) {
             bundle.putParcelable(PasswordHelper.EXTRA_CURRENT_SCREEN_LOCK,
-                    data.getParcelableExtra(PasswordHelper.EXTRA_CURRENT_SCREEN_LOCK));
+                    data.getParcelableExtra(PasswordHelper.EXTRA_CURRENT_SCREEN_LOCK,
+                            LockscreenCredential.class));
             bundle.putInt(PasswordHelper.EXTRA_CURRENT_PASSWORD_QUALITY,
                     data.getIntExtra(PasswordHelper.EXTRA_CURRENT_PASSWORD_QUALITY, -1));
         }

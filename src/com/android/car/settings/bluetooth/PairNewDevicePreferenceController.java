@@ -131,9 +131,12 @@ public class PairNewDevicePreferenceController extends PreferenceController<Pref
 
     @Override
     protected void updateState(Preference preference) {
-        preference.setSummary(
-                BluetoothAdapter.getDefaultAdapter().isEnabled() ? "" : getContext().getString(
-                        R.string.bluetooth_pair_new_device_summary));
+        BluetoothAdapter adapter = BluetoothUtils.getAdapter(getContext());
+        if (adapter != null) {
+            preference.setSummary(
+                    adapter.isEnabled() ? "" : getContext().getString(
+                            R.string.bluetooth_pair_new_device_summary));
+        }
     }
 
     /**
@@ -145,10 +148,12 @@ public class PairNewDevicePreferenceController extends PreferenceController<Pref
 
     @Override
     protected boolean handlePreferenceClicked(Preference preference) {
-        // Enable the adapter if it is not on (user is notified via summary message).
-        BluetoothAdapter.getDefaultAdapter().enable();
-
         Context context = getContext();
+        // Enable the adapter if it is not on (user is notified via summary message).
+        BluetoothAdapter adapter = BluetoothUtils.getAdapter(context);
+        if (adapter != null) {
+            adapter.enable();
+        }
 
         if (!context.getResources().getBoolean(
                 R.bool.config_use_custom_pair_device_flow)) {

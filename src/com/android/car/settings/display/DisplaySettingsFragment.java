@@ -15,12 +15,14 @@
  */
 package com.android.car.settings.display;
 
+import android.content.Context;
 import android.provider.Settings;
 
 import androidx.annotation.XmlRes;
 
 import com.android.car.settings.R;
-import com.android.car.settings.common.SettingsFragment;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreenFragment;
 import com.android.car.settings.search.CarBaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
@@ -28,7 +30,14 @@ import com.android.settingslib.search.SearchIndexable;
  * Preference fragment to host Display related preferences.
  */
 @SearchIndexable
-public class DisplaySettingsFragment extends SettingsFragment {
+public class DisplaySettingsFragment extends PreferenceScreenFragment {
+
+    private static final String TAG = "DisplaySettingsFragment";
+
+    @Override
+    protected PreferenceScreen createScreen(Context context) {
+        return new DisplaySettingsScreen(context);
+    }
 
     @Override
     @XmlRes

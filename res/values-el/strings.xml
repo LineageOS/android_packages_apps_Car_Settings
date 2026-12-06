@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"Το όχημά σας θα αποσυνδεθεί από τη συσκευή <xliff:g id="DEVICE_NAME">%1$s</xliff:g>."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"Διεύθυνση Bluetooth οχήματος: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"Διεύθυνση Bluetooth συσκευής: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"Η διεύθυνση MAC της συσκευής Bluetooth."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"\'Όνομα οχήματος"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"Μετονομασία αυτού του οχήματος"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"Μετονομασία συσκευής"</string>
@@ -228,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Ρυθμίσεις ροής ήχου"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"Κωδικός QR ροής ήχου"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Σαρώστε τον κωδικό QR για σύνδεση"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"Για να ακούσουν τη ροή ήχου, τα άλλα άτομα μπορούν να συνδέσουν συμβατά ακουστικά στη συσκευή Android που διαθέτουν. Στη συνέχεια, θα μπορούν να σαρώσουν αυτόν τον κωδικό QR."</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"Για να ακούσουν τη ροή <xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g>, τα άλλα άτομα μπορούν να συνδέσουν συμβατά ακουστικά στη συσκευή Android που διαθέτουν. Στη συνέχεια, θα μπορούν να σαρώσουν αυτόν τον κωδικό QR."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"Κωδικός πρόσβασης: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"Όνομα"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"Καταχωρίστε όνομα ροής"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"Κωδικός πρόσβασης"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"Εισαγωγή κωδικού πρόσβασης"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"Βελτίωση συμβατότητας"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"Βοηθά ορισμένες συσκευές να συνδεθούν, όπως τα βοηθήματα ακοής, μειώνοντας την ποιότητα του ήχου"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"Απενεργοποιήστε την κοινή χρήση ήχου για να αλλάξετε τις ρυθμίσεις"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Αίτημα σύζευξης Bluetooth"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Σύζευξη και σύνδεση"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Κωδικός σύζευξης Bluetooth"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Τηλέφωνο"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Μέσα"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Τηλεφωνικές κλήσεις"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Ήχος μέσων"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Πρόσβαση στο διαδίκτυο"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Εναλλαγή προφίλ τηλεφωνικών κλήσεων"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Εναλλαγή προφίλ ήχου μέσων"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"Εναλλαγή προφίλ πρόσβασης στο διαδίκτυο"</string>
     <string name="language_settings" msgid="2079258598337245546">"Γλώσσες"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Γλώσσες και εισαγωγή"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Μορφή αρίθμησης"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Προεπιλογή"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Λατινικά"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Αραβικά"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Προτεινόμενες"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Όλες οι γλώσσες"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Πληκτρολόγιο"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"Ένταση ήχου πλοήγησης"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"Ήχος κλήσης"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"Ειδοποίηση"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"Ηχεία αυτοκινήτου"</string>
+    <string name="media_title" msgid="7646236384411562311">"Ήχος"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"Πολυμέσα"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"Ορισμός έντασης ήχου για μουσική και βίντεο"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"Ξυπνητήρι"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Έλεγχος Wi-Fi"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Ο έλεγχος Wi-Fi επιτρέπει σε μια εφαρμογή να ενεργοποιεί ή να απενεργοποιεί το Wi-Fi, να κάνει σάρωση για δίκτυα Wi-Fi και να συνδέεται σε αυτά, να προσθέτει ή να καταργεί δίκτυα ή να ξεκινά τοπικά σημεία πρόσβασης Wi-Fi."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"Περισσότερα"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"Αυτοματισμός οθόνης"</string>
     <string name="location_settings_title" msgid="901334356682423679">"Τοποθεσία"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Χρήση τοποθεσίας"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Χρησιμοποιήστε την τοποθεσία του αυτοκινήτου σας με οποιαδήποτε εφαρμογή έχετε καθορίσει."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Εφαρμογές ενημέρωσης και ψυχαγωγίας"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"Εφαρμογές ενημέρωσης και ψυχαγωγίας"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Να επιτρέπεται στις εφαρμογές να έχουν πρόσβαση στην τοποθεσία σας"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Αν απενεργοποιήσετε αυτήν τη επιλογή, θα καταργηθεί η πρόσβαση στην τοποθεσία για όλες τις εφαρμογές, εκτός από αυτές που απαιτούνται για υποβοήθηση οδηγού"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Αν απενεργοποιήσετε αυτήν τη επιλογή, οι εφαρμογές υποβοήθησης οδηγού που βασίζονται στις πληροφορίες τοποθεσίας θα απενεργοποιηθούν"</string>
@@ -508,7 +531,7 @@
     <string name="hardware_info" msgid="3973165746261507658">"Μοντέλο και εξοπλισμός"</string>
     <string name="hardware_info_summary" msgid="8262576443254075921">"Μοντέλο: <xliff:g id="MODEL">%1$s</xliff:g>"</string>
     <string name="baseband_version" msgid="2370088062235041897">"Έκδοση βασικού φάσματος"</string>
-    <string name="kernel_version" msgid="7327212934187011508">"Έκδοση Kernel"</string>
+    <string name="kernel_version" msgid="7327212934187011508">"Έκδοση πυρήνα"</string>
     <string name="build_number" msgid="3997326631001009102">"Αριθμός έκδοσης"</string>
     <string name="bluetooth_mac_address" msgid="7641425947941688072">"Διεύθυνση Bluetooth"</string>
     <string name="device_info_not_available" msgid="2095601973977376655">"Μη διαθέσιμο"</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Πολιτική"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Ο κατασκευαστής του αυτοκινήτου ενδέχεται να εξακολουθεί να έχει πρόσβαση στην κάμερα του αυτοκινήτου σας"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Εφαρμογές ενημέρωσης και ψυχαγωγίας"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Επιτρέψτε στις εφαρμογές ενημέρωσης και ψυχαγωγίας να τραβούν φωτογραφίες και να εγγράφουν βίντεο"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Επιτρέπεται"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"Να επιτρέπεται πάντα"</string>
@@ -736,7 +760,7 @@
     <string name="lockscreen_retry_button_text" msgid="5314212350698701242">"Επανάληψη"</string>
     <string name="lockscreen_skip_button_text" msgid="3755748786396198091">"Παράβλεψη"</string>
     <string name="set_screen_lock" msgid="5239317292691332780">"Ορισμός κλειδώματος οθόνης"</string>
-    <string name="lockscreen_choose_your_pin" msgid="1645229555410061526">"Επιλέξτε αριθμό PIN"</string>
+    <string name="lockscreen_choose_your_pin" msgid="1645229555410061526">"Επιλέξτε PIN"</string>
     <string name="lockscreen_choose_your_password" msgid="4487577710136014069">"Επιλέξτε τον κωδικό πρόσβασής σας"</string>
     <string name="current_screen_lock" msgid="637651611145979587">"Τρέχουσα οθόνη κλειδώματος"</string>
     <string name="choose_lock_pattern_message" msgid="6242765203541309524">"Για λόγους ασφαλείας, ορίστε ένα μοτίβο"</string>
@@ -981,13 +1005,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"Δείτε τα προγράμματα"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"Τα διαδικτυακά προγράμματα έληξαν"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Δείτε τα προγράμματα"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Τέλος"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Το όχημά σας δεν υποστηρίζει αυτή τη λειτουργία"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"Κλείσιμο"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Εφαρμογή"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"Δημιουργία"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Ρυθμίσεις λόγου διαστάσεων"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"Θα γίνει επανεκκίνηση της εφαρμογής μόλις αλλάξετε τον λόγο διαστάσεων. Μπορεί να χάσετε τις μη αποθηκευμένες αλλαγές. Ορισμένες εφαρμογές μπορεί να μην έχουν βελτιστοποιηθεί για συγκεκριμένους λόγους διαστάσεων."</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"Θα γίνει επανεκκίνηση της εφαρμογής μόλις αλλάξετε τον λόγο διαστάσεων. Μπορεί να χάσετε τις μη αποθηκευμένες αλλαγές. Ορισμένες εφαρμογές μπορεί να μην έχουν βελτιστοποιηθεί για συγκεκριμένους λόγους διαστάσεων ή να μην τους υποστηρίζουν."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Προεπιλογή εφαρμογής"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Πλήρης οθόνη"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Μισή οθόνη"</string>
@@ -1002,4 +1025,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Να δημιουργηθεί το γραφικό στοιχείο και να επιτρέπεται η πρόσβαση;"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Αφού δημιουργήσετε το γραφικό στοιχείο <xliff:g id="WIDGET_LABEL">%2$s</xliff:g>, το <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> θα μπορεί να αποκτά πρόσβαση σε οτιδήποτε προβάλλεται."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Να επιτρέπεται πάντα στο <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> η δημιουργία γραφικών στοιχείων και η πρόσβαση στα δεδομένα"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"Κατάργηση όλων"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"Επιτρέπεται"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"Δεν επιτρέπεται"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"Ερώτηση κάθε φορά"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"Η εφαρμογή <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> μπορεί να βλέπει και να αλληλεπιδρά με το περιεχόμενο οθόνης των εφαρμογών που έχετε επιτρέψει να σας βοηθούν να ολοκληρώνετε εργασίες."</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"Όταν η εφαρμογή <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ορίζεται ως ο προεπιλεγμένος ψηφιακός βοηθός σας, μπορεί να βλέπει και να αλληλεπιδρά με το περιεχόμενο οθόνης των εφαρμογών που έχετε επιτρέψει, για να σας βοηθά να ολοκληρώνετε εργασίες."</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"Ορίστε την <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ως βοηθό για χρήση του αυτοματισμού οθόνης"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"Αυτές οι ρυθμίσεις θα ισχύουν όταν η εφαρμογή <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> έχει οριστεί ως ο προεπιλεγμένος ψηφιακός βοηθός"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"Όταν καταργείτε μια εφαρμογή σε αυτή την οθόνη, η εφαρμογή <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> ενδέχεται να εξακολουθεί να αλληλεπιδρά με εφαρμογές που είναι συνδεδεμένες με την εφαρμογή <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> με άλλους τρόπους."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Μόνο η εφαρμογή που έχετε ορίσει ως προεπιλεγμένο ψηφιακό βοηθό μπορεί να χρησιμοποιήσει τον αυτοματισμό οθόνης."</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Εφαρμογές που έχετε επιτρέψει"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"Δεν έχετε επιτρέψει ακόμη στην εφαρμογή <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> να χρησιμοποιεί τον αυτοματισμό οθόνης με οποιαδήποτε εφαρμογή"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Όταν μια εφαρμογή ορίζεται ως ο προεπιλεγμένος ψηφιακός βοηθός σας, μπορεί να βλέπει και να αλληλεπιδρά με το περιεχόμενο οθόνης των εφαρμογών που έχετε επιτρέψει, για να σας βοηθά να ολοκληρώνετε εργασίες."</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"Όταν μια εφαρμογή ορίζεται ως ο προεπιλεγμένος ψηφιακός βοηθός σας, μπορεί να βλέπει και να αλληλεπιδρά με την εφαρμογή <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>, για να σας βοηθά να ολοκληρώνετε εργασίες."</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"Δεν έχετε εφαρμογές που μπορούν να χρησιμοποιήσουν τον αυτοματισμό οθόνης με την εφαρμογή <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"Δεν έχετε εφαρμογές που μπορούν να χρησιμοποιήσουν τον αυτοματισμό οθόνης"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"Δεν υπάρχουν εφαρμογές που να επιτρέπονται πάντα"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 εφαρμογή που επιτρέπεται πάντα}other{# εφαρμογές που επιτρέπονται πάντα}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Προεπιλεγμένος ψηφιακός βοηθός"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Άλλοι ψηφιακοί βοηθοί"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Ψηφιακοί βοηθοί"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"Οι εφαρμογές καταργήθηκαν"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"Ερώτηση κάθε φορά"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"Να επιτρέπεται στους ψηφιακούς βοηθούς να βλέπουν και να αλληλεπιδρούν με το περιεχόμενο στην οθόνη, ώστε να μπορούν να σας βοηθήσουν να ολοκληρώνετε εργασίες"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"Δεν υπάρχουν ψηφιακοί βοηθοί"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 ψηφιακός βοηθός}other{# ψηφιακοί βοηθοί}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"Να επιτρέπεται πάντα"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"Να μην επιτρέπεται"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"Χρήση αυτοματισμού οθόνης στην εφαρμογή <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"Να επιτρέπεται στην εφαρμογή <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> να βλέπει και να αλληλεπιδρά με την εφαρμογή <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"Ακόμα και αν επιλέξετε &lt;b&gt;Να γίνεται ερώτηση κάθε φορά&lt;/b&gt; ή &lt;b&gt;Να μην επιτρέπεται&lt;/b&gt;, η εφαρμογή <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ενδέχεται να εξακολουθεί να μπορεί να αλληλεπιδρά με την εφαρμογή <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> με άλλους τρόπους."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

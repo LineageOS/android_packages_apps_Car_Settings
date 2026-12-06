@@ -77,6 +77,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="attr" name="profileSwitcherCurrentProfileColor"/>
       <item type="attr" name="profileSwitcherNameTextAppearance"/>
       <item type="attr" name="progress"/>
+      <item type="attr" name="screenType"/>
       <item type="attr" name="searchable"/>
       <item type="attr" name="showChevron"/>
       <item type="attr" name="suggestionsCornerRadius"/>
@@ -120,6 +121,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="color" name="brightness_thumb_outer_ring_color"/>
       <item type="color" name="car_grey_400_with_disable"/>
       <item type="color" name="colored_two_action_switch_preference_warning_text_color"/>
+      <item type="color" name="computer_control_double_icon_background_color"/>
       <item type="color" name="config_progress_background_tint"/>
       <item type="color" name="ic_launcher_settings_background"/>
       <item type="color" name="ic_toolbar_settings_background"/>
@@ -188,6 +190,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="dimen" name="aspect_ratio_dialog_width"/>
       <item type="dimen" name="aspect_ratio_icon_height"/>
       <item type="dimen" name="aspect_ratio_icon_width"/>
+      <item type="dimen" name="audio_sharing_qr_icon_extra_margin_left"/>
       <item type="dimen" name="block_by_admin_icon_padding"/>
       <item type="dimen" name="bluetooth_audio_streaming_qr_code_size"/>
       <item type="dimen" name="bluetooth_bonded_device_border_width"/>
@@ -291,7 +294,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="dimen" name="top_level_menu_width"/>
       <item type="dimen" name="top_level_preference_min_height"/>
       <item type="dimen" name="top_level_preference_title_margin_horizontal"/>
-      <item type="dimen" name="top_level_recyclerview_margin_right"/>
+      <item type="dimen" name="top_level_recyclerview_margin_horizontal"/>
       <item type="dimen" name="touch_target_size"/>
       <item type="dimen" name="two_action_preference_divider_width"/>
       <item type="dimen" name="usage_bytes_picker_edit_text_min_width"/>
@@ -323,6 +326,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="drawable" name="car_ic_phone_volume_mute"/>
       <item type="drawable" name="collapsible_seekbar_preference_background"/>
       <item type="drawable" name="color_progress_bar"/>
+      <item type="drawable" name="computer_control_consent_icon_background"/>
       <item type="drawable" name="ic_add"/>
       <item type="drawable" name="ic_app_aspect_ratio_16_9"/>
       <item type="drawable" name="ic_app_aspect_ratio_3_2"/>
@@ -361,6 +365,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="drawable" name="ic_corp_icon"/>
       <item type="drawable" name="ic_date_time"/>
       <item type="drawable" name="ic_delete"/>
+      <item type="drawable" name="ic_directions_car"/>
       <item type="drawable" name="ic_edit"/>
       <item type="drawable" name="ic_find_device_disabled"/>
       <item type="drawable" name="ic_find_device_enabled"/>
@@ -398,7 +403,6 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="drawable" name="ic_qc_restricted_wifi_signal_2"/>
       <item type="drawable" name="ic_qc_restricted_wifi_signal_3"/>
       <item type="drawable" name="ic_qc_restricted_wifi_signal_4"/>
-      <item type="drawable" name="ic_qc_speaker_group"/>
       <item type="drawable" name="ic_qc_ui_mode_auto"/>
       <item type="drawable" name="ic_qc_ui_mode_day"/>
       <item type="drawable" name="ic_qc_ui_mode_night"/>
@@ -482,7 +486,10 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="drawable" name="user_disclaimer_action_button_background"/>
       <item type="drawable" name="wifi_signal"/>
       <item type="id" name="action_text"/>
+      <item type="id" name="agent_app_icon"/>
+      <item type="id" name="agent_app_label"/>
       <item type="id" name="alphanumeric_pin"/>
+      <item type="id" name="audio_sharing_password"/>
       <item type="id" name="audio_sharing_qr_code"/>
       <item type="id" name="bottomDivider"/>
       <item type="id" name="button1"/>
@@ -514,6 +521,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="id" name="colored_preference_second_action_container"/>
       <item type="id" name="colored_preference_secondary_action"/>
       <item type="id" name="colored_preference_secondary_action_concrete"/>
+      <item type="id" name="content_heading"/>
       <item type="id" name="current_profile_frame"/>
       <item type="id" name="cycle_reset_day_of_month"/>
       <item type="id" name="data_usage_edit_text"/>
@@ -535,7 +543,6 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="id" name="guideline_start"/>
       <item type="id" name="guideline_top"/>
       <item type="id" name="hint_text"/>
-      <item type="id" name="homepage_activity_wrapper"/>
       <item type="id" name="hotspot_qr_code"/>
       <item type="id" name="hotspot_qr_code_instruction"/>
       <item type="id" name="hotspot_qr_code_password"/>
@@ -588,10 +595,12 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="id" name="settings_content_focus_area"/>
       <item type="id" name="settings_focus_parking_view"/>
       <item type="id" name="settings_recycler_view"/>
+      <item type="id" name="sub_heading"/>
       <item type="id" name="subtitle_text"/>
       <item type="id" name="summary"/>
       <item type="id" name="summary_container"/>
       <item type="id" name="switch_widget"/>
+      <item type="id" name="target_app_icon"/>
       <item type="id" name="text"/>
       <item type="id" name="time_picker"/>
       <item type="id" name="title"/>
@@ -600,7 +609,6 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="id" name="toolbar_menu_item_1"/>
       <item type="id" name="topDivider"/>
       <item type="id" name="top_level_divider"/>
-      <item type="id" name="top_level_menu_container"/>
       <item type="id" name="top_level_recycler_view"/>
       <item type="id" name="up_arrow_container"/>
       <item type="id" name="vertical_guideline"/>
@@ -648,6 +656,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="layout" name="choose_lock_pin"/>
       <item type="layout" name="collapsible_seekbar_preference"/>
       <item type="layout" name="colored_two_action_switch_preference"/>
+      <item type="layout" name="computer_control_consent_details_header"/>
       <item type="layout" name="confirm_lock_password"/>
       <item type="layout" name="confirm_lock_pattern"/>
       <item type="layout" name="confirm_lock_pin"/>
@@ -661,7 +670,6 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="layout" name="edit_profile_name_fragment"/>
       <item type="layout" name="entity_header_preference"/>
       <item type="layout" name="fallback_home_finishing_boot"/>
-      <item type="layout" name="homepage_activity"/>
       <item type="layout" name="logical_preference_group"/>
       <item type="layout" name="multi_action_preference"/>
       <item type="layout" name="multi_action_preference_toggle_button"/>
@@ -805,7 +813,6 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="assistant_and_voice_use_text_from_screen_summary"/>
       <item type="string" name="assistant_and_voice_use_text_from_screen_title"/>
       <item type="string" name="assistant_security_warning"/>
-      <item type="string" name="audio_route_dialog_neutral_button_text"/>
       <item type="string" name="audio_route_preference_available_to_join"/>
       <item type="string" name="audio_route_preference_connecting_broadcast"/>
       <item type="string" name="audio_route_preference_connecting_device"/>
@@ -819,7 +826,15 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="audio_route_selector_title"/>
       <item type="string" name="audio_route_selector_toast"/>
       <item type="string" name="audio_sharing_active_media_devices"/>
+      <item type="string" name="audio_sharing_stream_compatibility_description"/>
+      <item type="string" name="audio_sharing_stream_compatibility_disabled_description"/>
+      <item type="string" name="audio_sharing_stream_compatibility_title"/>
+      <item type="string" name="audio_sharing_stream_name_hint"/>
+      <item type="string" name="audio_sharing_stream_name_title"/>
+      <item type="string" name="audio_sharing_stream_password_hint"/>
+      <item type="string" name="audio_sharing_stream_password_title"/>
       <item type="string" name="audio_stream_qr_code_description"/>
+      <item type="string" name="audio_stream_qr_code_password"/>
       <item type="string" name="audio_stream_settings_category_title"/>
       <item type="string" name="audio_streaming_title"/>
       <item type="string" name="auto_brightness_summary"/>
@@ -853,7 +868,9 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="bluetooth_bonded_bluetooth_toggle_content_description"/>
       <item type="string" name="bluetooth_bonded_media_toggle_content_description"/>
       <item type="string" name="bluetooth_bonded_phone_toggle_content_description"/>
+      <item type="string" name="bluetooth_connection_state_content_description"/>
       <item type="string" name="bluetooth_device"/>
+      <item type="string" name="bluetooth_device_address_purpose"/>
       <item type="string" name="bluetooth_device_connected_toast"/>
       <item type="string" name="bluetooth_device_context_pair_connect"/>
       <item type="string" name="bluetooth_device_disconnected_toast"/>
@@ -881,6 +898,12 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="bluetooth_pin_values_hint"/>
       <item type="string" name="bluetooth_pin_values_hint_16_digits"/>
       <item type="string" name="bluetooth_previously_connected"/>
+      <item type="string" name="bluetooth_profile_internet_access"/>
+      <item type="string" name="bluetooth_profile_internet_access_content_description"/>
+      <item type="string" name="bluetooth_profile_media_audio"/>
+      <item type="string" name="bluetooth_profile_media_audio_content_description"/>
+      <item type="string" name="bluetooth_profile_phone_calls"/>
+      <item type="string" name="bluetooth_profile_phone_calls_content_description"/>
       <item type="string" name="bluetooth_profiles"/>
       <item type="string" name="bluetooth_rename_button"/>
       <item type="string" name="bluetooth_rename_device"/>
@@ -941,6 +964,38 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="choose_new_admin_label"/>
       <item type="string" name="choose_new_admin_message"/>
       <item type="string" name="choose_new_admin_title"/>
+      <item type="string" name="computer_control_automation_agent_list_empty_title"/>
+      <item type="string" name="computer_control_automation_agent_list_header"/>
+      <item type="string" name="computer_control_automation_agent_list_of_target_empty_title"/>
+      <item type="string" name="computer_control_automation_agents_allowed"/>
+      <item type="string" name="computer_control_automation_always_allow"/>
+      <item type="string" name="computer_control_automation_apps_allowed"/>
+      <item type="string" name="computer_control_automation_ask_every_time"/>
+      <item type="string" name="computer_control_automation_automatable_all_apps_removed"/>
+      <item type="string" name="computer_control_automation_automatable_app_list_header"/>
+      <item type="string" name="computer_control_automation_banner_to_change_assistant_text"/>
+      <item type="string" name="computer_control_automation_banner_to_change_assistant_title"/>
+      <item type="string" name="computer_control_automation_default_digital_assistant"/>
+      <item type="string" name="computer_control_automation_digital_assistants"/>
+      <item type="string" name="computer_control_automation_dont_allow"/>
+      <item type="string" name="computer_control_automation_footer_requirement"/>
+      <item type="string" name="computer_control_automation_footer_summary"/>
+      <item type="string" name="computer_control_automation_no_agents_allowed"/>
+      <item type="string" name="computer_control_automation_no_apps_allowed"/>
+      <item type="string" name="computer_control_automation_other_digital_assistants"/>
+      <item type="string" name="computer_control_automation_page_summary"/>
+      <item type="string" name="computer_control_automation_page_title"/>
+      <item type="string" name="computer_control_automation_sub_heading"/>
+      <item type="string" name="computer_control_automation_sub_heading_non_default_assistant"/>
+      <item type="string" name="computer_control_automation_target_app_content_heading"/>
+      <item type="string" name="computer_control_automation_target_app_footer_summary"/>
+      <item type="string" name="computer_control_automation_target_app_sub_heading"/>
+      <item type="string" name="computer_control_automation_target_list_header"/>
+      <item type="string" name="computer_control_automation_target_list_of_agent_empty_title"/>
+      <item type="string" name="computer_control_consent_allowed"/>
+      <item type="string" name="computer_control_consent_ask"/>
+      <item type="string" name="computer_control_consent_not_allowed"/>
+      <item type="string" name="computer_control_remove_all_title"/>
       <item type="string" name="computing_size"/>
       <item type="string" name="condition_night_display_title"/>
       <item type="string" name="config_default_screen_reader"/>
@@ -1070,6 +1125,11 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="display_density_set_error"/>
       <item type="string" name="display_night_mode_summary"/>
       <item type="string" name="display_settings"/>
+      <item type="string" name="display_settings_screen_brightness_key"/>
+      <item type="string" name="display_settings_screen_brightness_name"/>
+      <item type="string" name="display_settings_screen_hint"/>
+      <item type="string" name="display_settings_screen_id"/>
+      <item type="string" name="display_settings_screen_intent"/>
       <item type="string" name="do_not_allow"/>
       <item type="string" name="domain_url_section_title"/>
       <item type="string" name="domain_urls_summary_none"/>
@@ -1236,6 +1296,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="location_adas_app_info_summary"/>
       <item type="string" name="location_adas_apps_list_title"/>
       <item type="string" name="location_driver_assistance_privacy_policy_button_text"/>
+      <item type="string" name="location_infotainment_apps_list_title"/>
       <item type="string" name="location_infotainment_apps_toggle_summary"/>
       <item type="string" name="location_infotainment_apps_toggle_title"/>
       <item type="string" name="location_no_recent_access"/>
@@ -1305,6 +1366,8 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="manage_keyboard"/>
       <item type="string" name="manage_other_profiles_button_text"/>
       <item type="string" name="manual"/>
+      <item type="string" name="media_car_speakers"/>
+      <item type="string" name="media_title"/>
       <item type="string" name="media_volume_summary"/>
       <item type="string" name="media_volume_title"/>
       <item type="string" name="memory_calculating_size"/>
@@ -1385,6 +1448,9 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="notifications_recently_sent"/>
       <item type="string" name="number_of_device_admins"/>
       <item type="string" name="number_of_device_admins_none"/>
+      <item type="string" name="numbering_format_arab"/>
+      <item type="string" name="numbering_format_default"/>
+      <item type="string" name="numbering_format_latn"/>
       <item type="string" name="okay"/>
       <item type="string" name="one"/>
       <item type="string" name="opening_links_add_links_summary"/>
@@ -1404,7 +1470,12 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="permission_grant_in_use"/>
       <item type="string" name="permission_grant_never"/>
       <item type="string" name="permissions_label"/>
+      <item type="string" name="pk_computer_control_consent_details_category"/>
+      <item type="string" name="pk_computer_control_consent_details_footer"/>
+      <item type="string" name="pk_computer_control_consent_details_header"/>
+      <item type="string" name="pk_computer_control_special_access_agent_list"/>
       <item type="string" name="power_component_disabled"/>
+      <item type="string" name="preference_group_empty_title"/>
       <item type="string" name="premium_sms_access_description"/>
       <item type="string" name="premium_sms_access_title"/>
       <item type="string" name="prioritize_app_performance_dialog_action_off"/>
@@ -1419,12 +1490,14 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="profiles_and_accounts_settings_title"/>
       <item type="string" name="profiles_list_title"/>
       <item type="string" name="progress_scanning"/>
+      <item type="string" name="psk_computer_control_consent_details"/>
       <item type="string" name="qc_bluetooth_off_devices_info"/>
       <item type="string" name="qc_bluetooth_on_no_devices_info"/>
       <item type="string" name="qc_display_brightness"/>
       <item type="string" name="qc_ui_mode_title"/>
       <item type="string" name="really_remove_account_message"/>
       <item type="string" name="really_remove_account_title"/>
+      <item type="string" name="regional_numbering_format_title"/>
       <item type="string" name="regulatory_info_text"/>
       <item type="string" name="regulatory_labels"/>
       <item type="string" name="remove_account_error_title"/>
@@ -1491,6 +1564,9 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="string" name="security_unlock_profile_summary"/>
       <item type="string" name="set_data_limit"/>
       <item type="string" name="set_data_warning"/>
+      <item type="string" name="set_device_state_controller_not_found"/>
+      <item type="string" name="set_device_state_controller_read_ony"/>
+      <item type="string" name="set_device_state_current_value_unknown"/>
       <item type="string" name="set_screen_lock"/>
       <item type="string" name="settings_label"/>
       <item type="string" name="settings_license_activity_loading"/>
@@ -1821,6 +1897,7 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="xml" name="alarms_and_reminders_fragment"/>
       <item type="xml" name="app_aspect_ratio_fragment"/>
       <item type="xml" name="app_data_usage_fragment"/>
+      <item type="xml" name="app_metadata"/>
       <item type="xml" name="app_specific_data_usage_fragment"/>
       <item type="xml" name="app_storage_settings_details_fragment"/>
       <item type="xml" name="application_details_fragment"/>
@@ -1844,9 +1921,12 @@ REGENERATE USING packages/apps/Car/libs/tools/rro/generate-overlayable.py
       <item type="xml" name="choose_account_fragment"/>
       <item type="xml" name="choose_lock_type_fragment"/>
       <item type="xml" name="choose_new_admin_fragment"/>
+      <item type="xml" name="computer_control_agent_fragment"/>
+      <item type="xml" name="computer_control_consent_details"/>
+      <item type="xml" name="computer_control_special_access_fragment"/>
+      <item type="xml" name="computer_control_target_fragment"/>
       <item type="xml" name="data_usage_set_threshold_fragment"/>
       <item type="xml" name="data_warning_and_limit_fragment"/>
-      <item type="xml" name="datetime_settings_fragment"/>
       <item type="xml" name="datetime_settings_fragment_v2"/>
       <item type="xml" name="default_autofill_picker_fragment"/>
       <item type="xml" name="default_voice_input_picker_fragment"/>

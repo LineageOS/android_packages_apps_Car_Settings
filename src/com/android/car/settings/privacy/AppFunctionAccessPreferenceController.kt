@@ -16,7 +16,7 @@
 
 package com.android.car.settings.privacy
 
-import android.app.appfunctions.AppFunctionManager
+import android.app.AppInteractionManager
 import android.car.drivingstate.CarUxRestrictions
 import android.content.Context
 import android.content.Intent
@@ -27,33 +27,33 @@ import com.android.car.settings.common.Logger
 import com.android.car.settings.common.PreferenceController
 
 /**
- * Controller for a preference that links to the top-level App Function Access settings screen.
+ * Controller for a preference that links to the top-level App Interaction Access settings screen.
  *
  * This screen is intended to display a list of all available agent applications, allowing users
  * to manage their permissions from a central location.
  *
  * This preference is only visible if the necessary feature flags are enabled and the
- * [AppFunctionManager] service is available on the system.
+ * [AppInteractionManager] service is available on the system.
  *
  * @param context The context for accessing system services and launching activities.
  * @param preferenceKey The key of the preference this controller manages.
  * @param fragmentController The controller for the parent fragment.
  * @param uxRestrictions Determines if the preference is actionable based on driving state.
- * @param appFunctionManager The system service used to determine availability.
+ * @param appInteractionManager The system service used to determine availability.
  */
 open class AppFunctionAccessPreferenceController @JvmOverloads constructor(
     context: Context,
     preferenceKey: String,
     fragmentController: FragmentController,
     uxRestrictions: CarUxRestrictions,
-    private val appFunctionManager: AppFunctionManager? =
-        context.getSystemService(AppFunctionManager::class.java)
+    private val appInteractionManager: AppInteractionManager? =
+        context.getSystemService(AppInteractionManager::class.java)
 ) : PreferenceController<Preference>(context, preferenceKey, fragmentController, uxRestrictions) {
 
     override fun getPreferenceType(): Class<Preference> = Preference::class.java
 
     override fun getDefaultAvailabilityStatus(): Int {
-        return if (appFunctionManager != null && featureFlagsEnabled()) {
+        return if (appInteractionManager != null && featureFlagsEnabled()) {
             AVAILABLE
         } else {
             CONDITIONALLY_UNAVAILABLE
@@ -62,7 +62,7 @@ open class AppFunctionAccessPreferenceController @JvmOverloads constructor(
 
     override fun handlePreferenceClicked(preference: Preference?): Boolean {
         val targetPackage = context.packageManager.permissionControllerPackageName
-        val intent = Intent(AppFunctionManager.ACTION_MANAGE_APP_FUNCTION_ACCESS)
+        val intent = Intent(AppInteractionManager.ACTION_MANAGE_APP_INTERACTION_ACCESS)
             .setPackage(targetPackage)
         LOG.d("Starting manage app function page in: $targetPackage")
         context.startActivity(intent)
@@ -70,7 +70,7 @@ open class AppFunctionAccessPreferenceController @JvmOverloads constructor(
     }
 
     private fun featureFlagsEnabled(): Boolean {
-        return android.permission.flags.Flags.appFunctionAccessUiEnabled() &&
+        return android.permission.flags.Flags.appInteractionAccessControlEnabled() &&
                 Flags.appFunctionAccessPermissionsUi()
     }
 

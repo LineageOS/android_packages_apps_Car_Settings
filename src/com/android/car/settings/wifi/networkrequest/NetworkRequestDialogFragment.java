@@ -36,6 +36,7 @@ import android.os.HandlerExecutor;
 import android.os.HandlerThread;
 import android.os.Looper;
 import android.os.Message;
+import android.os.Process;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -134,7 +135,7 @@ public class NetworkRequestDialogFragment extends ObservableDialogFragment imple
 
         mWorkerThread = new HandlerThread(
                 TAG + "{" + Integer.toHexString(System.identityHashCode(this)) + "}",
-                android.os.Process.THREAD_PRIORITY_BACKGROUND);
+                Process.THREAD_PRIORITY_BACKGROUND);
         mWorkerThread.start();
         mWifiPickerTracker = WifiUtil.createWifiPickerTracker(getLifecycle(),
                 getContext(), new Handler(Looper.getMainLooper()), mWorkerThread.getThreadHandler(),
@@ -429,7 +430,7 @@ public class NetworkRequestDialogFragment extends ObservableDialogFragment imple
     @Override
     public void onMatch(List<ScanResult> scanResults) {
         // Shouldn't need to renew cached list, since input result is empty.
-        if (scanResults != null && scanResults.size() > 0) {
+        if (scanResults != null && !scanResults.isEmpty()) {
             mHandler.removeMessages(MESSAGE_STOP_SCAN_WIFI_LIST);
             renewWifiEntryList(scanResults);
 
@@ -443,8 +444,6 @@ public class NetworkRequestDialogFragment extends ObservableDialogFragment imple
         if (mFilterWifiTracker == null) {
             return;
         }
-
-        // TODO(b/119846365): Checks if we could escalate the converting effort.
         // Updates keys of scanResults into FilterWifiTracker for updating matched WifiEntries.
         if (scanResults != null) {
             mFilterWifiTracker.updateKeys(scanResults);

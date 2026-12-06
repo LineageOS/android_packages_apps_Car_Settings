@@ -50,6 +50,7 @@ public final class DeviceAdminAddPoliciesPreferenceControllerTest extends
 
     @Before
     public void setController() {
+        mockHasDeviceAdminFeature();
         mController = new DeviceAdminAddPoliciesPreferenceController(mSpiedContext,
                 mPreferenceKey, mFragmentController, mUxRestrictions);
         mController.setDeviceAdmin(mDefaultDeviceAdminInfo);

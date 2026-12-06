@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"Вашето возило е исклучено од <xliff:g id="DEVICE_NAME">%1$s</xliff:g>."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"Адреса на Bluetooth на возилото: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"Адреса на Bluetooth на уредот: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"MAC-адресата на уредот со Bluetooth."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"Име на возилото"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"Преименувајте го возилово"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"Преименувајте го уредот"</string>
@@ -228,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Поставки за аудиостримот"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"QR-код на аудиостримот"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Скенирајте го QR-кодот за да се поврзете"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"За слушање на аудиостримот, други луѓе може да поврзат компатибилни слушалки на нивниот уред со Android. Потоа може да го скенираат QR-кодов."</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"За слушање на <xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g>, други луѓе може да поврзат компатибилни слушалки со нивниот уред со Android. Потоа може да го скенираат QR-кодов."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"Лозинка: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"Име"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"Внесете име на стримот"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"Лозинка"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"Внесете лозинка"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"Подобрувај ја компатибилноста"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"Им помага на некои уреди, како слушните помагала, да се поврзат, така што го намалува квалитетот на звукот"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"Исклучете го споделувањето аудио за да ги промените поставките"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Барање за спарување преку Bluetooth"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Спари и поврзи"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Код за спарување преку Bluetooth"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Телефон"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Аудиовизуелни содржини"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Телефонски повици"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Аудио на аудиовизуелни содржини"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Пристап на интернет"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Вклучување/исклучување на профилот за телефонски повици"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Вклучување/исклучување на профилот за аудио на аудиовизуелни содржини"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"Вклучување/исклучување на профилот за пристап на интернет"</string>
     <string name="language_settings" msgid="2079258598337245546">"Јазици"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Јазици и внесување"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Формат на нумерирање"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"стандарден"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"латиничен"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"арапски"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Предложен"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Сите јазици"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Тастатура"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"Јачина на звук на навигацијата"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"Мелодија"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"Известување"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"Звучници за автомобил"</string>
+    <string name="media_title" msgid="7646236384411562311">"Звук"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"Аудиовиз. содржини"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"Постави јачина на звук за музика и видеа"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"Аларм"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Контрола на Wi-Fi"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Контролата на Wi-Fi дозволува апликацијава да вклучува или исклучува Wi-Fi, да скенира и да се поврзува на Wi-Fi мрежи, да додава или отстранува мрежи или да стартува локална точка на пристап."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"Повеќе"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"Автоматизација на екранот"</string>
     <string name="location_settings_title" msgid="901334356682423679">"Локација"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Користи ја локацијата"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Користете ја локацијата на вашиот автомобил со секоја апликација што сте ја навеле."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Апликации за информации и забава"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"Апликации за информации и забава"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Дозволете апликациите да имаат пристап до вашата локација"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Ако го исклучите ова, ќе се отстрани пристапот до локацијата за сите апликации, освен за оние што се потребни за помош за возачи"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Ако го исклучите ова, апликациите за помош за возачи што зависат од податоците за локација ќе бидат оневозможени"</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Политика"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Производителот на вашиот автомобил можеби сѐ уште има пристап до камерата на автомобилот"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Апликации за информации и забава"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Дозволете им на апликациите за информации и забава да снимаат фотографии и видеа"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Дозволено"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"Цело време"</string>
@@ -774,7 +798,7 @@
     <string name="lockpassword_clear_label" msgid="6363680971025188064">"Исчисти"</string>
     <string name="lockpassword_cancel_label" msgid="5791237697404166450">"Откажи"</string>
     <string name="lockpassword_confirm_label" msgid="5918463281546146953">"Потврди"</string>
-    <string name="choose_lock_password_hints" msgid="3903696950202491593">"Мора да содржи најмалку 4 знаци"</string>
+    <string name="choose_lock_password_hints" msgid="3903696950202491593">"Мора да содржи најмалку 4 знака"</string>
     <string name="locktype_unavailable" msgid="2678317466336249126">"Овој тип на брава е недостапен."</string>
     <string name="lockpassword_pin_contains_non_digits" msgid="3044526271686839923">"Мора да содржи само цифри од 0 до 9."</string>
     <string name="lockpassword_pin_recently_used" msgid="7901918311213276207">"Администраторот на уредот не дозволува користење на неодамнешен PIN"</string>
@@ -981,13 +1005,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"Погледнете ги пакетите"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"Вашите интернет-пакети се истечени"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Погледнете ги пакетите"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Готово"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Вашето возило не ја поддржува функцијава"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"Затвори"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Примени"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"Создај"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Поставки за сооднос"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"Апликацијата ќе се рестартира кога ќе го промените соодносот. Може да ги изгубите незачуваните промени. Некои апликации може да не се оптимизирани за одредени соодноси."</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"Апликацијата ќе се рестартира кога ќе го промените соодносот. Може да ги изгубите незачуваните промени. Некои апликации може да не се оптимизирани за или не поддржуваат одредени соодноси."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Стандардно за апликацијата"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Цел екран"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Половина екран"</string>
@@ -1002,4 +1025,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Да се создаде виџет и да се дозволи пристап?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Откако ќе создадете виџет за <xliff:g id="WIDGET_LABEL">%2$s</xliff:g>, <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> ќе може да пристапува до сѐ што се прикажува."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Секогаш дозволувај ѝ на апликацијата <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> да создава виџети и да пристапува до нивните податоци"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"Отстрани ги сите"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"Дозволено"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"Не е дозволено"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"Прашувај секогаш"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> може да ги гледа и да воспоставува интеракција со содржините на екранот на апликациите што сте ги дозволиле за да ви помага да ги завршувате задачите."</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"Кога <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> е поставен како ваш стандарден дигитален помошник, може да ги гледа и да воспоставува интеракција со содржините на екранот на апликациите што сте ги дозволиле за да ви помага да ги завршувате задачите."</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"Поставете ја <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> за помошник за да користите автом. на екранот"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"Поставкиве ќе важат кога <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ќе ви биде стандарден дигитален помошник"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"Кога ќе отстраните апликација на екранов, апликацијата <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> сепак ќе може да воспоставува интеракција на други начини со апликациите што се поврзани со <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Само апликацијата што сте ја поставиле како стандарден дигитален помошник може да користи автоматизација на екранот."</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Апликации што сте ги дозволиле"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"Сѐ уште не сте дозволиле <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> да користи автоматизација на екранот со која било апликација"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Кога некоја апликација е поставена како ваш стандарден дигитален помошник, може да ги гледа и да стапува во интеракција со содржините на екранот на апликациите што сте ги дозволиле за да ви помага да ги завршувате задачите."</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"Кога некоја апликација е поставена како ваш стандарден дигитален помошник, може да ја гледа и да воспоставува интеракција со <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> за да ви помага да ги завршувате задачите."</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"Немате апликации што може да користат автоматизација на екранот со <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"Немате апликации што може да користат автоматизација на екранот"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"Нема апликации што се секогаш дозволени"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 апликација е секогаш дозволена}one{# апликација се секогаш дозволени}other{# апликации се секогаш дозволени}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Стандарден дигитален помошник"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Други дигитални помошници"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Дигитални помошници"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"Апликациите се отстранети"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"Прашувај секогаш"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"Дозволете им на дигиталните помошници да ги гледаат и да стапуваат во интеракција со содржините на екранот за да ви помагаат да ги завршувате задачите"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"Нема дигитални помошници"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 дигитален помошник}one{# дигитален помошник}other{# дигитални помошници}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"Секогаш дозволувај"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"Не дозволувај"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"Користење автоматизација на екранот на <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"Дозволете ѝ на апликацијата <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> да ги гледа и да стапува во интеракција со <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"Дури и ако изберете &lt;b&gt;Прашувај секогаш&lt;/b&gt; или &lt;b&gt;Не дозволувај&lt;/b&gt;, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> можеби сѐ уште ќе може да стапува во интеракција со <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> на други начини."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

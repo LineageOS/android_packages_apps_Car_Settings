@@ -15,8 +15,6 @@
  */
 package com.android.car.settings.enterprise;
 
-import static android.car.test.mocks.AndroidMockitoHelper.syncCallOnMainThread;
-
 import static com.google.common.truth.Truth.assertWithMessage;
 
 import android.content.res.XmlResourceParser;
@@ -36,7 +34,7 @@ public final class EnterpriseSetDefaultAppsListFragmentTest extends BaseEnterpri
 
     @Before
     public void setFragment() throws Exception {
-        mFragment = syncCallOnMainThread(() -> new EnterpriseSetDefaultAppsListFragment());
+        mFragment = new EnterpriseSetDefaultAppsListFragment();
     }
 
     @Test

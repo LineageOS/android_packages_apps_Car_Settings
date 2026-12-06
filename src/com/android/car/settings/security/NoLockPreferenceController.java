@@ -36,7 +36,7 @@ import com.android.internal.widget.LockscreenCredential;
 public class NoLockPreferenceController extends LockTypeBasePreferenceController {
 
     private static final int[] ALLOWED_PASSWORD_QUALITIES =
-            new int[]{DevicePolicyManager.PASSWORD_QUALITY_UNSPECIFIED};
+            {DevicePolicyManager.PASSWORD_QUALITY_UNSPECIFIED};
 
     private final LockPatternUtils mLockPatternUtils;
 
@@ -96,11 +96,6 @@ public class NoLockPreferenceController extends LockTypeBasePreferenceController
     @Override
     protected int[] allowedPasswordQualities() {
         return ALLOWED_PASSWORD_QUALITIES;
-    }
-
-    @Override
-    protected boolean isSecureLockType() {
-        return false;
     }
 
     @Override

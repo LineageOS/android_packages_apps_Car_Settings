@@ -16,17 +16,21 @@
 
 package com.android.car.settings.activityembedding;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Rect;
 import android.provider.Settings;
 
+import androidx.window.WindowSdkExtensions;
 import androidx.window.embedding.ActivityFilter;
 import androidx.window.embedding.ActivityRule;
 import androidx.window.embedding.EmbeddingAspectRatio;
 import androidx.window.embedding.RuleController;
 import androidx.window.embedding.SplitAttributes;
+import androidx.window.embedding.SplitController;
 import androidx.window.embedding.SplitPairFilter;
 import androidx.window.embedding.SplitPairRule;
 import androidx.window.embedding.SplitPlaceholderRule;
@@ -60,6 +64,8 @@ public class ActivityEmbeddingRulesController {
     private static final ComponentName COMPONENT_NAME_WILDCARD = new ComponentName(
             /* pkg */ "*", /* cls */ "*");
 
+    private static boolean sRulesRegistered = false;
+
     public ActivityEmbeddingRulesController(Context context) {
         mContext = context;
         mRuleController = RuleController.getInstance(mContext);
@@ -86,8 +92,7 @@ public class ActivityEmbeddingRulesController {
         filters.add(new SplitPairFilter(primaryComponent, secondaryComponent,
                 secondaryIntentAction));
         SplitAttributes attributes = new SplitAttributes.Builder()
-                .setSplitType(SplitAttributes.SplitType.ratio(
-                        ActivityEmbeddingUtils.getSplitRatio(context)))
+                .setSplitType(getValidSplitType(context))
                 .setLayoutDirection(SplitAttributes.LayoutDirection.LOCALE)
                 .build();
         SplitPairRule splitPairRule = new SplitPairRule.Builder(filters)
@@ -103,6 +108,22 @@ public class ActivityEmbeddingRulesController {
                 .build();
         RuleController.getInstance(context).addRule(splitPairRule);
     }
+
+    /**
+     * Gets a valid split type based on the split ratio defined in the resources.
+     * If the split ratio is invalid (not strictly between 0.0 and 1.0), it falls back to
+     * SPLIT_TYPE_EXPAND.
+     */
+    private static SplitAttributes.SplitType getValidSplitType(Context context) {
+        float splitRatio = ActivityEmbeddingUtils.getSplitRatio(context);
+        if (splitRatio > 0.0f && splitRatio < 1.0f) {
+            return SplitAttributes.SplitType.ratio(splitRatio);
+        }
+        LOG.w("Invalid split ratio from RRO: " + splitRatio
+                + ". Falling back to expandContainers.");
+        return SplitAttributes.SplitType.SPLIT_TYPE_EXPAND;
+    }
+
     /**
      * Registers a new dual pane split rule for all instances of Homepage Activity.
      */
@@ -140,6 +161,10 @@ public class ActivityEmbeddingRulesController {
      * Set up all embedding rules.
      */
     public void initActivityEmbeddingRules() {
+        if (sRulesRegistered) {
+            LOG.d("Rules already registered, skipping.");
+            return;
+        }
         if (!ActivityEmbeddingUtils.isEmbeddingActivityEnabled(mContext)) {
             LOG.d("Embedding is not enabled for Settings.");
             return;
@@ -148,6 +173,9 @@ public class ActivityEmbeddingRulesController {
         registerDefaultAlwaysExpandRules();
         registerHomepagePlaceholderRule();
         registerSubSettingsActivityPairRule();
+        registerSplitAttributesCalculator();
+        sRulesRegistered = true;
+        LOG.d("Rules registered successfully.");
     }
 
     private void registerDefaultAlwaysExpandRules() {
@@ -182,8 +210,7 @@ public class ActivityEmbeddingRulesController {
 
         final Intent startUpIntent = ActivityEmbeddingUtils.getPlaceholderIntent(mContext);
         SplitAttributes attributes = new SplitAttributes.Builder()
-                .setSplitType(SplitAttributes.SplitType.ratio(
-                        ActivityEmbeddingUtils.getSplitRatio(mContext)))
+                .setSplitType(getValidSplitType(mContext))
                 .build();
         final SplitPlaceholderRule placeholderRule = new SplitPlaceholderRule.Builder(
                 activityFilters, startUpIntent)
@@ -208,6 +235,38 @@ public class ActivityEmbeddingRulesController {
                 /* secondaryComponent= */ getComponentName(mContext, SubSettingsActivity.class),
                 /* secondaryIntentAction= */ null,
                 /* clearTop= */ true);
+    }
+
+    @SuppressLint("RequiresWindowSdk")
+    private void registerSplitAttributesCalculator() {
+        if (WindowSdkExtensions.getInstance().getExtensionVersion() < 2) {
+            LOG.d("Window SDK extension version < 2, skipping calculator.");
+            return;
+        }
+
+        Context appContext = mContext.getApplicationContext();
+        SplitController.getInstance(appContext).setSplitAttributesCalculator(params -> {
+            if (!params.areDefaultConstraintsSatisfied()) {
+                return new SplitAttributes.Builder()
+                        .setSplitType(SplitAttributes.SplitType.SPLIT_TYPE_EXPAND)
+                        .build();
+            }
+
+            Rect bounds = params.getParentWindowMetrics().getBounds();
+            float splitRatio = ActivityEmbeddingUtils.getSplitRatio(appContext, bounds.width());
+
+            // If left pane requirement exceeds 50% of the screen, default to single-pane (expand)
+            if (splitRatio > 0.5f || splitRatio <= 0.0f) {
+                return new SplitAttributes.Builder()
+                        .setSplitType(SplitAttributes.SplitType.SPLIT_TYPE_EXPAND)
+                        .build();
+            }
+
+            return new SplitAttributes.Builder()
+                    .setSplitType(SplitAttributes.SplitType.ratio(splitRatio))
+                    .build();
+        });
+        LOG.d("Split attributes calculator registered.");
     }
 
     private static ComponentName getComponentName(

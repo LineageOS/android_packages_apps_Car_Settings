@@ -16,10 +16,7 @@
 
 package com.android.car.settings.testutils;
 
-import static junit.framework.Assert.assertFalse;
-
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static com.google.common.truth.Truth.assertThat;
 
 import androidx.annotation.Nullable;
 
@@ -38,15 +35,15 @@ public class TestEventListener<T> {
     }
 
     public void assertLastArgument(@Nullable T expected) {
-        assertEquals(expected, mLastValue);
+        assertThat(mLastValue).isEqualTo(expected);
     }
 
     public void assertCalled() {
-        assertTrue(mWasCalled);
+        assertThat(mWasCalled).isTrue();
     }
 
     public void assertNotCalled() {
-        assertFalse(mWasCalled);
+        assertThat(mWasCalled).isFalse();
     }
 
     @Nullable

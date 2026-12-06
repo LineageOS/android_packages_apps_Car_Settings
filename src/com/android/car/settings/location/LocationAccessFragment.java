@@ -16,13 +16,23 @@
 
 package com.android.car.settings.location;
 
+import android.content.Context;
+
 import com.android.car.settings.R;
-import com.android.car.settings.common.SettingsFragment;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreenFragment;
 
 /**
  * Location access page.
  */
-public class LocationAccessFragment extends SettingsFragment {
+public class LocationAccessFragment extends PreferenceScreenFragment {
+
+    @Override
+    protected PreferenceScreen createScreen(Context context) {
+        return PreferenceScreenRegistry.getInstance(context)
+                .getExportedScreen(context.getString(R.string.psk_location_access));
+    }
 
     @Override
     protected int getPreferenceScreenResId() {

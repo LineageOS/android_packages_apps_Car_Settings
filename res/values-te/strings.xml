@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"మీ వెహికల్‌ <xliff:g id="DEVICE_NAME">%1$s</xliff:g> నుండి డిస్‌కనెక్ట్ అవుతుంది."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"వాహనం బ్లూటూత్ అడ్రస్‌: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"పరికర బ్లూటూత్ అడ్రస్: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"బ్లూటూత్ డివైజ్ MAC అడ్రస్."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"వాహనం పేరు"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"ఈ వాహనం పేరు మార్చండి"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"పరికరం పేరు మార్చండి"</string>
@@ -228,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"ఆడియో స్ట్రీమ్ సెట్టింగ్‌లు"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"ఆడియో స్ట్రీమ్ QR కోడ్"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"QR కోడ్‌ను స్కాన్ చేసి కనెక్ట్ చేయండి"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"ఆడియో స్ట్రీమ్‌ను వినడానికి, ఇతర యూజర్‌లు తమ Android డివైజ్‌కు అనుకూలమైన హెడ్‌ఫోన్స్‌ను కనెక్ట్ చేయవచ్చు. తర్వాత ఈ QR కోడ్‌ను స్కాన్ చేయవచ్చు."</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"<xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g>‌ను వినడానికి, ఇతర వ్యక్తులు తమ Android డివైజ్‌కు అనుకూలమైన హెడ్‌ఫోన్స్‌ను కనెక్ట్ చేయవచ్చు. ఆపై, వారు ఈ QR కోడ్‌ను స్కాన్ చేయవచ్చు."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"పాస్‌వర్డ్: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"పేరు"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"స్ట్రీమ్ పేరును ఎంటర్ చేయండి"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"పాస్‌వర్డ్"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"పాస్‌వర్డ్‌ను ఎంటర్ చేయండి"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"అనుకూలతను (కంపాటిబిలిటీని) మెరుగుపరచండి"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"ఆడియో క్వాలిటీని తగ్గించి, వినికిడి ప‌రిక‌రాల వంటి కొన్ని డివైజ్‌ల‌ను కనెక్ట్ చేయడంలో సహాయపడుతుంది"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"సెట్టింగ్‌లను మార్చడానికి ఆడియో షేరింగ్‌ను ఆఫ్ చేయండి"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"బ్లూటూత్ జత చేయడానికి రిక్వెస్ట్‌"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"జత చేసి, కనెక్ట్ చేయి"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"బ్లూటూత్ పెయిరింగ్ కోడ్"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"బ్లూటూత్"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"ఫోన్"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"మీడియా"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"ఫోన్ కాల్స్"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"మీడియా ఆడియో"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"ఇంటర్నెట్ యాక్సెస్"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"ఫోన్ కాల్స్ ప్రొఫైల్ టోగుల్"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"మీడియా ఆడియో ప్రొఫైల్ టోగుల్"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"ఇంటర్నెట్ యాక్సెస్ ప్రొఫైల్ టోగుల్"</string>
     <string name="language_settings" msgid="2079258598337245546">"భాషలు"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"భాషలు &amp; ఇన్‌పుట్"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"నంబరింగ్ ఫార్మాట్"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"ఆటోమేటిక్ సెట్టింగ్"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"లాటిన్"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"అరబిక్"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"సూచించినవి"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"అన్ని భాషలు"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"కీబోర్డ్"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"నావిగేషన్ వాల్యూమ్"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"రింగ్‌టోన్"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"నోటిఫికేషన్"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"కార్ స్పీకర్‌లు"</string>
+    <string name="media_title" msgid="7646236384411562311">"సౌండ్"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"మీడియా"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"సంగీతం మరియు వీడియోల కోసం వాల్యూమ్‌ను సెట్ చేయండి"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"అలారం"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Wi-Fi కంట్రోల్‌"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"యాప్‌కు Wi-Fiను ఆన్ లేదా ఆఫ్ చేయడానికి, Wi-Fi నెట్‌వర్క్‌లను స్కాన్ చేసి, కనెక్ట్ చేయడానికి, నెట్‌వర్క్‌లను జోడించడానికి లేదా తీసివేయడానికి, స్థానికం-మాత్రమే హాట్‌స్పాట్‌ను ప్రారంభించడానికి ఈ Wi-Fi కంట్రోలర్ అనుమతిస్తుంది."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"మరిన్ని"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"స్క్రీన్ ఆటోమేషన్"</string>
     <string name="location_settings_title" msgid="901334356682423679">"లొకేషన్"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"లొకేషన్‌ను ఉపయోగించండి"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"మీరు పేర్కొన్న ఏదైనా యాప్‌తో మీ కారు లొకేషన్‌ను ఉపయోగించండి."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"సమాచారంతో కూడిన వినోదం అందించే యాప్‌లు"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"సమాచారంతో కూడిన వినోదం అందించే యాప్‌లు"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"మీ లొకేషన్‌కు సంబంధించిన యాక్సెస్‌ను పొందటానికి యాప్‌లను అనుమతించండి"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"మీరు దీన్ని ఆఫ్ చేస్తే, డ్రైవర్ సహాయం కోసం అవసరమైన యాప్‌లు మినహా అన్ని యాప్‌ల కోసం ఇది లొకేషన్ యాక్సెస్‌ను తీసివేస్తుంది"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"మీరు దీన్ని ఆఫ్ చేస్తే, లొకేషన్ సమాచారంపై ఆధారపడే డ్రైవర్ సహాయ యాప్‌లు డిజేబుల్ చేయబడతాయి"</string>
@@ -657,7 +680,7 @@
     <string name="storage_unmount_failure" msgid="4591934911541762883">"<xliff:g id="NAME">%1$s</xliff:g>ని సురక్షితంగా తొలగించలేకపోయింది"</string>
     <string name="accounts_settings_title" msgid="436190037084293471">"ఖాతాలు"</string>
     <string name="user_add_account_menu" msgid="6625351983590713721">"ఖాతాను జోడించండి"</string>
-    <string name="no_accounts_added" msgid="5148163140691096055">"ఖాతాలు జోడించబడలేదు"</string>
+    <string name="no_accounts_added" msgid="5148163140691096055">"ఖాతాలు యాడ్ కాలేదు"</string>
     <string name="account_list_title" msgid="7631588514613843065">"<xliff:g id="CURRENT_USER_NAME">%1$s</xliff:g> యొక్క ఖాతాలు"</string>
     <string name="account_auto_sync_title" msgid="3238816995364191432">"డేటాను ఆటోమేటిక్‌గా సింక్ చేయండి"</string>
     <string name="account_auto_sync_summary" msgid="6963837893148304128">"యాప్‌లు, డేటాను ఆటోమేటిక్‌గా రిఫ్రెష్ చేస్తాయి"</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"పాలసీ"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"మీ కారు తయారీదారుకు ఇప్పటికీ మీ కారు కెమెరా‌కు యాక్సెస్ ఉండవచ్చు"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"సమాచారంతో కూడిన వినోదం అందించే యాప్‌లు"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"ఫోటోలు తీయడానికి, వీడియోను రికార్డ్ చేయడానికి సమాచారంతో కూడిన వినోదం అందించే యాప్‌లను అనుమతించండి"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"అనుమతించినవి"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"అన్ని సమయాలలో అనుమతించండి"</string>
@@ -981,13 +1005,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"ప్లాన్‌లను చూడండి"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"మీ ఇంటర్నెట్ ప్లాన్‌ గడువు ముగిసింది"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"ప్లాన్‌లను చూడండి"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"పూర్తయింది"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"మీ వాహనం ఈ ఫీచర్‌ను సపోర్ట్ చేయట్లేదు"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"మూసివేయండి"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"వర్తింపజేయండి"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"క్రియేట్ చేయండి"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"ఆకార నిష్పత్తి సెట్టింగ్‌లు"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"మీరు ఆకార నిష్పత్తిని మార్చినప్పుడు యాప్ రీస్టార్ట్ అవుతుంది. మీరు సేవ్ చేయని మార్పులను కోల్పోవచ్చు. కొన్ని యాప్‌లు నిర్దిష్ట ఆకార నిష్పత్తులకు ఆప్టిమైజ్ అవ్వకపోవచ్చు."</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"మీరు ఆకార నిష్పత్తిని మార్చినప్పుడు యాప్ రీస్టార్ట్ అవుతుంది. మీరు సేవ్ చేయని మార్పులను కోల్పోవచ్చు. కొన్ని యాప్‌లు నిర్దిష్ట ఆకార నిష్పత్తులకు ఆప్టిమైజ్ చేయకపోవచ్చు లేదా సపోర్ట్ చేయకపోవచ్చు."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"యాప్ ఆటోమేటిక్ సెట్టింగ్"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"ఫుల్-స్క్రీన్"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"సగం స్క్రీన్"</string>
@@ -1002,4 +1025,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"విడ్జెట్‌ను క్రియేట్ చేసి, యాక్సెస్‌ను అనుమతించాలా?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"మీరు <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> విడ్జెట్‌ను క్రియేట్ చేసిన తర్వాత, డిస్‌ప్లే చేసిన ప్రతి దాన్ని <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> యాక్సెస్ చేయగలరు."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"విడ్జెట్‌లను క్రియేట్ చేసి, వాటి డేటాను యాక్సెస్ చేయడానికి <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>‌కు ఎల్లవేళలా అనుమతినివ్వండి"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"అన్నీ తీసివేయండి"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"అనుమతించినవి"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"అనుమతించనివి"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"ప్రతిసారి అడగండి"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> మీరు అనుమతించిన యాప్‌ల స్క్రీన్ కంటెంట్‌ను చూడగలదు, దానితో ఇంటరాక్ట్ అవ్వగలదు. తద్వారా మీ టాస్క్‌లను పూర్తి చేయడంలో సాయం చేస్తుంది."</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>‌ను మీ ఆటోమేటిక్ డిజిటల్ అసిస్టెంట్‌గా సెట్ చేసినప్పుడు, మీరు అనుమతించిన యాప్‌ల స్క్రీన్ కంటెంట్‌ను అది చూడగలదు, దానితో ఇంటరాక్ట్ అవ్వగలదు. తద్వారా మీ టాస్క్‌లను పూర్తి చేయడంలో సాయం చేస్తుంది."</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"స్క్రీన్ ఆటోమేషన్ వాడటానికి <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>‌ను మీ అసిస్టెంట్‌గా సెట్ చేయండి"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> మీ ఆటోమేటిక్ డిజిటల్ అసిస్టెంట్‌గా ఉన్నప్పుడు, ఈ సెట్టింగ్స్ వర్తిస్తాయి"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"మీరు ఈ స్క్రీన్‌లో ఏదైనా యాప్‌ను తీసివేసినప్పుడు, ఇతర మార్గాల్లో <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>‌కు కనెక్ట్ అయి ఉన్న యాప్‌లతో <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> ఇప్పటికీ ఇంటరాక్ట్ అవ్వగలదు."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"మీ ఆటోమేటిక్ డిజిటల్ అసిస్టెంట్‌గా సెట్ చేసి ఉన్న యాప్ మాత్రమే స్క్రీన్ ఆటోమేషన్‌ను ఉపయోగించగలదు."</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"మీరు అనుమతించిన యాప్‌లు"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"మీరు ఇంకా ఏ యాప్‌తోనూ స్క్రీన్ ఆటోమేషన్‌ను ఉపయోగించడానికి <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>‌ను అనుమతించలేదు"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"ఒక యాప్‌ను మీ ఆటోమేటిక్ డిజిటల్ అసిస్టెంట్‌గా సెట్ చేసినప్పుడు, మీరు అనుమతించిన యాప్‌ల స్క్రీన్ కంటెంట్‌ను అది చూడగలదు, దానితో ఇంటరాక్ట్ అవ్వగలదు. తద్వారా మీ టాస్క్‌లను పూర్తి చేయడంలో సాయం చేస్తుంది."</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"యాప్‌ను మీ ఆటోమేటిక్ డిజిటల్ అసిస్టెంట్‌గా సెట్ చేసినప్పుడు, టాస్క్‌లను పూర్తి చేయడంలో మీకు సహాయపడటానికి అది <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>‌ను చూడగలదు, దానితో ఇంటరాక్ట్ అవ్వగలదు."</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>‌తో స్క్రీన్ ఆటోమేషన్‌ను ఉపయోగించగల యాప్‌లు ఏవీ మీ వద్ద లేవు"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"మీ వద్ద స్క్రీన్ ఆటోమేషన్‌ను ఉపయోగించగల యాప్‌లు ఏవీ లేవు"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"ఎల్లవేళలా అనుమతి ఉన్న యాప్‌లు ఏవీ లేవు"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 యాప్‌నకు ఎల్లవేళలా అనుమతి ఉంది}other{# యాప్‌లకు ఎల్లవేళలా అనుమతి ఉంది}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"ఆటోమేటిక్ డిజిటల్ అసిస్టెంట్"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"ఇతర డిజిటల్ అసిస్టెంట్‌లు"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"డిజిటల్ అసిస్టెంట్‌లు"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"యాప్‌లను తీసివేశారు"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"ప్రతిసారి అడగండి"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"టాస్క్‌లను పూర్తి చేయడంలో మీకు సహాయపడటానికి స్క్రీన్ కంటెంట్‌ను చూడటానికి, ఇంటరాక్ట్ అవ్వడానికి డిజిటల్ అసిస్టెంట్‌లను అనుమతించండి"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"డిజిటల్ అసిస్టెంట్‌లు ఏవీ లేవు"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 డిజిటల్ అసిస్టెంట్}other{# డిజిటల్ అసిస్టెంట్‌లు}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"ఎల్లప్పుడూ అనుమతించండి"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"అనుమతించవద్దు"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>‌లో స్క్రీన్ ఆటోమేషన్‌ను ఉపయోగిస్తున్నారు"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>‌ను చూడటానికి, దానితో ఇంటరాక్ట్ అవ్వడానికి <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>‌ను అనుమతించండి"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"మీరు &lt;b&gt;ప్రతిసారి అడగండి&lt;/b&gt; లేదా &lt;b&gt;అనుమతించవద్దు&lt;/b&gt; ఆప్షన్‌ను ఎంచుకున్నప్పటికీ, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ఇతర మార్గాల్లో <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>‌తో ఇంటరాక్ట్ అవ్వగలదు."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

@@ -26,15 +26,24 @@ import android.content.Context;
 import android.hardware.SensorPrivacyManager;
 import android.os.UserManager;
 
+import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
+import com.android.car.settings.privacy.camera.CameraStateStore;
 import com.android.car.ui.preference.CarUiSwitchPreference;
 import com.android.internal.annotations.VisibleForTesting;
 import com.android.internal.camera.flags.Flags;
+import com.android.settingslib.datastore.KeyValueStore;
+import com.android.settingslib.datastore.KeyedObserver;
 
 /** Business logic for controlling the mute camera toggle. */
 @FlaggedApi(Flags.FLAG_CAMERA_PRIVACY_ALLOWLIST)
 public class CameraInfotainmentAppsTogglePreferenceController
-        extends CameraPrivacyBasePreferenceController<CarUiSwitchPreference> {
+        extends ExportedCameraPrivacyBasePreferenceController<Boolean, CarUiSwitchPreference> {
+
+    private final ExportedPreference mPreference;
+    private final KeyedObserver<String> mObserver = (key, reason) -> refreshUi();
     private boolean mHasCameraPrivacyAllowlist = false;
 
     public CameraInfotainmentAppsTogglePreferenceController(Context context, String preferenceKey,
@@ -49,11 +58,33 @@ public class CameraInfotainmentAppsTogglePreferenceController
             SensorPrivacyManager sensorPrivacyManager) {
         super(context, preferenceKey, fragmentController, uxRestrictions, sensorPrivacyManager);
         mHasCameraPrivacyAllowlist = !sensorPrivacyManager.getCameraPrivacyAllowlist().isEmpty();
+        mPreference = createExportedPreference();
     }
 
     @Override
     protected Class<CarUiSwitchPreference> getPreferenceType() {
         return CarUiSwitchPreference.class;
+    }
+
+    @Override
+    protected void onStartInternal() {
+        KeyValueStore storage = getPreferenceStorage();
+        if (storage != null) {
+            storage.addObserver(
+                    CameraStateStore.KEY, mObserver, getContext().getMainExecutor());
+        } else {
+            super.onStartInternal();
+        }
+    }
+
+    @Override
+    protected void onStopInternal() {
+        KeyValueStore storage = getPreferenceStorage();
+        if (storage != null) {
+            storage.removeObserver(CameraStateStore.KEY, mObserver);
+        } else {
+            super.onStopInternal();
+        }
     }
 
     private boolean isCameraMutedForInfotainmentApps() {
@@ -63,19 +94,30 @@ public class CameraInfotainmentAppsTogglePreferenceController
     }
 
     @Override
-    protected boolean handlePreferenceChanged(CarUiSwitchPreference preference,
-            Object newValue) {
-        boolean isChecked = (Boolean) newValue;
-        if (isChecked == isCameraMutedForInfotainmentApps()) {
+    public Boolean getPreferenceValue() {
+        KeyValueStore storage = getPreferenceStorage();
+        if (storage != null) {
+            return storage.getValue(CameraStateStore.KEY, Boolean.class);
+        }
+        return !isCameraMutedForInfotainmentApps();
+    }
+
+    @Override
+    public boolean setPreferenceValue(Boolean value) {
+        KeyValueStore storage = getPreferenceStorage();
+        if (storage != null) {
+            storage.setValue(CameraStateStore.KEY, Boolean.class, value);
+            return true;
+        }
+        if (value == isCameraMutedForInfotainmentApps()) {
             int newState;
-            if (isChecked) {
-                newState =  SensorPrivacyManager.StateTypes.DISABLED;
+            if (value) {
+                newState = SensorPrivacyManager.StateTypes.DISABLED;
             } else {
                 newState = mHasCameraPrivacyAllowlist
                         ? SensorPrivacyManager.StateTypes.ENABLED_EXCEPT_ALLOWLISTED_APPS
                         : SensorPrivacyManager.StateTypes.ENABLED;
             }
-
             getSensorPrivacyManager().setSensorPrivacyStateForProfileGroup(
                     SensorPrivacyManager.Sources.SETTINGS,
                     SensorPrivacyManager.Sensors.CAMERA,
@@ -85,8 +127,16 @@ public class CameraInfotainmentAppsTogglePreferenceController
     }
 
     @Override
+    protected boolean handlePreferenceChanged(CarUiSwitchPreference preference,
+            Object newValue) {
+        boolean isChecked = (Boolean) newValue;
+        setPreferenceValue(isChecked);
+        return true;
+    }
+
+    @Override
     protected void updateState(CarUiSwitchPreference preference) {
-        preference.setChecked(!isCameraMutedForInfotainmentApps());
+        preference.setChecked(Boolean.TRUE.equals(getPreferenceValue()));
         if (hasUserRestrictionByDpm(getContext(), UserManager.DISALLOW_CAMERA_TOGGLE)) {
             setClickableWhileDisabled(preference, /* clickable= */ true, p ->
                     onClickWhileDisabled(getContext(), getFragmentController(),
@@ -97,5 +147,21 @@ public class CameraInfotainmentAppsTogglePreferenceController
     @Override
     protected int getDefaultAvailabilityStatus() {
         return getAvailabilityStatusRestricted(getContext(), UserManager.DISALLOW_CAMERA_TOGGLE);
+    }
+
+    private KeyValueStore getPreferenceStorage() {
+        return mPreference != null ? mPreference.getStorage() : null;
+    }
+
+    private ExportedPreference createExportedPreference() {
+        String infotainmentAppsSwitchKey = getContext().getString(
+                R.string.pk_camera_infotainment_apps_switch);
+        if (infotainmentAppsSwitchKey.equals(getPreferenceKey())) {
+            return PreferenceScreenRegistry.getInstance(getContext())
+                    .getExportedPreference(
+                            getContext().getString(R.string.psk_camera_access),
+                            getPreferenceKey());
+        }
+        return null;
     }
 }

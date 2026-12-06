@@ -25,6 +25,7 @@ import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.withSettings;
 
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
 import android.content.Intent;
 import android.os.UserManager;
 
@@ -35,6 +36,7 @@ import com.android.car.qc.QCItem;
 import com.android.car.qc.QCList;
 import com.android.car.qc.QCRow;
 import com.android.car.settings.R;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
 import org.junit.After;
@@ -46,19 +48,25 @@ import org.mockito.MockitoAnnotations;
 import org.mockito.MockitoSession;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "org.mockito.exceptions.misusing.PotentialStubbingProblem: argument mismatch")
 public class BluetoothSwitchTest extends BaseSettingsQCItemTestCase {
     private BluetoothSwitch mBluetoothSwitch;
     private MockitoSession mSession;
 
     @Mock
     private BluetoothAdapter mBluetoothAdapter;
+    @Mock
+    private BluetoothManager mBluetoothManager;
 
     @Before
     public void setUp() {
         MockitoAnnotations.initMocks(this);
         mSession = ExtendedMockito.mockitoSession().mockStatic(
                 BluetoothAdapter.class, withSettings().lenient()).startMocking();
-        when(BluetoothAdapter.getDefaultAdapter()).thenReturn(mBluetoothAdapter);
+        when(mContext.getSystemService(BluetoothManager.class)).thenReturn(mBluetoothManager);
+        when(mBluetoothManager.getAdapter()).thenReturn(mBluetoothAdapter);
         when(mBluetoothAdapter.getState()).thenReturn(BluetoothAdapter.STATE_ON);
         mBluetoothSwitch = new BluetoothSwitch(mContext);
     }

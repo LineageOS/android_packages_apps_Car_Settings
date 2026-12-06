@@ -26,6 +26,7 @@ import android.os.UserHandle;
 
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.LogicalPreferenceGroup;
+import com.android.car.settings.location.togglestate.LocationInfotainmentAppsStore;
 import com.android.car.settings.privacy.PermissionUtils;
 import com.android.car.settings.privacy.RequiredInfotainmentAppsUtils;
 import com.android.car.ui.preference.CarUiPreference;
@@ -38,8 +39,9 @@ import java.util.List;
  * settings.
  */
 public final class LocationInfotainmentAppsPreferenceController extends
-        LocationStateListenerBasePreferenceController<LogicalPreferenceGroup> {
+        ExportedLocationStateListenerBasePreferenceController<String, LogicalPreferenceGroup> {
     private final PackageManager mPackageManager;
+    private final LocationInfotainmentAppsStore mStore;
 
     public LocationInfotainmentAppsPreferenceController(
             Context context,
@@ -48,11 +50,23 @@ public final class LocationInfotainmentAppsPreferenceController extends
             CarUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
         mPackageManager = context.getPackageManager();
+        mStore = new LocationInfotainmentAppsStore(context, mPackageManager, getLocationManager());
     }
 
     @Override
     protected Class<LogicalPreferenceGroup> getPreferenceType() {
         return LogicalPreferenceGroup.class;
+    }
+
+    @Override
+    public String getPreferenceValue() {
+        return mStore.getValue(getPreferenceKey(), String.class);
+    }
+
+    @Override
+    public boolean setPreferenceValue(String value) {
+        // Read-only preference
+        return false;
     }
 
     @Override

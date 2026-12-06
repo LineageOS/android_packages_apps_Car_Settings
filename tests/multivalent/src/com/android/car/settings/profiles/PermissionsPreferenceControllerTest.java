@@ -20,10 +20,10 @@ import static com.google.common.truth.Truth.assertThat;
 
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static org.mockito.Mockito.withSettings;
 
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
+import android.content.ContextWrapper;
 import android.content.pm.UserInfo;
 import android.os.UserManager;
 
@@ -32,23 +32,20 @@ import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceManager;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.SwitchPreference;
-import androidx.test.annotation.UiThreadTest;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.LogicalPreferenceGroup;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
-import com.android.car.settings.testutils.RobolectricTestUtils;
 import com.android.car.settings.testutils.TestLifecycleOwner;
-import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mock;
-import org.mockito.MockitoSession;
+import org.mockito.MockitoAnnotations;
 
 @RunWith(AndroidJUnit4.class)
 public class PermissionsPreferenceControllerTest {
@@ -60,12 +57,12 @@ public class PermissionsPreferenceControllerTest {
     // Keep in sync with the number of elements in the list in PermissionsPreferenceController
     private static final int NUM_PERMISSIONS = 4;
 
-    private Context mContext = ApplicationProvider.getApplicationContext();
+    private Context mContext;
     private LifecycleOwner mLifecycleOwner;
     private CarUxRestrictions mCarUxRestrictions;
     private PermissionsPreferenceController mPreferenceController;
     private LogicalPreferenceGroup mPreferenceGroup;
-    private MockitoSession mSession;
+    private AutoCloseable mCloseable;
 
     @Mock
     private FragmentController mFragmentController;
@@ -73,8 +70,10 @@ public class PermissionsPreferenceControllerTest {
     private UserManager mMockUserManager;
 
     @Before
-    @UiThreadTest
     public void setUp() {
+        mCloseable = MockitoAnnotations.openMocks(this);
+        mContext = new TestContext(ApplicationProvider.getApplicationContext(), mMockUserManager);
+
         mLifecycleOwner = new TestLifecycleOwner();
 
         mCarUxRestrictions = new CarUxRestrictions.Builder(/* reqOpt= */ true,
@@ -92,23 +91,10 @@ public class PermissionsPreferenceControllerTest {
         mPreferenceController.onCreate(mLifecycleOwner);
     }
 
-    @Before
-    public void setUpStaticMocks() {
-      // TODO(b/394651425): Performe the same setup regardless if robolectric is used.
-      if (!RobolectricTestUtils.isRunningOnRobolectric()) {
-        mSession = ExtendedMockito.mockitoSession()
-                .initMocks(this)
-                .mockStatic(UserManager.class, withSettings().lenient())
-                .startMocking();
-
-        ExtendedMockito.when(UserManager.get(mContext)).thenReturn(mMockUserManager);
-      }
-    }
-
     @After
-    public void tearDown() {
-        if (mSession != null) {
-            mSession.finishMocking();
+    public void tearDown() throws Exception {
+        if (mCloseable != null) {
+            mCloseable.close();
         }
     }
 
@@ -175,5 +161,22 @@ public class PermissionsPreferenceControllerTest {
             }
         }
         return null;
+    }
+
+    private static class TestContext extends ContextWrapper {
+        private final UserManager mUserManager;
+
+        TestContext(Context base, UserManager userManager) {
+            super(base);
+            mUserManager = userManager;
+        }
+
+        @Override
+        public Object getSystemService(String name) {
+            if (Context.USER_SERVICE.equals(name)) {
+                return mUserManager;
+            }
+            return super.getSystemService(name);
+        }
     }
 }

@@ -49,6 +49,7 @@ import com.android.car.settings.R;
 import com.android.car.settings.applications.ApplicationDetailsFragment;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.car.ui.preference.CarUiTwoActionSwitchPreference;
 import com.android.settingslib.applications.ApplicationsState;
@@ -62,6 +63,9 @@ import org.mockito.MockitoAnnotations;
 import java.util.ArrayList;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "NPE: Cannot read field userType because userInfo is null")
 public class NotificationsAppListPreferenceControllerTest {
     private static final String PKG_NAME = "package.name";
     private static final int UID = 1001010;
@@ -378,7 +382,7 @@ public class NotificationsAppListPreferenceControllerTest {
 
         TestNotificationsAppListPreferenceController(Context context, String preferenceKey,
                 FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
-            super(context, preferenceKey, fragmentController, uxRestrictions);
+            super(context, preferenceKey, fragmentController, uxRestrictions, /* storage= */ null);
         }
 
         @Override

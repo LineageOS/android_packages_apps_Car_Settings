@@ -33,6 +33,7 @@ import androidx.test.rule.ActivityTestRule;
 
 import com.android.car.settings.R;
 import com.android.car.settings.testutils.BaseCarSettingsTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.ui.toolbar.ToolbarController;
 
 import org.junit.After;
@@ -48,6 +49,9 @@ import java.util.Arrays;
 import java.util.Collections;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve BaseCarSettingsTestActivity")
 public class MobileNetworkFragmentTest {
     private static final int SUB_ID = 1;
     private static final String TEST_NAME = "Test Name";

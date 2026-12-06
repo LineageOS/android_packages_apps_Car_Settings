@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"Vozidlo bude odpojené od zariadenia <xliff:g id="DEVICE_NAME">%1$s</xliff:g>."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"Adresa Bluetooth vozidla: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"Adresa Bluetooth zariadenia: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"Adresa MAC zariadenia s rozhraním Bluetooth."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"Názov vozidla"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"Premenovať vozidlo"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"Premenovať zariadenie"</string>
@@ -228,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Nastavenia zvukového streamu"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"QR kód zvukového streamu"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Pripojte sa naskenovaním QR kódu"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"Ak chcú ďalší ľudia počúvať zvukový stream, môžu k svojmu zariadeniu s Androidom pripojiť kompatibilné slúchadlá. Potom môžu naskenovať tento QR kód."</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"Ak chcú ďalší ľudia počúvať stream <xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g>, môžu k svojmu zariadeniu s Androidom pripojiť kompatibilné slúchadlá. Potom môžu naskenovať tento QR kód."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"Heslo: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"Názov"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"Zadajte názov streamu"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"Heslo"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"Zadajte heslo"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"Zlepšovať kompatibilitu"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"Pomáha s pripojením niektorých zariadení (napríklad načúvadiel) tým, že znižuje kvalitu zvuku"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"Ak chcete zmeniť nastavenia, vypnite zdieľanie zvuku"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Žiadosť o párovanie zariadenia Bluetooth"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Párovať a pripojiť"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Párovací kód Bluetooth"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Telefón"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Médiá"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Telefonické hovory"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Zvuk médií"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Internetový prístup"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Prepínač profilu telefonických hovorov"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Prepínač zvukového profilu médií"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"Prepínač profilu internetového prístupu"</string>
     <string name="language_settings" msgid="2079258598337245546">"Jazyky"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Jazyky a vstup"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Formát číslovania"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Predvolené"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Arabské číslice"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Východoarabské číslice"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Navrhované"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Všetky jazyky"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Klávesnica"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"Hlasitosť navigácie"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"Tón zvonenia"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"Upozornenie"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"Automobilové reproduktory"</string>
+    <string name="media_title" msgid="7646236384411562311">"Zvuk"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"Médiá"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"Umožňuje nastaviť hlasitosť hudby a videí"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"Budík"</string>
@@ -456,13 +477,15 @@
     <string name="premium_sms_access_description" msgid="7119026067677052169">"Za prémiové správy SMS sa môžu účtovať poplatky, ktoré sa naúčtujú na faktúru operátora. Ak aktivujete toto povolenie pre aplikáciu, budete môcť pomocou nej posielať prémiové správy SMS."</string>
     <string name="usage_access_title" msgid="2306113730908698218">"Údaje o využití aplikácie"</string>
     <string name="usage_access_description" msgid="7889884409739123407">"Prístup k všetkým údajom o využití umožňuje aplikácii sledovať, aké ďalšie aplikácie používate a ako často ich používate. Môže však sledovať aj nastavenia jazyka, operátora a ďalšie podrobnosti."</string>
-    <string name="wifi_control_title" msgid="5660436566907731929">"Ovládanie Wi-Fi"</string>
+    <string name="wifi_control_title" msgid="5660436566907731929">"Ovládanie Wi‑Fi"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Ovládanie Wi‑Fi umožňuje aplikácii zapnúť alebo vypnúť pripojenie Wi‑Fi, vyhľadávať siete Wi‑Fi a pripájať sa k nim, pridávať ich alebo odstraňovať, prípadne spustiť výhradne miestny hotspot."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"Viac"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"Automatizácia obrazovky"</string>
     <string name="location_settings_title" msgid="901334356682423679">"Poloha"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Použiť polohu"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Používať polohu vozidla so všetkými aplikáciami, ktoré ste špecifikovali"</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Aplikácie pre palubný systém"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"Aplikácie pre palubný systém"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Povoliť aplikáciám prístup k vašej polohe"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Ak túto možnosť vypnete, prístup k polohe stratia všetky aplikácie okrem tých, ktoré sú potrebné na asistenciu pre vodiča"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Ak túto možnosť vypnete, asistenčné aplikácie pre vodiča, ktoré fungujú na základe údajov o polohe, sa deaktivujú"</string>
@@ -541,7 +564,7 @@
     <string name="show_dev_on" msgid="5339077400040834808">"Teraz ste vývojár!"</string>
     <string name="show_dev_already" msgid="1678087328973865736">"ViewerGender=OTHER Stačí, už ste vývojár. ViewerGender=FEMALE Stačí, už ste vývojárka. ViewerGender=MALE Stačí, už ste vývojár."</string>
     <string name="developer_options_settings" msgid="1530739225109118480">"Pre vývojárov"</string>
-    <string name="reset_options_title" msgid="4388902952861833420">"Možnosti resetu"</string>
+    <string name="reset_options_title" msgid="4388902952861833420">"Možnosti resetovania"</string>
     <string name="reset_options_summary" msgid="5508201367420359293">"Reset siete, aplikácií alebo zariadenia"</string>
     <string name="reset_network_title" msgid="3077846909739832734">"Resetovať Wi‑Fi a Bluetooth"</string>
     <string name="reset_network_desc" msgid="3332203703135823033">"Tento krok resetuje nastavenia Wi‑Fi a Bluetooth a z pamäte budú odstránené pripojené:"</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Pravidlá"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Výrobca vášho auta môže mať stále prístup k jeho kamere"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Aplikácie pre palubný systém"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Povoliť aplikáciám pre palubný systém fotiť a nahrávať videá"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Povolené"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"Neustále"</string>
@@ -993,13 +1017,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"Zobraziť tarify"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"Vaše internetové tarify vypršali"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Zobraziť tarify"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Hotovo"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Vaše vozidlo túto funkciu nepodporuje"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"Zavrieť"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Použiť"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"Vytvoriť"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Nastavenia pomeru strán"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"Keď zmeníte pomer strán, aplikácia sa reštartuje. Môžete prísť o neuložené zmeny. Niektoré aplikácie sa nemusia dať optimalizovať na určité pomery strán."</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"Keď zmeníte pomer strán, aplikácia sa reštartuje. Môžete prísť o neuložené zmeny. Niektoré aplikácie sa nemusia dať optimalizovať na určité pomery strán, prípadne ich nepodporujú."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Predvolené nastavenie aplikácie"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Celá obrazovka"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Polovica obrazovky"</string>
@@ -1014,4 +1037,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Vytvoriť miniaplikáciu a povoliť prístup?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Po vytvorení miniaplikácie <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> bude mať aplikácia <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> prístup k všetkému zobrazenému obsahu."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Vždy povoliť aplikácii <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> vytvárať miniaplikácie a pristupovať k ich údajom"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"Odstrániť všetko"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"Povolené"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"Nepovolené"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"Vždy sa opýtať"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"Aplikácia <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> môže čítať obsah obrazovky aplikácií, ktoré ste povolili, a interagovať s ním, aby vám tak pomáhala dokončovať úlohy."</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"Keď nastavíte aplikáciu <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ako svojho predvoleného digitálneho asistenta, bude môcť čítať obsah obrazovky aplikácií, ktoré ste povolili, a interagovať s ním, aby vám tak pomáhala dokončovať úlohy."</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"Pre automatizáciu obrazovky nastavte aplik. <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ako asistenta"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"Tieto nastavenia sa použijú, keď aplikácia <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> bude vaším predvoleným digitálnym asistentom"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"Keď odstránite aplikáciu na tejto obrazovke, <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> bude môcť aj naďalej interagovať s aplikáciami pripojenými k aplikácii <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> inými spôsobmi."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Automatizáciu obrazovky môže používať iba aplikácia, ktorú ste nastavili ako predvoleného digitálneho asistenta."</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Aplikácie, ktoré ste povolili"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"Aplikácii <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ste zatiaľ nepovolili používať automatizáciu obrazovky so žiadnou aplikáciou"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Keď nastavíte nejakú aplikáciu ako predvoleného digitálneho asistenta, bude môcť čítať obsah obrazovky aplikácií, ktoré ste povolili, a interagovať s ním, aby vám tak pomáhala dokončovať úlohy."</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"Keď nastavíte nejakú aplikáciu ako svojho predvoleného digitálneho asistenta, bude môcť čítať obsah obrazovky aplikácie <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> a interagovať s ním, aby vám tak pomáhala dokončovať úlohy."</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"Nemáte žiadne aplikácie, ktoré môžu používať automatizáciu obrazovky s aplikáciou <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"Nemáte žiadne aplikácie, ktoré môžu používať automatizáciu obrazovky"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"Nemáte žiadne vždy povolené aplikácie"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 vždy povolená aplikácia}few{# vždy povolené aplikácie}many{# apps always allowed}other{# vždy povolených aplikácií}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Predvolený digitálny asistent"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Ďalší digitálni asistenti"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Digitálni asistenti"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"Boli odstránené aplikácie"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"Vždy sa opýtať"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"Povoľte digitálnym asistentom čítať obsah obrazovky a interagovať s ním, aby vám tak pomáhali dokončovať úlohy"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"Žiadni digitálni asistenti"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 digitálny asistent}few{# digitálni asistenti}many{# digital assistants}other{# digitálnych asistentov}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"Vždy povoliť"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"Nepovoliť"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"Používa sa automatizácia obrazovky v aplikácii <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"Povoľte aplikácii <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> čítať obsah obrazovky aplikácie <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> a interagovať s ním"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"Aplikácia <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> bude môcť s obsahom obrazovky aplikácie <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> interagovať aj vtedy, keď vyberiete &lt;b&gt;Vždy sa opýtať&lt;/b&gt; alebo &lt;b&gt;Nepovoliť&lt;/b&gt;."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

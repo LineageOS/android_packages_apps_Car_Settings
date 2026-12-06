@@ -65,7 +65,7 @@
     <string name="data_usage_app_restricted" msgid="4570970078120010951">"محدود شده"</string>
     <string name="cycle_reset_day_of_month_picker_title" msgid="1374568502823735361">"تاریخ بازنشانی چرخه مصرف داده"</string>
     <string name="cycle_reset_day_of_month_picker_subtitle" msgid="5361061448258189846">"تاریخ هر ماه:"</string>
-    <string name="cycle_reset_day_of_month_picker_positive_button" msgid="6919858010423269305">"تنظیم"</string>
+    <string name="cycle_reset_day_of_month_picker_positive_button" msgid="6919858010423269305">"تعیین کردن"</string>
     <string name="data_warning_limit_title" msgid="4950868241810828601">"محدودیت و هشدار داده"</string>
     <string name="app_usage_cycle" msgid="8445927080245880296">"دوره مصرف داده برنامه"</string>
     <string name="mobile_data_usage" msgid="8171519864391091861">"مصرف داده تلفن همراه"</string>
@@ -78,7 +78,7 @@
     <string name="data_usage_warning_editor_title" msgid="2041517150169038813">"تنظیم هشدار مصرف داده"</string>
     <string name="data_usage_limit_editor_title" msgid="133468242379286689">"تنظیم حد استفاده از داده"</string>
     <string name="data_usage_settings_footer" msgid="681881387909678237">"دستگاهتان میزان مصرف داده را اندازه‌گیری می‌کند. این میزان ممکن است با میزانی که شرکت مخابراتی تلفن همراهتان اندازه‌گیری می‌کند متفاوت باشد."</string>
-    <string name="usage_bytes_threshold_picker_positive_button" msgid="4625479840977965519">"تنظیم کردن"</string>
+    <string name="usage_bytes_threshold_picker_positive_button" msgid="4625479840977965519">"تعیین کردن"</string>
     <string name="data_usage_warning_save_title" msgid="2900544287239037695">"ذخیره"</string>
     <string name="network_and_internet_oem_network_title" msgid="6436902713696212250">"شبکه سازنده اصلی محصول"</string>
     <string name="network_and_internet_vehicle_internet_title" msgid="2518848595673002736">"اینترنت خودرو"</string>
@@ -98,7 +98,7 @@
     <string name="wifi_setup_add_network" msgid="3660498520389954620">"افزودن شبکه"</string>
     <string name="wifi_setup_connect" msgid="3512399573397979101">"متصل کردن"</string>
     <string name="wifi_connecting" msgid="1930665730621677960">"درحال اتصال…"</string>
-    <string name="wifi_disconnected" msgid="4485699234859368137">"متصل نیست"</string>
+    <string name="wifi_disconnected" msgid="4485699234859368137">"متصل نشده"</string>
     <string name="wifi_not_in_range_message" msgid="2617126307140203787">"شبکه در محدوده نیست"</string>
     <string name="wifi_password" msgid="5565632142720292397">"گذرواژه"</string>
     <string name="wifi_show_password" msgid="8423293211933521097">"نشان دادن گذرواژه"</string>
@@ -109,7 +109,7 @@
     <string name="wifi_signal_strength" msgid="8507318230553042817">"قدرت سیگنال"</string>
     <string name="wifi_status" msgid="5688013206066543952">"وضعیت"</string>
     <string name="wifi_speed" msgid="1650692446731850781">"سرعت پیوند"</string>
-    <string name="wifi_frequency" msgid="8951455949682864922">"فرکانس"</string>
+    <string name="wifi_frequency" msgid="8951455949682864922">"بسامد"</string>
     <string name="wifi_ip_address" msgid="3128140627890954061">"نشانی IP"</string>
     <string name="show_password" msgid="2074628020371139240">"نشان دادن گذرواژه"</string>
     <string name="default_network_name_summary" msgid="8148402439232464276">"نام شبکه را وارد کنید"</string>
@@ -178,7 +178,7 @@
     <string name="network_connection_timeout_dialog_ok" msgid="2228662561126434792">"امتحان مجدد"</string>
     <string name="network_connection_errorstate_dialog_message" msgid="4268321315241218483">"مشکلی رخ داد. برنامه درخواست انتخاب دستگاه را لغو کرد."</string>
     <string name="network_connection_connect_successful" msgid="7893957133113302365">"اتصال برقرار شد"</string>
-    <string name="network_connection_request_dialog_showall" msgid="776613149566461487">"نمایش همه"</string>
+    <string name="network_connection_request_dialog_showall" msgid="776613149566461487">"نشان دادن همه"</string>
     <string name="progress_scanning" msgid="7191583064717479795">"در حال جستجو"</string>
     <string name="wifi_detail_share" msgid="3765487472190563802">"هم‌رسانی"</string>
     <string name="wifi_detail_share_description" msgid="1417559695973326762">"برای اتصال به Wi-Fi، این رمزینه پاسخ‌سریع را اسکن کنید"</string>
@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"ارتباط خودرو از <xliff:g id="DEVICE_NAME">%1$s</xliff:g> قطع می‌شود."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"نشانی بلوتوث خودرو: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"نشانی بلوتوث دستگاه: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"مک آدرس دستگاه بلوتوث."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"نام خودرو"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"تغییر نام این خودرو"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"تغییر نام دستگاه"</string>
@@ -228,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"تنظیمات جاری‌سازی صوتی"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"رمزینه پاسخ‌سریع جاری‌سازی صوتی"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"متصل شدن با اسکن رمزینه پاسخ‌سریع"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"برای گوش دادن به جاری‌سازی صوتی، دیگران می‌توانند هدفون سازگاری را به دستگاه Android خود وصل کنند. سپس می‌توانند این رمزینه پاسخ‌سریع را اسکن کنند."</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"دیگران برای گوش دادن به <xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> می‌توانند هدفون سازگاری را به دستگاه Android خود وصل کنند. سپس می‌توانند این رمزینه پاسخ‌سریع را اسکن کنند."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"گذرواژه: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"نام"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"نام جاری‌سازی را وارد کنید"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"گذرواژه"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"گذرواژه را وارد کنید"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"بهبود دادن سازگاری"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"با کاهش دادن کیفیت صوتی، به برخی دستگاه‌ها (مثل سمعک) کمک می‌کند متصل شوند"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"برای تغییر دادن تنظیمات، «اشتراک صوتی» را خاموش کنید"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"درخواست مرتبط‌سازی بلوتوث"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"مرتبط‌ کردن و اتصال"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"کد مرتبط‌سازی بلوتوث"</string>
@@ -246,9 +255,19 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"بلوتوث"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"تلفن"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"رسانه"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"تماس‌های تلفنی"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"صوت رسانه‌ای"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"دسترسی به اینترنت"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"روشن/خاموش کردن نمایه تماس‌های تلفنی"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"روشن/خاموش کردن نمایه صوت رسانه‌ای"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"روشن/خاموش کردن نمایه دسترسی به اینترنت"</string>
     <string name="language_settings" msgid="2079258598337245546">"زبان‌ها"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"زبان‌ها و ورودی"</string>
-    <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"پیشنهادی"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"قالب شماره‌گذاری"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"پیش‌فرض"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"لاتین"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"عربی"</string>
+    <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"پیشنهادشده"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"همه زبان‌ها"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"صفحه‌کلید"</string>
     <string name="manage_keyboard" msgid="4045394766282200132">"مدیریت صفحه‌کلیدها"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"میزان صدای مسیریابی"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"آهنگ زنگ"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"اعلان"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"بلندگوهای خودرو"</string>
+    <string name="media_title" msgid="7646236384411562311">"صدا"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"رسانه"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"تنظیم میزان صدا برای موسیقی و ویدیو"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"زنگ"</string>
@@ -335,7 +356,7 @@
     <string name="units_unit_name_kilometers_per_liter" msgid="8769902235588571155">"کیلومتر بر لیتر"</string>
     <string name="units_unit_name_liter_per_hundred_kilometers" msgid="4867647387452453552">"لیتر بر صد کیلومتر"</string>
     <string name="apps_and_notifications_settings" msgid="8704585874333781975">"برنامه‌ها و اعلان‌ها"</string>
-    <string name="all_applications" msgid="7798210477486822168">"نمایش همه برنامه‌ها"</string>
+    <string name="all_applications" msgid="7798210477486822168">"نشان دادن همه برنامه‌ها"</string>
     <string name="default_applications" msgid="1558183275638697087">"برنامه‌های پیش‌فرض"</string>
     <string name="performance_impacting_apps" msgid="3439260699394720569">"برنامه‌های تأثیرگذار بر عملکرد"</string>
     <string name="app_permissions" msgid="32799922508313948">"اجازه‌های برنامه"</string>
@@ -419,7 +440,7 @@
     <string name="auto_launch_reset_text" msgid="590439611312092392">"پاک کردن پیش‌فرض ها"</string>
     <string name="app_launch_open_domain_urls_title" msgid="4705344946367759393">"باز کردن پیوندهای پشتیبانی‌شده"</string>
     <string name="app_link_open_always" msgid="5783167184335545230">"در این برنامه باز شود"</string>
-    <string name="app_link_open_ask" msgid="7242075065136237456">"هربار پرسیده شود"</string>
+    <string name="app_link_open_ask" msgid="7242075065136237456">"هربار پرسیدن"</string>
     <string name="app_link_open_never" msgid="2173174327831792316">"در این برنامه باز نشود"</string>
     <string name="app_launch_supported_domain_urls_title" msgid="7345116365785981158">"پیوندهای پشتیبانی‌شده"</string>
     <string name="opening_links_verified_links_title" msgid="6781351697264180708">"پیوندهای درستی‌سنجی‌شده"</string>
@@ -437,11 +458,11 @@
     <string name="apps_default_apps_summary" msgid="2017792579839972926">"برای «دستیار» وغیره"</string>
     <string name="performance_impacting_apps_summary" msgid="7762122057244111162">"{count,plural, =1{# برنامه بر عملکرد تأثیر می‌گذارد}one{# برنامه بر عملکرد تأثیر می‌گذارد}other{# برنامه بر عملکرد تأثیر می‌گذارد}}"</string>
     <string name="apps_special_app_access_summary" msgid="6464767436309742163">"برای سیستم و سایر تنظیمات"</string>
-    <string name="special_access" msgid="5730278220917123811">"دسترسی ویژه به برنامه"</string>
+    <string name="special_access" msgid="5730278220917123811">"دسترسی ویژه برنامه"</string>
     <string name="show_system" msgid="4401355756969485287">"نمایش سیستم"</string>
     <string name="hide_system" msgid="8845453295584638040">"پنهان کردن سیستم"</string>
     <string name="hide_system_apps" msgid="6583947381056154020">"پنهان کردن برنامه‌های سیستم"</string>
-    <string name="alarms_and_reminders_title" msgid="5201073616071479075">"زنگ‌های ساعت و یادآوری‌ها"</string>
+    <string name="alarms_and_reminders_title" msgid="5201073616071479075">"زنگ‌های ساعت و یادآورها"</string>
     <string name="modify_system_settings_title" msgid="4596320571562433972">"تغییر تنظیمات سیستم"</string>
     <string name="modify_system_settings_description" msgid="5295023124419592452">"این مجوز به برنامه امکان می‌دهد تنظیمات سیستم را تغییر دهد."</string>
     <string name="notification_access_title" msgid="1467340098885813473">"دسترسی به اعلان"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"کنترل Wi-Fi"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"کنترل Wi-Fi به برنامه‌ اجازه می‌دهد Wi-Fi را روشن یا خاموش کند، شبکه‌های Wi-Fi را اسکن کند و به آن‌ها متصل شود، شبکه‌ها را اضافه یا حذف کند یا نقطه اتصالی فقط محلی راه‌اندازی کند."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"بیشتر"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"خودکارسازی صفحه"</string>
     <string name="location_settings_title" msgid="901334356682423679">"مکان"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"استفاده از مکان"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"در هر برنامه‌ای که مشخص کرده‌اید از مکان خودروتان استفاده می‌شود."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"برنامه‌های اطلاعات-سرگرمی"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"برنامه‌های اطلاعات-سرگرمی"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"به برنامه‌ها اجازه می‌دهد به مکان شما دسترسی داشته باشند"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"اگر این تنظیم را خاموش کنید، دسترسی به مکان برای همه برنامه‌ها حذف خواهد شد، به‌جز برنامه‌هایی که برای «دستیار راننده» موردنیاز هستند"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"اگر این تنظیم را خاموش کنید، برنامه‌های «دستیار راننده» که بر اطلاعات مکان متکی‌اند غیرفعال خواهد شد"</string>
@@ -541,7 +564,7 @@
     <string name="show_dev_on" msgid="5339077400040834808">"شما اکنون یک برنامه‌نویس هستید!"</string>
     <string name="show_dev_already" msgid="1678087328973865736">"نیازی نیست، شما اکنون برنامه‌نویس هستید."</string>
     <string name="developer_options_settings" msgid="1530739225109118480">"گزینه‌های توسعه‌دهندگان"</string>
-    <string name="reset_options_title" msgid="4388902952861833420">"بازنشانی گزینه‌ها"</string>
+    <string name="reset_options_title" msgid="4388902952861833420">"گزینه‌های بازنشانی"</string>
     <string name="reset_options_summary" msgid="5508201367420359293">"شبکه، برنامه‌ها یا بازنشانی دستگاه"</string>
     <string name="reset_network_title" msgid="3077846909739832734">"بازنشانی Wi-Fi و بلوتوث"</string>
     <string name="reset_network_desc" msgid="3332203703135823033">"با این کار، تنظیمات Wi-Fi و بلوتوث بازنشانی می‌شوند و حافظه اتصال قبلی این موارد پاک می‌شود:"</string>
@@ -698,7 +721,7 @@
     <string name="vehicle_data_delete_user_title" msgid="9132472153739085346">"حذف کردن نمایه"</string>
     <string name="vehicle_data_delete_user_summary" msgid="5900205773710111394">"پاک کردن نمایه و حساب‌ها از سیستم اطلاعات-سرگرمی"</string>
     <string name="action_unavailable" msgid="7087119418684417249">"این کنش برای نمایه‌تان دردسترس نیست"</string>
-    <string name="microphone_access_settings_title" msgid="6748613084403267254">"دسترسی به میکروفون"</string>
+    <string name="microphone_access_settings_title" msgid="6748613084403267254">"دسترسی میکروفون"</string>
     <string name="microphone_access_settings_summary" msgid="3531690421673836538">"انتخاب کنید برنامه‌ها بتوانند به میکروفون‌های خودروتان دسترسی داشته باشند یا نه"</string>
     <string name="microphone_infotainment_apps_toggle_title" msgid="6625559365680936672">"برنامه‌های اطلاعات-سرگرمی"</string>
     <string name="microphone_infotainment_apps_toggle_summary" msgid="5967713909533492475">"اجازه دادن به برنامه‌های اطلاعات-سرگرمی برای ضبط صدا"</string>
@@ -709,12 +732,13 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"خط‌مشی"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"ممکن است سازنده خودروتان همچنان به دوربین خودرو شما دسترسی داشته باشد"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"برنامه‌های اطلاعات-سرگرمی"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"اجازه دادن به برنامه‌های اطلاعات-سرگرمی برای گرفتن عکس و ضبط فیلم"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"اجازه داشتن"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"همیشه"</string>
     <string name="permission_grant_never" msgid="1357441946890127898">"اجازه نداشتن"</string>
     <string name="permission_grant_in_use" msgid="2314262542396732455">"فقط درحین استفاده از برنامه"</string>
-    <string name="permission_grant_ask" msgid="1613256400438907973">"هربار پرسیده شود"</string>
+    <string name="permission_grant_ask" msgid="1613256400438907973">"هربار پرسیدن"</string>
     <string name="app_function_access_settings_title" msgid="7029660854535229000">"کنترل نماینده بر برنامه‌های دیگر"</string>
     <string name="app_function_access_settings_summary" msgid="404048231298577346">"انجام کنش در دستگاهتان و در برنامه‌های دیگر"</string>
     <string name="agent_app_function_access_settings_title" msgid="2891760345742481252">"دسترسی برنامه"</string>
@@ -981,13 +1005,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"دیدن طرح‌ها"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"طرح‌های اینترنت شما منقضی شده است"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"دیدن طرح‌ها"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"تمام"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"خودرو شما از این ویژگی پشتیبانی نمی‌کند"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"بستن"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"اعمال کردن"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"ایجاد کردن"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"تنظیمات نسبت ابعادی"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"وقتی نسبت ابعادی را تغییر می‌دهید، برنامه بازراه‌اندازی خواهد شد. ممکن است تغییرات ذخیره‌نشده را ازدست بدهید. ممکن است برخی‌از برنامه‌ها برای نسبت‌های ابعادی مشخصی بهینه‌سازی نشده باشند."</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"وقتی که نسبت ابعادی را تغییر می‌دهید، برنامه بازراه‌اندازی خواهد شد. ممکن است تغییرات ذخیره‌نشده را ازدست بدهید. ممکن است برخی برنامه‌ها برای نسبت‌های ابعادی خاص بهینه‌سازی نشده باشند یا از آن‌ها پشتیبانی نکنند."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"پیش‌فرض برنامه"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"تمام‌صفحه"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"نیم‌صفحه"</string>
@@ -1001,5 +1024,41 @@
     <string name="display_density_set_error" msgid="1044767285363807884">"اندازه نمایش و نوشتار به‌روز نشد."</string>
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"آیا مایل به ایجاد ابزاره و دادن اجازهٔ دسترسی هستید؟"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"پس‌از اینکه ابزاره <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> را ایجاد کردید، <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> می‌تواند به همه موارد نمایش داده‌شده دسترسی داشته باشد."</string>
-    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"همیشه اجازه داشتن <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> برای ایجاد ابزاره‌ها و دسترسی به اطلاعات آن‌ها"</string>
+    <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"همیشه اجازه دادن به <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> برای ایجاد ابزاره‌ها و دسترسی به اطلاعات آن‌ها"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"برداشتن همه"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"اجازه داشتن"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"اجازه نداشتن"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"هربار پرسیدن"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"‫<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> می‌تواند محتوای صفحه برنامه‌هایی را که اجازه داده‌اید در انجام تکالیف به شما کمک کنند ببیند و با آن‌ها تعامل داشته باشد."</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"وقتی که <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> به‌عنوان دستیار دیجیتال پیش‌فرض تنظیم می‌شود، می‌تواند محتوای صفحه برنامه‌هایی را که اجازه داده‌اید در انجام تکالیف به شما کمک کنند ببیند و با آن‌ها تعامل داشته باشد."</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"تنظیم کردن <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> به‌عنوان دستیار برای استفاده از «خودکارسازی صفحه»"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"این تنظیمات زمانی اعمال می‌شوند که <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> دستیار دیجیتال پیش‌فرض شما باشد"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"وقتی که برنامه‌ای را در این صفحه برمی‌دارید، <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> ممکن است همچنان بتواند از راه‌های دیگر با برنامه‌های متصل‌شده به <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> تعامل داشته باشد."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"فقط برنامه‌ای که به‌عنوان دستیار دیجیتال پیش‌فرض تنظیم کرده‌اید می‌تواند از «خودکارسازی صفحه» استفاده کند."</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"برنامه‌هایی که به آن‌ها اجازه داده‌اید"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"هنوز به <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> اجازه نداده‌اید از «خودکارسازی صفحه» با هیچ برنامه‌ای استفاده کند"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"وقتی که برنامه‌ای به‌عنوان دستیار دیجیتال پیش‌فرض تنظیم می‌شود، می‌تواند محتوای صفحه برنامه‌هایی را که اجازه داده‌اید در انجام تکالیف به شما کمک کنند ببیند و با آن‌ها تعامل داشته باشد."</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"وقتی که برنامه‌ای به‌عنوان دستیار دیجیتال پیش‌فرض تنظیم می‌شود، می‌تواند <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> را ببیند و با آن تعامل داشته باشد تا به شما در انجام تکالیف کمک کند."</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"هیچ برنامه‌ای ندارید که بتواند از «خودکارسازی صفحه» با <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> استفاده کند"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"هیچ برنامه‌ای ندارید که بتواند از «خودکارسازی صفحه» استفاده کند"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"برنامه‌ای روی «همیشه اجازه دادن» نیست"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{‫۱ برنامه همیشه اجازه دارد}one{‫# برنامه همیشه اجازه دارد}other{‫# برنامه همیشه اجازه دارد}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"دستیار دیجیتال پیش‌فرض"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"دیگر دستیارهای دیجیتال"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"دستیارهای دیجیتال"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"برنامه‌ها برداشته شدند"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"هربار پرسیدن"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"به دستیارهای دیجیتال اجازه می‌دهد محتوای صفحه را ببینند و با آن تعامل داشته باشند تا در انجام تکالیف به شما کمک کنند"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"دستیار دیجیتالی وجود ندارد"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{‫۱ دستیار دیجیتال}one{‫# دستیار دیجیتال}other{‫# دستیار دیجیتال}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"همیشه اجازه دادن"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"اجازه ندادن"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"از «خودکارسازی صفحه» در «<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>» استفاده می‌شود"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"به «<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>» اجازه می‌دهد «<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>» را ببیند و با آن تعامل داشته باشد"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"حتی اگر &lt;b&gt;هربار پرسیدن&lt;/b&gt; یا &lt;b&gt;اجازه ندادن&lt;/b&gt; را انتخاب کنید، ممکن است «<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>» همچنان بتواند از راه‌های دیگر با «<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>» تعامل داشته باشد."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

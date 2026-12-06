@@ -64,12 +64,6 @@ public class BluetoothDeviceNamePreferenceController extends
         if (!TextUtils.isEmpty(summaryText)) {
             summaryJoiner.add(summaryText);
         }
-
-        // If hearing aids are connected, two battery statuses should be shown.
-        String pairDeviceSummary = getCachedDeviceManager().getSubDeviceSummary(cachedDevice);
-        if (!TextUtils.isEmpty(pairDeviceSummary)) {
-            summaryJoiner.add(pairDeviceSummary);
-        }
         preference.setTitle(cachedDevice.getName());
         preference.setIcon(pair.first);
         preference.getIcon().setTintList(

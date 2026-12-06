@@ -27,17 +27,22 @@ import static com.android.car.settings.testutils.BluetoothTestUtils.TestLocalBlu
 
 import static com.google.common.truth.Truth.assertThat;
 
+import static org.junit.Assume.assumeTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothManager;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.os.UserManager;
 import android.widget.Toast;
 
@@ -98,15 +103,23 @@ public final class BluetoothDeviceProfilesPreferenceControllerMockTest {
     @Before
     @UiThreadTest
     public void setUp() {
+        // Ensure bluetooth is available and enabled.
+        assumeTrue(mContext.getPackageManager().hasSystemFeature(PackageManager.FEATURE_BLUETOOTH));
+
         mSession = ExtendedMockito.mockitoSession()
                 .initMocks(this)
                 .mockStatic(Toast.class)
                 .strictness(Strictness.LENIENT)
                 .startMocking();
-        when(mContext.getSystemService(UserManager.class)).thenReturn(mMockUserManager);
+        doReturn(mMockUserManager).when(mContext).getSystemService(UserManager.class);
 
-        when(Toast.makeText(any(), anyString(), anyInt())).thenReturn(mMockToast);
+        ExtendedMockito.when(Toast.makeText(eq(mContext), any(), anyInt())).thenReturn(mMockToast);
         BluetoothTestUtils.setBluetoothState(mContext, /* enable= */ true);
+        BluetoothAdapter mockBluetoothAdapter = mock(BluetoothAdapter.class);
+        when(mockBluetoothAdapter.isEnabled()).thenReturn(true);
+        BluetoothManager mockBluetoothManager = mock(BluetoothManager.class);
+        when(mockBluetoothManager.getAdapter()).thenReturn(mockBluetoothAdapter);
+        doReturn(mockBluetoothManager).when(mContext).getSystemService(BluetoothManager.class);
 
         when(mCachedDevice.getDevice()).thenReturn(mDevice);
 

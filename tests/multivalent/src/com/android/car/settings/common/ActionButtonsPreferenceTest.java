@@ -40,6 +40,7 @@ import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.android.car.settings.R;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
 import org.junit.After;
@@ -282,6 +283,9 @@ public class ActionButtonsPreferenceTest {
 
     @Test
     @UiThreadTest
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "Static mocking of Toast fails")
     public void onButtonClicked_makesToastIfPreferenceRestricted() {
         Toast mockToast = mock(Toast.class);
         ExtendedMockito.when(Toast.makeText(any(), anyString(), anyInt())).thenReturn(mockToast);
@@ -302,6 +306,9 @@ public class ActionButtonsPreferenceTest {
 
     @Test
     @UiThreadTest
+    @SkipOnRobolectric(
+            reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+            details = "Static mocking of Toast fails")
     public void onButtonClicked_disabled_uxRestricted_shouldDoNothing() {
         mPref.setUxRestricted(true);
         mPref.getButton(ActionButtons.BUTTON1).setEnabled(false);

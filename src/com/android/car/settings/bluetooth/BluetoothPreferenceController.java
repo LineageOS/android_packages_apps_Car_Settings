@@ -88,7 +88,8 @@ public abstract class BluetoothPreferenceController<V extends Preference> extend
         if (mUserManager.hasUserRestriction(DISALLOW_BLUETOOTH)) {
             return DISABLED_FOR_PROFILE;
         }
-        return BluetoothAdapter.getDefaultAdapter().isEnabled() ? AVAILABLE
+        BluetoothAdapter adapter = BluetoothUtils.getAdapter(getContext());
+        return adapter != null && adapter.isEnabled() ? AVAILABLE
                 : CONDITIONALLY_UNAVAILABLE;
     }
 

@@ -26,7 +26,7 @@ import com.android.car.settings.common.FragmentController;
 /** Business logic for the lock password picker preference. */
 public class PasswordLockPreferenceController extends LockTypeBasePreferenceController {
 
-    private static final int[] ALLOWED_PASSWORD_QUALITIES = new int[]{
+    private static final int[] ALLOWED_PASSWORD_QUALITIES = {
             DevicePolicyManager.PASSWORD_QUALITY_ALPHABETIC,
             DevicePolicyManager.PASSWORD_QUALITY_ALPHANUMERIC
     };
@@ -44,10 +44,5 @@ public class PasswordLockPreferenceController extends LockTypeBasePreferenceCont
     @Override
     protected int[] allowedPasswordQualities() {
         return ALLOWED_PASSWORD_QUALITIES;
-    }
-
-    @Override
-    protected boolean isSecureLockType() {
-        return true;
     }
 }

@@ -30,7 +30,6 @@ import com.android.car.settings.R;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceController;
 import com.android.car.settings.sound.AudioRoutePickerFragment;
-import com.android.car.settings.sound.AudioRouteSelectionDialogFragment;
 
 /**
  * Controller for launching {@link com.android.car.settings.sound.AudioRoutePickerFragment}
@@ -55,14 +54,16 @@ public class AudioRouteController extends PreferenceController<Preference> {
     }
 
     @Override
-    public boolean handlePreferenceClicked(Preference preference) {
-        if (Flags.newAudioRoutingUi()) {
-            getFragmentController().launchFragment(new AudioRoutePickerFragment());
-        } else {
-            AudioRouteSelectionDialogFragment dialog =
-                            new AudioRouteSelectionDialogFragment(getContext());
-            getFragmentController().showDialog(dialog, /* tag= */ null);
+    protected int getDefaultAvailabilityStatus() {
+        if (Flags.newAudioRoutingUi() && isAudioRoutingEnabled()) {
+            return AVAILABLE;
         }
+        return CONDITIONALLY_UNAVAILABLE;
+    }
+
+    @Override
+    public boolean handlePreferenceClicked(Preference preference) {
+        getFragmentController().launchFragment(new AudioRoutePickerFragment());
         return true;
     }
 
@@ -72,8 +73,17 @@ public class AudioRouteController extends PreferenceController<Preference> {
         getPreference().setSummary(getActiveDeviceName());
     }
 
+    @VisibleForTesting
+    boolean isAudioRoutingEnabled() {
+        return mCarAudioManager != null && mCarAudioManager.isAudioFeatureEnabled(
+                CarAudioManager.AUDIO_FEATURE_DYNAMIC_ROUTING);
+    }
+
     @Nullable
     private String getActiveDeviceName() {
+        if (!isAudioRoutingEnabled()) {
+            return null;
+        }
         AudioDeviceInfo output = mCarAudioManager.getOutputDeviceForUsage(mAudioZone, mMediaUsage);
         if (output != null && output.getProductName() != null) {
             // special character % is used during string formatting for preference summaries and

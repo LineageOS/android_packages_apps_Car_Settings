@@ -27,6 +27,8 @@ import com.android.car.settings.common.Logger;
 import com.android.settingslib.bluetooth.BluetoothLeBroadcastMetadataExt;
 import com.android.settingslib.qrcode.QrCodeGenerator;
 
+import java.nio.charset.StandardCharsets;
+
 /**
  * Controller for updating the Qr code for {@link AudioStreamQrPreference}.
  */
@@ -54,7 +56,13 @@ public class AudioStreamQrPreferenceController extends
                         R.dimen.bluetooth_audio_streaming_qr_code_size);
                 int margin = getContext().getResources().getDimensionPixelSize(
                         R.dimen.qr_code_margin);
-                getPreference().setPreferenceInfo(QrCodeGenerator.encodeQrCode(uri, size, margin));
+                android.graphics.Bitmap qrCode = QrCodeGenerator.encodeQrCode(uri, size, margin);
+                byte[] broadcastCode = metadata.getBroadcastCode();
+                String password = null;
+                if (broadcastCode != null && broadcastCode.length > 0) {
+                    password = new String(broadcastCode, StandardCharsets.UTF_8);
+                }
+                getPreference().setPreferenceInfo(qrCode, password);
             } catch (Exception e) {
                 LOG.e("Couldn't generate audio sharing QR code", e);
             }

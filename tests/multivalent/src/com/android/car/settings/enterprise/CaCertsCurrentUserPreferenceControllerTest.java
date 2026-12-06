@@ -52,6 +52,7 @@ public final class CaCertsCurrentUserPreferenceControllerTest extends
 
     @Before
     public void setUp() {
+        mockHasDeviceAdminFeature();
         when(mSpiedContext.getSystemService(ConnectivityManager.class))
                 .thenReturn(mConnectivityManager);
         mPreference = new Preference(mSpiedContext);

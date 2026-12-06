@@ -26,8 +26,10 @@ import static com.google.common.truth.Truth.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.spy;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.withSettings;
 
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.BroadcastReceiver;
@@ -47,19 +49,29 @@ import com.android.car.settings.common.ColoredSwitchPreference;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.enterprise.ActionDisabledByAdminDialogFragment;
+import com.android.car.settings.location.togglestate.LocationStateStore;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 import com.android.car.settings.testutils.BaseCarSettingsTestActivity;
 import com.android.car.settings.testutils.EnterpriseTestUtils;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
+import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
+import org.mockito.MockitoSession;
+import org.mockito.quality.Strictness;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve .testutils.BaseCarSettingsTestActivity")
 public class LocationStateSwitchPreferenceControllerTest {
     private LifecycleOwner mLifecycleOwner;
     private Context mContext = spy(ApplicationProvider.getApplicationContext());
@@ -74,18 +86,41 @@ public class LocationStateSwitchPreferenceControllerTest {
     private LocationManager mLocationManager;
     @Mock
     private UserManager mUserManager;
+    @Mock
+    private PreferenceScreenRegistry mMockRegistry;
+    @Mock
+    private ExportedPreference mMockExportedPreference;
+
+    private MockitoSession mSession;
 
     @Rule
     public ActivityTestRule<BaseCarSettingsTestActivity> mActivityTestRule =
             new ActivityTestRule<>(BaseCarSettingsTestActivity.class);
 
     @Before
-    public void setUp() {
+    public void setUp() throws Exception {
         mLifecycleOwner = new TestLifecycleOwner();
-        MockitoAnnotations.initMocks(this);
+
+        mSession = ExtendedMockito.mockitoSession()
+                .initMocks(this)
+                .mockStatic(PreferenceScreenRegistry.class, withSettings().lenient())
+                .strictness(Strictness.LENIENT)
+                .startMocking();
+
+        // Stub getApplicationContext to return the spy context so it propagates to the registry
+        // and storage
+        when(mContext.getApplicationContext()).thenReturn(mContext);
 
         when(mContext.getSystemService(LocationManager.class)).thenReturn(mLocationManager);
         when(mContext.getSystemService(UserManager.class)).thenReturn(mUserManager);
+
+        LocationStateStore locationStateStore = new LocationStateStore(mContext);
+
+        ExtendedMockito.when(PreferenceScreenRegistry.getInstance(any(Context.class)))
+                .thenReturn(mMockRegistry);
+        when(mMockRegistry.getExportedPreference(any(), any()))
+                .thenReturn(mMockExportedPreference);
+        when(mMockExportedPreference.getStorage()).thenReturn(locationStateStore);
 
         mCarUxRestrictions = new CarUxRestrictions.Builder(/* reqOpt= */ true,
                 CarUxRestrictions.UX_RESTRICTIONS_BASELINE, /* timestamp= */ 0).build();
@@ -93,8 +128,16 @@ public class LocationStateSwitchPreferenceControllerTest {
 
         mSwitchPreference = new ColoredSwitchPreference(mContext);
         mPreferenceController = new LocationStateSwitchPreferenceController(mContext,
-                /* preferenceKey= */ "key", mFragmentController, mCarUxRestrictions);
+                mContext.getString(com.android.car.settings.R.string.pk_location_state_switch),
+                mFragmentController, mCarUxRestrictions);
         PreferenceControllerTestUtil.assignPreference(mPreferenceController, mSwitchPreference);
+    }
+
+    @After
+    public void tearDown() {
+        if (mSession != null) {
+            mSession.finishMocking();
+        }
     }
 
     @Test
@@ -104,12 +147,14 @@ public class LocationStateSwitchPreferenceControllerTest {
         mPreferenceController.onStart(mLifecycleOwner);
         ArgumentCaptor<BroadcastReceiver> broadcastReceiverArgumentCaptor = ArgumentCaptor.forClass(
                 BroadcastReceiver.class);
-        verify(mContext).registerReceiver(broadcastReceiverArgumentCaptor.capture(), any(),
+        verify(mContext, times(2)).registerReceiver(
+                broadcastReceiverArgumentCaptor.capture(), any(),
                 eq(Context.RECEIVER_NOT_EXPORTED));
 
         when(mLocationManager.isLocationEnabled()).thenReturn(true);
-        broadcastReceiverArgumentCaptor.getValue().onReceive(mContext,
-                new Intent(LocationManager.MODE_CHANGED_ACTION));
+        for (BroadcastReceiver receiver : broadcastReceiverArgumentCaptor.getAllValues()) {
+            receiver.onReceive(mContext, new Intent(LocationManager.MODE_CHANGED_ACTION));
+        }
         assertThat(mSwitchPreference.isChecked()).isTrue();
     }
 

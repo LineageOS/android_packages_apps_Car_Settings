@@ -42,6 +42,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.testutils.EnterpriseTestUtils;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.car.ui.preference.CarUiPreference;
 import com.android.internal.app.LocaleHelper;
@@ -57,6 +58,9 @@ import org.mockito.junit.MockitoRule;
 import java.util.Locale;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Cannot invoke IActivityManager.getConfiguration() is null")
 public class LanguageSettingsEntryPreferenceControllerTest {
 
     private Context mContext = spy(ApplicationProvider.getApplicationContext());

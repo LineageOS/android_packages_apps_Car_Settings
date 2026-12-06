@@ -24,7 +24,6 @@
     <test class="com.android.tradefed.testtype.AndroidJUnitTest">
         <option name="package" value="com.android.car.settings.tests.unit"/>
         <option name="runner" value="androidx.test.runner.AndroidJUnitRunner"/>
-        <option name="test-filter-dir" value="/data/data/com.android.car.settings.tests.unit"/>
         <option name="hidden-api-checks" value="false"/>
     </test>
 </configuration>

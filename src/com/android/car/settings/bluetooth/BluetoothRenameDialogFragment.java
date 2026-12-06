@@ -84,7 +84,7 @@ public abstract class BluetoothRenameDialogFragment extends CarUiDialogFragment 
     }
 
     private void createAlertDialog(String deviceName) {
-        InputFilter[] inputFilters = new InputFilter[]{new Utf8ByteLengthFilter(
+        InputFilter[] inputFilters = {new Utf8ByteLengthFilter(
                 BLUETOOTH_NAME_MAX_LENGTH_BYTES)};
         AlertDialogBuilder builder = new AlertDialogBuilder(requireActivity())
                 .setTitle(getDialogTitle())

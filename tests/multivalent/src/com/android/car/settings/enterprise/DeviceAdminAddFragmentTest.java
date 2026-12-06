@@ -60,6 +60,7 @@ import androidx.test.core.app.ApplicationProvider;
 
 import com.android.car.settings.R;
 import com.android.car.settings.enterprise.DeviceAdminAddHeaderPreferenceController.ActivationListener;
+import com.android.car.settings.testutils.RobolectricTestUtils;
 import com.android.car.ui.toolbar.MenuItem;
 import com.android.car.ui.toolbar.ToolbarController;
 
@@ -105,11 +106,16 @@ public final class DeviceAdminAddFragmentTest extends BaseEnterpriseTestCase {
 
     @Before
     public void createFragments() throws Exception {
-        mRealFragment = syncCallOnMainThread(() -> new DeviceAdminAddFragment());
+        if (RobolectricTestUtils.isRunningOnRobolectric()) {
+            mRealFragment = new DeviceAdminAddFragment();
+        } else {
+            mRealFragment = syncCallOnMainThread(() -> new DeviceAdminAddFragment());
+        }
         mSpiedFragment = spy(mRealFragment);
 
         when(mExplanationController.setDeviceAdmin(any())).thenReturn(mExplanationController);
         when(mHeaderController.setDeviceAdmin(any())).thenReturn(mHeaderController);
+        when(mHeaderController.setActivationListener(any())).thenReturn(mHeaderController);
 
         // Note: Must use doReturn (instead of when..doReturn() below because it's a spy
         doReturn(mActivity).when(mSpiedFragment).requireActivity();
@@ -261,6 +267,51 @@ public final class DeviceAdminAddFragmentTest extends BaseEnterpriseTestCase {
 
         verifyActivityNeverFinished();
         verifyControllersUsed(mFancyAdmin);
+    }
+
+    /**
+     * Tests that when an already active device admin requests to be added with new policies
+     * (refreshing = true), the policies are NOT updated immediately during fragment initialization.
+     * This prevents silent updates of policies without user confirmation.
+     */
+    @Test
+    public void testAttach_addDeviceAdminAction_active_refreshing_doesNotUpdatePolicies() {
+        mockActivityIntent(new Intent(ACTION_ADD_DEVICE_ADMIN)
+                .putExtra(EXTRA_DEVICE_ADMIN, mFancyAdmin)
+                .putExtra(EXTRA_ADD_EXPLANATION, EXPLANATION));
+        mockActiveAdmin(mFancyAdmin);
+        // Grant all policies that mFancyAdmin has besides USES_ENCRYPTED_STORAGE.
+        mockGrantedPolicies(mFancyAdmin, USES_POLICY_LIMIT_PASSWORD, USES_POLICY_WATCH_LOGIN,
+                USES_POLICY_RESET_PASSWORD, USES_POLICY_FORCE_LOCK, USES_POLICY_WIPE_DATA,
+                USES_POLICY_EXPIRE_PASSWORD);
+
+        mSpiedFragment.onAttach(mSpiedContext, mActivity);
+
+        // Verify that setActiveAdmin was NOT called with refreshing=true during initialization.
+        // This ensures that simply opening the settings screen does not trigger the policy update,
+        // which was the root cause of the silent update vulnerability (b/412351027).
+        verify(mDpm, never()).setActiveAdmin(eq(mFancyAdmin), eq(true));
+    }
+
+    /**
+     * Tests that when an already active device admin requests to be added with new policies
+     * (refreshing = true), the fragment sets the refreshing flag on the controller.
+     */
+    @Test
+    public void testAttach_addDeviceAdminAction_active_refreshing_setsRefreshingTrue() {
+        mockActivityIntent(new Intent(ACTION_ADD_DEVICE_ADMIN)
+                .putExtra(EXTRA_DEVICE_ADMIN, mFancyAdmin)
+                .putExtra(EXTRA_ADD_EXPLANATION, EXPLANATION));
+        mockActiveAdmin(mFancyAdmin);
+        // Grant all policies that mFancyAdmin has besides USES_ENCRYPTED_STORAGE.
+        mockGrantedPolicies(mFancyAdmin, USES_POLICY_LIMIT_PASSWORD, USES_POLICY_WATCH_LOGIN,
+                USES_POLICY_RESET_PASSWORD, USES_POLICY_FORCE_LOCK, USES_POLICY_WIPE_DATA,
+                USES_POLICY_EXPIRE_PASSWORD);
+
+        mSpiedFragment.onAttach(mSpiedContext, mActivity);
+
+        // Verify that setRefreshing(true) was called on the controller
+        verify(mHeaderController).setRefreshing(eq(true));
     }
 
     @Test

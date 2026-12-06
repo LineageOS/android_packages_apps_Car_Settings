@@ -90,8 +90,8 @@ public class SelectedLinksListPreferenceController extends
         List<String> entries = getDomainVerificationManager().getLinksList(getPackageName(),
                 DOMAIN_STATE_SELECTED);
 
-        getPreference().setEntries(entries.toArray(new CharSequence[entries.size()]));
-        getPreference().setEntryValues(entries.toArray(new CharSequence[entries.size()]));
+        getPreference().setEntries(entries.toArray(new CharSequence[0]));
+        getPreference().setEntryValues(entries.toArray(new CharSequence[0]));
         getPreference().setValues(new HashSet<>(entries));
         getPreference().setSummary(
                 StringUtil.getIcuPluralsString(getContext(), getLinksNumber(DOMAIN_STATE_SELECTED),

@@ -21,6 +21,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Looper;
+import android.os.Process;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -29,7 +30,9 @@ import androidx.annotation.XmlRes;
 
 import com.android.car.settings.R;
 import com.android.car.settings.common.Logger;
-import com.android.car.settings.common.SettingsFragment;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreen;
+import com.android.car.settings.preferenceservice.preferencescreen.PreferenceScreenFragment;
 import com.android.car.settings.wifi.WifiUtil;
 import com.android.wifitrackerlib.NetworkDetailsTracker;
 import com.android.wifitrackerlib.WifiEntry;
@@ -42,7 +45,7 @@ import java.util.List;
  * e.g. ignore, disconnect, etc. The intent should include information about
  * Wi-Fi entry, use that to render UI, e.g. show SSID etc.
  */
-public class WifiDetailsFragment extends SettingsFragment {
+public class WifiDetailsFragment extends PreferenceScreenFragment {
     private static final String TAG = "WifiDetailsFragment";
     private static final String CHOSEN_WIFIENTRY_KEY = "chosen_wifientry_key";
     private static final Logger LOG = new Logger(WifiDetailsFragment.class);
@@ -64,6 +67,12 @@ public class WifiDetailsFragment extends SettingsFragment {
         bundle.putString(CHOSEN_WIFIENTRY_KEY, wifiEntry.getKey());
         wifiDetailsFragment.setArguments(bundle);
         return wifiDetailsFragment;
+    }
+
+    @Override
+    protected PreferenceScreen createScreen(Context context) {
+        return PreferenceScreenRegistry.getInstance(context)
+                .getExportedScreen(context.getString(R.string.psk_wifi_detail));
     }
 
     @Override
@@ -141,7 +150,7 @@ public class WifiDetailsFragment extends SettingsFragment {
 
         mWorkerThread = new HandlerThread(TAG
                 + "{" + Integer.toHexString(System.identityHashCode(this)) + "}",
-                android.os.Process.THREAD_PRIORITY_BACKGROUND);
+                Process.THREAD_PRIORITY_BACKGROUND);
         mWorkerThread.start();
         mNetworkDetailsTracker = WifiUtil.createNetworkDetailsTracker(getLifecycle(),
                 getContext(), new Handler(Looper.getMainLooper()), mWorkerThread.getThreadHandler(),

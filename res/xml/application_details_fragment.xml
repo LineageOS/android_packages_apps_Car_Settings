@@ -43,6 +43,20 @@
         android:title="@string/permissions_label"
         settings:controller="com.android.car.settings.applications.PermissionsPreferenceController"/>
     <Preference
+        android:fragment="com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlTargetFragment"
+        android:key="@string/pk_app_details_target_computer_control"
+        android:title="@string/computer_control_automation_page_title"
+        android:summary="@string/summary_placeholder"
+        settings:controller="com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlTargetAppInfoPreferenceController"
+        settings:searchable="true"/>
+    <Preference
+        android:fragment="com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlAgentFragment"
+        android:key="@string/pk_app_details_agent_computer_control"
+        android:title="@string/computer_control_automation_page_title"
+        android:summary="@string/summary_placeholder"
+        settings:controller="com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlAgentAppInfoPreferenceController"
+        settings:searchable="true"/>
+    <Preference
         android:key="@string/pk_app_details_target_appfn_access"
         android:title="@string/target_app_function_access_settings_title"
         android:summary="@string/target_app_function_access_settings_summary"

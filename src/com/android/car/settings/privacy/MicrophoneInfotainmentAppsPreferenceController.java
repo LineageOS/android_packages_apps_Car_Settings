@@ -17,7 +17,6 @@
 package com.android.car.settings.privacy;
 
 import android.Manifest;
-import android.annotation.FlaggedApi;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
 import android.content.pm.PackageInfo;
@@ -26,27 +25,28 @@ import android.hardware.SensorPrivacyManager;
 import android.os.Process;
 import android.os.UserHandle;
 
-import com.android.car.settings.Flags;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.Logger;
 import com.android.car.settings.common.LogicalPreferenceGroup;
+import com.android.car.settings.privacy.microphone.MicrophoneInfotainmentAppsStore;
 import com.android.car.ui.preference.CarUiPreference;
 import com.android.internal.annotations.VisibleForTesting;
 
 import java.util.List;
 
-@FlaggedApi(Flags.FLAG_MICROPHONE_PRIVACY_UPDATES)
+/** Business logic for controlling the microphone infotainment apps list preference. */
 public class MicrophoneInfotainmentAppsPreferenceController extends
-        PrivacyBasePreferenceController<LogicalPreferenceGroup> {
+        ExportedPrivacyBasePreferenceController<String, LogicalPreferenceGroup> {
     private static final Logger LOG =
             new Logger(MicrophoneInfotainmentAppsPreferenceController.class);
     private final PackageManager mPackageManager;
     private final Context mContext;
+    private final MicrophoneInfotainmentAppsStore mStore;
 
     public MicrophoneInfotainmentAppsPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
         this(context, preferenceKey, fragmentController, uxRestrictions,
-                context.getPackageManager(), SensorPrivacyManager.getInstance(context));
+                context.getPackageManager(), context.getSystemService(SensorPrivacyManager.class));
     }
 
     @VisibleForTesting
@@ -57,11 +57,23 @@ public class MicrophoneInfotainmentAppsPreferenceController extends
                 sensorPrivacyManager, SensorPrivacyManager.Sensors.MICROPHONE);
         mPackageManager = packageManager;
         mContext = context;
+        mStore = new MicrophoneInfotainmentAppsStore(context, packageManager, sensorPrivacyManager);
     }
 
     @Override
     protected Class<LogicalPreferenceGroup> getPreferenceType() {
         return LogicalPreferenceGroup.class;
+    }
+
+    @Override
+    public String getPreferenceValue() {
+        return mStore.getValue(getPreferenceKey(), String.class);
+    }
+
+    @Override
+    public boolean setPreferenceValue(String value) {
+        // Read-only preference
+        return false;
     }
 
     @Override

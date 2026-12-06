@@ -75,6 +75,6 @@ public abstract class InstalledAppCounter extends AppCounter {
                         | PackageManager.MATCH_DIRECT_BOOT_AWARE
                         | PackageManager.MATCH_DIRECT_BOOT_UNAWARE,
                 userId);
-        return intents != null && intents.size() != 0;
+        return intents != null && !intents.isEmpty();
     }
 }
