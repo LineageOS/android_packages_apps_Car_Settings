@@ -34,6 +34,7 @@ import androidx.test.rule.ActivityTestRule;
 
 import com.android.car.settings.R;
 import com.android.car.settings.testutils.BaseCarSettingsTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.ui.toolbar.ToolbarController;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.settingslib.bluetooth.BluetoothEventManager;
@@ -51,6 +52,9 @@ import org.mockito.MockitoAnnotations;
 import org.mockito.MockitoSession;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.REQUIRE_ACTIVITY_UI,
+        details = "Unable to resolve BaseCarSettingsTestActivity")
 public class BluetoothPairingSelectionFragmentTest {
     private BluetoothPairingSelectionFragment mFragment;
     private BaseCarSettingsTestActivity mActivity;
@@ -76,6 +80,8 @@ public class BluetoothPairingSelectionFragmentTest {
                 BluetoothUtils.class, withSettings().lenient()).startMocking();
         when(BluetoothUtils.getLocalBtManager(any())).thenReturn(
                 mMockManager);
+        BluetoothAdapter mockAdapter = mock(BluetoothAdapter.class);
+        when(BluetoothUtils.getAdapter(any())).thenReturn(mockAdapter);
         when(mMockManager.getEventManager()).thenReturn(mMockEventManager);
         CachedBluetoothDeviceManager cbdm = mock(CachedBluetoothDeviceManager.class);
         when(mMockManager.getCachedDeviceManager()).thenReturn(cbdm);

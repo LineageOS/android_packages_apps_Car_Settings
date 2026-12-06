@@ -26,6 +26,7 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.rule.ActivityTestRule;
 
 import com.android.car.settings.R;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestSettingsScreenLockActivity;
 
 import org.junit.Before;
@@ -40,6 +41,9 @@ import java.time.Duration;
  * Tests for ConfirmLockPinPasswordFragment class.
  */
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve .testutils.TestSettingsScreenLockActivity")
 public class ConfirmLockPinPasswordFragmentTest {
     private ConfirmLockPinPasswordFragment mFragment;
     private FragmentManager mFragmentManager;

@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"你的汽車將會與「<xliff:g id="DEVICE_NAME">%1$s</xliff:g>」取消連結。"</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"汽車的藍牙位址：<xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"裝置的藍牙位址：<xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"藍牙裝置的 MAC 位址。"</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"汽車名稱"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"重新命名汽車"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"重新命名裝置"</string>
@@ -228,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"音訊串流設定"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"音訊串流 QR 碼"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"掃瞄 QR 碼以連接"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"如要收聽音訊串流，其他人只需將兼容耳機連接至 Android 裝置，然後掃瞄此 QR 碼便可。"</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"如要收聽「<xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g>」，其他使用者只要將兼容耳機連線至 Android 裝置，然後掃瞄此二維碼便可。"</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"密碼：%1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"名稱"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"輸入串流名稱"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"密碼"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"輸入密碼"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"改善兼容性"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"降低音質，有助與部分裝置 (例如助聽器) 連線"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"關閉音訊分享功能即可變更設定"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"藍牙配對要求"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"配對並連線"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"藍牙配對碼"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"藍牙"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"手機"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"媒體"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"通話次數"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"媒體音訊"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"互聯網連線"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"通話設定檔切換按鈕"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"媒體音訊設定檔切換按鈕"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"互聯網存取權設定檔切換按鈕"</string>
     <string name="language_settings" msgid="2079258598337245546">"語言"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"語言及輸入"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"編號格式"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"預設"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"拉丁"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"阿拉伯"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"建議"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"所有語言"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"鍵盤"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"導航音量"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"鈴聲"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"通知"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"汽車喇叭"</string>
+    <string name="media_title" msgid="7646236384411562311">"音效"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"媒體"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"設定音樂和影片的音量"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"鬧鐘"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Wi-Fi 控制"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Wi-Fi 控制允許應用程式開啟或關閉 Wi-Fi，掃瞄和連線至 Wi-Fi 網絡、新增或移除網絡，或啟動僅限本機的熱點。"</string>
     <string name="more_special_access_title" msgid="166115485446645971">"更多"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"螢幕自動化操作"</string>
     <string name="location_settings_title" msgid="901334356682423679">"位置"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"使用位置資訊"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"透過您指定的任何應用程式使用汽車的位置。"</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"資訊娛樂應用程式"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"資訊娛樂應用程式"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"允許應用程式存取你的位置"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"關閉此功能後，系統便會移除所有應用程式的位置權限，但駕駛輔助所需的應用程式除外"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"關閉此功能後，需要依賴位置資料的駕駛輔助應用程式將會停用"</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"政策"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"汽車製造商可能仍可存取汽車的相機"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"資訊娛樂應用程式"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"允許資訊娛樂應用程式拍照及錄影"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"允許"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"一律允許"</string>
@@ -981,13 +1005,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"查看計劃"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"你的互聯網計劃已到期"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"查看計劃"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"完成"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"你的汽車不支援此功能"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"關閉"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"套用"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"建立"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"長寬比設定"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"變更長寬比後，應用程式會重新啟動。你可能會遺失未儲存的變更內容。部分應用程式可能並未針對特定長寬比進行優化。"</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"變更長寬比後，應用程式會重新啟動。你可能會遺失未儲存的變更內容。部分應用程式可能未針對特定長寬比進行優化或不支援特定長寬比。"</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"應用程式預設"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"全螢幕"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"半螢幕"</string>
@@ -1002,4 +1025,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"是否要建立小工具並允許存取？"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"建立「<xliff:g id="WIDGET_LABEL">%2$s</xliff:g>」小工具後，「<xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>」便可以存取顯示的所有內容。"</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"永遠允許「<xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>」建立小工具並存取其資料"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"全部移除"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"允許"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"不允許"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"每次都詢問"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"「<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>」可查看你允許的應用程式畫面並與當中的內容互動，以協助你完成工作。"</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"將「<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>」設定為預設數碼助理後，此應用程式便可查看你允許的應用程式畫面並與當中的內容互動，以協助你完成工作。"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"將 <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> 設定為數碼助理，即可使用螢幕自動化功能"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"當「<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>」預設為數碼助理時，系統會套用這些設定"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"移除此畫面上的應用程式後，「<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g>」仍可透過其他方式與連結至「<xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>」的應用程式互動。"</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"只有設定為預設數碼助理的應用程式才能使用螢幕自動化操作。"</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"你允許的應用程式"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"你尚未允許「<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>」在任何應用程式中使用螢幕自動化操作"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"將應用程式設定為預設數碼助理後，此應用程式便可查看你允許的應用程式畫面並與當中的內容互動，以協助你完成工作。"</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"將應用程式設定為預設數碼助理後，該應用程式便可查看「<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>」並與之互動，協助你完成工作。"</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"你沒有任何可透過「<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>」使用螢幕自動化操作的應用程式"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"你沒有任何可使用螢幕自動化操作的應用程式"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"沒有一律允許的應用程式"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{一律允許 1 個應用程式}other{一律允許 # 個應用程式}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"預設數碼助理"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"其他數碼助理"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"數碼助理"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"應用程式已移除"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"每次都詢問"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"允許數碼助理查看螢幕內容並與之互動，協助你完成工作"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"沒有數碼助理"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 個數碼助理}other{# 個數碼助理}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"一律允許"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"不允許"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"在「<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>」使用螢幕自動化操作"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"允許「<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>」查看「<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>」並與其互動"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"即使你選擇「每次都詢問」或「不允許」，「<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>」仍可透過其他方式與「<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>」互動。"</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

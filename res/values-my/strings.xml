@@ -189,11 +189,12 @@
     <string name="bluetooth_device" msgid="3178478829314083240">"အမည်ပေးမထားသော စက်"</string>
     <string name="bluetooth_paired_devices" msgid="6463199569164652410">"တွဲချိတ်ထားသည့် စက်များ"</string>
     <string name="bluetooth_pair_new_device" msgid="6948753485443263095">"စက်အသစ် တွဲချိတ်ပါ"</string>
-    <string name="bluetooth_pair_new_device_summary" msgid="2497221247690369031">"တွဲချိတ်ရန် ဘလူးတုသ်ကို ဖွင့်ပါမည်"</string>
+    <string name="bluetooth_pair_new_device_summary" msgid="2497221247690369031">"တွဲချိတ်ရန် ဘလူးတုသ် ပွင့်လာပါမည်"</string>
     <string name="bluetooth_disconnect_title" msgid="7675271355910637528">"စက်ကို ချိတ်ဆက်မှုရပ်လိုသလား။"</string>
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"သင့်ယာဉ်ကို <xliff:g id="DEVICE_NAME">%1$s</xliff:g> နှင့် ချိတ်ဆက်မှုရပ်လိုက်ပါမည်။"</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"ယာဉ်၏ ဘလူးတုသ်လိပ်စာ- <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"စက်၏ ဘလူးတုသ်လိပ်စာ- <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"ဘလူးတုသ်သုံးစက်၏ MAC လိပ်စာ။"</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"ယာဉ်အမည်"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"ဤယာဉ်ကို အမည်ပြောင်းပါ"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"စက် အမည်ပြောင်းပါ"</string>
@@ -225,10 +226,18 @@
     <string name="share_audio_test_sound_title" msgid="7570329148373530884">"စမ်းသပ်အသံ ဖွင့်ခြင်း"</string>
     <string name="share_audio_test_sound_summary" msgid="7071332264787908147">"၎င်းကို လူတိုင်း ကြားရမည်"</string>
     <string name="audio_sharing_active_media_devices" msgid="3845107517790253262">"လက်ရှိ မီဒီယာ စက်ပစ္စည်းများ"</string>
-    <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"အသံထုတ်လွှင့်ခြင်း ဆက်တင်များ"</string>
-    <string name="audio_streaming_title" msgid="174897810502966132">"အသံထုတ်လွှင့်ခြင်း QR ကုဒ်"</string>
+    <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"အသံထုတ်လွှင့်မှု ဆက်တင်များ"</string>
+    <string name="audio_streaming_title" msgid="174897810502966132">"အသံထုတ်လွှင့်မှု QR ကုဒ်"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"ချိတ်ဆက်ရန် QR ကုဒ်ကို စကင်ဖတ်ပါ"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"အသံထုတ်လွှင့်ခြင်းကို နားထောင်ရန် အခြားသူများသည် သူတို့၏ Android စက်တွင် တွဲသုံးနိုင်သော နားကြပ်ကို ချိတ်ဆက်နိုင်သည်။ ထို့နောက် ဤ QR ကုဒ်ကို စကင်ဖတ်နိုင်သည်။"</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"<xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> ကို နားထောင်ရန် အခြားသူများသည် သူတို့၏ Android စက်တွင် တွဲသုံးနိုင်သော နားကြပ်ကို ချိတ်ဆက်နိုင်သည်။ ထို့နောက် ဤ QR ကုဒ်ကို စကင်ဖတ်နိုင်သည်။"</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"စကားဝှက်- %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"အမည်"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"ထုတ်လွှင့်မှုအမည် ထည့်ပါ"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"စကားဝှက်"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"စကားဝှက် ထည့်ပါ"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"တွဲသုံးနိုင်မှု ပိုကောင်းအောင်လုပ်ခြင်း"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"အသံအရည်အသွေး လျှော့ချခြင်းဖြင့် နားကြားကိရိယာများကဲ့သို့သော စက်အချို့ကို ကူညီချိတ်ဆက်နိုင်သည်"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"ဆက်တင်များကို ပြောင်းရန် အော်ဒီယို မျှဝေခြင်းကို ပိတ်ပါ"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"ဘလူးတုသ်တွဲချိတ်ရန် တောင်းဆိုချက်"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"တွဲချိတ်ပြီးနောက် ချိတ်ဆက်ရန်"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"ဘလူးတုသ် တွဲချိတ်ကုဒ်"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"ဘလူးတုသ်"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"ဖုန်း"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"မီဒီယာ"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"ဖုန်းခေါ်ဆိုမှုများ"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"မီဒီယာ အသံ"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"အင်တာနက် အသုံးပြုနိုင်မှု"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"ဖုန်းခေါ်ဆိုမှုများ ပရိုဖိုင်ခလုတ်"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"မီဒီယာအသံ ပရိုဖိုင်ခလုတ်"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"အင်တာနက် အသုံးပြုနိုင်မှု ပရိုဖိုင်ခလုတ်"</string>
     <string name="language_settings" msgid="2079258598337245546">"ဘာသာစကားများ"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"ဘာသာစကားနှင့် ထည့်သွင်းမှုစနစ်"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"နံပါတ်ပုံစံ"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"မူရင်း"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"လက်တင်"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"အာရဗီ"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"အကြံပြုထားသည်"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"ဘာသာစကားအားလုံး"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"လက်ကွက်"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"လမ်းညွှန်မှု အသံ"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"ဖုန်းမြည်သံ"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"အကြောင်းကြားချက်"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"ကားစပီကာများ"</string>
+    <string name="media_title" msgid="7646236384411562311">"အသံ"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"မီဒီယာ"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"တေးဂီတနှင့် ဗီဒီယိုအတွက် အသံချိန်ရန်"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"နှိုးစက်"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Wi-Fi ထိန်းချုပ်မှု"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Wi-Fi ထိန်းချုပ်မှုသည် အက်ပ်တစ်ခုအား Wi-Fi ဖွင့်ရန် သို့မဟုတ် ပိတ်ရန်၊ Wi-Fi ကွန်ရက်များ ရှာဖွေရန်နှင့် ၎င်းတို့သို့ ချိတ်ဆက်ရန်၊ ကွန်ရက်များ ထည့်ရန် သို့မဟုတ် ဖယ်ရှားရန် သို့မဟုတ် စက်တွင်းသာသုံးသည့် ဟော့စပေါ့စတင်ရန်တို့ကို ခွင့်ပြုသည်။"</string>
     <string name="more_special_access_title" msgid="166115485446645971">"နောက်ထပ်"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"စခရင် အလိုအလျောက်စနစ်"</string>
     <string name="location_settings_title" msgid="901334356682423679">"တည်နေရာ"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"တည်နေရာကို သုံးရန်"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"သင်သတ်မှတ်ထားသော အက်ပ်များတွင် ကားတည်နေရာကို သုံးနိုင်သည်။"</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"သတင်းနှင့် ဖျော်ဖြေရေးအက်ပ်များ"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"သတင်းနှင့် ဖျော်ဖြေရေးအက်ပ်များ"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"အက်ပ်များအား သင့်တည်နေရာကို သုံးခွင့်ပြုနိုင်သည်"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"ပိတ်လိုက်ပါက ယာဉ်မောင်းသူ အထောက်အကူကို လိုအပ်သောအက်ပ်များမှအပ အက်ပ်အားလုံးအတွက် တည်နေရာသုံးခွင့်ကို ဖယ်ရှားပါမည်"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"ပိတ်လိုက်ပါက တည်နေရာအချက်အလက်အပေါ် အားထားရသော ယာဉ်မောင်းသူအထောက်အကူပြုအက်ပ်များ ပိတ်သွားပါမည်"</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"မူဝါဒ"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"သင်၏ ကားထုတ်လုပ်သူက ကားကင်မရာကို သုံးခွင့်ရှိနိုင်သေးသည်"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"သတင်းနှင့် ဖျော်ဖြေရေးအက်ပ်များ"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"သတင်းနှင့် ဖျော်ဖြေရေးအက်ပ်များအား ဓာတ်ပုံရိုက်ခွင့်နှင့် ဗီဒီယိုမှတ်တမ်းတင်ခွင့်ပေးသည်"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"ခွင့်ပြုထားသည်"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"အချိန်တိုင်း"</string>
@@ -981,13 +1005,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"အစီအစဉ်များ ကြည့်ရန်"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"သင့်အင်တာနက်အစီအစဉ်များ သက်တမ်းကုန်သွားပါပြီ"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"အစီအစဉ်များ ကြည့်ရန်"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"ပြီးပြီ"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"ဤလုပ်ဆောင်ချက်ကို သင့်ယာဉ်တွင် မရနိုင်ပါ"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"ပိတ်ရန်"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"သုံးရန်"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"ပြုလုပ်ရန်"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"အချိုးအစား ဆက်တင်များ"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"အချိုးအစား ပြောင်းလိုက်သောအခါ အက်ပ်ပြန်စပါမည်။ သိမ်းမထားသော အပြောင်းအလဲများ ဆုံးရှုံးနိုင်သည်။ အချို့အက်ပ်များသည် အချို့သောအချိုးအစားတွင် ကောင်းစွာအလုပ်မလုပ်ပါ။"</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"အချိုးအစား ပြောင်းလိုက်သောအခါ အက်ပ်ပြန်စပါမည်။ သိမ်းမထားသော အပြောင်းအလဲများ ဆုံးရှုံးနိုင်သည်။ အက်ပ်အချို့သည် အချို့သောအချိုးအစားများအတွက် အကောင်းဆုံးချိန်ညှိမထားခြင်း (သို့) ပံ့ပိုးမထားခြင်း ဖြစ်နိုင်သည်။"</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"အက်ပ် မူရင်း"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"စခရင်အပြည့်"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"ဖန်သားပြင်တစ်ဝက်"</string>
@@ -1002,4 +1025,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"ဝိဂျက် ပြုလုပ်ပြီး ဝင်ကြည့်ခွင့်ပြုမလား"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"<xliff:g id="WIDGET_LABEL">%2$s</xliff:g> ဝိဂျက်ကို သင်ပြုလုပ်ပြီးနောက် <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> သည် ပြထားသမျှကို ဝင်ကြည့်နိုင်သည်။"</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"ဝိဂျက်များ ပြုလုပ်ပြီး ၎င်း၏ဒေတာဝင်ကြည့်ခွင့်ကို <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> အား အမြဲခွင့်ပြုရန်"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"အားလုံး ဖယ်ရှားရန်"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"ခွင့်ပြုထားသည်"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"ခွင့်မပြုပါ"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"အကြိမ်တိုင်း မေးရန်"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> သည် သင်၏လုပ်ဆောင်စရာများ ပြီးမြောက်အောင် ကူညီရန်အတွက် သင်က ခွင့်ပြုထားသော အက်ပ်များ၏ စခရင်ပေါ်ရှိ အကြောင်းအရာကို ကြည့်နိုင်၊ ပြန်လှန်တုံ့ပြန်နိုင်သည်။"</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ကို သင်၏ မူရင်းဒစ်ဂျစ်တယ်အထောက်အကူအဖြစ် သတ်မှတ်ထားသောအခါ ၎င်းသည် လုပ်ဆောင်စရာများ ပြီးမြောက်စေရန် သင်က ခွင့်ပြုထားသော အက်ပ်များ၏ စခရင်ပေါ်ရှိ အကြောင်းအရာကို ကြည့်နိုင်၊ ပြန်လှန်တုံ့ပြန်နိုင်သည်။"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"စခရင် အလိုအလျောက်စနစ် သုံးရန် <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ကို အထောက်အကူအဖြစ် သတ်မှတ်ပါ"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> သည် မူရင်းဒစ်ဂျစ်တယ်အထောက်အကူဖြစ်ပါက ဤဆက်တင်များ သက်ရောက်မည်"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"ဤစခရင်တွင် အက်ပ်ကို ဖယ်ရှားသောအခါ <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> သည် <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> ကို ချိတ်ဆက်ထားသော အက်ပ်များနှင့် အခြားနည်းလမ်းများဖြင့် ပြန်လှန်တုံ့ပြန်နိုင်သေးသည်။"</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"သင်၏ မူရင်းဒစ်ဂျစ်တယ်အထောက်အကူအဖြစ် သတ်မှတ်ထားသော အက်ပ်ကသာ စခရင် အလိုအလျောက်စနစ်ကို သုံးနိုင်သည်။"</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"သင်က ခွင့်ပြုထားသော အက်ပ်များ"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> အား မည်သည့်အက်ပ်နှင့်မျှ စခရင် အလိုအလျောက်စနစ် သုံးခွင့်မပြုရသေးပါ"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"အက်ပ်တစ်ခုကို သင်၏ မူရင်းဒစ်ဂျစ်တယ်အထောက်အကူအဖြစ် သတ်မှတ်ထားသောအခါ ၎င်းသည် လုပ်ဆောင်စရာများ ပြီးမြောက်စေရန် သင်က ခွင့်ပြုထားသော အက်ပ်များ၏ စခရင်အကြောင်းအရာကို ကြည့်နိုင်၊ ပြန်လှန်တုံ့ပြန်နိုင်သည်။"</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"အက်ပ်တစ်ခုကို သင်၏ မူရင်းဒစ်ဂျစ်တယ်အထောက်အကူအဖြစ် သတ်မှတ်ထားသောအခါ ၎င်းသည် လုပ်ဆောင်စရာများ ပြီးမြောက်စေရန် <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ကို ကြည့်နိုင်၊ ပြန်လှန်တုံ့ပြန်နိုင်သည်။"</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ဖြင့် စခရင် အလိုအလျောက်စနစ် သုံးနိုင်သောအက်ပ်များ သင့်တွင်မရှိပါ"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"စခရင်အလိုအလျောက်စနစ် သုံးနိုင်သောအက်ပ်များ သင့်တွင်မရှိပါ"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"အမြဲခွင့်ပြုထားသော အက်ပ်မရှိပါ"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{အက်ပ် ၁ ခုကို အမြဲခွင့်ပြုထားသည်}other{အက်ပ် # ခုကို အမြဲခွင့်ပြုထားသည်}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"မူရင်းဒစ်ဂျစ်တယ်အထောက်အကူ"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"အခြားဒစ်ဂျစ်တယ်အထောက်အကူများ"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"ဒစ်ဂျစ်တယ်အထောက်အကူများ"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"အက်ပ်များကို ဖယ်ရှားလိုက်ပါပြီ"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"အကြိမ်တိုင်း မေးရန်"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"လုပ်ဆောင်စရာများ ပြီးမြောက်စေရန် ဒစ်ဂျစ်တယ်အထောက်အကူများအား စခရင်အကြောင်းအရာကို ကြည့်ခွင့်၊ ပြန်လှန်တုံ့ပြန်ခွင့်ပြုနိုင်သည်"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"ဒစ်ဂျစ်တယ်အထောက်အကူ မရှိပါ"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{ဒစ်ဂျစ်တယ်အထောက်အကူ ၁ ခု}other{ဒစ်ဂျစ်တယ်အထောက်အကူ # ခု}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"အမြဲခွင့်ပြုရန်"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"ခွင့်မပြုပါ"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> တွင် စခရင်အလိုအလျောက်စနစ် သုံးခြင်း"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> အား <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ကို ကြည့်ခွင့်၊ ပြန်လှန်တုံ့ပြန်ခွင့်ပြုပါ"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"&lt;b&gt;အချိန်တိုင်းမေးရန်&lt;/b&gt; (သို့) &lt;b&gt;ခွင့်မပြုပါ&lt;/b&gt; ကို ရွေးထားလျှင်ပင် <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> သည် <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> နှင့် အခြားနည်းလမ်းများဖြင့် ပြန်လှန်တုံ့ပြန်နိုင်ပါသေးသည်။"</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

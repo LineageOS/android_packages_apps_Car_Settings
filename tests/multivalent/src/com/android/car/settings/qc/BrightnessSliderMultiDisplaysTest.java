@@ -28,7 +28,7 @@ import org.junit.runner.RunWith;
 public class BrightnessSliderMultiDisplaysTest extends BrightnessSliderTestCase {
     @Override
     protected BrightnessSlider getBrightnessSlider() {
-        when(mUm.isVisibleBackgroundUsersSupported()).thenReturn(true);
+        when(mUm.isVisibleBackgroundFullUsersSupported()).thenReturn(true);
         when(mContext.getSystemService(UserManager.class)).thenReturn(mUm);
         return new BrightnessSlider(mContext);
     }

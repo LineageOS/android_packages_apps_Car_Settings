@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"Fordonet kopplas bort från <xliff:g id="DEVICE_NAME">%1$s</xliff:g>."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"Fordonets Bluetooth-adress: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"Enhetens Bluetooth-adress: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"Bluetooth-enhetens MAC-adress."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"Fordonets namn"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"Byt namn på fordonet"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"Byt namn på enheten"</string>
@@ -228,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Inställningar för ljudstream"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"QR-kod för ljudstream"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Skanna QR-koden för att ansluta"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"Andra som vill lyssna på ljudstreamen kan ansluta kompatibla hörlurar till sin Android-enhet. Sedan kan de skanna den här QR-koden."</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"Andra som vill lyssna på <xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> kan ansluta kompatibla hörlurar till sin Android-enhet. Sedan kan de skanna den här QR-koden."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"Lösenord: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"Namn"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"Ange streamens namn"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"Lösenord"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"Ange lösenord"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"Förbättra kompatibiliteten"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"Hjälper vissa enheter, till exempel hörapparater, att ansluta genom att reducera ljudkvaliteten"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"Inaktivera ljuddelning för att ändra inställningar"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Begäran om Bluetooth-koppling"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Parkoppla och anslut"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Kopplingskod för Bluetooth"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Telefon"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Media"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Telefonsamtal"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Medialjud"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Internetåtkomst"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Aktivera eller inaktivera profil för telefonsamtal"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Aktivera eller inaktivera profil för medieljud"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"Aktivera eller inaktivera profil för internetåtkomst"</string>
     <string name="language_settings" msgid="2079258598337245546">"Språk"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Språk och inmatning"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Talsystem"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Standard"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Romerskt"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Arabiskt"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Förslag"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Alla språk"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Tangentbord"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"Navigeringsvolym"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"Ringsignal"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"Avisering"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"Bilhögtalare"</string>
+    <string name="media_title" msgid="7646236384411562311">"Ljud"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"Media"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"Ställ in volym för musik och video"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"Alarm"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Wifi-styrning"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Med wifi-styrning får den här appen behörighet att aktivera eller inaktivera wifi, söka efter och ansluta till wifi-nätverk, lägga till eller ta bort nätverk samt starta en lokal surfzon."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"Mer"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"Skärmautomatisering"</string>
     <string name="location_settings_title" msgid="901334356682423679">"Plats"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Använd plats"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Använd bilens plats med alla appar du har angett."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Infotainment-appar"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"Infotainment-appar"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Tillåt att appar får åtkomst till din plats"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Om du stänger av detta tas platsåtkomst bort för alla appar utom de som behövs för förarassistans"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Om du stänger av detta inaktiveras förarassistansappar som behöver platsinformation"</string>
@@ -526,7 +549,7 @@
     <string name="safety_and_regulatory_info" msgid="1204127697132067734">"Säkerhet och föreskrifter"</string>
     <string name="copyright_title" msgid="4220237202917417876">"Copyright-symbol"</string>
     <string name="license_title" msgid="936705938435249965">"Licens"</string>
-    <string name="terms_title" msgid="5201471373602628765">"Användarvillkor"</string>
+    <string name="terms_title" msgid="5201471373602628765">"Villkor"</string>
     <string name="webview_license_title" msgid="6442372337052056463">"Systemets WebView-licenser"</string>
     <string name="wallpaper_attributions" msgid="9201272150014500697">"Bakgrunder"</string>
     <string name="wallpaper_attributions_values" msgid="4292446851583307603">"Satellitbildsleverantörer:\n©2014 CNES / Astrium, DigitalGlobe, Bluesky"</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Policy"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Bilens tillverkare kan fortfarande ha åtkomst till bilens kamera"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Infotainment-appar"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Tillåt att infotainment-appar tar bilder och spelar in video"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Tillåts"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"Alltid"</string>
@@ -981,13 +1005,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"Se abonnemang"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"Dina internetabonnemang har löpt ut"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Se abonnemang"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Klar"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Fordonet har inte stöd för den här funktionen"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"Stäng"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Använd"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"Skapa"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Inställningar för bildformat"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"Appen startas om när du ändrar bildformatet. Du kan förlora ändringar som inte har sparats. Vissa appar kanske inte är optimerade för vissa bildformat."</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"Appen startas om när du ändrar bildformatet. Du kan förlora ändringar som inte har sparats. Vissa appar kanske inte är optimerade för eller har stöd för vissa bildformat."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Standard för appen"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Helskärm"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Halvskärm"</string>
@@ -1002,4 +1025,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Vill du skapa widgeten och tillåta åtkomst?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"När du har skapat widgeten <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> kan <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> komma åt allt som visas."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Tillåt alltid att <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> skapar widgetar och får åtkomst till deras data"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"Ta bort alla"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"Tillåts"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"Tillåts inte"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"Fråga varje gång"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> kan se och interagera med skärminnehållet i appar som du har tillåtit att hjälpa dig att utföra uppgifter."</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"När <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> har angetts som din digitala standardassistent kan den se och interagera med skärminnehållet i appar som får hjälpa dig att utföra uppgifter."</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"Ange <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> som din assistent för skärmautomatisering"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"Inställningarna tillämpas när <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> är din digitala standardassistent"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"När du tar bort en app från den här skärmen kan <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> fortfarande interagera med appar som är anslutna till <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> på andra sätt."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Endast appen som du har angett som digital standardassistent kan använda skärmautomatisering."</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Appar som du har tillåtit"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"Du har inte tillåtit <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> att använda skärmautomatisering med någon app än"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"När en app har angetts som din digitala standardassistent kan den se och interagera med skärminnehållet i appar som får hjälpa dig att utföra uppgifter."</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"När en app har angetts som din digitala standardassistent kan den se och interagera med <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> för att hjälpa dig att utföra uppgifter."</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"Du har inga appar som kan använda skärmautomatisering med <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"Du har inga appar som kan använda skärmautomatisering"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"Inga appar tillåts alltid"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 app tillåts alltid}other{# appar tillåts alltid}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Digital standardassistent"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Andra digitala assistenter"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Digitala assistenter"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"Appar har tagits bort"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"Fråga varje gång"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"Tillåt att digitala assistenter ser och interagerar med skärminnehåll för att hjälpa dig att utföra uppgifter"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"Inga digitala assistenter"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 digital assistent}other{# digitala assistenter}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"Tillåt alltid"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"Tillåt inte"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"Använder skärmautomatisering på <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"Tillåt att <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ser och interagerar med <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"Även om du väljer &lt;b&gt;Fråga varje gång&lt;/b&gt; eller &lt;b&gt;Tillåt inte&lt;/b&gt; kan <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> fortfarande interagera med <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> på andra sätt."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

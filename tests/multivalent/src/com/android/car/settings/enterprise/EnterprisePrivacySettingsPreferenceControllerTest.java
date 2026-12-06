@@ -39,6 +39,7 @@ public final class EnterprisePrivacySettingsPreferenceControllerTest
 
     @Before
     public void setController() {
+        mockHasDeviceAdminFeature();
         mController = new EnterprisePrivacySettingsPreferenceController(mSpiedContext,
                 mPreferenceKey, mFragmentController, mUxRestrictions);
     }

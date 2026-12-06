@@ -16,7 +16,6 @@
 
 package com.android.car.settings.bluetooth;
 
-import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.content.Context;
 import android.os.Bundle;
@@ -64,9 +63,9 @@ public class BluetoothDeviceDetailsFragment extends SettingsFragment {
             return;
         }
         String deviceAddress = getArguments().getString(KEY_DEVICE_ADDRESS);
-        BluetoothDevice remoteDevice = BluetoothAdapter.getDefaultAdapter().getRemoteDevice(
-                deviceAddress);
-        mCachedDevice = manager.getCachedDeviceManager().findDevice(remoteDevice);
+        BluetoothDevice remoteDevice = BluetoothUtils.getRemoteDevice(context, deviceAddress);
+        mCachedDevice = remoteDevice != null ? manager.getCachedDeviceManager().findDevice(
+                remoteDevice) : null;
         if (mCachedDevice == null) {
             goBack();
             return;
@@ -74,8 +73,8 @@ public class BluetoothDeviceDetailsFragment extends SettingsFragment {
 
         use(BluetoothDeviceNamePreferenceController.class,
                 R.string.pk_bluetooth_device_name).setCachedDevice(mCachedDevice);
-        use(BluetoothDeviceActionButtonsPreferenceController.class,
-                R.string.pk_bluetooth_device_action_buttons).setCachedDevice(mCachedDevice);
+        use(BluetoothDeviceConnectionStatePreferenceController.class,
+                R.string.pk_bluetooth_device_connection_state).setCachedDevice(mCachedDevice);
         use(BluetoothDeviceProfilesPreferenceController.class,
                 R.string.pk_bluetooth_device_profiles).setCachedDevice(mCachedDevice);
         use(BluetoothDeviceAddressPreferenceController.class,

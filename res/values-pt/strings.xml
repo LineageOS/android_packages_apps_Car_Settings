@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"Seu veículo será desconectado do <xliff:g id="DEVICE_NAME">%1$s</xliff:g>."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"Endereço Bluetooth do veículo: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"Endereço Bluetooth do dispositivo: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"O endereço MAC do dispositivo Bluetooth."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"Nome do veículo"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"Renomear este veículo"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"Renomear dispositivo"</string>
@@ -228,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Configurações do stream de áudio"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"QR code do stream de áudio"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Faça a leitura do QR code para conectar"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"Para ouvir o stream de áudio é preciso conectar fones compatíveis ao próprio dispositivo Android e ler o QR code abaixo."</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"Para ouvir o <xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g>, outras pessoas podem conectar fones de ouvido compatíveis ao dispositivo Android delas. Elas podem ler este QR code."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"Senha: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"Nome"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"Insira o nome do stream"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"Senha"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"Digite a senha"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"Melhorar a compatibilidade"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"Ajuda alguns dispositivos, como aparelhos auditivos, a se conectarem, reduzindo a qualidade do áudio"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"Desative o compartilhamento de áudio para mudar as configurações"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Solicitação de pareamento Bluetooth"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Parear e conectar"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Código de pareamento Bluetooth"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Smartphone"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Mídia"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Chamadas"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Áudio de mídia"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Acesso à internet"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Ativar/desativar o perfil de chamadas"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Ativar/desativar o perfil de áudio de mídia"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"Ativar/desativar o perfil de acesso à internet"</string>
     <string name="language_settings" msgid="2079258598337245546">"Idiomas"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Idiomas e entrada"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Formato de numeração"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Padrão"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Arábico ocidental"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Arábico oriental"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Sugestões"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Todos os idiomas"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Teclado"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"Volume de navegação"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"Toque"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"Notificação"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"Alto-falantes do carro"</string>
+    <string name="media_title" msgid="7646236384411562311">"Som"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"Mídia"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"Definir o volume para música e vídeos"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"Alarme"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Controle de Wi-Fi"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"O controle de Wi-Fi permite que um app ative ou desative o Wi-Fi, verifique redes Wi-Fi e se conecte a elas, adicione ou remova redes, ou inicie um ponto de acesso somente local."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"Mais"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"Automação de tela"</string>
     <string name="location_settings_title" msgid="901334356682423679">"Local"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Usar local"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Usar a localização do carro com qualquer app que você especificar."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Apps de infoentretenimento"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"Apps de infoentretenimento"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Permita que os apps acessem sua localização"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Se você desativar essa configuração, o acesso à localização de todos os apps vai ser removido, exceto nos que são necessários para assistência ao motorista"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Se você não usar essa configuração, os apps de assistência ao motorista que precisam de informações de localização vão ser desativados"</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Política"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"O fabricante talvez ainda tenha acesso à câmera do seu carro"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Apps de infoentretenimento"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Permitir que apps de infoentretenimento tirem fotos e gravem vídeos"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Com permissão"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"O tempo todo"</string>
@@ -981,13 +1005,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"Ver planos"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"Seus planos de Internet expiraram"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Ver planos"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Concluir"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Seu veículo não é compatível com este recurso"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"Fechar"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Aplicar"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"Criar"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Configurações de proporção"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"O app será reiniciado quando você mudar a proporção. É possível que você perca mudanças que não foram salvas. Talvez alguns apps não estejam otimizados para algumas proporções."</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"O app será reiniciado quando você mudar a proporção. É possível que você perca mudanças que não foram salvas. Talvez alguns apps não estejam otimizados para algumas proporções ou não sejam compatíveis com elas."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Padrão do app"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Tela cheia"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Meia tela"</string>
@@ -1002,4 +1025,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Criar widget e permitir acesso?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Após a criação do widget <xliff:g id="WIDGET_LABEL">%2$s</xliff:g>, o app <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> vai ter acesso a tudo o que for exibido."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Sempre permitir que <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> crie widgets e acesse os dados"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"Remover tudo"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"Permitido"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"Não permitido"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"Perguntar sempre"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"O <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> pode acessar e interagir com o conteúdo da tela dos apps que você autorizou para te ajudar a concluir tarefas."</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"Quando <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> é definido como seu assistente digital padrão, ele pode acessar e interagir com o conteúdo da tela de apps que você autorizou a te ajudar a realizar ações."</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"Defina <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> como seu assistente para usar a Automação de Tela"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"Essas configurações vão valer quando <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> for seu assistente digital padrão"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"Quando você remove um app nesta tela, <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> ainda pode interagir com apps conectados a <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> de outras maneiras."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Somente o app definido como assistente digital padrão pode usar a Automação de Tela."</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Apps que você permitiu"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"Você ainda não permitiu que <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> use a Automação de Tela com nenhum app"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Quando um app é definido como seu assistente digital padrão, ele pode acessar e interagir com o conteúdo da tela de apps que você permitiu para te ajudar a realizar ações."</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"Quando um app é definido como seu assistente digital padrão, ele pode acessar e interagir com <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> para te ajudar a realizar ações."</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"Você não tem apps que podem usar a Automação de Tela com <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"Você não tem apps que podem usar a Automação de Tela"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"Nenhum app sempre permitido"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 app sempre permitido}one{# app sempre permitido}other{# apps sempre permitidos}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Assistente digital padrão"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Outros assistentes digitais"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Assistentes digitais"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"Apps removidos"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"Perguntar sempre"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"Permitir que assistentes digitais acessem e interajam com o conteúdo da tela para ajudar você a realizar ações"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"Nenhum assistente digital"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 assistente digital}one{# assistente digital}other{# assistentes digitais}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"Sempre permitir"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"Não permitir"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"Uso da Automação de Tela no app <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"Permitir que o app <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> veja e interaja com o app <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"Mesmo que você escolha &lt;b&gt;Perguntar sempre&lt;/b&gt; ou &lt;b&gt;Não permitir&lt;/b&gt;, o <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ainda poderá interagir com o <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> de outras formas."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

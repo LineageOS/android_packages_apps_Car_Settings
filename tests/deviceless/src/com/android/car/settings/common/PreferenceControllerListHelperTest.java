@@ -23,6 +23,7 @@ import static org.testng.Assert.assertThrows;
 
 import android.car.drivingstate.CarUxRestrictions;
 
+import androidx.preference.Preference;
 import androidx.test.runner.AndroidJUnit4;
 
 import com.android.car.settings.R;
@@ -46,7 +47,7 @@ public class PreferenceControllerListHelperTest {
     @Test
     public void getControllers_returnsList() {
         List<String> validKeys = Arrays.asList("key1", "key2");
-        List<PreferenceController> controllers =
+        List<PreferenceController<? extends Preference>> controllers =
                 PreferenceControllerListHelper.getPreferenceControllersFromXml(
                         RuntimeEnvironment.application,
                         R.xml.preference_controller_list_helper_success,
@@ -55,7 +56,7 @@ public class PreferenceControllerListHelperTest {
 
         assertThat(controllers).hasSize(validKeys.size());
         List<String> foundKeys = new ArrayList<>();
-        for (PreferenceController controller : controllers) {
+        for (PreferenceController<? extends Preference> controller : controllers) {
             assertThat(controller).isInstanceOf(DefaultRestrictionsPreferenceController.class);
             foundKeys.add(controller.getPreferenceKey());
         }
@@ -84,7 +85,7 @@ public class PreferenceControllerListHelperTest {
     public void getControllers_returns_zoneAvailabilityList() {
         List<Integer> validAvailabilities = Arrays.asList(
                 PreferenceController.AVAILABLE, PreferenceController.CONDITIONALLY_UNAVAILABLE);
-        List<PreferenceController> controllers =
+        List<PreferenceController<? extends Preference>> controllers =
                 PreferenceControllerListHelper.getPreferenceControllersFromXml(
                         RuntimeEnvironment.application,
                         R.xml.preference_controller_list_helper_success_occupants,
@@ -93,7 +94,7 @@ public class PreferenceControllerListHelperTest {
 
         assertThat(controllers).hasSize(validAvailabilities.size());
         List<Integer> foundAvailabilities = new ArrayList<>();
-        for (PreferenceController controller : controllers) {
+        for (PreferenceController<? extends Preference> controller : controllers) {
             assertThat(controller).isInstanceOf(DefaultRestrictionsPreferenceController.class);
             foundAvailabilities.add(controller.getAvailabilityStatus());
         }

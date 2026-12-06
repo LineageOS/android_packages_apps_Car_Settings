@@ -16,7 +16,7 @@
 
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
                   xmlns:settings="http://schemas.android.com/apk/res-auto"
-                  android:key="@string/pk_location_access"
+                  android:key="@string/psk_location_access"
                   android:title="@string/location_access_settings_title">
     <com.android.car.settings.common.LogicalPreferenceGroup
         android:key="@string/pk_location_required_apps_group"

@@ -16,6 +16,10 @@
 
 package com.android.car.settings.bluetooth;
 
+import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothManager;
+import android.bluetooth.BluetoothProfile;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -24,12 +28,17 @@ import android.content.res.Resources;
 import android.text.TextUtils;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
 import com.android.car.settings.R;
 import com.android.car.settings.common.Logger;
 import com.android.car.ui.AlertDialogBuilder;
+import com.android.settingslib.bluetooth.CachedBluetoothDevice;
 import com.android.settingslib.bluetooth.LocalBluetoothAdapter;
 import com.android.settingslib.bluetooth.LocalBluetoothManager;
 import com.android.settingslib.bluetooth.LocalBluetoothManager.BluetoothManagerCallback;
+import com.android.settingslib.bluetooth.LocalBluetoothProfile;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -188,6 +197,20 @@ public final class BluetoothUtils {
         return LocalBluetoothManager.getInstance(context, mOnInitCallback);
     }
 
+    /** Returns the {@link BluetoothAdapter} for the device. */
+    @Nullable
+    public static BluetoothAdapter getAdapter(Context context) {
+        BluetoothManager bluetoothManager = context.getSystemService(BluetoothManager.class);
+        return bluetoothManager != null ? bluetoothManager.getAdapter() : null;
+    }
+
+    /** Returns the {@link BluetoothDevice} by its MAC address. */
+    @Nullable
+    public static BluetoothDevice getRemoteDevice(Context context, String deviceAddress) {
+        BluetoothAdapter adapter = getAdapter(context);
+        return adapter != null ? adapter.getRemoteDevice(deviceAddress) : null;
+    }
+
     /**
      * Determines whether to enable bluetooth scanning or not depending on the calling package. The
      * calling package should be Settings or SystemUi.
@@ -231,5 +254,46 @@ public final class BluetoothUtils {
         }
 
         return false;
+    }
+
+    /** Returns whether the device supports receiving phone calls as a client (HFP Client). */
+    public static boolean supportsPhoneCalls(@Nullable CachedBluetoothDevice device) {
+        return getProfile(device, BluetoothProfile.HEADSET_CLIENT) != null;
+    }
+
+    /** Returns whether the device supports streaming media audio to the car (A2DP Sink). */
+    public static boolean supportsMediaAudioSink(@Nullable CachedBluetoothDevice device) {
+        return getProfile(device, BluetoothProfile.A2DP_SINK) != null;
+    }
+
+    /** Returns the {@link LocalBluetoothProfile} with the specified profile ID, or null. */
+    @Nullable
+    public static LocalBluetoothProfile getProfile(@Nullable CachedBluetoothDevice device,
+            int profileId) {
+        if (device == null) {
+            return null;
+        }
+        for (LocalBluetoothProfile profile : device.getProfiles()) {
+            if (profile.getProfileId() == profileId) {
+                return profile;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Connects to the device. If both phone and media profiles exist and both are disabled,
+     * enables both profiles before initiating the connection.
+     */
+    public static void connectDevice(@NonNull CachedBluetoothDevice device) {
+        LocalBluetoothProfile phoneProfile = getProfile(device, BluetoothProfile.HEADSET_CLIENT);
+        LocalBluetoothProfile mediaProfile = getProfile(device, BluetoothProfile.A2DP_SINK);
+        if (phoneProfile != null && mediaProfile != null
+                && !phoneProfile.isEnabled(device.getDevice())
+                && !mediaProfile.isEnabled(device.getDevice())) {
+            phoneProfile.setEnabled(device.getDevice(), true);
+            mediaProfile.setEnabled(device.getDevice(), true);
+        }
+        device.connect();
     }
 }

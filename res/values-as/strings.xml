@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"আপোনাৰ বাহনৰ সৈতে <xliff:g id="DEVICE_NAME">%1$s</xliff:g>ৰ সংযোগ বিচ্ছিন্ন হ’ব।"</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"বাহনৰ ব্লুটুথৰ ঠিকনা: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"ডিভাইচৰ ব্লুটুথৰ ঠিকনা: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"ব্লুটুথ ডিভাইচটোৰ MAC ঠিকনা।"</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"বাহনৰ নাম"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"এই বাহনৰ নতুন নাম দিয়ক"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"ডিভাইচৰ নতুন নাম দিয়ক"</string>
@@ -228,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"অডিঅ’ ষ্ট্ৰীমৰ ছেটিং"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"অডিঅ’ ষ্ট্ৰীমৰ কিউআৰ ক’ড"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"সংযোগ কৰিবলৈ কিউআৰ ক’ডটো স্কেন কৰক"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"অডিঅ’ ষ্ট্ৰীম শুনিবলৈ, অন্য লোকসকলে নিজৰ Android ডিভাইচৰ সৈতে সুসংগত হেডফ’ন সংযোগ কৰিব পাৰে। তেওঁলোকে তাৰ পাছত এই কিউআৰ ক’ডটো স্কেন কৰিব পাৰে।"</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"<xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> শুনিবলৈ, অন্য লোকসকলে নিজৰ Android ডিভাইচৰ সৈতে সুসংগত হেডফ’নসমূহ সংযোগ কৰিব পাৰে। তেওঁলোকে তাৰ পাছত এই কিউআৰ ক’ডটো স্কেন কৰিব পাৰে।"</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"পাছৱৰ্ড: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"নাম"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"ষ্ট্ৰীমৰ নাম দিয়ক"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"পাছৱৰ্ড"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"পাছৱৰ্ড দিয়ক"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"সুসংগতা উন্নত কৰক"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"শ্ৰৱণ যন্ত্ৰৰ দৰে কিছুমান ডিভাইচক সহায় কৰে, অডিঅ’ৰ মান কমাই সংযোগ কৰক"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"ছেটিং সলনি কৰিবলৈ অডিঅ’ শ্বেয়াৰিং অফ কৰক"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"ব্লুটুথ যোৰা লগোৱাৰ অনুৰোধ"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"পেয়াৰ আৰু সংযোগ কৰক"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"ব্লুটুথ যোৰ লগোৱা ক’ড"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"ব্লুটুথ"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"ফ’ন"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"মিডিয়া"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"ফ’ন কল"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"মিডিয়াৰ অডিঅ’"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"ইণ্টাৰনেট এক্সেছ"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"ফ’ন কলৰ প্ৰ’ফাইলৰ ট’গল"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"মিডিয়াৰ অডিঅ’ প্ৰ’ফাইলৰ ট’গল"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"ইণ্টাৰনেট এক্সেছৰ প্ৰ’ফাইলৰ ট’গল"</string>
     <string name="language_settings" msgid="2079258598337245546">"ভাষা"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"ভাষা আৰু ইনপুট"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"ক্ৰমাংকনৰ ফৰ্মেট"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"ডিফ’ল্ট"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"লেটিন"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"আৰবিক"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"পৰামৰ্শিত"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"সকলো ভাষা"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"কীব’ৰ্ড"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"নেভিগেশ্বনৰ ভলিউম"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"ৰিংট’ন"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"জাননী"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"গাড়ীৰ স্পীকাৰ"</string>
+    <string name="media_title" msgid="7646236384411562311">"ধ্বনি"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"মিডিয়া"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"সংগীত আৰু ভিডিঅ’সমূহৰ বাবে ভলিউম ছেট কৰক"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"এলাৰ্ম"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"ৱাই-ফাই নিয়ন্ত্ৰণ"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"ৱাই-ফাই নিয়ন্ত্ৰণ সুবিধাই এটা এপক ৱাই-ফাই অন বা অফ কৰিবলৈ, স্কেন কৰিবলৈ আৰু ৱাই-ফাই নেটৱৰ্কৰ সৈতে সংযোগ কৰিবলৈ আৰু বা নেটৱৰ্ক আঁতৰাবলৈ, বা স্থানীয়-মাত্ৰ হটস্পট আৰম্ভ কৰিবলৈ অনুমতি দিয়ে।"</string>
     <string name="more_special_access_title" msgid="166115485446645971">"অধিক"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"স্ক্ৰীন অট’মেশ্বন"</string>
     <string name="location_settings_title" msgid="901334356682423679">"অৱস্থান"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"অৱস্থান ব্যৱহাৰ কৰক"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"আপুনি নিৰ্দিষ্ট কৰা যিকোনো এপৰ সৈতে আপোনাৰ গাড়ীৰ অৱস্থান ব্যৱহাৰ কৰক।"</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"ইনফ’টেইনমেণ্ট এপ্‌সমূহ"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"ইনফ’টেইনমেণ্ট এপ্‌"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"এপ্‌সমূহক আপোনাৰ অৱস্থানৰ এক্সেছ কৰিবলৈ অনুমতি দিয়ক"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"আপুনি যদি এইটো অফ কৰে, তেন্তে চালক সাহায্যৰ বাবে আৱশ্যক হোৱা এপৰ বাহিৰে এইটোৱে আটাইবোৰ এপৰ বাবে অৱস্থানৰ এক্সেছ আঁতৰাব"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"আপুনি যদি এইটো অফ কৰে, তেন্তে অৱস্থানৰ তথ্যৰ ওপৰত নিৰ্ভৰশীল চালকৰ সাহায্য এপ্‌সমূহ অক্ষম কৰা হ’ব"</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"নীতি"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"আপোনাৰ গাড়ীৰ নিৰ্মাতাৰ ওচৰত এতিয়াও আপোনাৰ গাড়ীৰ কেমেৰাৰ এক্সেছ থাকিব পাৰে"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"ইনফ’টেইনমেণ্ট এপ্‌সমূহ"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"ইনফ’টেইনমেণ্ট এপ্‌সমূহক ফট’ তুলিবলৈ আৰু ভিডিঅ’ ৰেকৰ্ড কৰিবলৈ অনুমতি দিয়ক"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"অনুমতি দিয়া হৈছে"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"সকলো সময়তে"</string>
@@ -981,13 +1005,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"আঁচনি চাওক"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"আপোনাৰ ইণ্টাৰনেটৰ আঁচনিৰ ম্যাদ উকলিছে"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"আঁচনি চাওক"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"কৰা হ’ল"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"আপোনাৰ বাহনখনে এই সুবিধাটো সমৰ্থন নকৰে"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"বন্ধ কৰক"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"প্ৰয়োগ কৰক"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"সৃষ্টি কৰক"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"আকাৰৰ আনুপাতৰ ছেটিং"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"আপুনি আকাৰৰ অনুপাত সলনি কৰিলে এপ্‌টো পুনৰ আৰম্ভ হ’ব। আপুনি ছেভ নকৰা সালসলনিসমূহ হেৰুৱাব পাৰে। কিছুমান বিশেষ আকাৰৰ অনুপাতৰ বাবে কিছুমান এপ্‌ অপ্টিমাইজ কৰা নহ’বও পাৰে।"</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"আপুনি আকাৰৰ অনুপাত সলনি কৰিলে এপ্‌টো পুনৰ আৰম্ভ হ’ব। আপুনি ছেভ নকৰা সালসলনিসমূহ হেৰুৱাব পাৰে। কিছুমান নিৰ্দিষ্ট আকাৰৰ অনুপাতৰ বাবে কিছুমান এপ্‌ অপ্টিমাইজ কৰা নহ’বও পাৰে বা সেইসমূহে সেয়া সমৰ্থন নকৰিবও পাৰে।"</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"এপৰ ডিফ’ল্ট"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"পূৰ্ণ স্ক্ৰীন"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"অৰ্ধ স্ক্ৰীন"</string>
@@ -1002,4 +1025,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"ৱিজেট সৃষ্টি কৰি এক্সেছৰ অনুমতি দিবনে?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"আপুনি <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> ৱিজেট সৃষ্টি কৰাৰ পাছত, <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>এ প্ৰদৰ্শিত হোৱা আটাইবোৰ এক্সেছ কৰিব পাৰে।"</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"সদায় <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>ক ৱিজেট সৃষ্টি কৰিবলৈ আৰু সেইবিলাকৰ ডেটা পঢ়িবলৈ অনুমতি দিয়ক"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"আটাইবোৰ আঁতৰাওক"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"অনুমতি দিয়া হৈছে"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"অনুমতি দিয়া হোৱা নাই"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"প্ৰতিবাৰতে সোধক"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>এ আপুনি অনুমতি দিয়া এপ্‌সমূহৰ স্ক্ৰীনত থকা সমল চাব পাৰে আৰু সেইসমূহৰ সৈতে ভাব-বিনিময় কৰিব পাৰে।"</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ক আপোনাৰ ডিফ’ল্ট ডিজিটেল সহায়ক হিচাপে ছেট কৰা হ’লে, ই আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ আপুনি অনুমতি দিয়া এপ্‌সমূহৰ স্ক্ৰীনত থকা সমল চাব পাৰে আৰু সেইসমূহৰ সৈতে ভাব-বিনিময় কৰিব পাৰে।"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"স্ক্ৰীন অট’মেশ্বন ব্যৱহাৰ কৰিবলৈ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ক আপোনাৰ সহায়ক ৰূপে ছেট কৰক"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> আপোনাৰ ডিফ’ল্ট ডিজিটেল সহায়ক হ’লে এই ছেটিংসমূহ প্ৰযোজ্য হ’ব"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"আপুনি এই স্ক্ৰীনখনত কোনো এপ্‌ আঁতৰালে, <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g>এ তথাপি অন্য উপায়েৰে <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>ৰ সৈতে সংযুক্ত এপ্‌সমূহৰ সৈতে ভাব-বিনিময় কৰিব পাৰিব পাৰে।"</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"আপুনি আপোনাৰ ডিফ’ল্ট ডিজিটেল সহায়ক হিচাপে ছেট কৰা এপ্‌টোৱেহে স্ক্ৰীন অট’মেশ্বন ব্যৱহাৰ কৰিব পাৰে।"</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"আপুনি অনুমতি দিয়া এপ্‌সমূহ"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"আপুনি এতিয়ালৈকে <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ক কোনো এপৰ সৈতে স্ক্ৰীন অট’মেশ্বন ব্যৱহাৰ কৰিবলৈ অনুমতি দিয়া নাই"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"কোনো এপক আপোনাৰ ডিফ’ল্ট ডিজিটেল সহায়ক হিচাপে ছেট কৰা হ’লে, ই আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ আপুনি অনুমতি দিয়া এপ্‌সমূহৰ স্ক্ৰীনত থকা সমল চাব পাৰে আৰু সেইসমূহৰ সৈতে ভাব-বিনিময় কৰিব পাৰে।"</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"কোনো এপ্‌ আপোনাৰ ডিফ’ল্ট ডিজিটেল সহায়ক হিচাপে ছেট কৰা হ’লে, সেইটোৱে আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>ৰ স্ক্ৰীনত থকা সমল চোৱাৰ লগতে সেইসমূহৰ সৈতে ভাব-বিনিময় কৰিব পাৰে।"</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"আপোনাৰ ওচৰত <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>ৰ সৈতে স্ক্ৰীন অট’মেশ্বন ব্যৱহাৰ কৰিব পৰা কোনো এপ্‌ নাই"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"আপোনাৰ ওচৰত স্ক্ৰীন অট’মেশ্বন ব্যৱহাৰ কৰিব পৰা কোনো এপ্‌ নাই"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"কোনো এপক সদায় অনুমতি দিয়া হোৱা নাই"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{১ টা এপক সদায় অনুমতি দিয়া হৈছে}one{# টা এপক সদায় অনুমতি দিয়া হৈছে}other{# টা এপক সদায় অনুমতি দিয়া হৈছে}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"ডিফ’ল্ট ডিজিটেল সহায়ক"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"অন্য ডিজিটেল সহায়ক"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"ডিজিটেল সহায়ক"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"এপ্‌সমূহ আঁতৰোৱা হৈছে"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"প্ৰতিবাৰতে সোধক"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ ডিজিটেল সহায়কসমূহক স্ক্ৰীনৰ সমল চাবলৈ দিয়াৰ লগতে সেইসমূহৰ সৈতে ভাব-বিনিময় কৰিবলৈ দিয়ক"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"কোনো ডিজিটেল সহায়ক নাই"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{১ টা ডিজিটেল সহায়ক}one{# টা ডিজিটেল সহায়ক}other{# টা ডিজিটেল সহায়ক}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"সদায় অনুমতি দিয়ক"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"অনুমতি নিদিব"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>ত স্ক্ৰীন অট’মেশ্বন ব্যৱহাৰ কৰা"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ক <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> চাবলৈ আৰু সেইটোৰ সৈতে ভাব-বিনিময় কৰিবলৈ অনুমতি দিয়ক"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"আপুনি &lt;b&gt;প্ৰতিবাৰে সোধক&lt;/b&gt; বা &lt;b&gt;অনুমতি নিদিব&lt;/b&gt; বাছনি কৰিলেও, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>এ তথাপি <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>ৰ সৈতে অন্য উপায়েৰে ভাব-বিনিময় কৰিব পাৰিব।"</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

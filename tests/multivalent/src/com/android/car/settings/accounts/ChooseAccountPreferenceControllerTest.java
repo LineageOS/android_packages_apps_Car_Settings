@@ -48,6 +48,7 @@ import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.LogicalPreferenceGroup;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.profiles.ProfileHelper;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.settingslib.accounts.AuthenticatorHelper;
@@ -65,6 +66,9 @@ import java.util.Arrays;
 import java.util.Map;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "MissingMethodInvocationException in initMocks")
 public class ChooseAccountPreferenceControllerTest {
     private static final int USER_ID = 0;
     private static final String USER_NAME = "name";

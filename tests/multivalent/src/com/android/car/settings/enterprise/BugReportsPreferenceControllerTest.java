@@ -35,6 +35,7 @@ public final class BugReportsPreferenceControllerTest
 
     @Before
     public void setUp() throws Exception {
+        mockHasDeviceAdminFeature();
         mController = new BugReportsPreferenceController(mSpiedContext, mPreferenceKey,
                 mFragmentController, mUxRestrictions);
     }

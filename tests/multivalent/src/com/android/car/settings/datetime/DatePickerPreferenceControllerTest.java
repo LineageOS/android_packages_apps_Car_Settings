@@ -36,11 +36,6 @@ import android.car.drivingstate.CarUxRestrictions;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.platform.test.annotations.RequiresFlagsDisabled;
-import android.platform.test.annotations.RequiresFlagsEnabled;
-import android.platform.test.flag.junit.CheckFlagsRule;
-import android.platform.test.flag.junit.DeviceFlagsValueProvider;
-import android.provider.Settings;
 
 import androidx.lifecycle.LifecycleOwner;
 import androidx.preference.Preference;
@@ -48,13 +43,11 @@ import androidx.preference.SwitchPreference;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
-import com.android.car.settings.Flags;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 
 import org.junit.Before;
-import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
@@ -86,8 +79,6 @@ public class DatePickerPreferenceControllerTest {
     @Mock
     private TimeZoneConfiguration mTimeZoneConfiguration;
 
-    @Rule
-    public final CheckFlagsRule mCheckFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule();
 
     @Before
     public void setUp() {
@@ -114,53 +105,7 @@ public class DatePickerPreferenceControllerTest {
         mController.onCreate(mLifecycleOwner);
     }
 
-    @RequiresFlagsDisabled(Flags.FLAG_UPDATE_DATE_AND_TIME_PAGE)
-    @Test
-    public void testRefreshUi_disabled_automaticTZProviderFlagDisabled() {
-        Settings.Global.putInt(mContext.getContentResolver(), Settings.Global.AUTO_TIME, 1);
-        mController.refreshUi();
-        assertThat(mPreference.isEnabled()).isFalse();
-    }
 
-    @RequiresFlagsDisabled(Flags.FLAG_UPDATE_DATE_AND_TIME_PAGE)
-    @Test
-    public void testRefreshUi_enabled_automaticTZProviderFlagDisabled() {
-        Settings.Global.putInt(mContext.getContentResolver(), Settings.Global.AUTO_TIME, 0);
-        mController.refreshUi();
-        assertThat(mPreference.isEnabled()).isTrue();
-    }
-
-    @RequiresFlagsDisabled(Flags.FLAG_UPDATE_DATE_AND_TIME_PAGE)
-    @Test
-    public void testRefreshUi_fromBroadcastReceiver_disabled_automaticTZProviderFlagDisabled() {
-        mController.onStart(mLifecycleOwner);
-
-        Settings.Global.putInt(mContext.getContentResolver(), Settings.Global.AUTO_TIME, 1);
-        ArgumentCaptor<BroadcastReceiver> broadcastReceiverArgumentCaptor = ArgumentCaptor.forClass(
-                BroadcastReceiver.class);
-        verify(mContext).registerReceiver(broadcastReceiverArgumentCaptor.capture(), any(),
-                eq(Context.RECEIVER_NOT_EXPORTED));
-        broadcastReceiverArgumentCaptor.getValue().onReceive(mContext,
-                new Intent(Intent.ACTION_TIME_CHANGED));
-        assertThat(mPreference.isEnabled()).isFalse();
-    }
-
-    @RequiresFlagsDisabled(Flags.FLAG_UPDATE_DATE_AND_TIME_PAGE)
-    @Test
-    public void testRefreshUi_fromBroadcastReceiver_enabled_automaticTZProviderFlagDisabled() {
-        mController.onStart(mLifecycleOwner);
-
-        Settings.Global.putInt(mContext.getContentResolver(), Settings.Global.AUTO_TIME, 0);
-        ArgumentCaptor<BroadcastReceiver> broadcastReceiverArgumentCaptor = ArgumentCaptor.forClass(
-                BroadcastReceiver.class);
-        verify(mContext).registerReceiver(broadcastReceiverArgumentCaptor.capture(), any(),
-                eq(Context.RECEIVER_NOT_EXPORTED));
-        broadcastReceiverArgumentCaptor.getValue().onReceive(mContext,
-                new Intent(Intent.ACTION_TIME_CHANGED));
-        assertThat(mPreference.isEnabled()).isTrue();
-    }
-
-    @RequiresFlagsEnabled(Flags.FLAG_UPDATE_DATE_AND_TIME_PAGE)
     @Test
     public void testRefreshUi_disabled() {
         mockIsAutoTimeAndTimeZoneDetectionEnabled(true);
@@ -168,7 +113,6 @@ public class DatePickerPreferenceControllerTest {
         assertThat(mPreference.isEnabled()).isFalse();
     }
 
-    @RequiresFlagsEnabled(Flags.FLAG_UPDATE_DATE_AND_TIME_PAGE)
     @Test
     public void testRefreshUi_enabled() {
         mockIsAutoTimeAndTimeZoneDetectionEnabled(false);
@@ -176,7 +120,6 @@ public class DatePickerPreferenceControllerTest {
         assertThat(mPreference.isEnabled()).isTrue();
     }
 
-    @RequiresFlagsEnabled(Flags.FLAG_UPDATE_DATE_AND_TIME_PAGE)
     @Test
     public void testRefreshUi_fromBroadcastReceiver_disabled() {
         mController.onStart(mLifecycleOwner);
@@ -191,7 +134,6 @@ public class DatePickerPreferenceControllerTest {
         assertThat(mPreference.isEnabled()).isFalse();
     }
 
-    @RequiresFlagsEnabled(Flags.FLAG_UPDATE_DATE_AND_TIME_PAGE)
     @Test
     public void testRefreshUi_fromBroadcastReceiver_enabled() {
         mController.onStart(mLifecycleOwner);

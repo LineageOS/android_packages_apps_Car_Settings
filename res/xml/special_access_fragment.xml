@@ -53,6 +53,12 @@
         android:title="@string/wifi_control_title"
         settings:controller="com.android.car.settings.common.DefaultRestrictionsPreferenceController"/>
     <Preference
+        android:fragment="com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlSpecialAccessFragment"
+        android:key="@string/pk_computer_control_special_access_entry"
+        android:title="@string/computer_control_automation_page_title"
+        settings:controller="com.android.car.settings.applications.specialaccess.computercontrol.ComputerControlSpecialAccessPreferenceController"
+        settings:searchable="true"/>
+    <Preference
         android:key="@string/pk_more_special_access"
         android:title="@string/more_special_access_title"
         settings:controller="com.android.car.settings.applications.specialaccess.MoreSpecialAccessPreferenceController"/>

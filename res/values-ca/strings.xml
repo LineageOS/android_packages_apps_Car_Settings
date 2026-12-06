@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"El vehicle es desconnectarà del dispositiu (<xliff:g id="DEVICE_NAME">%1$s</xliff:g>)."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"Adreça de Bluetooth del vehicle: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"Adreça de Bluetooth del dispositiu: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"L\'adreça MAC del dispositiu Bluetooth."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"Nom del vehicle"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"Canvia el nom del vehicle"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"Canvia el nom del dispositiu"</string>
@@ -228,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Configuració del flux d\'àudio"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"Codi QR del flux d\'àudio"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Escaneja el codi QR per connectar-te"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"Per escoltar un flux d\'àudio, altres persones poden connectar auriculars compatibles al seu dispositiu Android. A continuació, poden escanejar aquest codi QR."</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"Per escoltar <xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g>, altres persones poden connectar auriculars compatibles al seu dispositiu Android. Poden escanejar aquest codi QR."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"Contrasenya: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"Nom"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"Introdueix el nom del flux d\'àudio"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"Contrasenya"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"Introdueix la contrasenya"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"Millora la compatibilitat"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"Ajuda que es connectin alguns dispositius, com ara audiòfons, reduint la qualitat de l\'àudio"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"Desactiva la compartició d\'àudio per canviar la configuració"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Sol·licitud de vinculació de Bluetooth"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Vincula i connecta"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Codi de vinculació per Bluetooth"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Telèfon"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Multimèdia"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Trucades telefòniques"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Àudio multimèdia"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Accés a Internet"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Commutador del perfil de trucades telefòniques"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Commutador del perfil d\'àudio multimèdia"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"Commutador del perfil d\'accés a Internet"</string>
     <string name="language_settings" msgid="2079258598337245546">"Idiomes"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Idiomes i introducció de text"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Format de numeració"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Predeterminat"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Llatí"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Aràbic"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Suggerits"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Tots els idiomes"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Teclat"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"Volum de navegació"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"So de trucada"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"Notificació"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"Altaveus del cotxe"</string>
+    <string name="media_title" msgid="7646236384411562311">"So"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"Multimèdia"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"Defineix el volum de la música i els vídeos"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"Alarma"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Control de la Wi‑Fi"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"El control de la Wi‑Fi permet que una aplicació activi o desactivi la Wi‑Fi, cerqui xarxes Wi‑Fi, s\'hi connecti, n\'afegeixi o en suprimeixi, o que iniciï un punt d\'accés Wi‑Fi només local."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"Més"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"Automatització de la pantalla"</string>
     <string name="location_settings_title" msgid="901334356682423679">"Ubicació"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Utilitza la ubicació"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Utilitza la ubicació del cotxe amb qualsevol aplicació que hagis especificat."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Aplicacions d\'infoentreteniment"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"Aplicacions d\'infoentreteniment"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Permet que les aplicacions tinguin accés a la teva ubicació"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Si desactives aquesta opció, se suprimirà l\'accés a la ubicació per a totes les aplicacions excepte les que es necessitin per a l\'assistència al conductor"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Si desactives aquesta opció, les aplicacions d\'assistència al conductor que depenen de la informació d\'ubicació es desactivaran"</string>
@@ -648,7 +671,7 @@
     <string name="storage_data_size_label" msgid="7986110464268960652">"Dades del perfil"</string>
     <string name="storage_cache_size_label" msgid="6361308766707419555">"Memòria cau"</string>
     <string name="storage_total_size_label" msgid="3892138268243791912">"Total"</string>
-    <string name="storage_clear_user_data_text" msgid="8787615136779130680">"Esborra emmagatzematge"</string>
+    <string name="storage_clear_user_data_text" msgid="8787615136779130680">"Esborra l\'emmagatzematge"</string>
     <string name="storage_clear_cache_btn_text" msgid="8449547925966775612">"Esborra la memòria cau"</string>
     <string name="storage_clear_data_dlg_title" msgid="5863775997588969879">"Vols suprimir les dades de l\'app?"</string>
     <string name="storage_clear_data_dlg_text" msgid="3255314337644212283">"Les dades d\'aquesta aplicació se suprimiran permanentment. Això inclou fitxers, opcions de configuració, bases de dades i altres dades de l\'aplicació."</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Política"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"És possible que el fabricant del cotxe encara tingui accés a la càmera del cotxe"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Aplicacions d\'infoentreteniment"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Permet que les aplicacions d\'infoentreteniment facin fotos i gravin vídeos"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Amb permís"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"En tot moment"</string>
@@ -766,7 +790,7 @@
     <string name="lockpin_invalid_pin" msgid="2149191577096327424">"El PIN no és vàlid. Ha de tenir com a mínim 4 dígits."</string>
     <string name="confirm_pins_dont_match" msgid="4607110139373520720">"Els PIN no coincideixen"</string>
     <string name="error_saving_lockpin" msgid="9011960139736000393">"Hi ha hagut un error en desar el PIN"</string>
-    <string name="lockscreen_wrong_pin" msgid="4922465731473805306">"El PIN no és correcte"</string>
+    <string name="lockscreen_wrong_pin" msgid="4922465731473805306">"PIN incorrecte"</string>
     <string name="lockscreen_wrong_password" msgid="5757087577162231825">"La contrasenya no és correcta"</string>
     <string name="choose_lock_password_message" msgid="6124341145027370784">"Per seguretat, defineix una contrasenya"</string>
     <string name="confirm_your_password_header" msgid="7052891840366724938">"Torna a introduir la contrasenya"</string>
@@ -981,13 +1005,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"Mostra els plans"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"Els teus plans d\'Internet han caducat"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Mostra els plans"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Fet"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"El vehicle no admet aquesta funció"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"Tanca"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Aplica"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"Crea"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Configuració de la relació d\'aspecte"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"L\'aplicació es reiniciarà quan canviïs la relació d\'aspecte. És possible que es perdin els canvis sense desar. Pot ser que algunes aplicacions no s\'optimitzin per a determinades relacions d\'aspecte."</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"L\'aplicació es reiniciarà quan canviïs la relació d\'aspecte. És possible que es perdin els canvis sense desar. Pot ser que algunes aplicacions no s\'optimitzin per a determinades relacions d\'aspecte o que no les admetin."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Predeterminada de l\'aplicació"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Pantalla completa"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Mitja pantalla"</string>
@@ -1002,4 +1025,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Vols crear el widget i permetre l\'accés?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Després de crear el widget <xliff:g id="WIDGET_LABEL">%2$s</xliff:g>, <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> podrà accedir a tot el que es mostra."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Permet sempre que <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> creï widgets i que accedeixi a les seves dades"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"Suprimeix-ho tot"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"Amb permís"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"Sense permís"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"Pregunta sempre"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> pot veure el contingut de la pantalla de les aplicacions que has permès i interaccionar-hi per ajudar-te a completar tasques."</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"Si <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> s\'estableix com a assistent digital predeterminat, pot veure el contingut de la pantalla de les aplicacions que has permès i interaccionar-hi per ajudar-te a completar tasques."</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"Defineix <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> per utilitzar l\'automatització de pantalla"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"Aquestes opcions de configuració s\'aplicaran si <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> és l\'assistent digital predeterminat"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"Si suprimeixes una aplicació en aquesta pantalla, és possible que <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> pugui continuar interaccionant d\'altres maneres amb les aplicacions que estan connectades a <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Només l\'aplicació que hagis establert com a assistent digital predeterminat pot utilitzar l\'automatització de pantalla."</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Aplicacions que has permès"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"Encara no has permès que <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> utilitzi l\'automatització de pantalla amb cap aplicació"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Si una aplicació s\'estableix com a assistent digital predeterminat, pot veure el contingut de la pantalla de les aplicacions que has permès i interaccionar-hi per ajudar-te a completar tasques."</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"Si una aplicació s\'estableix com a assistent digital predeterminat, pot veure <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> i interaccionar-hi per ajudar-te a completar tasques."</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"No tens cap aplicació que pugui utilitzar l\'automatització de pantalla amb <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"No tens cap aplicació que pugui utilitzar l\'automatització de pantalla"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"No hi ha cap aplicació permesa sempre"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 aplicació permesa sempre}other{# aplicacions permeses sempre}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Assistent digital predeterminat"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Altres assistents digitals"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Assistents digitals"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"S\'han suprimit les aplicacions"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"Pregunta sempre"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"Permet que els assistents digitals vegin el contingut de la pantalla i hi interaccionin per ajudar-te a completar tasques"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"No hi ha cap assistent digital"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 assistent digital}other{# assistents digitals}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"Permet sempre"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"No permetis"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"Utilitzar l\'automatització de pantalla a <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"Permet que <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> vegi <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> i hi interaccioni"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"Encara que triïs &lt;b&gt;Pregunta sempre&lt;/b&gt; o &lt;b&gt;No permetis&lt;/b&gt;, és possible que <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> pugui continuar interaccionant amb <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> d\'altres maneres."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

@@ -82,7 +82,7 @@ public class EditProfileNameFragment extends BaseFragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        mUserInfo = getArguments().getParcelable(Intent.EXTRA_USER);
+        mUserInfo = getArguments().getParcelable(Intent.EXTRA_USER, UserInfo.class);
 
         mSaveButton = new MenuItem.Builder(getContext())
                 .setTitle(android.R.string.ok)

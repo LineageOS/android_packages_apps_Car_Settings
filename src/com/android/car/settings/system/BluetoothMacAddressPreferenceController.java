@@ -24,6 +24,7 @@ import android.content.pm.PackageManager;
 import androidx.annotation.VisibleForTesting;
 import androidx.preference.Preference;
 
+import com.android.car.settings.bluetooth.BluetoothUtils;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceController;
 
@@ -36,7 +37,7 @@ public class BluetoothMacAddressPreferenceController extends
     public BluetoothMacAddressPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
         this(context, preferenceKey, fragmentController, uxRestrictions,
-                BluetoothAdapter.getDefaultAdapter());
+                BluetoothUtils.getAdapter(context));
     }
 
     @VisibleForTesting

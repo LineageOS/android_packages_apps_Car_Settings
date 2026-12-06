@@ -15,7 +15,7 @@
  */
 package com.android.car.settings.applications.appinfo
 
-import android.app.appfunctions.AppFunctionManager
+import android.app.AppInteractionManager
 import android.car.drivingstate.CarUxRestrictions
 import android.content.Context
 import android.content.pm.ApplicationInfo
@@ -32,7 +32,7 @@ import org.mockito.kotlin.whenever
 @RunWith(AndroidJUnit4::class)
 class TargetAppFunctionAccessPreferenceControllerTest {
     private lateinit var preferenceController: TargetAppFunctionAccessPreferenceController
-    private val mockAppFunctionManager = mock<AppFunctionManager>()
+    private val mockAppInteractionManager = mock<AppInteractionManager>()
     private val testPackageName = "com.android.car.test.package"
 
     @Before
@@ -47,7 +47,7 @@ class TargetAppFunctionAccessPreferenceControllerTest {
 
         preferenceController = TargetAppFunctionAccessPreferenceController(
             context, "preferenceKey", mockFragmentController, carUxRestrictions,
-            mockAppFunctionManager
+            mockAppInteractionManager
         ).apply {
             setApplicationInfo(ApplicationInfo().apply {
                 packageName = testPackageName
@@ -58,18 +58,19 @@ class TargetAppFunctionAccessPreferenceControllerTest {
     @Test
     fun intentAction_isCorrect() {
         assertThat(preferenceController.intentAction)
-            .isEqualTo(AppFunctionManager.ACTION_MANAGE_TARGET_APP_FUNCTION_ACCESS)
+            .isEqualTo(AppInteractionManager.ACTION_MANAGE_TARGET_ACCESS)
     }
 
     @Test
     fun isValidPackage_returnsTrue_whenPackageIsInValidTargets() {
-        whenever(mockAppFunctionManager.validTargets).thenReturn(listOf(testPackageName))
+        whenever(mockAppInteractionManager.getTargetAccessFlags(testPackageName))
+            .thenReturn(mapOf(testPackageName to 0))
         assertThat(preferenceController.isValidPackage(testPackageName)).isTrue()
     }
 
     @Test
     fun isValidPackage_returnsFalse_whenPackageIsNotInValidTargets() {
-        whenever(mockAppFunctionManager.validTargets).thenReturn(emptyList())
+        whenever(mockAppInteractionManager.getTargetAccessFlags(testPackageName)).thenReturn(null)
         assertThat(preferenceController.isValidPackage(testPackageName)).isFalse()
     }
 

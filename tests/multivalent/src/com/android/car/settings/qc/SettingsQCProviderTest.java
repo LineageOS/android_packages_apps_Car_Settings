@@ -27,6 +27,7 @@ import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
 import org.junit.Before;
@@ -36,6 +37,9 @@ import org.junit.runner.RunWith;
 import java.util.Set;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "org.mockito.exceptions.misusing.NotAMockException: when() on not a mock")
 public class SettingsQCProviderTest {
     private Context mContext = ApplicationProvider.getApplicationContext();
     private SettingsQCProvider mProvider;

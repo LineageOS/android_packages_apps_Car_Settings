@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"차량이 <xliff:g id="DEVICE_NAME">%1$s</xliff:g>에서 연결 해제됩니다."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"차량의 블루투스 주소: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"기기 블루투스 주소: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"블루투스 기기의 MAC 주소입니다."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"차량 이름"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"챠량 이름 변경"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"기기 이름 변경"</string>
@@ -203,7 +204,7 @@
     <string name="bluetooth_error_title" msgid="2341600997536511742"></string>
     <string name="bluetooth_turning_on" msgid="7046983059601710414">"블루투스 사용 설정 중…"</string>
     <string name="bluetooth_turning_off" msgid="1753975097241024061">"블루투스를 사용 중지하는 중…"</string>
-    <string name="bluetooth_ask_enablement" msgid="8565428400407368667">"<xliff:g id="APP_NAME">%1$s</xliff:g>에서 블루투스를 사용 설정하려고 합니다."</string>
+    <string name="bluetooth_ask_enablement" msgid="8565428400407368667">"\'<xliff:g id="APP_NAME">%1$s</xliff:g>\'에서 블루투스를 사용 설정하려고 합니다."</string>
     <string name="bluetooth_ask_disablement" msgid="6056441896274912839">"<xliff:g id="APP_NAME">%1$s</xliff:g>에서 블루투스를 사용 중지하려고 합니다."</string>
     <string name="bluetooth_ask_enablement_no_name" msgid="3191739265037605547">"앱에서 블루투스를 사용 설정하려고 합니다."</string>
     <string name="bluetooth_ask_disablement_no_name" msgid="5694464250599567283">"앱에서 블루투스를 사용 중지하려고 합니다."</string>
@@ -228,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"오디오 스트림 설정"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"오디오 스트림 QR 코드"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"QR 코드를 스캔하여 연결"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"자신의 Android 기기에 호환되는 헤드폰을 연결하고 이 QR 코드를 스캔하면 누구나 오디오 스트림을 들을 수 있습니다."</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"다른 사용자가 <xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> 스트림을 들으려면 사용 중인 Android 기기에 호환되는 헤드폰을 연결합니다. 그런 다음 이 QR 코드를 스캔합니다."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"비밀번호: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"이름"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"스트림 이름 입력"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"비밀번호"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"비밀번호 입력"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"호환성 개선"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"음질을 낮춰 보청기와 같은 일부 기기의 연결을 지원합니다."</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"설정을 변경하려면 오디오 공유를 사용 중지하세요."</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"블루투스 페어링 요청"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"페어링 및 연결"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"블루투스 페어링 코드"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"블루투스"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"전화"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"미디어"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"전화 통화"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"미디어 오디오"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"인터넷 액세스"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"전화 통화 프로필 전환 버튼"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"미디어 오디오 프로필 전환 버튼"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"인터넷 액세스 프로필 전환 버튼"</string>
     <string name="language_settings" msgid="2079258598337245546">"언어"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"언어 및 입력"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"번호 매기기 형식"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"기본값"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"로마"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"아라비아"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"추천"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"모든 언어"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"키보드"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"내비게이션 볼륨"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"벨소리"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"알림"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"차량 스피커"</string>
+    <string name="media_title" msgid="7646236384411562311">"소리"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"미디어"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"음악 및 동영상 볼륨 설정"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"알람"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Wi-Fi 제어"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Wi-Fi 제어를 사용하면 앱에서 Wi-Fi를 사용 또는 사용 중지하고, Wi-Fi 네트워크를 검색 및 연결하고, 네트워크를 추가 또는 제거하며, 로컬 전용 핫스팟을 시작하도록 허용합니다."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"더보기"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"화면 자동화"</string>
     <string name="location_settings_title" msgid="901334356682423679">"위치"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"위치 정보 사용"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"지정한 앱에서 자동차 위치 정보를 사용합니다."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"인포테인먼트 앱"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"인포테인먼트 앱"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"앱이 내 위치 정보에 액세스할 수 있도록 허용"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"이 기능을 끄면 운전자 지원을 위해 필요한 경우를 제외하고 모든 앱에서 위치 액세스 권한이 삭제됩니다."</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"기능을 끄면 위치 정보를 사용하는 운전자 지원 앱이 사용 중지됩니다."</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"정책"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"자동차 제조업체에서 사용자의 자동차 카메라에 계속 액세스할 수도 있습니다."</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"인포테인먼트 앱"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"인포테인먼트 앱이 사진을 촬영하고 동영상을 녹화하도록 허용"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"허용됨"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"항상"</string>
@@ -981,13 +1005,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"요금제 보기"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"인터넷 요금제가 만료되었습니다."</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"요금제 보기"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"완료"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"자동차가 이 기능을 지원하지 않습니다."</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"닫기"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"적용"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"만들기"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"가로세로 비율 설정"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"가로세로 비율을 변경하면 앱이 다시 시작됩니다. 저장하지 않은 변경사항은 손실될 수 있습니다. 일부 앱은 특정 가로세로 비율에 최적화되어 있지 않을 수 있습니다."</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"가로세로 비율을 변경하면 앱이 다시 시작됩니다. 저장하지 않은 변경사항은 손실될 수 있습니다. 일부 앱은 특정 가로세로 비율에 최적화되어 있지 않거나 특정 가로세로 비율을 지원하지 않을 수 있습니다."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"앱 기본값"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"전체 화면"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"절반 화면"</string>
@@ -1002,4 +1025,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"위젯을 만들고 액세스를 허용하시겠습니까?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"<xliff:g id="WIDGET_LABEL">%2$s</xliff:g> 위젯을 만든 다음에는 <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>에서 위젯이 표시하는 모든 항목에 액세스할 수 있습니다."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"<xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>에서 위젯을 만들고 자체 데이터에 액세스할 수 있도록 항상 허용"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"전체 삭제"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"허용됨"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"허용되지 않음"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"항상 확인"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> 앱은 사용자가 작업을 완료할 수 있도록 돕기 위해 사용자가 허용한 앱의 화면 콘텐츠를 보고 상호작용할 수 있습니다"</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> 앱이 기본 디지털 어시스턴트로 설정되면 사용자가 작업을 완료할 수 있도록 돕기 위해 사용자가 허용한 앱의 화면 콘텐츠를 보고 상호작용할 수 있습니다"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"화면 자동화를 사용하려면 <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> 앱을 어시스턴트로 설정하세요"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> 앱이 기본 디지털 어시스턴트일 때 이 설정이 적용됩니다."</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"이 화면에서 앱을 삭제해도 <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g>에서 다른 방법으로 <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>에 연결된 앱과 상호작용할 수 있습니다."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"기본 디지털 어시스턴트로 설정한 앱만 화면 자동화를 사용할 수 있습니다."</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"허용한 앱"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> 앱이 화면 자동화를 사용하도록 사용자가 허용한 앱이 아직 없습니다"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"앱이 기본 디지털 어시스턴트로 설정되면 작업을 완료할 수 있도록 돕기 위해 사용자가 허용한 앱의 화면 콘텐츠를 보고 상호작용할 수 있습니다"</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"앱이 기본 디지털 어시스턴트로 설정되면 사용자가 작업을 완료할 수 있도록 돕기 위해 <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>의 화면 콘텐츠를 보고 상호작용할 수 있습니다"</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>에서 화면 자동화를 사용할 수 있는 앱이 없습니다"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"화면 자동화를 사용할 수 있는 앱이 없습니다"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"항상 허용되는 앱 없음"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{항상 허용되는 앱 1개}other{항상 허용되는 앱 #개}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"기본 디지털 어시스턴트"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"기타 디지털 어시스턴트"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"디지털 어시스턴트"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"앱 삭제됨"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"항상 확인"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"디지털 어시스턴트가 작업 완료를 돕기 위해 화면 콘텐츠를 보고 상호작용하도록 허용"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"디지털 어시스턴트 없음"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{디지털 어시스턴트 1개}other{디지털 어시스턴트 #개}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"항상 허용"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"허용 안함"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>에서 화면 자동화 사용"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>에서 <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> 앱을 보고 상호작용하도록 허용"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"&lt;b&gt;항상 확인&lt;/b&gt; 또는 &lt;b&gt;허용 안함&lt;/b&gt;을 선택하더라도 <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>에서 다른 방법으로 <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> 앱과 계속 상호작용할 수 있습니다."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

@@ -1,0 +1,4 @@
+TestBeds:
+- Name: CarSettingsBluetoothTestbed
+  Controllers:
+    AndroidDevice: '*'

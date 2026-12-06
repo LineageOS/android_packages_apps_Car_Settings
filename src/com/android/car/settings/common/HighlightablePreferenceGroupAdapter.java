@@ -18,10 +18,13 @@ package com.android.car.settings.common;
 
 import android.view.View;
 
+import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceGroupAdapter;
 import androidx.preference.PreferenceViewHolder;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
 
 /** RecyclerView adapter that supports single-preference highlighting. */
 public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter {
@@ -35,7 +38,21 @@ public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter 
     @Override
     public void onBindViewHolder(PreferenceViewHolder holder, int position) {
         super.onBindViewHolder(holder, position);
+        Preference preference = getItem(position);
+        if (preference instanceof ExportedPreference) {
+            updateResourceId(holder, (ExportedPreference) preference);
+        }
         updateBackground(holder, position);
+    }
+
+    private void updateResourceId(PreferenceViewHolder holder, ExportedPreference pref) {
+        int keyIdRes = pref.getMetadata().getKeyIdRes();
+        if (keyIdRes == 0) {
+            throw new IllegalStateException(
+                    "ExportPreference must bind a valid @IdRes in its metadata to allow it be"
+                            + " identified on screen in the accessibility tree.");
+        }
+        holder.itemView.setId(keyIdRes);
     }
 
     private void updateBackground(PreferenceViewHolder holder, int position) {

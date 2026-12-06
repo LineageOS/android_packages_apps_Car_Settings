@@ -23,6 +23,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.android.car.settings.common.BaseCarSettingsActivity;
+import com.android.internal.widget.LockscreenCredential;
 
 /**
  * Abstract base activity class for lock choosing activities.
@@ -45,7 +46,8 @@ public abstract class ChooseLockBaseActivity extends BaseCarSettingsActivity {
             args = new Bundle();
         }
         args.putParcelable(PasswordHelper.EXTRA_CURRENT_SCREEN_LOCK,
-                intent.getParcelableExtra(PasswordHelper.EXTRA_CURRENT_SCREEN_LOCK));
+                intent.getParcelableExtra(PasswordHelper.EXTRA_CURRENT_SCREEN_LOCK,
+                        LockscreenCredential.class));
         fragment.setArguments(args);
         return fragment;
     }

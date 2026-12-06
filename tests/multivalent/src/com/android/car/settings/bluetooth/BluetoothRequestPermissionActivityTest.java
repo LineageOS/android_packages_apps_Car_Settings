@@ -44,6 +44,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.rule.ActivityTestRule;
 
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.settingslib.bluetooth.LocalBluetoothAdapter;
 import com.android.settingslib.bluetooth.LocalBluetoothManager;
@@ -60,6 +61,9 @@ import org.mockito.MockitoSession;
 import java.util.Collections;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.REQUIRE_ACTIVITY_UI,
+        details = "Requires activity UI layout inflation")
 public class BluetoothRequestPermissionActivityTest {
     private static final String PACKAGE_NAME = "pkg.test";
 
@@ -87,8 +91,10 @@ public class BluetoothRequestPermissionActivityTest {
         TestBluetoothRequestPermissionActivity.PACKAGE_MANAGER = mMockPackageManager;
         TestBluetoothRequestPermissionActivity.CALLING_PACKAGE = PACKAGE_NAME;
 
+        ApplicationInfo applicationInfo = new ApplicationInfo();
+        applicationInfo.packageName = PACKAGE_NAME;
         when(mMockPackageManager.getApplicationInfo(PACKAGE_NAME, 0))
-                .thenReturn(new ApplicationInfo());
+                .thenReturn(applicationInfo);
 
         mSession = ExtendedMockito.mockitoSession().mockStatic(
                 LocalBluetoothManager.class, withSettings().lenient()).startMocking();

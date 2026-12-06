@@ -34,6 +34,7 @@ public final class DeviceAdminAddSupportPreferenceControllerTest extends
 
     @Before
     public void setController() {
+        mockHasDeviceAdminFeature();
         mController = new DeviceAdminAddSupportPreferenceController(mSpiedContext,
                 mPreferenceKey, mFragmentController, mUxRestrictions);
         mController.setDeviceAdmin(mDefaultDeviceAdminInfo);

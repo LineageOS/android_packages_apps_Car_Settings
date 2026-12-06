@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"Ձեր մեքենան կանջատվի <xliff:g id="DEVICE_NAME">%1$s</xliff:g> սարքից:"</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"Ավտոմեքենայի Bluetooth հասցեն՝ <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"Սարքի Bluetooth հասցեն՝ <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"Bluetooth սարքի MAC հասցեն։"</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"Ավտոմեքենայի անունը"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"Ավտոմեքենայի վերանվանում"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"Սարքի վերանվանում"</string>
@@ -228,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Աուդիո հոսքի կարգավորումներ"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"Աուդիո հոսքի QR կոդ"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Սկանավորեք QR կոդը՝ միանալու համար"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"Աուդիո հոսքը լսելու համար մյուս մարդիկ կարող են համատեղելի ականջակալ միացնել իրենց Android սարքին։ Այնուհետև կարող են սկանավորել այս QR կոդը։"</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"<xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> սթրիմը լսելու համար մյուս մարդիկ կարող են համատեղելի ականջակալ միացնել իրենց սարքին։ Այնուհետև կարող են սկանավորել այս QR կոդը։"</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"Գաղտնաբառ՝ %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"Անվանում"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"Մուտքագրեք սթրիմի անվանումը"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"Գաղտնաբառ"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"Մուտքագրեք գաղտնաբառը"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"Բարելավել համատեղելիությունը"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"Օգնում է որոշ սարքերին (օր․՝ լսողական սարքերին) միանալ՝ նվազեցնելով ձայնի որակը"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"Կարգավորումները փոխելու համար անջատեք աուդիոյի փոխանցումը"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Bluetooth-ով զուգակցման հարցում"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Զուգակցել և միանալ"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Bluetooth-ով զուգակցման կոդ"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Հեռախոս"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Մեդիա"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Հեռախոսազանգեր"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Մուլտիմեդիա աուդիո"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Ինտերնետի հասանելիություն"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Պրոֆիլի հեռախոսազանգերի փոխանջատիչ"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Պրոֆիլի մուլտիմեդիա աուդիոյի փոխանջատիչ"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"Պրոֆիլի ինտերնետի հասանելիության փոխանջատիչ"</string>
     <string name="language_settings" msgid="2079258598337245546">"Լեզուներ"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Լեզուներ և ներածում"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Թվերի ձևաչափ"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Կանխադրված"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Լատինական"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Արաբական"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Առաջարկվող"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Բոլոր լեզուները"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Ստեղնաշար"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"Նավիգացիա"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"Զանգերանգ"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"Ծանուցում"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"Մեքենայի բարձրախոսներ"</string>
+    <string name="media_title" msgid="7646236384411562311">"Ձայն"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"Մեդիա"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"Կարգավորել երաժշտության և տեսանյութերի ձայնը"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"Զարթուցիչ"</string>
@@ -398,7 +419,7 @@
     <string name="direct_boot_unaware_dialog_message_car" msgid="2857599310518724080">"Ուշադրություն. վերաբեռնումից հետո այս հավելվածը չի գործարկվի, մինչև չապակողպեք մեքենան:"</string>
     <string name="assist_and_voice_input_settings" msgid="8813195157136637132">"Հուշումներ և ձայնային ներածում"</string>
     <string name="assist_app_settings" msgid="9085261410166776497">"Օգնական հավելված"</string>
-    <string name="assist_access_screen_context_title" msgid="532741345297191473">"Էկրանի և հավելվածների հասանելիություն"</string>
+    <string name="assist_access_screen_context_title" msgid="532741345297191473">"Օգտագործել էկրանի և հավելվածների տվյալները"</string>
     <string name="assist_access_screen_context_summary" msgid="6213684270429102575">"Թույլատրեք այս օգնականին օգտագործել ձեր էկրանին բացված հավելվածի տեղեկությունները և բովանդակությունը"</string>
     <string name="voice_input_settings_title" msgid="3238707827815647526">"Ձայնային ներածում"</string>
     <string name="autofill_settings_title" msgid="1188754272680049972">"Ինքնալրացման ծառայություն"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Wi-Fi-ի կառավար"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Wi-Fi-ի կառավարը հնարավորություն է տալիս հավելվածներին միացնել և անջատել Wi-Fi-ը, գտնել Wi-Fi ցանցեր և միանալ դրանց, ավելացնել և հեռացնել ցանցեր, միացնել միայն լոկալ թեժ կետ:"</string>
     <string name="more_special_access_title" msgid="166115485446645971">"Լրացուցիչ կարգավորումներ"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"Էկրանի ավտոմատացում"</string>
     <string name="location_settings_title" msgid="901334356682423679">"Տեղորոշում"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Օգտագործել տեղորոշումը"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Օգտագործեք մեքենայի տեղադրության տվյալները ձեր նշած ցանկացած հավելվածի հետ։"</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Տեղեկատվաժամանցային հավելվածներ"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"Տեղեկատվաժամանցային հավելվածներ"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Թույլատրեք հավելվածներին օգտագործել ձեր տեղադրության տվյալները"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Եթե անջատեք այս կարգավորումը, տեղադրության հասանելիությունը կչեղարկվի բոլոր հավելվածների համար՝ բացառությամբ այն հավելվածների, որոնք անհրաժեշտ են վարորդին օգնելու համար"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Եթե անջատեք կարգավորումը, վարորդին օգնող հավելվածները, որոնք օգտագործում են տեղադրության տվյալները, չեն աշխատի"</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Գաղտնիություն"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Մեքենայի արտադրողին նախկինի պես կարող է հասանելի լինել ձեր մեքենայի տեսախցիկը"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Տեղեկատվաժամանցային հավելվածներ"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Թույլատրել տեղեկատվաժամանցային հավելվածներին լուսանկարներ և տեսագրումներ անել"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Թույլատրված"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"Միշտ"</string>
@@ -981,13 +1005,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"Դիտել պլանները"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"Ինտերնետի ձեր սակագնային պլանների ժամկետը սպառվել է"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Դիտել պլանները"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Պատրաստ է"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Ձեր մեքենան չի աջակցում այս գործառույթը"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"Փակել"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Կիրառել"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"Ստեղծել"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Կողմերի հարաբերության կարգավորումներ"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"Երբ թարմացնեք կողմերի հարաբերակցությունը, հավելվածը կվերագործարկվի։ Որոշ փոփոխություններ կարող են չպահպանվել։ Որոշ հավելվածներ կարող են չօպտիմալացվել կողմերի որոշակի հարաբերակցության համար։"</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"Երբ թարմացնեք կողմերի հարաբերությունը, հավելվածը կվերագործարկվի։ Որոշ փոփոխություններ կարող են չպահպանվել։ Որոշ հավելվածներ կարող են չօպտիմալացվել կողմերի որոշակի հարաբերության համար կամ չաջակցել դրանք։"</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Հավելվածի կանխադրված տարբերակ"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Լիաէկրան"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Կիսաէկրան"</string>
@@ -1002,4 +1025,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Ստեղծե՞լ վիջեթ և տրամադրել տվյալների օգտագործման թույլտվություն"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Երբ ստեղծեք <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> վիջեթը, <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>-ին հասանելի կլինի ցուցադրվող ամբողջ բովանդակությունը։"</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Միշտ թույլատրել <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>-ին ստեղծել վիջեթներ և օգտագործել դրանց տվյալները"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"Հեռացնել բոլորը"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"Թույլատրված է"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"Արգելված է"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"Ամեն անգամ հարցնել"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածը կարող է տեսնել ձեր թույլատրած հավելվածների էկրանին ցուցադրվող բովանդակությունը և փոխազդել այդ բովանդակության հետ՝ օգնելու ձեզ առաջադրանքներ կատարել։"</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"Երբ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածը նշված է որպես կանխադրված թվային օգնական, այն կարող է տեսնել ձեր թույլատրած հավելվածների էկրանին ցուցադրվող բովանդակությունը և փոխազդել այդ բովանդակության հետ՝ օգնելու ձեզ առաջադրանքներ կատարել։"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"Էկրանի ավտոմատացման համար <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածը դարձրեք ձեր օգնական"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"Այս կարգավորումները կկիրառվեն, երբ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածը լինի ձեր կանխադրված թվային օգնականը"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"Եթե այս էկրանին հավելված հեռացնեք, <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> հավելվածը, միևնույնն է, կկարողանա այլ եղանակներով փոխազդել դրա հետ, եթե այն միացված է <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>-ի միջոցով։"</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Էկրանի ավտոմատացումը կարող է օգտագործել միայն այն հավելվածը, որը նշել եք որպես ձեր կանխադրված թվային օգնական։"</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Հավելվածներ, որոնք թույլատրել եք"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"Դուք դեռ չեք թույլատրել <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածին օգտագործել էկրանի ավտոմատացումը որևէ հավելվածի հետ"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Երբ որևէ հավելված նշված է որպես ձեր կանխադրված թվային օգնական, այն կարող է տեսնել ձեր թույլատրած հավելվածների էկրանին ցուցադրվող բովանդակությունը և փոխազդել այդ բովանդակության հետ՝ օգնելու ձեզ առաջադրանքներ կատարել։"</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"Երբ որևէ հավելված նշված է որպես կանխադրված թվային օգնական, այն կարող է տեսնել <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> հավելվածի էկրանին ցուցադրվող բովանդակությունը և փոխազդել այդ բովանդակության հետ՝ օգնելու ձեզ առաջադրանքներ կատարել։"</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"Դուք չունեք հավելվածներ, որոնք կարող են օգտագործել էկրանի ավտոմատացումը <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> հավելվածի հետ"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"Դուք չունեք հավելվածներ, որոնք կարող են օգտագործել էկրանի ավտոմատացումը"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"Միշտ թույլատրված հավելվածներ չկան"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 հավելված միշտ թույլատրված է}one{# հավելված միշտ թույլատրված է}other{# հավելված միշտ թույլատրված է}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Կանխադրված թվային օգնական"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Այլ թվային օգնականներ"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Թվային օգնականներ"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"Հավելվածները հեռացվեցին"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"Ամեն անգամ հարցնել"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"Թույլատրել թվային օգնականներին տեսնել էկրանի բովանդակությունը և փոխազդել այդ բովանդակության հետ՝ օգնելու ձեզ առաջադրանքներ կատարել"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"Թվային օգնականներ չկան"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 թվային օգնական}one{# թվային օգնական}other{# թվային օգնական}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"Միշտ թույլատրել"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"Չթույլատրել"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"Էկրանի ավտոմատացման օգտագործում <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> հավելվածում"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"Թույլատրել <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածին տեսնել <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> հավելվածի բովանդակությունը և փոխազդել այդ բովանդակության հետ"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"Նույնիսկ եթե ընտրեք &lt;b&gt;Հարցնել ամեն անգամ&lt;/b&gt; կամ &lt;b&gt;Չթույլատրել&lt;/b&gt;, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածը, միևնույնն է, կկարողանա փոխազդել <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> հավելվածի հետ այլ եղանակներով։"</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

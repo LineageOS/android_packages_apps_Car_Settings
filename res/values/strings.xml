@@ -406,6 +406,8 @@
     <string name="bluetooth_vehicle_mac_address">Vehicle\'s Bluetooth address: <xliff:g example="12:34:56:AB:CD:EF" id="address">%1$s</xliff:g></string>
     <!-- Description of a remote device's Bluetooth MAC address. [CHAR LIMIT=50] -->
     <string name="bluetooth_device_mac_address">Device\'s Bluetooth address: <xliff:g example="12:34:56:AB:CD:EF" id="address">%1$s</xliff:g></string>
+    <!-- Purpose of the Bluetooth device address parameter. [CHAR LIMIT=NONE] -->
+    <string name="bluetooth_device_address_purpose">The MAC address of the Bluetooth device.</string>
     <!-- Title for the vehicle's current Bluetooth name, e.g. "My Car". [CHAR LIMIT=30] -->
     <string name="bluetooth_name">Vehicle name</string>
     <!-- Dialog title to change the vehicle's Bluetooth name. [CHAR LIMIT=30] -->
@@ -442,6 +444,8 @@
     <string name="bluetooth_ask_enablement_and_discovery_no_name">An app wants to turn on Bluetooth and make your headunit visible to other devices for <xliff:g id="timeout">%1$d</xliff:g> seconds.</string>
     <!-- Content description for bluetooth state switch. [CHAR LIMIT=NONE] -->
     <string name="bluetooth_state_switch_content_description" translatable="false">Bluetooth toggle switch</string>
+    <!-- Content description for bluetooth connection state. [CHAR LIMIT=NONE] -->
+    <string name="bluetooth_connection_state_content_description" translatable="false">Bluetooth connection state</string>
     <!-- Bluetooth settings screen, setting option description for how the user's device will show up on other devices [CHAR LIMIT=100] -->
     <string name="bluetooth_state_switch_summary">Visible as %1$s to other devices</string>
     <!-- Title of user's current connected devices category [CHAR LIMIT=60] -->
@@ -477,7 +481,23 @@
     <!-- Title for the preference to launch audio stream QR code page [CHAR LIMIT=40] -->
     <string name="scan_qr_code_to_connect">Scan QR code to connect</string>
     <!-- Description for how to use Qr code to join audio stream [CHAR LIMIT=NONE] -->
-    <string name="audio_stream_qr_code_description">To listen to audio stream, other people can connect compatible headphones to their android device. They can then scan this QR code.</string>
+    <string name="audio_stream_qr_code_description">To listen to <xliff:g id="audio_stream_name" example="My Audio Stream">%1$s</xliff:g>, other people can connect compatible headphones to their android device. They can then scan this QR code.</string>
+    <!-- Label for the Audio sharing stream password below QR code [CHAR LIMIT=40] -->
+    <string name="audio_stream_qr_code_password">Password: %1$s</string>
+    <!-- Title for the Audio sharing stream name [CHAR LIMIT=40] -->
+    <string name="audio_sharing_stream_name_title">Name</string>
+    <!-- Hint for the Audio sharing stream name [CHAR LIMIT=40] -->
+    <string name="audio_sharing_stream_name_hint">Enter stream name</string>
+    <!-- Title for the Audio sharing stream password [CHAR LIMIT=40] -->
+    <string name="audio_sharing_stream_password_title">Password</string>
+    <!-- Hint for the Audio sharing stream password [CHAR LIMIT=40] -->
+    <string name="audio_sharing_stream_password_hint">Enter password</string>
+    <!-- Title for the Audio sharing stream compatibility switch [CHAR LIMIT=40] -->
+    <string name="audio_sharing_stream_compatibility_title">Improve compatibility</string>
+    <!-- Description for the Audio sharing stream compatibility switch when it's enabled [CHAR LIMIT=NONE] -->
+    <string name="audio_sharing_stream_compatibility_description">Helps some devices, like hearing aids, connect by reducing audio quality</string>
+    <!-- Description for the Audio sharing stream compatibility switch when it's disabled because audio sharing is ON [CHAR LIMIT=NONE] -->
+    <string name="audio_sharing_stream_compatibility_disabled_description">Turn off the audio sharing to change settings</string>
     <!-- Bluetooth pairing --><skip/>
     <!-- Notification ticker text (shown in the status bar) when a Bluetooth device wants to pair with us -->
     <string name="bluetooth_notif_ticker">Bluetooth pairing request</string>
@@ -515,11 +535,31 @@
     <string name="bluetooth_bonded_phone_toggle_content_description">Phone</string>
     <!-- Content description for media toggle switch for a paired/bonded bluetooth device. [CHAR LIMIT=NONE] -->
     <string name="bluetooth_bonded_media_toggle_content_description">Media</string>
+    <!-- Title for phone calls profile preference. [CHAR LIMIT=40] -->
+    <string name="bluetooth_profile_phone_calls">Phone calls</string>
+    <!-- Title for media audio profile preference. [CHAR LIMIT=40] -->
+    <string name="bluetooth_profile_media_audio">Media audio</string>
+    <!-- Title for internet access profile preference. [CHAR LIMIT=40] -->
+    <string name="bluetooth_profile_internet_access">Internet access</string>
+    <!-- Content description for phone calls profile preference. [CHAR LIMIT=NONE] -->
+    <string name="bluetooth_profile_phone_calls_content_description">Phone calls profile toggle</string>
+    <!-- Content description for media audio profile preference. [CHAR LIMIT=NONE] -->
+    <string name="bluetooth_profile_media_audio_content_description">Media audio profile toggle</string>
+    <!-- Content description for internet access profile preference. [CHAR LIMIT=NONE] -->
+    <string name="bluetooth_profile_internet_access_content_description">Internet access profile toggle</string>
 
     <!-- Language settings screen heading. [CHAR LIMIT=30] -->
     <string name="language_settings">Languages</string>
     <!-- Title of Languages & input settings screen. [CHAR LIMIT=30] -->
     <string name="languages_and_input_settings">Languages &amp; input</string>
+    <!-- Title for Numbering Format preference -->
+    <string name="regional_numbering_format_title">Numbering format</string>
+    <!-- Summary for default numbering format -->
+    <string name="numbering_format_default">Default</string>
+    <!-- Summary for Latin numbering format -->
+    <string name="numbering_format_latn">Latin</string>
+    <!-- Summary for Arabic numbering format -->
+    <string name="numbering_format_arab">Arabic</string>
     <!-- Language picker list suggested locale header [CHAR LIMIT=40] -->
     <string name="language_picker_list_suggested_header">Suggested</string>
     <!-- Language picker list all other locales header [CHAR LIMIT=40] -->
@@ -552,6 +592,10 @@
     <string name="incoming_call_volume_title">Ringtone</string>
     <!-- Sound settings screen, the title of the volume bar to adjust the notification volume -->
     <string name="notification_volume_title">Notification</string>
+    <!-- Sound settings screen, the button text for car speakers -->
+    <string name="media_car_speakers">Car Speakers</string>
+    <!-- Sound settings screen, the title car speaker row  -->
+    <string name="media_title">Sound</string>
     <!-- Sound settings screen, setting option name -->
     <string name="media_volume_title">Media</string>
     <!-- Sound settings screen, setting option summary text -->
@@ -1023,6 +1067,8 @@
     <string name="wifi_control_description">Wi-Fi control allows an app to turn Wi-Fi on or off, scan and connect to Wi-Fi networks, add or remove networks, or start a local-only hotspot.</string>
     <!-- Title for item that when selected will launch into additional special access settings. [CHAR_LIMIT=30] -->
     <string name="more_special_access_title">More</string>
+    <!-- Title for Computer Control / Screen Automation [CHAR LIMIT=30] -->
+    <string name="computer_control_automation_page_title">Screen automation</string>
 
     <!-- Location --><skip/>
     <!-- Main setting menu item to go into location settings [CHAR LIMIT=40] -->
@@ -1035,6 +1081,8 @@
     </string>
     <!-- Title of infotainment apps accessing location [CHAR LIMIT=40] -->
     <string name="location_infotainment_apps_toggle_title">Infotainment apps</string>
+    <!-- Title of list of infotainment apps accessing location [CHAR LIMIT=40] -->
+    <string name="location_infotainment_apps_list_title">Infotainment apps</string>
     <!--  Summary of infotainment apps accessing location [CHAR LIMIT=NONE] -->
     <string name="location_infotainment_apps_toggle_summary">
         Allow apps to have access to your location
@@ -1645,6 +1693,8 @@
     </string>
     <!-- Title of infotainment apps accessing camera [CHAR LIMIT=40]-->
     <string name="camera_infotainment_apps_toggle_title">Infotainment apps</string>
+    <!-- Title used for preference groups that do not display a header title [CHAR LIMIT=NONE] -->
+    <string name="preference_group_empty_title"></string>
     <!-- Summary of infotainment apps accessing camera [CHAR LIMIT=NONE]-->
     <string name="camera_infotainment_apps_toggle_summary">Allow infotainment apps to take pictures and record video</string>
     <!-- Summary for the apps which have been granted permission [CHAR LIMIT=40] -->
@@ -1660,6 +1710,7 @@
 
     <!-- TODO: (b/427794560) update strings for app function access when UX is finalized -->
     <!-- AppFunction Permissions Pages --><skip/>
+
     <!-- Title for the entrypoint that navigates to the App Function Access Settings page. [CHAR LIMIT=70]-->
     <string name="app_function_access_settings_title">Agent control of other apps</string>
     <!-- Summary for the entrypoint that navigates to the App Function Access Settings page. [CHAR LIMIT=130]-->
@@ -2371,7 +2422,6 @@
     <string name="connectivity_inactive_prompt">Your internet plans expired</string>
     <string name="connectivity_inactive_action_text">See plans</string>
 
-    <string name="audio_route_dialog_neutral_button_text">Done</string>
 
     <!-- Toast message to let the user know that there is no supported function for this intent. [CHAR LIMIT=80]
     TODO(b/371591484): to update this string when UX finalizes it.-->
@@ -2382,7 +2432,7 @@
     <string name="dialog_create_button_text">Create</string>
 
     <string name="aspect_ratio_dialog_title">Aspect Ratio Settings</string>
-    <string name="aspect_ratio_dialog_message">The app will restart when you change the aspect ratio. You may lose unsaved changes. Some apps may not be optimized for certain aspect ratios.</string>
+    <string name="aspect_ratio_dialog_message">The app will restart when you change the aspect ratio. You may lose unsaved changes. Some apps may not be optimized for or support certain aspect ratios.</string>
     <string name="aspect_ratio_dialog_app_default_text">App default</string>
     <string name="aspect_ratio_dialog_full_screen_text">Full screen</string>
     <string name="aspect_ratio_dialog_half_screen_text">Half screen</string>
@@ -2402,4 +2452,68 @@
     <string name="allow_bind_app_widget_activity_allow_bind">After you create <xliff:g id="widget_label">%2$s</xliff:g> widget, <xliff:g id="widget_host_name">%1$s</xliff:g> can access everything displayed.</string>
     <!-- Text for checkbox that pops up when an app requests permission to bind a widget [CHAR LIMIT=NONE] -->
     <string name="allow_bind_app_widget_activity_always_allow_bind">Always allow <xliff:g id="widget_host_name">%1$s</xliff:g> to create widgets and access their data</string>
+    <!-- Computer Control automation settings screen, action button to remove all [CHAR LIMIT=30] -->
+    <string name="computer_control_remove_all_title">Remove all</string>
+    <!-- Computer Control automation settings screen, consent allowed state [CHAR LIMIT=30] -->
+    <string name="computer_control_consent_allowed">Allowed</string>
+    <!-- Computer Control automation settings screen, consent not allowed state [CHAR LIMIT=30] -->
+    <string name="computer_control_consent_not_allowed">Not allowed</string>
+    <!-- Computer Control automation settings screen, consent ask state [CHAR LIMIT=30] -->
+    <string name="computer_control_consent_ask">Ask every time</string>
+    <!-- Computer Control automation settings screen, agent page sub-heading [CHAR LIMIT=NONE] -->
+    <string name="computer_control_automation_sub_heading"><xliff:g id="agent_app_name" example="Agent App">%1$s</xliff:g> can see and interact with the screen content of apps you\u2019ve allowed to help you complete tasks.</string>
+    <!-- Computer Control automation settings screen, agent page sub-heading for non-default assistant [CHAR LIMIT=NONE] -->
+    <string name="computer_control_automation_sub_heading_non_default_assistant">When <xliff:g id="agent_app_name" example="Agent App">%1$s</xliff:g> is set as your default digital assistant, it can see and interact with the screen content of apps you\u2019ve allowed to help you complete tasks.</string>
+    <!-- Computer Control automation settings screen, banner title to change assistant [CHAR LIMIT=60] -->
+    <string name="computer_control_automation_banner_to_change_assistant_title">Set <xliff:g id="agent_app_name" example="Agent App">%1$s</xliff:g> as your assistant to use screen automation</string>
+    <!-- Computer Control automation settings screen, banner text to change assistant [CHAR LIMIT=100] -->
+    <string name="computer_control_automation_banner_to_change_assistant_text">These settings will apply when <xliff:g id="agent_app_name" example="Agent App">%1$s</xliff:g> is your default digital assistant</string>
+    <!-- Computer Control automation settings screen, agent page footer summary [CHAR LIMIT=NONE] -->
+    <string name="computer_control_automation_footer_summary">When you remove an app on this screen, <xliff:g id="agent_app_name" example="Agent App">%1$s</xliff:g> may still be able to interact with apps that are connected to <xliff:g id="agent_app_name" example="Agent App">%1$s</xliff:g> in other ways.</string>
+    <!-- Computer Control automation settings screen, footer policy requirement [CHAR LIMIT=NONE] -->
+    <string name="computer_control_automation_footer_requirement">Only the app you\u2019ve set as your default digital assistant can use screen automation.</string>
+    <!-- Computer Control automation settings screen, automatable app list header [CHAR LIMIT=50] -->
+    <string name="computer_control_automation_automatable_app_list_header">Apps you\u2019ve allowed</string>
+    <!-- Computer Control automation settings screen, target list empty title on agent page [CHAR LIMIT=NONE] -->
+    <string name="computer_control_automation_target_list_of_agent_empty_title">You haven\u2019t allowed <xliff:g id="agent_app_name" example="Agent App">%1$s</xliff:g> to use screen automation with any app yet</string>
+    <!-- Computer Control automation settings screen, agent list header on special access page [CHAR LIMIT=NONE] -->
+    <string name="computer_control_automation_agent_list_header">When an app is set as your default digital assistant, it can see and interact with the screen content of apps you\u2019ve allowed to help you complete tasks.</string>
+    <!-- Computer Control automation settings screen, target list header [CHAR LIMIT=NONE] -->
+    <string name="computer_control_automation_target_list_header">When an app is set as your default digital assistant, it can see and interact with <xliff:g id="target_app_name" example="Target App">%1$s</xliff:g> to help you complete tasks.</string>
+    <!-- Computer Control automation settings screen, agent list empty title on target page [CHAR LIMIT=NONE] -->
+    <string name="computer_control_automation_agent_list_of_target_empty_title">You don\u2019t have any apps that can use screen automation with <xliff:g id="target_app_name" example="Target App">%1$s</xliff:g></string>
+    <!-- Computer Control automation settings screen, agent list empty title on special access page [CHAR LIMIT=NONE] -->
+    <string name="computer_control_automation_agent_list_empty_title">You don\u2019t have any apps that can use screen automation</string>
+    <!-- Computer Control automation settings screen, no apps always allowed state [CHAR LIMIT=40] -->
+    <string name="computer_control_automation_no_apps_allowed">No apps always allowed</string>
+    <!-- Computer Control automation settings screen, apps always allowed plural [CHAR LIMIT=NONE] -->
+    <string name="computer_control_automation_apps_allowed">{count, plural,
+        =1      {1 app always allowed}
+        other   {# apps always allowed}
+        }</string>
+    <!-- Computer Control automation settings screen, default digital assistant category [CHAR LIMIT=50] -->
+    <string name="computer_control_automation_default_digital_assistant">Default digital assistant</string>
+    <!-- Computer Control automation settings screen, other digital assistants category [CHAR LIMIT=50] -->
+    <string name="computer_control_automation_other_digital_assistants">Other digital assistants</string>
+    <!-- Computer Control automation settings screen, digital assistants category [CHAR LIMIT=50] -->
+    <string name="computer_control_automation_digital_assistants">Digital assistants</string>
+    <!-- Computer Control automation settings screen, all apps removed toast [CHAR LIMIT=50] -->
+    <string name="computer_control_automation_automatable_all_apps_removed">Apps removed</string>
+    <string name="computer_control_automation_ask_every_time">Ask every time</string>
+    <string name="computer_control_automation_page_summary">Allow digital assistants to see and interact with screen content to help you complete tasks</string>
+    <string name="computer_control_automation_no_agents_allowed">No digital assistants</string>
+    <string name="computer_control_automation_agents_allowed">{count, plural,
+        =1      {1 digital assistant}
+        other   {# digital assistants}
+        }</string>
+    <string name="computer_control_automation_always_allow">Always allow</string>
+    <string name="computer_control_automation_dont_allow">Don\u2019t allow</string>
+    <string name="computer_control_automation_target_app_sub_heading">Using screen automation on <xliff:g id="target_app_name" example="Target App">%1$s</xliff:g></string>
+    <string name="computer_control_automation_target_app_content_heading">Allow <xliff:g id="agent_app_name" example="Agent App">%1$s</xliff:g> to see and interact with <xliff:g id="target_app_name" example="Target App">%2$s</xliff:g></string>
+    <string name="computer_control_automation_target_app_footer_summary">Even if you choose &lt;b&gt;Ask every time&lt;/b&gt; or &lt;b&gt;Don\u2019t allow&lt;/b&gt;, <xliff:g id="agent_app_name" example="Agent App">%1$s</xliff:g> may still be able to interact with <xliff:g id="target_app_name" example="Target App">%2$s</xliff:g> in other ways.</string>
+    <string name="pk_computer_control_consent_details_header">computer_control_consent_details_header</string>
+    <string name="pk_computer_control_consent_details_category">computer_control_consent_details_category</string>
+    <string name="pk_computer_control_consent_details_footer">computer_control_consent_details_footer</string>
+    <string name="psk_computer_control_consent_details">psk_computer_control_consent_details</string>
+    <string name="pk_computer_control_special_access_agent_list">computer_control_special_access_agent_list</string>
 </resources>

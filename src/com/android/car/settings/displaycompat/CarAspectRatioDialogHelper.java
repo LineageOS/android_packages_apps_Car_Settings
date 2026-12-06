@@ -25,6 +25,7 @@ import static android.content.pm.PackageManager.USER_MIN_ASPECT_RATIO_FULLSCREEN
 import static android.content.pm.PackageManager.USER_MIN_ASPECT_RATIO_SPLIT_SCREEN;
 import static android.content.pm.PackageManager.USER_MIN_ASPECT_RATIO_UNSET;
 
+import android.Manifest;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -100,7 +101,7 @@ public class CarAspectRatioDialogHelper extends TwoColumnRadioDialogHelper {
         updateRadioGroupBasedOnCurrentAspectRatio(radioGroup);
     }
 
-    @RequiresPermission(android.Manifest.permission.INTERACT_ACROSS_USERS)
+    @RequiresPermission(Manifest.permission.INTERACT_ACROSS_USERS)
     @Override
     protected void submitResult(@NonNull RadioGroup radioGroup, @Nullable String selectedTagValue) {
         if (selectedTagValue == null) {
@@ -130,11 +131,15 @@ public class CarAspectRatioDialogHelper extends TwoColumnRadioDialogHelper {
             mDismissDialogRunnable.run();
             mAspectRatioManager.stopApp(mTargetComponentName.getPackageName());
 
-            Intent intent = new Intent(Intent.ACTION_MAIN);
-            intent.addCategory(Intent.CATEGORY_LAUNCHER);
-            intent.setComponent(mTargetComponentName);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            mContext.startActivityAsUser(intent, UserHandle.of(mTargetUserId));
+            Intent intent = mContext.getPackageManager().getLaunchIntentForPackage(
+                    mTargetComponentName.getPackageName());
+            if (intent != null) {
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                mContext.startActivityAsUser(intent, UserHandle.of(mTargetUserId));
+            } else {
+                Log.e(TAG, "Cannot find launch intent for package: "
+                        + mTargetComponentName.getPackageName());
+            }
 
         } catch (RemoteException e) {
             Log.e(TAG, "Exception when showing the dialog for cmp: " + mTargetComponentName, e);

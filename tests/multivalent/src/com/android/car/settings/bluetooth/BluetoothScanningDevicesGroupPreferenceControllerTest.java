@@ -124,6 +124,8 @@ public class BluetoothScanningDevicesGroupPreferenceControllerTest {
         when(mContext.getSystemService(UserManager.class)).thenReturn(mUserManager);
         mSession = ExtendedMockito.mockitoSession().mockStatic(
                 BluetoothUtils.class, withSettings().lenient()).startMocking();
+        when(BluetoothUtils.getAdapter(any(Context.class))).thenReturn(mBluetoothAdapter);
+        when(mBluetoothAdapter.isEnabled()).thenReturn(true);
         when(BluetoothUtils.getLocalBtManager(any())).thenReturn(
                 mMockManager);
         when(BluetoothUtils.shouldEnableBTScanning(eq(mContext), any())).thenReturn(true);

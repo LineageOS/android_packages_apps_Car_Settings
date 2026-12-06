@@ -19,6 +19,7 @@ package com.android.car.settings.bluetooth;
 import static com.google.common.truth.Truth.assertThat;
 
 import android.app.AlertDialog;
+import android.bluetooth.BluetoothManager;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.inputmethod.EditorInfo;
@@ -31,6 +32,7 @@ import androidx.test.runner.AndroidJUnit4;
 
 import com.android.car.settings.R;
 import com.android.car.settings.testutils.BaseTestActivity;
+import com.android.car.settings.testutils.ShadowBluetoothAdapter;
 import com.android.car.ui.CarUiLayoutInflaterFactory;
 
 import org.junit.Before;
@@ -59,6 +61,8 @@ public class BluetoothRenameDialogFragmentTest {
         mFragment.show(activity.getSupportFragmentManager(), /* tag= */ null);
 	ShadowLooper.idleMainLooper();
         mDialog = (AlertDialog) ShadowDialog.getLatestDialog();
+        ShadowBluetoothAdapter.enableBluetoothAdapter(
+                RuntimeEnvironment.application.getSystemService(BluetoothManager.class));
     }
 
     @Test

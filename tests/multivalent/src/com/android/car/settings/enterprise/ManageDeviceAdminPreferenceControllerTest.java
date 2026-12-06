@@ -23,16 +23,13 @@ import static com.android.car.settings.common.PreferenceController.UNSUPPORTED_O
 import android.content.ComponentName;
 
 import androidx.preference.Preference;
-import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.android.car.settings.R;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.settingslib.utils.StringUtil;
 
 import org.junit.Test;
-import org.junit.runner.RunWith;
 
-@RunWith(AndroidJUnit4.class)
 public final class ManageDeviceAdminPreferenceControllerTest
         extends BaseEnterprisePreferenceControllerTestCase {
 

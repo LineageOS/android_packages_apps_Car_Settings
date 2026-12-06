@@ -37,7 +37,7 @@ public class BluetoothAddressPreferenceController extends
     public BluetoothAddressPreferenceController(Context context, String preferenceKey,
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
         this(context, preferenceKey, fragmentController, uxRestrictions,
-                BluetoothAdapter.getDefaultAdapter());
+                BluetoothUtils.getAdapter(context));
     }
 
     @VisibleForTesting

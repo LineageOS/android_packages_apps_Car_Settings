@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"आपका वाहन <xliff:g id="DEVICE_NAME">%1$s</xliff:g> से डिसकनेक्ट हो जाएगा."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"वाहन का ब्लूटूथ पता: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"डिवाइस का ब्लूटूथ पता: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"ब्लूटूथ डिवाइस का मैक पता."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"गाड़ी का नाम"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"इस वाहन का नाम बदलें"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"डिवाइस का नाम बदलें"</string>
@@ -228,7 +229,17 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"ऑडियो स्ट्रीम की सेटिंग"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"ऑडियो स्ट्रीम का क्यूआर कोड"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"कनेक्ट करने के लिए क्यूआर कोड स्कैन करें"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"ऑडियो स्ट्रीम सुनने के लिए, अन्य लोग अपने Android डिवाइस के साथ काम करने वाले हेडफ़ोन कनेक्ट कर सकते हैं. इसके बाद, वे इस क्यूआर कोड को स्कैन कर सकते हैं."</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"<xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> सुनने के लिए, अन्य लोग अपने Android डिवाइस के साथ काम करने वाले हेडफ़ोन कनेक्ट कर सकते हैं. इसके बाद, वे इस क्यूआर कोड को स्कैन कर सकते हैं."</string>
+    <!-- String.format failed for translation -->
+    <!-- no translation found for audio_stream_qr_code_password (516224312806379929) -->
+    <skip />
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"नाम"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"स्ट्रीम का नाम डालें"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"पासवर्ड"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"पासवर्ड डालें"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"साथ काम करने की क्षमता बढ़ाएं"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"इससे ऑडियो की क्वालिटी कम करके, कान की मशीन जैसे कुछ डिवाइसों को कनेक्ट करने में मदद मिलती है"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"सेटिंग बदलने के लिए, ऑडियो शेयर करने की सुविधा को बंद करें"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"ब्लूटूथ के ज़रिए जोड़ने का अनुरोध किया गया"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"दूसरे डिवाइस से जोड़ें और कनेक्‍ट करें"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"ब्‍लूटूथ के ज़रिए जोड़ने के लिए कोड"</string>
@@ -246,8 +257,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"ब्लूटूथ"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"फ़ोन"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"मीडिया"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"फ़ोन कॉल"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"मीडिया का ऑडियो"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"इंटरनेट का ऐक्सेस"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"फ़ोन कॉल की प्रोफ़ाइल के लिए टॉगल"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"मीडिया के ऑडियो की प्रोफ़ाइल के लिए टॉगल"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"इंटरनेट के ऐक्सेस की प्रोफ़ाइल के लिए टॉगल"</string>
     <string name="language_settings" msgid="2079258598337245546">"भाषाएं"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"भाषाएं और इनपुट"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"नंबर का फ़ॉर्मैट"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"डिफ़ॉल्ट"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"लैटिन"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"ऐरेबिक"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"सुझाया गया"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"सभी भाषाएं"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"कीबोर्ड"</string>
@@ -263,6 +284,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"नेविगेशन वॉल्यूम"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"रिंगटोन"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"सूचना"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"कार के स्पीकर"</string>
+    <string name="media_title" msgid="7646236384411562311">"आवाज़"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"मीडिया"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"संगीत और वीडियो के लिए आवाज़ कम या ज़्यादा करें"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"अलार्म"</string>
@@ -459,10 +482,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"वाई-फ़ाई नियंत्रण"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"वाई-फ़ाई का नियंत्रण किसी ऐप्लिकेशन को वाई-फ़ाई चालू या बंद करने, वाई-फ़ाई नेटवर्क ढूंढने और उससे जुड़ने की अनुमति देता है. साथ ही, नेटवर्क जोड़ने या हटाने या सिर्फ़ सीमित दायरे में इस्तेमाल होने वाला हॉटस्पॉट चालू करने की अनुमति देता है."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"ज़्यादा सेटिंग"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"स्क्रीन ऑटोमेशन"</string>
     <string name="location_settings_title" msgid="901334356682423679">"जगह की जानकारी"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"जगह की जानकारी का इस्तेमाल करें"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"अपने चुने हुए किसी ऐप्लिकेशन के साथ कार की जगह की जानकारी का इस्तेमाल करें."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"मनोरंजन और जानकारी देने वाले ऐप्लिकेशन"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"मनोरंजन और जानकारी देने वाले ऐप्लिकेशन"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"ऐप्लिकेशन को अपने डिवाइस की जगह की जानकारी ऐक्सेस करने की अनुमति दें"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"इसे बंद करने पर, ड्राइवर की सुरक्षा में मदद करने की सुविधाओं वाले ऐप्लिकेशन को छोड़कर, दूसरा कोई भी ऐप्लिकेशन जगह की जानकारी ऐक्सेस नहीं कर पाएगा"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"इसे बंद करने पर, ड्राइवर की सुरक्षा में मदद करने की सुविधाओं वाले वे ऐप्लिकेशन बंद हो जाएंगे जो जगह की जानकारी का इस्तेमाल करते हैं"</string>
@@ -709,6 +734,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"नीति"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"ऐसा हो सकता है कि आपकी कार के मैन्युफ़ैक्चरर के पास, अब भी आपकी कार के कैमरे का ऐक्सेस हो"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"सूचना और मनोरंजन की सुविधा वाले ऐप्लिकेशन"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"सूचना और मनोरंजन की सुविधा देने वाले ऐप्लिकेशन को फ़ोटो खींचने और वीडियो रिकॉर्ड करने की अनुमति दें"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"अनुमति है"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"हर समय"</string>
@@ -981,13 +1007,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"प्लान देखें"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"आपके इंटरनेट प्लान खत्म हो गए हैं"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"प्लान देखें"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"हो गया"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"आपकी गाड़ी में यह सुविधा काम नहीं करती है"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"बंद करें"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"लागू करें"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"बनाएं"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"आसपेक्ट रेशियो की सेटिंग"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"आसपेक्ट रेशियो (लंबाई-चौड़ाई का अनुपात) बदलने पर ऐप्लिकेशन रीस्टार्ट हो जाएगा. इससे वे बदलाव मिट सकते हैं जिन्हें सेव नहीं किया गया है. ऐसा हो सकता है कि कुछ ऐप्लिकेशन, सभी तरह के आसपेक्ट रेशियो के लिए ऑप्टिमाइज़ न किए गए हों."</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"आसपेक्ट रेशियो (लंबाई-चौड़ाई का अनुपात) बदलने पर ऐप्लिकेशन रीस्टार्ट हो जाएगा. इससे वे बदलाव मिट सकते हैं जिन्हें सेव नहीं किया गया है. ऐसा हो सकता है कि कुछ ऐप्लिकेशन, चुनिंदा आसपेक्ट रेशियो के लिए ऑप्टिमाइज़ न किए गए हों या उनके साथ काम न करते हों."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"ऐप्लिकेशन का डिफ़ॉल्ट आसपेक्ट रेशियो"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"फ़ुल स्क्रीन"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"हाफ़ स्क्रीन"</string>
@@ -1002,4 +1027,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"क्या आपको विजेट बनाने और उसे ऐक्सेस करने की अनुमति देनी है?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"<xliff:g id="WIDGET_LABEL">%2$s</xliff:g> विजेट बनाने के बाद, <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> को डिसप्ले पर मौजूद सभी चीज़ों का ऐक्सेस मिल जाएगा."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"<xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> को हमेशा विजेट बनाने और उनके डेटा को ऐक्सेस करने की अनुमति दें"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"सभी हटाएं"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"अनुमति है"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"अनुमति नहीं है"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"हर बार पूछें"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>, आपके टास्क पूरे करने में मदद करने के लिए, उन ऐप्लिकेशन की स्क्रीन पर मौजूद कॉन्टेंट को देख सकता है और उससे इंटरैक्ट कर सकता है जिन्हें आपने अनुमति दी है."</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"जब <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> को डिफ़ॉल्ट डिजिटल असिस्टेंट के तौर पर सेट किया जाता है, तब वह आपके टास्क पूरे करने में मदद करने के लिए, उन ऐप्लिकेशन की स्क्रीन पर मौजूद कॉन्टेंट को देख सकता है और उससे इंटरैक्ट कर सकता है जिन्हें आपने अनुमति दी है."</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"स्क्रीन ऑटोमेशन के लिए, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> को असिस्टेंट के तौर पर सेट करें"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> को डिफ़ॉल्ट डिजिटल असिस्टेंट के तौर पर सेट करने पर, ये सेटिंग लागू होंगी"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"इस स्क्रीन से किसी ऐप्लिकेशन को हटाए जाने के बाद भी, <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> उन ऐप्लिकेशन के साथ इंटरैक्ट कर सकता है जो <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> से अन्य तरीकों से कनेक्ट किए गए हैं."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"सिर्फ़ वह ऐप्लिकेशन, स्क्रीन ऑटोमेशन का इस्तेमाल कर सकता है जिसे आपने डिफ़ॉल्ट डिजिटल असिस्टेंट के तौर पर सेट किया है."</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"वे ऐप्लिकेशन जिन्हें आपने अनुमति दी है"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"आपने अब तक <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> को किसी भी ऐप्लिकेशन के साथ स्क्रीन ऑटोमेशन का इस्तेमाल करने की अनुमति नहीं दी है"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"जब किसी ऐप्लिकेशन को डिफ़ॉल्ट डिजिटल असिस्टेंट के तौर पर सेट किया जाता है, तब वह उन ऐप्लिकेशन की स्क्रीन पर मौजूद कॉन्टेंट को देख सकता है और उससे इंटरैक्ट कर सकता है जिन्हें आपने अनुमति दी है. इससे आपको टास्क पूरे करने में मदद मिलेगी."</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"जब किसी ऐप्लिकेशन को डिफ़ॉल्ट डिजिटल असिस्टेंट के तौर पर सेट किया जाता है, तब वह आपके टास्क पूरे करने में मदद करने के लिए, <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> की स्क्रीन पर मौजूद कॉन्टेंट को देख सकता है और उससे इंटरैक्ट कर सकता है."</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"आपके पास ऐसा कोई ऐप्लिकेशन नहीं है जो <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> के साथ स्क्रीन ऑटोमेशन का इस्तेमाल कर सके"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"आपके पास ऐसा कोई ऐप्लिकेशन नहीं है जो स्क्रीन ऑटोमेशन की सुविधा का इस्तेमाल कर सके"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"किसी भी ऐप के लिए हमेशा इस्तेमाल की अनुमति नहीं है"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 ऐप्लिकेशन के लिए हमेशा इस्तेमाल करने की अनुमति है}one{# ऐप्लिकेशन के लिए हमेशा इस्तेमाल करने की अनुमति है}other{# ऐप्लिकेशन के लिए हमेशा इस्तेमाल करने की अनुमति है}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"डिफ़ॉल्ट डिजिटल असिस्टेंट"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"अन्य डिजिटल असिस्टेंट"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"डिजिटल असिस्टेंट"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"ऐप्लिकेशन हटाए गए"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"हर बार पूछें"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"डिजिटल असिस्टेंट को स्क्रीन पर मौजूद कॉन्टेंट देखने और उससे इंटरैक्ट करने की अनुमति दें. इससे वे काम पूरे करने में आपकी मदद कर सकेंगे"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"डिजिटल असिस्टेंट मौजूद नहीं है"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 डिजिटल असिस्टेंट}one{# डिजिटल असिस्टेंट}other{# डिजिटल असिस्टेंट}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"हमेशा इस्तेमाल की अनुमति दें"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"अनुमति न दें"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> के लिए स्क्रीन ऑटोमेशन की सुविधा का इस्तेमाल किया जा रहा है"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> को <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> का कॉन्टेंट देखने और उससे इंटरैक्ट करने की अनुमति दें"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"भले ही, आपने &lt;b&gt;हर बार पूछें&lt;/b&gt; या &lt;b&gt;अनुमति न दें&lt;/b&gt; को चुना हो, फिर भी <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> अन्य तरीकों से <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> के साथ इंटरैक्ट कर सकता है."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

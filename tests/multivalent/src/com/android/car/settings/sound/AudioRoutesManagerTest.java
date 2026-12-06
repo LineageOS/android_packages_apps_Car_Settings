@@ -30,18 +30,22 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import android.bluetooth.BluetoothCsipSetCoordinator;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothLeBroadcast;
 import android.bluetooth.BluetoothLeBroadcastAssistant;
 import android.bluetooth.BluetoothLeBroadcastMetadata;
 import android.bluetooth.BluetoothLeBroadcastReceiveState;
+import android.bluetooth.BluetoothLeBroadcastSubgroup;
 import android.bluetooth.BluetoothProfile;
 import android.bluetooth.BluetoothVolumeControl;
 import android.car.media.CarAudioManager;
@@ -52,6 +56,8 @@ import android.content.SharedPreferences;
 import android.media.AudioAttributes;
 import android.media.AudioDeviceAttributes;
 import android.media.AudioDeviceInfo;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
 import android.widget.Toast;
 
 import androidx.test.core.app.ApplicationProvider;
@@ -60,6 +66,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import com.android.car.settings.CarSettingsApplication;
 import com.android.car.settings.R;
 import com.android.car.settings.bluetooth.audiosharing.BaseAudioSharingPreferenceController;
+import com.android.car.settings.sound.audiozone.AudioZoneConfigObservable;
+import com.android.car.settings.sound.audiozone.AudioZoneConfigObservableFactory;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 import com.android.settingslib.bluetooth.BluetoothCallback;
 import com.android.settingslib.bluetooth.BluetoothEventManager;
@@ -86,11 +95,15 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "NPE: .Session is null and calling org.mockito.MockitoSession.finishMocking")
 public class AudioRoutesManagerTest {
 
     private static final int USAGE = USAGE_MEDIA;
@@ -143,6 +156,7 @@ public class AudioRoutesManagerTest {
     private ArgumentCaptor<BluetoothVolumeControl.Callback> mVolumeControlCallbackCaptor;
     private ArgumentCaptor<CarAudioManager.CarVolumeCallback> mCarVolumeCallbackCaptor;
     private ArgumentCaptor<BluetoothCallback> mBluetoothCallbackCaptor;
+    private ArgumentCaptor<LocalBluetoothProfileManager.ServiceListener> mServiceListenerCaptor;
 
     @Mock
     private BluetoothDevice mReceivingBroadcastBluetoothDevice1;
@@ -155,6 +169,8 @@ public class AudioRoutesManagerTest {
     @Mock
     private BluetoothLeBroadcastMetadata mBluetoothLeBroadcastMetadata;
     @Mock
+    private BluetoothLeBroadcastSubgroup mBluetoothLeBroadcastSubgroup;
+    @Mock
     private BluetoothLeBroadcastReceiveState mBluetoothLeBroadcastReceiveState;
     @Mock
     private CachedBluetoothDeviceManager mCachedBluetoothDeviceManager;
@@ -164,6 +180,8 @@ public class AudioRoutesManagerTest {
     private AudioDeviceAttributes mAudioDeviceAttributes;
     @Mock
     private AudioDeviceInfo mAudioDeviceInfo;
+    @Mock
+    private AudioManager mAudioManager;
 
     @Before
     public void setUp() {
@@ -173,7 +191,13 @@ public class AudioRoutesManagerTest {
                 BluetoothVolumeControl.Callback.class);
         mCarVolumeCallbackCaptor = ArgumentCaptor.forClass(CarAudioManager.CarVolumeCallback.class);
         mBluetoothCallbackCaptor = ArgumentCaptor.forClass(BluetoothCallback.class);
+        mServiceListenerCaptor = ArgumentCaptor.forClass(
+                LocalBluetoothProfileManager.ServiceListener.class);
         initMocks();
+
+        AudioZoneConfigObservable mockObservable = mock(AudioZoneConfigObservable.class);
+        when(AudioZoneConfigObservableFactory.get(any()))
+                .thenReturn(mockObservable);
     }
 
     @After
@@ -1342,6 +1366,7 @@ public class AudioRoutesManagerTest {
                 /* zoneInfos= */ List.of(leAudioZoneConfig, leBroadcastZoneConfig),
                 /* cachedDevices= */ List.of(leAudioBluetoothDevice));
         setupLeBroadcast(BT_LE_BROADCAST_ADDRESS);
+        when(mLocalBluetoothLeBroadcast.getAllBroadcastMetadata()).thenReturn(List.of());
 
         mAudioRoutesManager = createAudioRoutesManager();
         mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
@@ -1408,6 +1433,7 @@ public class AudioRoutesManagerTest {
                 /* zoneInfos= */ List.of(leAudioZoneConfig, leBroadcastZoneConfig),
                 /* cachedDevices= */ List.of(leAudioBluetoothDevice));
         setupLeBroadcast(BT_LE_BROADCAST_ADDRESS);
+        when(mLocalBluetoothLeBroadcast.getAllBroadcastMetadata()).thenReturn(List.of());
 
         mAudioRoutesManager = createAudioRoutesManager();
         mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
@@ -1419,6 +1445,118 @@ public class AudioRoutesManagerTest {
         mAudioRoutesManager.updateAndNotifyAudioRouteItemsIfChanged();
 
         // Verify: startBroadcast() called only once.
+        verify(mLocalBluetoothLeBroadcast, times(1)).startBroadcast(any(), any());
+    }
+
+    @Test
+    public void joinBroadcast_reusesExistingBroadcast_whenBroadcastIsAlreadyActive() {
+        setAudioSharing(true);
+        CarAudioZoneConfigInfo leAudioZoneConfig = createZoneConfig(
+                /* name= */ LE_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ BT_LE_AUDIO_DEVICE_ADDRESS_1,
+                /* deviceName= */ BT_LE_AUDIO_DEVICE_NAME_1,
+                /* type= */ TYPE_BLE_HEADSET,
+                /* isActive= */ true,
+                /* isSelected= */ true);
+        CarAudioZoneConfigInfo leBroadcastZoneConfig = createZoneConfig(
+                /* name= */ LE_BROADCAST_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ BT_LE_BROADCAST_ADDRESS,
+                /* deviceName= */ BT_LE_BROADCAST_DEVICE_NAME,
+                /* type= */ TYPE_BLE_BROADCAST,
+                /* isActive= */ true,
+                /* isSelected= */ false);
+
+        CachedBluetoothDevice leAudioBluetoothDevice = createCachedBluetoothDevice(
+                /* name= */ BT_LE_AUDIO_DEVICE_NAME_1,
+                /* address= */ BT_LE_AUDIO_DEVICE_ADDRESS_1,
+                /* device= */ mReceivingBroadcastBluetoothDevice1,
+                /* isConnectedA2dp= */ false,
+                /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false,
+                /* isActiveLeAudio= */ true);
+
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(leAudioZoneConfig, leBroadcastZoneConfig),
+                /* cachedDevices= */ List.of(leAudioBluetoothDevice));
+        setupLeBroadcast(BT_LE_BROADCAST_ADDRESS);
+
+        // Configure valid broadcast metadata with ID > 0 and non-empty subgroups
+        when(mBluetoothLeBroadcastMetadata.getBroadcastId()).thenReturn(13327076);
+        when(mBluetoothLeBroadcastMetadata.getSubgroups()).thenReturn(
+                List.of(mBluetoothLeBroadcastSubgroup));
+        when(mBluetoothLeBroadcastMetadata.getBroadcastName()).thenReturn("Sharing audio");
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+
+        // Act: Trigger Join Broadcast
+        mAudioRoutesManager.joinBroadcast(BT_LE_AUDIO_DEVICE_ADDRESS_1);
+
+        // Verify: startBroadcast() was NOT called because broadcast is already active in CarAudio
+        verify(mLocalBluetoothLeBroadcast, never()).startBroadcast(any(), any());
+        verify(mCarAudioManager, times(1)).switchAudioZoneToConfig(
+                eq(leBroadcastZoneConfig), any(), any());
+    }
+
+    @Test
+    public void joinBroadcast_stopsInactiveBroadcast_whenBroadcastInactive() {
+        setAudioSharing(true);
+        CarAudioZoneConfigInfo leAudioZoneConfig = createZoneConfig(
+                /* name= */ LE_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ BT_LE_AUDIO_DEVICE_ADDRESS_1,
+                /* deviceName= */ BT_LE_AUDIO_DEVICE_NAME_1,
+                /* type= */ TYPE_BLE_HEADSET,
+                /* isActive= */ true,
+                /* isSelected= */ true);
+        CarAudioZoneConfigInfo leBroadcastZoneConfig = createZoneConfig(
+                /* name= */ LE_BROADCAST_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ BT_LE_BROADCAST_ADDRESS,
+                /* deviceName= */ BT_LE_BROADCAST_DEVICE_NAME,
+                /* type= */ TYPE_BLE_BROADCAST,
+                /* isActive= */ false,
+                /* isSelected= */ false);
+
+        CachedBluetoothDevice leAudioBluetoothDevice = createCachedBluetoothDevice(
+                /* name= */ BT_LE_AUDIO_DEVICE_NAME_1,
+                /* address= */ BT_LE_AUDIO_DEVICE_ADDRESS_1,
+                /* device= */ mReceivingBroadcastBluetoothDevice1,
+                /* isConnectedA2dp= */ false,
+                /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false,
+                /* isActiveLeAudio= */ true);
+
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(leAudioZoneConfig, leBroadcastZoneConfig),
+                /* cachedDevices= */ List.of(leAudioBluetoothDevice));
+        setupLeBroadcast(BT_LE_BROADCAST_ADDRESS);
+
+        // Configure valid inactive broadcast metadata
+        when(mBluetoothLeBroadcastMetadata.getBroadcastId()).thenReturn(13327076);
+        when(mBluetoothLeBroadcastMetadata.getSubgroups()).thenReturn(
+                List.of(mBluetoothLeBroadcastSubgroup));
+        when(mBluetoothLeBroadcastMetadata.getBroadcastName()).thenReturn("Sharing audio");
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+
+        ArgumentCaptor<BluetoothLeBroadcast.Callback> broadcastCallbackCaptor =
+                ArgumentCaptor.forClass(BluetoothLeBroadcast.Callback.class);
+        verify(mLocalBluetoothLeBroadcast).registerServiceCallBack(any(),
+                broadcastCallbackCaptor.capture());
+        BluetoothLeBroadcast.Callback broadcastCallback = broadcastCallbackCaptor.getValue();
+
+        // Act: Trigger Join Broadcast
+        mAudioRoutesManager.joinBroadcast(BT_LE_AUDIO_DEVICE_ADDRESS_1);
+
+        // Verify: stopLatestBroadcast() IS called to tear down the inactive broadcast first
+        verify(mLocalBluetoothLeBroadcast, times(1)).stopLatestBroadcast();
+        verify(mLocalBluetoothLeBroadcast, never()).startBroadcast(any(), any());
+
+        // Simulate broadcast stopped in Bluetooth stack
+        when(mLocalBluetoothLeBroadcast.getAllBroadcastMetadata()).thenReturn(List.of());
+        broadcastCallback.onBroadcastStopped(/* reason= */ 0, /* broadcastId= */ 13327076);
+
+        // Verify: startBroadcast() IS now called cleanly after inactive broadcast is destroyed
         verify(mLocalBluetoothLeBroadcast, times(1)).startBroadcast(any(), any());
     }
 
@@ -1607,16 +1745,6 @@ public class AudioRoutesManagerTest {
         assertThat(mAudioRoutesManager.getActiveRoutes().get(
                 BT_LE_AUDIO_DEVICE_ADDRESS_1).getState()).isEqualTo(
                 AudioRouteItem.State.MULTICAST_ACTIVE);
-    }
-
-    @Test
-    public void tearDown_clearsCallback() {
-        mAudioRoutesManager = createAudioRoutesManager();
-        mAudioRoutesManager.tearDown();
-
-        /* Verifies that {@link CarAudioManager#clearAudioZoneConfigsCallback()} is called in
-          the constructor and {@link #tearDown()}. */
-        verify(mCarAudioManager, times(2)).clearAudioZoneConfigsCallback();
     }
 
     @Test
@@ -2106,6 +2234,9 @@ public class AudioRoutesManagerTest {
         // LE Broadcast profile
         when(mLocalBluetoothLeBroadcast.getAllBroadcastMetadata()).thenReturn(
                 List.of(mBluetoothLeBroadcastMetadata));
+        when(mBluetoothLeBroadcastMetadata.getBroadcastId()).thenReturn(1);
+        when(mBluetoothLeBroadcastMetadata.getSubgroups()).thenReturn(
+                List.of(mBluetoothLeBroadcastSubgroup));
         when(mBluetoothLeBroadcastMetadata.getSourceDevice()).thenReturn(mBroadcastBluetoothDevice);
         when(mBroadcastBluetoothDevice.getAddress()).thenReturn(leBroadcastAddress);
         when(mLocalBluetoothLeBroadcastAssistant.getAllSources(any())).thenReturn(List.of());
@@ -2116,6 +2247,7 @@ public class AudioRoutesManagerTest {
                 List.of(mBluetoothLeBroadcastReceiveState));
         when(mBluetoothLeBroadcastReceiveState.getSourceDevice()).thenReturn(
                 mBroadcastBluetoothDevice);
+        when(mBluetoothLeBroadcastReceiveState.getBroadcastId()).thenReturn(1);
     }
 
     private void clearBroadcastReceivingDevice(BluetoothDevice leDevice) {
@@ -2150,6 +2282,7 @@ public class AudioRoutesManagerTest {
         mSession = ExtendedMockito.mockitoSession()
                 .mockStatic(LocalBluetoothManager.class)
                 .mockStatic(Toast.class)
+                .mockStatic(AudioZoneConfigObservableFactory.class)
                 .strictness(Strictness.LENIENT)
                 .startMocking();
         when(LocalBluetoothManager.getInstance(any(), any())).thenReturn(mBluetoothManager);
@@ -2161,6 +2294,7 @@ public class AudioRoutesManagerTest {
                 .thenReturn(mLocalBluetoothLeBroadcastAssistant);
         when(mLocalBluetoothProfileManager.getVolumeControlProfile())
                 .thenReturn(mVolumeControlProfile);
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
         when(mLocalBluetoothProfileManager.getLeAudioProfile())
                 .thenReturn(mLeAudioProfile);
         when(mBluetoothManager.getCachedDeviceManager()).thenReturn(mCachedBluetoothDeviceManager);
@@ -2176,6 +2310,10 @@ public class AudioRoutesManagerTest {
 
         when(mContext.getApplicationContext()).thenReturn(mCarSettingsApplication);
         when(mContext.getMainExecutor()).thenReturn(mMockExecutor);
+        when(mContext.getSystemService(AudioManager.class)).thenReturn(mAudioManager);
+        when(mContext.getSystemService(Context.AUDIO_SERVICE)).thenReturn(mAudioManager);
+        when(mAudioManager.requestAudioFocus(any(AudioFocusRequest.class)))
+                .thenReturn(AudioManager.AUDIOFOCUS_REQUEST_GRANTED);
         when(mCarSettingsApplication.getCarAudioManager()).thenReturn(mCarAudioManager);
         when(mCarSettingsApplication.getMyAudioZoneId()).thenReturn(TEST_ZONE_ID);
         when(mCarAudioManager.isAudioFeatureEnabled(AUDIO_FEATURE_DYNAMIC_ROUTING))
@@ -2216,6 +2354,237 @@ public class AudioRoutesManagerTest {
         return audioRoutesManager;
     }
 
+    @Test
+    public void createAudioRoutes_withCoordinatedSet_deduplicatesRoutes() {
+        // Main device (Buds3 Pro main, e.g. Left bud/Classic address)
+        String mainAddress = "5C:DC:49:35:D6:90";
+        CachedBluetoothDevice mainDevice = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", mainAddress, null,
+                /* isConnectedA2dp= */ true, /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ true);
+
+        // Member device (Buds3 Pro member, e.g. Right bud/LE address)
+        String memberAddress = "5C:DC:49:35:D7:81";
+        CachedBluetoothDevice memberDevice = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", memberAddress, null,
+                /* isConnectedA2dp= */ false, /* isConnectedLeAudio= */ false,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ false);
+
+        // Set up the coordinated set relationship
+        when(mainDevice.getMemberDevice()).thenReturn(Set.of(memberDevice));
+
+        // Mock the Car Audio state: there is an active audio zone config for the LE member address
+        CarAudioZoneConfigInfo activeMemberZoneConfig = createZoneConfig(
+                "zone_config_bluetooth_le_audio", memberAddress, "Galaxy Buds3 (D690)",
+                TYPE_BLE_HEADSET, /* isActive= */ true, /* isSelected= */ true);
+
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(activeMemberZoneConfig),
+                /* cachedDevices= */ List.of(mainDevice)
+        );
+
+        // Initial state and listener setup
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+
+        // Trigger AudioRoutesManager updates
+        mAudioRoutesManager.updateAndNotifyAudioRouteItemsIfChanged();
+
+        // Assert that the routes are deduplicated
+        verify(mListener).onAudioRoutesUpdated(mAudioRoutesCaptor.capture());
+        List<AudioRouteItem> routes = mAudioRoutesCaptor.getValue();
+
+        // There should be only one entry for Galaxy Buds3, which belongs to the main address D6:90
+        List<AudioRouteItem> budsRoutes = routes.stream()
+                .filter(item -> item.getName().equals("Galaxy Buds3 (D690)"))
+                .toList();
+
+        assertThat(budsRoutes).hasSize(1);
+        AudioRouteItem unifiedRoute = budsRoutes.get(0);
+        assertThat(unifiedRoute.getAddress()).isEqualTo(mainAddress);
+        // The active state from the member zone config should have been mapped to the main device
+        assertThat(unifiedRoute.getAudioZoneConfigState().isActive()).isTrue();
+        assertThat(unifiedRoute.getAudioZoneConfigState().isSelected()).isTrue();
+    }
+
+    /**
+     * Tests that createAudioRoutes includes the main CSIP route when only its member device is
+     * connected via LE Audio and the primary device is not directly connected.
+     */
+    @Test
+    public void createAudioRoutes_withCoordinatedSet_memberConnectedOnly_includesRoute() {
+        // Main device (Buds3 Pro main/Classic address, not directly connected on LeAudio)
+        String mainAddress = "5C:DC:49:35:D6:90";
+        CachedBluetoothDevice mainDevice = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", mainAddress, null,
+                /* isConnectedA2dp= */ false, /* isConnectedLeAudio= */ false,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ false);
+
+        // Member device (Buds3 Pro member/LE address, connected)
+        String memberAddress = "5C:DC:49:35:D7:81";
+        CachedBluetoothDevice memberDevice = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", memberAddress, null,
+                /* isConnectedA2dp= */ false, /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ false);
+
+        // Set up the coordinated set relationship
+        when(mainDevice.getMemberDevice()).thenReturn(Set.of(memberDevice));
+        when(mainDevice.hasConnectedLeAudioMemberDevice()).thenReturn(true);
+        when(mCachedBluetoothDeviceManager.isSubDevice(memberDevice.getDevice())).thenReturn(true);
+
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(),
+                /* cachedDevices= */ List.of(mainDevice, memberDevice)
+        );
+
+        // Initial state and listener setup
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+
+        // Trigger AudioRoutesManager updates
+        mAudioRoutesManager.updateAndNotifyAudioRouteItemsIfChanged();
+
+        verify(mListener).onAudioRoutesUpdated(mAudioRoutesCaptor.capture());
+        List<AudioRouteItem> routes = mAudioRoutesCaptor.getValue();
+
+        List<AudioRouteItem> budsRoutes = routes.stream()
+                .filter(item -> item.getName().equals("Galaxy Buds3 (D690)"))
+                .toList();
+
+        assertThat(budsRoutes).hasSize(1);
+        AudioRouteItem unifiedRoute = budsRoutes.get(0);
+        assertThat(unifiedRoute.getAddress()).isEqualTo(mainAddress);
+        assertThat(unifiedRoute.getAudioRouteType()).isEqualTo(TYPE_BLE_HEADSET);
+        assertThat(unifiedRoute.getBluetoothDeviceState().isConnectedLeAudio()).isTrue();
+    }
+
+    @Test
+    public void setUnicast_withCoordinatedSet_switchesToMemberAddress() {
+        CarAudioZoneConfigInfo deviceZoneConfig = createZoneConfig(
+                /* name= */ DEVICE_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ AUDIO_DEVICE_ADDRESS,
+                /* deviceName= */ AUDIO_DEVICE_NAME,
+                /* type= */ TYPE_BUILTIN_SPEAKER,
+                /* isActive= */ true,
+                /* isSelected= */ true);
+
+        // Main device
+        String mainAddress = "5C:DC:49:35:D6:90";
+        CachedBluetoothDevice mainDevice = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", mainAddress, null,
+                /* isConnectedA2dp= */ true, /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ false);
+
+        // Member device
+        String memberAddress = "5C:DC:49:35:D7:81";
+        CachedBluetoothDevice memberDevice = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", memberAddress, null,
+                /* isConnectedA2dp= */ false, /* isConnectedLeAudio= */ false,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ false);
+
+        // Set up the coordinated set relationship
+        when(mainDevice.getMemberDevice()).thenReturn(Set.of(memberDevice));
+
+        // Mock Car Audio state: inactive audio zone config for LE member address
+        CarAudioZoneConfigInfo inactiveMemberZoneConfig = createZoneConfig(
+                "zone_config_bluetooth_le_audio", memberAddress, "Galaxy Buds3 (D690)",
+                TYPE_BLE_HEADSET, /* isActive= */ true, /* isSelected= */ false);
+
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(deviceZoneConfig, inactiveMemberZoneConfig),
+                /* cachedDevices= */ List.of(mainDevice)
+        );
+
+        // Initial state
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+
+        // Tapping on the main device (D6:90) in the UI calls setUnicast(mainAddress)
+        mAudioRoutesManager.setUnicast(mainAddress);
+
+        // Verify that switchAudioZoneToConfig is called for inactiveMemberZoneConfig!
+        verify(mCarAudioManager).switchAudioZoneToConfig(
+                eq(inactiveMemberZoneConfig), any(), any());
+    }
+
+    @Test
+    public void setUnicast_setsBroadcastToUnicastFallbackGroup_forLeAudioDevice() {
+        CarAudioZoneConfigInfo deviceZoneConfig = createZoneConfig(
+                /* name= */ DEVICE_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ AUDIO_DEVICE_ADDRESS,
+                /* deviceName= */ AUDIO_DEVICE_NAME,
+                /* type= */ TYPE_BUILTIN_SPEAKER,
+                /* isActive= */ true,
+                /* isSelected= */ true);
+        CarAudioZoneConfigInfo leAudioZoneConfig = createZoneConfig(
+                /* name= */ LE_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ BT_LE_AUDIO_DEVICE_ADDRESS_1,
+                /* deviceName= */ BT_LE_AUDIO_DEVICE_NAME_1,
+                /* type= */ TYPE_BLE_HEADSET,
+                /* isActive= */ false,
+                /* isSelected= */ false);
+
+        CachedBluetoothDevice leAudioBluetoothDevice = createCachedBluetoothDevice(
+                /* name= */ BT_LE_AUDIO_DEVICE_NAME_1,
+                /* address= */ BT_LE_AUDIO_DEVICE_ADDRESS_1,
+                /* device= */ mReceivingBroadcastBluetoothDevice1,
+                /* isConnectedA2dp= */ false,
+                /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false,
+                /* isActiveLeAudio= */ false);
+        when(leAudioBluetoothDevice.getGroupId()).thenReturn(42);
+
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(deviceZoneConfig, leAudioZoneConfig),
+                /* cachedDevices= */ List.of(leAudioBluetoothDevice));
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+
+        mAudioRoutesManager.setUnicast(BT_LE_AUDIO_DEVICE_ADDRESS_1);
+
+        verify(mLeAudioProfile).setBroadcastToUnicastFallbackGroup(42);
+    }
+
+    @Test
+    public void setUnicast_clearsBroadcastToUnicastFallbackGroup_forNonBluetoothRoute() {
+        CarAudioZoneConfigInfo deviceZoneConfig = createZoneConfig(
+                /* name= */ DEVICE_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ AUDIO_DEVICE_ADDRESS,
+                /* deviceName= */ AUDIO_DEVICE_NAME,
+                /* type= */ TYPE_BUILTIN_SPEAKER,
+                /* isActive= */ true,
+                /* isSelected= */ false);
+        CarAudioZoneConfigInfo leAudioZoneConfig = createZoneConfig(
+                /* name= */ LE_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ BT_LE_AUDIO_DEVICE_ADDRESS_1,
+                /* deviceName= */ BT_LE_AUDIO_DEVICE_NAME_1,
+                /* type= */ TYPE_BLE_HEADSET,
+                /* isActive= */ true,
+                /* isSelected= */ true);
+
+        CachedBluetoothDevice leAudioBluetoothDevice = createCachedBluetoothDevice(
+                /* name= */ BT_LE_AUDIO_DEVICE_NAME_1,
+                /* address= */ BT_LE_AUDIO_DEVICE_ADDRESS_1,
+                /* device= */ mReceivingBroadcastBluetoothDevice1,
+                /* isConnectedA2dp= */ false,
+                /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false,
+                /* isActiveLeAudio= */ true);
+
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(deviceZoneConfig, leAudioZoneConfig),
+                /* cachedDevices= */ List.of(leAudioBluetoothDevice));
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+
+        mAudioRoutesManager.setUnicast(AUDIO_DEVICE_ADDRESS);
+
+        verify(mLeAudioProfile).setBroadcastToUnicastFallbackGroup(
+                BluetoothCsipSetCoordinator.GROUP_ID_INVALID);
+    }
+
     private CarAudioZoneConfigInfo createZoneConfig(String name, String address,
             String deviceName, int type, boolean isActive, boolean isSelected) {
         AudioDeviceAttributes mockAttributes = mock(AudioDeviceAttributes.class);
@@ -2239,6 +2608,77 @@ public class AudioRoutesManagerTest {
         return mockZoneInfo;
     }
 
+    @Test
+    public void createAudioRoutes_subDevice_isFilteredOut() {
+        String mainAddress = "5C:DC:49:35:D6:90";
+        CachedBluetoothDevice mainDevice = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", mainAddress, null,
+                /* isConnectedA2dp= */ true, /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ false);
+
+        String subAddress = "5C:DC:49:35:D7:81";
+        CachedBluetoothDevice subDevice = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", subAddress, null,
+                /* isConnectedA2dp= */ true, /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ false);
+
+        when(mCachedBluetoothDeviceManager.isSubDevice(subDevice.getDevice())).thenReturn(true);
+
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(),
+                /* cachedDevices= */ List.of(mainDevice, subDevice)
+        );
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+        mAudioRoutesManager.updateAndNotifyAudioRouteItemsIfChanged();
+
+        verify(mListener).onAudioRoutesUpdated(mAudioRoutesCaptor.capture());
+        List<AudioRouteItem> routes = mAudioRoutesCaptor.getValue();
+
+        List<AudioRouteItem> budsRoutes = routes.stream()
+                .filter(item -> item.getName().equals("Galaxy Buds3 (D690)"))
+                .toList();
+        assertThat(budsRoutes).hasSize(1);
+        assertThat(budsRoutes.get(0).getAddress()).isEqualTo(mainAddress);
+    }
+
+    @Test
+    public void createAudioRoutes_duplicateCsipGroupDevice_isFilteredOut() {
+        String address1 = "5C:DC:49:35:D6:90";
+        CachedBluetoothDevice device1 = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", address1, null,
+                /* isConnectedA2dp= */ true, /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ false);
+
+        String address2 = "5C:DC:49:35:D7:81";
+        CachedBluetoothDevice device2 = createCachedBluetoothDevice(
+                "Galaxy Buds3 (D690)", address2, null,
+                /* isConnectedA2dp= */ true, /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false, /* isActiveLeAudio= */ false);
+
+        when(device1.getGroupId()).thenReturn(5);
+        when(device2.getGroupId()).thenReturn(5);
+
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(),
+                /* cachedDevices= */ List.of(device1, device2)
+        );
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+        mAudioRoutesManager.updateAndNotifyAudioRouteItemsIfChanged();
+
+        verify(mListener).onAudioRoutesUpdated(mAudioRoutesCaptor.capture());
+        List<AudioRouteItem> routes = mAudioRoutesCaptor.getValue();
+
+        List<AudioRouteItem> budsRoutes = routes.stream()
+                .filter(item -> item.getName().equals("Galaxy Buds3 (D690)"))
+                .toList();
+        assertThat(budsRoutes).hasSize(1);
+        assertThat(budsRoutes.get(0).getAddress()).isEqualTo(address1);
+    }
+
     private CachedBluetoothDevice createCachedBluetoothDevice(String name, String address,
             BluetoothDevice device, boolean isConnectedA2dp, boolean isConnectedLeAudio,
             boolean isActiveA2dp, boolean isActiveLeAudio) {
@@ -2249,6 +2689,7 @@ public class AudioRoutesManagerTest {
         when(mockDevice.isConnectedLeAudioDevice()).thenReturn(isConnectedLeAudio);
         when(mockDevice.isActiveDevice(BluetoothProfile.A2DP)).thenReturn(isActiveA2dp);
         when(mockDevice.isActiveDevice(BluetoothProfile.LE_AUDIO)).thenReturn(isActiveLeAudio);
+        when(mockDevice.getGroupId()).thenReturn(BluetoothCsipSetCoordinator.GROUP_ID_INVALID);
         if (device != null) {
             when(mockDevice.getDevice()).thenReturn(device);
         } else {
@@ -2264,5 +2705,362 @@ public class AudioRoutesManagerTest {
         ExtendedMockito.verify(
                 () -> Toast.makeText(any(), eq(message), anyInt()));
         verify(mMockToast).show();
+    }
+
+    @Test
+    public void init_volumeControlProfileNotReady_doesNotRegisterCallbackOnInit() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(false);
+
+        mAudioRoutesManager = createAudioRoutesManager();
+
+        verify(mVolumeControlProfile, never()).registerCallback(any(), any());
+        verify(mLocalBluetoothProfileManager).addServiceListener(any());
+    }
+
+    @Test
+    public void onServiceConnected_volumeControlProfileBecomesReady_registersCallback() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(false);
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        verify(mVolumeControlProfile, never()).registerCallback(any(), any());
+        verify(mLocalBluetoothProfileManager).addServiceListener(mServiceListenerCaptor.capture());
+
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+        mServiceListenerCaptor.getValue().onServiceConnected();
+
+        verify(mVolumeControlProfile).registerCallback(any(), any());
+    }
+
+    @Test
+    public void tearDown_volumeControlProfileNotReady_doesNotUnregisterCallback() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(false);
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.tearDown();
+
+        verify(mVolumeControlProfile, never()).unregisterCallback(any());
+        verify(mLocalBluetoothProfileManager).removeServiceListener(any());
+    }
+
+    @Test
+    public void tearDown_volumeControlProfileReady_unregistersCallback() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.tearDown();
+
+        verify(mVolumeControlProfile).unregisterCallback(any());
+        verify(mLocalBluetoothProfileManager).removeServiceListener(any());
+    }
+
+    @Test
+    public void tearDown_volumeControlProfileUnregisterThrows_caughtSafely() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+        doThrow(new IllegalArgumentException("This callback has not been registered"))
+                .when(mVolumeControlProfile).unregisterCallback(any());
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        // Should not throw exception
+        mAudioRoutesManager.tearDown();
+    }
+
+    @Test
+    public void onServiceConnected_calledMultipleTimes_registersCallbackOnlyOnce() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(false);
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        verify(mVolumeControlProfile, never()).registerCallback(any(), any());
+        verify(mLocalBluetoothProfileManager).addServiceListener(mServiceListenerCaptor.capture());
+
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+        mServiceListenerCaptor.getValue().onServiceConnected();
+        mServiceListenerCaptor.getValue().onServiceConnected();
+
+        verify(mVolumeControlProfile, times(1)).registerCallback(any(), any());
+    }
+
+    @Test
+    public void onServiceConnected_profileReadyAtInit_doesNotRegisterAgain() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        verify(mLocalBluetoothProfileManager).addServiceListener(mServiceListenerCaptor.capture());
+        verify(mVolumeControlProfile, times(1)).registerCallback(any(), any());
+
+        mServiceListenerCaptor.getValue().onServiceConnected();
+
+        verify(mVolumeControlProfile, times(1)).registerCallback(any(), any());
+    }
+
+    @Test
+    public void onServiceDisconnected_profileNotReady_resetsRegistrationFlag() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        verify(mLocalBluetoothProfileManager).addServiceListener(mServiceListenerCaptor.capture());
+        verify(mVolumeControlProfile, times(1)).registerCallback(any(), any());
+
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(false);
+        mServiceListenerCaptor.getValue().onServiceDisconnected();
+
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+        mServiceListenerCaptor.getValue().onServiceConnected();
+
+        verify(mVolumeControlProfile, times(2)).registerCallback(any(), any());
+    }
+
+    @Test
+    public void onServiceDisconnected_profileStillReady_keepsRegistrationFlag() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        verify(mLocalBluetoothProfileManager).addServiceListener(mServiceListenerCaptor.capture());
+        verify(mVolumeControlProfile, times(1)).registerCallback(any(), any());
+
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+        mServiceListenerCaptor.getValue().onServiceDisconnected();
+        mServiceListenerCaptor.getValue().onServiceConnected();
+
+        verify(mVolumeControlProfile, times(1)).registerCallback(any(), any());
+    }
+
+    @Test
+    public void init_volumeControlProfileRegisterThrows_caughtSafely() {
+        when(mVolumeControlProfile.isProfileReady()).thenReturn(true);
+        doThrow(new IllegalArgumentException("This callback has already been registered"))
+                .when(mVolumeControlProfile).registerCallback(any(), any());
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        // Should not throw exception
+    }
+
+    @Test
+    public void setUnicast_requestsTransientExclusiveAudioFocus() {
+        CarAudioZoneConfigInfo deviceZoneConfig = createZoneConfig(
+                /* name= */ DEVICE_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ AUDIO_DEVICE_ADDRESS,
+                /* deviceName= */ AUDIO_DEVICE_NAME,
+                /* type= */ TYPE_BUILTIN_SPEAKER,
+                /* isActive= */ true,
+                /* isSelected= */ true);
+        CarAudioZoneConfigInfo a2dpZoneConfig = createZoneConfig(
+                /* name= */ A2DP_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ BT_A2DP_DEVICE_ADDRESS,
+                /* deviceName= */ BT_A2DP_DEVICE_NAME,
+                /* type= */ TYPE_BLUETOOTH_A2DP,
+                /* isActive= */ false,
+                /* isSelected= */ false);
+        CachedBluetoothDevice a2dpBluetoothDevice = createCachedBluetoothDevice(
+                /* name= */ BT_A2DP_DEVICE_NAME,
+                /* address= */ BT_A2DP_DEVICE_ADDRESS,
+                /* device= */ null,
+                /* isConnectedA2dp= */ true,
+                /* isConnectedLeAudio= */ false,
+                /* isActiveA2dp= */ false,
+                /* isActiveLeAudio= */ false);
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(deviceZoneConfig, a2dpZoneConfig),
+                /* cachedDevices= */ List.of(a2dpBluetoothDevice));
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+
+        mAudioRoutesManager.setUnicast(BT_A2DP_DEVICE_ADDRESS);
+
+        ArgumentCaptor<AudioFocusRequest> captor = ArgumentCaptor.forClass(AudioFocusRequest.class);
+        verify(mAudioManager).requestAudioFocus(captor.capture());
+        AudioFocusRequest request = captor.getValue();
+        assertThat(request.getFocusGain())
+                .isEqualTo(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE);
+        assertThat(request.getAudioAttributes().getUsage()).isEqualTo(AudioAttributes.USAGE_MEDIA);
+        assertThat(request.getAudioAttributes().getContentType())
+                .isEqualTo(AudioAttributes.CONTENT_TYPE_MUSIC);
+        assertThat(request.willPauseWhenDucked()).isTrue();
+        assertThat(request.acceptsDelayedFocusGain()).isFalse();
+    }
+
+    @Test
+    public void setUnicast_abandonsAudioFocus_whenSwitchCompletes() {
+        CarAudioZoneConfigInfo deviceZoneConfig = createZoneConfig(
+                /* name= */ DEVICE_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ AUDIO_DEVICE_ADDRESS,
+                /* deviceName= */ AUDIO_DEVICE_NAME,
+                /* type= */ TYPE_BUILTIN_SPEAKER,
+                /* isActive= */ true,
+                /* isSelected= */ true);
+        CarAudioZoneConfigInfo a2dpZoneConfig = createZoneConfig(
+                /* name= */ A2DP_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ BT_A2DP_DEVICE_ADDRESS,
+                /* deviceName= */ BT_A2DP_DEVICE_NAME,
+                /* type= */ TYPE_BLUETOOTH_A2DP,
+                /* isActive= */ false,
+                /* isSelected= */ false);
+        CachedBluetoothDevice a2dpBluetoothDevice = createCachedBluetoothDevice(
+                /* name= */ BT_A2DP_DEVICE_NAME,
+                /* address= */ BT_A2DP_DEVICE_ADDRESS,
+                /* device= */ null,
+                /* isConnectedA2dp= */ true,
+                /* isConnectedLeAudio= */ false,
+                /* isActiveA2dp= */ false,
+                /* isActiveLeAudio= */ false);
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(deviceZoneConfig, a2dpZoneConfig),
+                /* cachedDevices= */ List.of(a2dpBluetoothDevice));
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+
+        mAudioRoutesManager.setUnicast(BT_A2DP_DEVICE_ADDRESS);
+
+        ArgumentCaptor<AudioFocusRequest> captor = ArgumentCaptor.forClass(AudioFocusRequest.class);
+        verify(mAudioManager).requestAudioFocus(captor.capture());
+        AudioFocusRequest request = captor.getValue();
+
+        // Simulate BT A2DP device activated and selected
+        when(a2dpZoneConfig.isActive()).thenReturn(true);
+        when(deviceZoneConfig.isSelected()).thenReturn(false);
+        when(a2dpZoneConfig.isSelected()).thenReturn(true);
+        mAudioRoutesManager.updateAndNotifyAudioRouteItemsIfChanged();
+
+        verify(mAudioManager).abandonAudioFocusRequest(eq(request));
+    }
+
+    @Test
+    public void setUnicast_abandonsAudioFocus_whenSwitchCancelled() {
+        CarAudioZoneConfigInfo deviceZoneConfig = createZoneConfig(
+                /* name= */ DEVICE_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ AUDIO_DEVICE_ADDRESS,
+                /* deviceName= */ AUDIO_DEVICE_NAME,
+                /* type= */ TYPE_BUILTIN_SPEAKER,
+                /* isActive= */ true,
+                /* isSelected= */ true);
+        CarAudioZoneConfigInfo a2dpZoneConfig = createZoneConfig(
+                /* name= */ A2DP_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ BT_A2DP_DEVICE_ADDRESS,
+                /* deviceName= */ BT_A2DP_DEVICE_NAME,
+                /* type= */ TYPE_BLUETOOTH_A2DP,
+                /* isActive= */ false,
+                /* isSelected= */ false);
+        CachedBluetoothDevice a2dpBluetoothDevice = createCachedBluetoothDevice(
+                /* name= */ BT_A2DP_DEVICE_NAME,
+                /* address= */ BT_A2DP_DEVICE_ADDRESS,
+                /* device= */ null,
+                /* isConnectedA2dp= */ true,
+                /* isConnectedLeAudio= */ false,
+                /* isActiveA2dp= */ false,
+                /* isActiveLeAudio= */ false);
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(deviceZoneConfig, a2dpZoneConfig),
+                /* cachedDevices= */ List.of(a2dpBluetoothDevice));
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+
+        mAudioRoutesManager.setUnicast(BT_A2DP_DEVICE_ADDRESS);
+
+        ArgumentCaptor<AudioFocusRequest> captor = ArgumentCaptor.forClass(AudioFocusRequest.class);
+        verify(mAudioManager).requestAudioFocus(captor.capture());
+        AudioFocusRequest request = captor.getValue();
+
+        mAudioRoutesManager.cancelStartingUnicast();
+
+        verify(mAudioManager).abandonAudioFocusRequest(eq(request));
+    }
+
+    @Test
+    public void tearDown_abandonsAudioFocus_ifSwitchInProgress() {
+        CarAudioZoneConfigInfo deviceZoneConfig = createZoneConfig(
+                /* name= */ DEVICE_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ AUDIO_DEVICE_ADDRESS,
+                /* deviceName= */ AUDIO_DEVICE_NAME,
+                /* type= */ TYPE_BUILTIN_SPEAKER,
+                /* isActive= */ true,
+                /* isSelected= */ true);
+        CarAudioZoneConfigInfo a2dpZoneConfig = createZoneConfig(
+                /* name= */ A2DP_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ BT_A2DP_DEVICE_ADDRESS,
+                /* deviceName= */ BT_A2DP_DEVICE_NAME,
+                /* type= */ TYPE_BLUETOOTH_A2DP,
+                /* isActive= */ false,
+                /* isSelected= */ false);
+        CachedBluetoothDevice a2dpBluetoothDevice = createCachedBluetoothDevice(
+                /* name= */ BT_A2DP_DEVICE_NAME,
+                /* address= */ BT_A2DP_DEVICE_ADDRESS,
+                /* device= */ null,
+                /* isConnectedA2dp= */ true,
+                /* isConnectedLeAudio= */ false,
+                /* isActiveA2dp= */ false,
+                /* isActiveLeAudio= */ false);
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(deviceZoneConfig, a2dpZoneConfig),
+                /* cachedDevices= */ List.of(a2dpBluetoothDevice));
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+
+        mAudioRoutesManager.setUnicast(BT_A2DP_DEVICE_ADDRESS);
+
+        ArgumentCaptor<AudioFocusRequest> captor = ArgumentCaptor.forClass(AudioFocusRequest.class);
+        verify(mAudioManager).requestAudioFocus(captor.capture());
+        AudioFocusRequest request = captor.getValue();
+
+        mAudioRoutesManager.tearDown();
+
+        verify(mAudioManager).abandonAudioFocusRequest(eq(request));
+    }
+
+    @Test
+    public void joinBroadcast_requestsAndAbandonsAudioFocus_whenJoined() {
+        CarAudioZoneConfigInfo leAudioZoneConfig1 = createZoneConfig(
+                /* name= */ LE_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ BT_LE_AUDIO_DEVICE_ADDRESS_1,
+                /* deviceName= */ BT_LE_AUDIO_DEVICE_NAME_1,
+                /* type= */ TYPE_BLE_HEADSET,
+                /* isActive= */ true,
+                /* isSelected= */ true);
+        CarAudioZoneConfigInfo leBroadcastZoneConfig = createZoneConfig(
+                /* name= */ LE_BROADCAST_AUDIO_ZONE_CONFIG_NAME,
+                /* address= */ BT_LE_BROADCAST_ADDRESS,
+                /* deviceName= */ BT_LE_BROADCAST_DEVICE_NAME,
+                /* type= */ TYPE_BLE_BROADCAST,
+                /* isActive= */ true,
+                /* isSelected= */ false);
+
+        CachedBluetoothDevice leAudioBluetoothDevice1 = createCachedBluetoothDevice(
+                /* name= */ BT_LE_AUDIO_DEVICE_NAME_1,
+                /* address= */ BT_LE_AUDIO_DEVICE_ADDRESS_1,
+                /* device= */ mReceivingBroadcastBluetoothDevice1,
+                /* isConnectedA2dp= */ false,
+                /* isConnectedLeAudio= */ true,
+                /* isActiveA2dp= */ false,
+                /* isActiveLeAudio= */ true);
+
+        setupMockAudioRoutes(
+                /* zoneInfos= */ List.of(leAudioZoneConfig1, leBroadcastZoneConfig),
+                /* cachedDevices= */ List.of(leAudioBluetoothDevice1)
+        );
+        setupLeBroadcast(BT_LE_BROADCAST_ADDRESS);
+
+        mAudioRoutesManager = createAudioRoutesManager();
+        mAudioRoutesManager.setAudioRoutesUpdateListener(mListener);
+
+        mAudioRoutesManager.joinBroadcast(BT_LE_AUDIO_DEVICE_ADDRESS_1);
+
+        ArgumentCaptor<AudioFocusRequest> captor = ArgumentCaptor.forClass(AudioFocusRequest.class);
+        verify(mAudioManager).requestAudioFocus(captor.capture());
+        AudioFocusRequest request = captor.getValue();
+        assertThat(request.getFocusGain())
+                .isEqualTo(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE);
+
+        // Simulate broadcast active & selected
+        when(leBroadcastZoneConfig.isActive()).thenReturn(true);
+        when(leBroadcastZoneConfig.isSelected()).thenReturn(true);
+        mAudioRoutesManager.updateAndNotifyAudioRouteItemsIfChanged();
+
+        // Simulate device joined broadcast
+        setupBroadcastReceivingDevice(mReceivingBroadcastBluetoothDevice1);
+        mAudioRoutesManager.updateAndNotifyAudioRouteItemsIfChanged();
+
+        verify(mAudioManager).abandonAudioFocusRequest(eq(request));
     }
 }

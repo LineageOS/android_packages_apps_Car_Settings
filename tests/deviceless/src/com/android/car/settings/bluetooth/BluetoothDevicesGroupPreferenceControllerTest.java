@@ -24,7 +24,9 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothCsipSetCoordinator;
 import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothManager;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
 
@@ -70,35 +72,41 @@ public class BluetoothDevicesGroupPreferenceControllerTest {
     private CachedBluetoothDeviceManager mSaveRealCachedDeviceManager;
     private LocalBluetoothManager mLocalBluetoothManager;
     private BluetoothDevice mDevice1;
+    private BluetoothDevice mDevice2;
     private PreferenceGroup mPreferenceGroup;
     private TestBluetoothDevicesGroupPreferenceController mController;
+    private Context mContext;
 
     @Before
     public void setUp() {
         MockitoAnnotations.initMocks(this);
-        Context context = InstrumentationRegistry.getInstrumentation().getContext();
+        mContext = InstrumentationRegistry.getInstrumentation().getContext();
 
-        mLocalBluetoothManager = LocalBluetoothManager.getInstance(context, /* onInitCallback= */
+        mLocalBluetoothManager = LocalBluetoothManager.getInstance(mContext, /* onInitCallback= */
                 null);
         mSaveRealCachedDeviceManager = mLocalBluetoothManager.getCachedDeviceManager();
         ReflectionHelpers.setField(mLocalBluetoothManager, "mCachedDeviceManager",
                 mCachedDeviceManager);
 
-        mDevice1 = BluetoothAdapter.getDefaultAdapter().getRemoteDevice("00:11:22:33:AA:BB");
-        when(mCachedDevice1.getDevice()).thenReturn(mDevice1);
-        BluetoothDevice device2 = BluetoothAdapter.getDefaultAdapter().getRemoteDevice(
-                "BB:AA:33:22:11:00");
-        when(mCachedDevice2.getDevice()).thenReturn(device2);
-
         // Make sure controller is available.
-        Shadows.shadowOf(context.getPackageManager()).setSystemFeature(
+        Shadows.shadowOf(mContext.getPackageManager()).setSystemFeature(
                 FEATURE_BLUETOOTH, /* supported= */ true);
-        BluetoothAdapter.getDefaultAdapter().enable();
+        mContext.getSystemService(BluetoothManager.class).getAdapter().enable();
         getShadowBluetoothAdapter().setState(BluetoothAdapter.STATE_ON);
 
-        mPreferenceGroup = new PreferenceCategory(context);
+        mDevice1 = mContext.getSystemService(
+                BluetoothManager.class).getAdapter().getRemoteDevice("00:11:22:33:AA:BB");
+        when(mCachedDevice1.getDevice()).thenReturn(mDevice1);
+        when(mCachedDevice1.getGroupId()).thenReturn(BluetoothCsipSetCoordinator.GROUP_ID_INVALID);
+        mDevice2 = mContext.getSystemService(
+                BluetoothManager.class).getAdapter().getRemoteDevice(
+                "BB:AA:33:22:11:00");
+        when(mCachedDevice2.getDevice()).thenReturn(mDevice2);
+        when(mCachedDevice2.getGroupId()).thenReturn(BluetoothCsipSetCoordinator.GROUP_ID_INVALID);
+
+        mPreferenceGroup = new PreferenceCategory(mContext);
         PreferenceControllerTestHelper<TestBluetoothDevicesGroupPreferenceController>
-                controllerHelper = new PreferenceControllerTestHelper<>(context,
+                controllerHelper = new PreferenceControllerTestHelper<>(mContext,
                 TestBluetoothDevicesGroupPreferenceController.class);
         mController = controllerHelper.getController();
         mController.setDeviceFilter(mFilter);
@@ -279,8 +287,41 @@ public class BluetoothDevicesGroupPreferenceControllerTest {
                 devicePreference)).isTrue();
     }
 
+    @Test
+    public void refreshUi_subDevice_isFilteredOut() {
+        when(mCachedDeviceManager.getCachedDevicesCopy()).thenReturn(
+                Arrays.asList(mCachedDevice1, mCachedDevice2));
+        when(mFilter.matches(any(BluetoothDevice.class))).thenReturn(true);
+        when(mCachedDeviceManager.isSubDevice(mDevice2)).thenReturn(true);
+
+        mController.refreshUi();
+
+        assertThat(mPreferenceGroup.getPreferenceCount()).isEqualTo(1);
+        BluetoothDevicePreference devicePreference =
+                (BluetoothDevicePreference) mPreferenceGroup.getPreference(0);
+        assertThat(devicePreference.getCachedDevice()).isEqualTo(mCachedDevice1);
+    }
+
+    @Test
+    public void refreshUi_duplicateCsipGroupDevice_isFilteredOut() {
+        when(mCachedDeviceManager.getCachedDevicesCopy()).thenReturn(
+                Arrays.asList(mCachedDevice1, mCachedDevice2));
+        when(mFilter.matches(any(BluetoothDevice.class))).thenReturn(true);
+        when(mCachedDevice1.getGroupId()).thenReturn(10);
+        when(mCachedDevice2.getGroupId()).thenReturn(10);
+
+        mController.refreshUi();
+
+        assertThat(mPreferenceGroup.getPreferenceCount()).isEqualTo(1);
+        BluetoothDevicePreference devicePreference =
+                (BluetoothDevicePreference) mPreferenceGroup.getPreference(0);
+        assertThat(devicePreference.getCachedDevice()).isEqualTo(mCachedDevice1);
+    }
+
     private ShadowBluetoothAdapter getShadowBluetoothAdapter() {
-        return (ShadowBluetoothAdapter) Shadow.extract(BluetoothAdapter.getDefaultAdapter());
+        return (ShadowBluetoothAdapter) Shadow.extract(
+                mContext.getSystemService(
+                        BluetoothManager.class).getAdapter());
     }
 
     /** Concrete impl of {@link BluetoothDevicesGroupPreferenceController} for testing. */

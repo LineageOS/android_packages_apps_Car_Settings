@@ -32,7 +32,7 @@ import com.android.internal.widget.LockPatternUtils;
 public class PatternLockPreferenceController extends LockTypeBasePreferenceController {
 
     private static final int[] ALLOWED_PASSWORD_QUALITIES =
-            new int[]{DevicePolicyManager.PASSWORD_QUALITY_SOMETHING};
+            {DevicePolicyManager.PASSWORD_QUALITY_SOMETHING};
 
     private final LockPatternUtils mLockPatternUtils;
 
@@ -50,11 +50,6 @@ public class PatternLockPreferenceController extends LockTypeBasePreferenceContr
     @Override
     protected int[] allowedPasswordQualities() {
         return ALLOWED_PASSWORD_QUALITIES;
-    }
-
-    @Override
-    protected boolean isSecureLockType() {
-        return true;
     }
 
     @Override

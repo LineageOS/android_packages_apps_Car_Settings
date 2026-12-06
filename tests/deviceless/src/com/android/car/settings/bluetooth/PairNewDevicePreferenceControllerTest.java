@@ -31,6 +31,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static org.testng.Assert.assertThrows;
 
 import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
 import android.content.Context;
 import android.content.Intent;
 import android.os.UserHandle;
@@ -85,6 +86,7 @@ public class PairNewDevicePreferenceControllerTest {
         // Default to available.
         Shadows.shadowOf(RuntimeEnvironment.application.getPackageManager()).setSystemFeature(
                 FEATURE_BLUETOOTH, /* supported= */ true);
+        mContext.getSystemService(BluetoothManager.class).getAdapter().enable();
 
         mPreference = new Preference(mContext);
         mPreference.setIntent(new Intent());
@@ -269,7 +271,8 @@ public class PairNewDevicePreferenceControllerTest {
 
     @Test
     public void refreshUi_bluetoothAdapterEnabled_setsEmptySummary() {
-        BluetoothAdapter.getDefaultAdapter().enable();
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().enable();
 
         mController.refreshUi();
 
@@ -278,7 +281,8 @@ public class PairNewDevicePreferenceControllerTest {
 
     @Test
     public void refreshUi_bluetoothAdapterDisabled_setsTurnOnToPairSummary() {
-        BluetoothAdapter.getDefaultAdapter().disable();
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().disable();
 
         mController.refreshUi();
 
@@ -288,12 +292,14 @@ public class PairNewDevicePreferenceControllerTest {
 
     @Test
     public void bluetoothAdapterStateChangedBroadcast_refreshesUi() {
-        BluetoothAdapter.getDefaultAdapter().enable();
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().enable();
         mController.refreshUi();
 	ShadowLooper.idleMainLooper();
         assertThat(mPreference.getSummary().toString()).isEmpty();
 
-        BluetoothAdapter.getDefaultAdapter().disable();
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().disable();
         mContext.sendBroadcast(new Intent(BluetoothAdapter.ACTION_STATE_CHANGED));
 	ShadowLooper.idleMainLooper();
 
@@ -303,11 +309,14 @@ public class PairNewDevicePreferenceControllerTest {
     @Test
     @Ignore("TODO: b/353761286 - Fix this test. Disabled for now.")
     public void preferenceClicked_enablesAdapter() {
-        BluetoothAdapter.getDefaultAdapter().disable();
+        RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class).getAdapter().disable();
 
         mPreference.performClick();
 
-        assertThat(BluetoothAdapter.getDefaultAdapter().isEnabled()).isTrue();
+        assertThat(RuntimeEnvironment.application.getSystemService(
+                BluetoothManager.class)
+                .getAdapter().isEnabled()).isTrue();
     }
 
     @Test

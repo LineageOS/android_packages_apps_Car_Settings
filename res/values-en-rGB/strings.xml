@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"Your vehicle will disconnect from <xliff:g id="DEVICE_NAME">%1$s</xliff:g>."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"Vehicle\'s Bluetooth address: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"Device\'s Bluetooth address: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"The MAC address of the Bluetooth device."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"Vehicle name"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"Rename this vehicle"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"Rename device"</string>
@@ -228,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Audio stream settings"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"Audio stream QR code"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Scan QR code to connect"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"To listen to the audio stream, other people can connect compatible headphones to their Android device. They can then scan this QR code."</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"To listen to <xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g>, other people can connect compatible headphones to their Android device. They can then scan this QR code."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"Password: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"Name"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"Enter stream name"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"Password"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"Enter password"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"Improve compatibility"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"Helps some devices, like hearing aids, connect by reducing audio quality"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"Turn off the audio sharing to change settings"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Bluetooth pairing request"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Pair &amp; connect"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Bluetooth pairing code"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Phone"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Media"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Phone calls"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Media audio"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Internet access"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Phone calls profile toggle"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Media audio profile toggle"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"Internet access profile toggle"</string>
     <string name="language_settings" msgid="2079258598337245546">"Languages"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Languages and input"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Numbering format"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Default"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Latin"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Arabic"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Suggested"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"All languages"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Keyboard"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"Navigation volume"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"Ring tone"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"Notification"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"Car speakers"</string>
+    <string name="media_title" msgid="7646236384411562311">"Sound"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"Media"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"Set volume for music and videos"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"Alarm"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Wi-Fi control"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Wi-Fi control allows an app to turn Wi-Fi on or off, scan and connect to Wi-Fi networks add or remove networks, or start a local-only hotspot."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"More"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"Screen automation"</string>
     <string name="location_settings_title" msgid="901334356682423679">"Location"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Use location"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Use your car\'s location with any app that you\'ve specified."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Infotainment apps"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"Infotainment apps"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Allow apps to have access to your location"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"If you turn this off, it will remove location access for all apps except those needed for driver assistance"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"If you turn this off, driver assistance apps that rely on location information will be disabled"</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Policy"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Your car manufacturer may still have access to your car\'s camera."</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Infotainment apps"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Allow infotainment apps to take pictures and record video"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Allowed"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"All the time"</string>
@@ -981,13 +1005,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"See plans"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"Your Internet plans have expired"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"See plans"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Done"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Your vehicle does not support this feature"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"Close"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Apply"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"Create"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Aspect ratio settings"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"The app will restart when you change the aspect ratio. You may lose unsaved changes. Some apps may not be optimised for certain aspect ratios."</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"The app will restart when you change the aspect ratio. You may lose unsaved changes. Some apps may not be optimised for or support certain aspect ratios."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"App default"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Full screen"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Half screen"</string>
@@ -1002,4 +1025,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Create widget and allow access?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"After you create <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> widget, <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> can access everything displayed."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Always allow <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> to create widgets and access their data"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"Remove all"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"Allowed"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"Not allowed"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"Ask every time"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> can see and interact with the screen content of apps that you\'ve allowed to help you complete tasks."</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"When <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> is set as your default digital assistant, it can see and interact with the screen content of apps that you\'ve allowed to help you complete tasks."</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"Set <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> as your assistant to use screen automation"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"These settings will apply when <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> is your default digital assistant"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"When you remove an app on this screen, <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> may still be able to interact with apps that are connected to <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> in other ways."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Only the app that you\'ve set as your default digital assistant can use screen automation."</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Apps that you\'ve allowed"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"You haven\'t allowed <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> to use screen automation with any app yet"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"When an app is set as your default digital assistant, it can see and interact with the screen content of apps that you\'ve allowed to help you complete tasks."</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"When an app is set as your default digital assistant, it can see and interact with <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> to help you complete tasks."</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"You don\'t have any apps that can use screen automation with <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"You don\'t have any apps that can use screen automation"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"No apps always allowed"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 app always allowed}other{# apps always allowed}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Default digital assistant"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Other digital assistants"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Digital assistants"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"Apps removed"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"Ask every time"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"Allow digital assistants to see and interact with screen content to help you complete tasks"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"No digital assistants"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 digital assistant}other{# digital assistants}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"Always allow"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"Don\'t allow"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"Using screen automation on <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"Allow <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> to see and interact with <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"Even if you choose &lt;b&gt;Ask every time&lt;/b&gt; or &lt;b&gt;Don\'t allow&lt;/b&gt;, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> may still be able to interact with <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> in other ways."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

@@ -16,19 +16,52 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-genrule {
-    name: "statslog-carsettings-java-gen",
-    tools: ["stats-log-api-gen"],
-    cmd: "$(location stats-log-api-gen) --java $(out) --module carsettings" +
-        " --javaPackage com.android.car.settings --javaClass CarSettingsStatsLog",
-    out: ["com/android/car/settings/CarSettingsStatsLog.java"],
+java_stats_log_library {
+    name: "statslog-carsettings",
+    module_name: "carsettings",
+    package_name: "com.android.car.settings",
+    class_name: "CarSettingsStatsLog",
+    sdk_version: "system_current",
+}
+
+java_library_host {
+    name: "CarSettingsLint",
+    srcs: ["tools/lint/src/**/*.java"],
+    manifest: "tools/lint/manifest.mf",
+    libs: ["lint_api"],
 }
 
 carsettings_srcs = [
     "src/**/*.kt",
     "src/**/*.java",
-    ":statslog-carsettings-java-gen",
 ]
+
+android_library {
+    name: "CarSettings-appfunctions",
+    platform_apis: true,
+    srcs: [
+        "src/com/android/car/settings/appfunctions/**/*.kt",
+        "src/com/android/car/settings/appfunctions/**/*.java",
+    ],
+    static_libs: [
+        "androidx.appfunctions_appfunctions",
+        "appfunctions-schema",
+        "com.android.extensions.appfunctions.impl",
+    ],
+    resource_dirs: [
+        "res",
+        "res-preferences",
+    ],
+    libs: [
+        "android.car",
+        "CarSettings-core",
+    ],
+
+    flags_packages: ["com_android_car_settings_flags"],
+
+    enable_ksp: true,
+    plugins: ["androidx.appfunctions_appfunctions-compiler-plugin"],
+}
 
 android_library {
     name: "CarSettings-core",
@@ -39,15 +72,15 @@ android_library {
     ],
 
     srcs: carsettings_srcs,
-
-    optional_uses_libs: ["com.android.extensions.appfunctions"],
+    exclude_srcs: [ // built in CarSettings-appfunctions
+        "src/com/android/car/settings/appfunctions/**/*.kt",
+        "src/com/android/car/settings/appfunctions/**/*.java",
+    ],
 
     static_libs: [
         "androidx.lifecycle_lifecycle-common-java8",
         "androidx.lifecycle_lifecycle-extensions",
         "androidx.core_core",
-        "androidx.appsearch_appsearch",
-        "androidx.appsearch_appsearch-builtin-types",
         "androidx.preference_preference",
         "androidx.window_window",
         "androidx-constraintlayout_constraintlayout",
@@ -57,18 +90,17 @@ android_library {
         "SettingsLib",
         "SettingsLib-search",
         "androidx-constraintlayout_constraintlayout-solver",
+        "statslog-carsettings",
         "jsr305",
         "car-ui-lib",
         "car-admin-ui-lib",
         "car-helper-lib",
         "car-qc-lib",
         "com_android_car_settings_flags_lib",
-        "services.core",
         "car-data-subscription-lib",
         "oem-token-lib",
         "com_android_systemui_car_flags_lib",
-        "com.android.extensions.appfunctions.impl",
-        "appfunctions-schema",
+        "androidx.appfunctions_appfunctions",
     ],
 
     libs: [
@@ -81,24 +113,27 @@ android_library {
     enforce_uses_libs: false,
 
     manifest: "AndroidManifest.xml",
-    resource_dirs: ["res"],
+    resource_dirs: [
+        "res",
+        "res-preferences",
+    ],
     // TODO(b/319708040): re-enable use_resource_processor
     use_resource_processor: false,
     lint: {
-        warning_checks: [
-            "FlaggedApi",
-        ],
+        extra_check_modules: ["CarSettingsLint"],
         baseline_filename: "lint-baseline.xml",
     },
 }
 
 android_app {
     name: "CarSettings",
+    system_ext_specific: true,
     overrides: ["Settings"],
     platform_apis: true,
 
     static_libs: [
         "CarSettings-core",
+        "CarSettings-appfunctions",
     ],
 
     libs: [
@@ -121,7 +156,10 @@ android_app {
         enabled: false,
     },
 
-    required: ["allowed_privapp_com.android.car.settings"],
+    required: [
+        "allowed_privapp_com.android.car.settings",
+        "CarSettingsBaselineCarUiRRO",
+    ],
 
     dxflags: ["--multi-dex"],
     // TODO(b/319708040): re-enable use_resource_processor
@@ -148,6 +186,7 @@ android_app {
 
     static_libs: [
         "CarSettings-core",
+        "CarSettings-appfunctions",
         "androidx.test.core",
     ],
 
@@ -156,6 +195,7 @@ android_app {
     // Testing only resources must be applied last so they take precedence.
     resource_dirs: [
         "res",
+        "res-preferences",
         "tests/deviceless/res",
     ],
 
@@ -175,9 +215,6 @@ android_app {
     // TODO(b/319708040): re-enable use_resource_processor
     use_resource_processor: false,
     lint: {
-        warning_checks: [
-            "FlaggedApi",
-        ],
         baseline_filename: "lint-baseline.xml",
     },
 }
@@ -186,6 +223,7 @@ android_app {
 // This is an app and not a library due to resource processing differences.
 android_app {
     name: "CarSettingsAppForMultivalentTesting",
+    manifest: "tests/multivalent/AndroidManifest.xml",
     platform_apis: true,
     defaults: [
         "SettingsLibDefaults",
@@ -206,12 +244,14 @@ android_app {
 
     static_libs: [
         "CarSettings-core",
+        "CarSettings-appfunctions",
         "androidx.test.core",
     ],
 
     // Testing only resources must be applied last so they take precedence.
     resource_dirs: [
         "res",
+        "res-preferences",
         "tests/multivalent/res",
     ],
 
@@ -231,9 +271,6 @@ android_app {
     // TODO(b/319708040): re-enable use_resource_processor
     use_resource_processor: false,
     lint: {
-        warning_checks: [
-            "FlaggedApi",
-        ],
         baseline_filename: "lint-baseline.xml",
     },
 }
@@ -248,6 +285,10 @@ android_library {
 
     manifest: "tests/multivalent/AndroidManifest.xml",
     srcs: carsettings_srcs,
+    exclude_srcs: [
+        "src/com/android/car/settings/appfunctions/**/*.kt",
+        "src/com/android/car/settings/appfunctions/**/*.java",
+    ],
 
     libs: [
         "android.car",
@@ -256,8 +297,6 @@ android_library {
 
     static_libs: [
         "androidx.core_core",
-        "androidx.appsearch_appsearch",
-        "androidx.appsearch_appsearch-builtin-types",
         "androidx.lifecycle_lifecycle-common-java8",
         "androidx.lifecycle_lifecycle-extensions",
         "androidx.preference_preference",
@@ -268,6 +307,7 @@ android_library {
         "SettingsLib",
         "SettingsLib-search",
         "androidx-constraintlayout_constraintlayout-solver",
+        "statslog-carsettings",
         "jsr305",
         "car-admin-ui-lib",
         "car-helper-lib",
@@ -276,11 +316,8 @@ android_library {
         "car-data-subscription-lib",
         "oem-token-lib",
         "com_android_systemui_car_flags_lib",
-        "com.android.extensions.appfunctions.impl",
-        "appfunctions-schema",
+        "androidx.appfunctions_appfunctions",
     ],
-
-    optional_uses_libs: ["com.android.extensions.appfunctions"],
 
     flags_packages: ["com_android_car_settings_flags"],
 
@@ -289,6 +326,7 @@ android_library {
     // Testing only resources must be applied last so they take precedence.
     resource_dirs: [
         "res",
+        "res-preferences",
         "tests/multivalent/res",
     ],
 
@@ -306,9 +344,6 @@ android_library {
     // TODO(b/319708040): re-enable use_resource_processor
     use_resource_processor: false,
     lint: {
-        warning_checks: [
-            "FlaggedApi",
-        ],
         baseline_filename: "lint-baseline.xml",
     },
 }

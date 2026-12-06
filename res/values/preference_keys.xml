@@ -21,8 +21,6 @@
 -->
 <resources>
     <!-- Homepage -->
-    <string name="pk_suggestions" translatable="false">suggestions</string>
-    <string name="pk_display_settings_entry" translatable="false">display_settings_entry</string>
     <string name="pk_sound_settings_entry" translatable="false">sound_settings_entry</string>
     <string name="pk_network_and_internet_entry" translatable="false">network_and_internet_entry
     </string>
@@ -36,10 +34,10 @@
     <string name="pk_bluetooth_audio_sharing" translatable="false">bluetooth_audio_sharing</string>
     <string name="pk_share_audio_switch" translatable="false">share_audio_switch</string>
     <string name="pk_share_audio_test_sound" translatable="false">share_audio_test_sound</string>
-    <string name="pk_audio_sharing_active_media_devices" translatable="false">audio_sharing_active_media_devices</string>
     <string name="pk_audio_stream_settings" translatable="false">audio_stream_settings</string>
-    <string name="pk_audio_stream_device_selector" translatable="false">audio_stream_device_selector</string>
-    <string name="pk_audio_sharing_audio_stream" translatable="false">pk_audio_sharing_audio_stream</string>
+    <string name="pk_audio_sharing_stream_name" translatable="false">audio_sharing_stream_name</string>
+    <string name="pk_audio_sharing_stream_password" translatable="false">audio_sharing_stream_password</string>
+    <string name="pk_audio_sharing_stream_compatibility" translatable="false">audio_sharing_stream_compatibility</string>
     <string name="pk_audio_stream_qr_code_description" translatable="false">pk_audio_stream_qr_code_description</string>
     <string name="pk_audio_stream_qr_code" translatable="false">pk_audio_stream_qr_code</string>
     <string name="pk_location_settings_entry" translatable="false">location_settings_entry</string>
@@ -75,10 +73,7 @@
     <string name="pk_mobile_network_list_add_more" translatable="false">
         mobile_network_list_add_more
     </string>
-    <string name="pk_mobile_data_toggle" translatable="false">mobile_data_toggle</string>
-    <string name="pk_mobile_roaming_toggle" translatable="false">mobile_roaming_toggle</string>
-    <string name="pk_data_usage_settings_entry" translatable="false">data_usage_settings_entry
-    </string>
+    <string name="pk_data_usage_settings_entry" translatable="false">data_usage_settings</string>
     <string name="pk_data_usage_summary" translatable="false">data_usage_summary</string>
     <string name="pk_data_warning_and_limit" translatable="false">data_warning_and_limit</string>
     <string name="pk_data_usage_cycle" translatable="false">data_usage_cycle</string>
@@ -104,8 +99,6 @@
     <string name="pk_app_specific_usage_total" translatable="false">app_specific_usage_total</string>
     <string name="pk_app_specific_usage_foreground" translatable="false">app_specific_usage_foreground</string>
     <string name="pk_app_specific_usage_background" translatable="false">app_specific_usage_background</string>
-    <string name="pk_app_specific_allow_data" translatable="false">app_specific_allow_data</string>
-    <string name="pk_app_specific_allow_background_data" translatable="false">app_specific_allow_background_data</string>
     <string name="pk_wifi_tether_settings_entry" translatable="false">wifi_tether_settings_entry
     </string>
     <string name="pk_wifi_tether_security" translatable="false">wifi_tether_security</string>
@@ -113,8 +106,6 @@
     <string name="pk_wifi_tether_keep_on" translatable="false">wifi_tether_keep_on</string>
     <string name="pk_wifi_tether_password" translatable="false">wifi_tether_password</string>
     <string name="pk_wifi_tether_name" translatable="false">wifi_tether_name</string>
-    <string name="pk_wifi_tether_state_switch" translatable="false">wifi_tether_state_switch
-    </string>
     <string name="pk_wifi_tether_qr_code" translatable="false">wifi_tether_qr_code</string>
 
     <!-- WIFI -->
@@ -138,10 +129,7 @@
     <string name="pk_wifi_preferences" translatable="false">wifi_preferences</string>
     <string name="pk_wifi_cellular_fallback" translatable="false">wifi_cellular_fallback</string>
     <string name="pk_enable_wifi_wakeup" translatable="false">enable_wifi_wakeup</string>
-    <string name="pk_wifi_state_switch" translatable="false">wifi_state_switch</string>
     <string name="pk_wifi_details_header" translatable="false">wifi_details_header
-    </string>
-    <string name="pk_wifi_details_action_buttons" translatable="false">wifi_details_action_buttons
     </string>
     <string name="pk_wifi_entry_group" translatable="false">wifi_entry_group</string>
     <string name="pk_wifi_entry_state_switch" translatable="false">wifi_entry_state_switch</string>
@@ -162,10 +150,6 @@
     <string name="pk_bluetooth_device_address" translatable="false">bluetooth_device_address
     </string>
     <string name="pk_bluetooth_device_picker" translatable="false">bluetooth_device_picker</string>
-    <string name="pk_bluetooth_state_switch" translatable="false">bluetooth_state_switch</string>
-    <string name="pk_bluetooth_device_action_buttons" translatable="false">
-        bluetooth_device_action_buttons
-    </string>
 
     <!-- Notifications Settings -->
     <string name="pk_notifications_settings_recently_sent" translatable="false">
@@ -192,9 +176,6 @@
     <string name="pk_all_applications_settings_list" translatable="false">
         all_applications_settings_list
     </string>
-    <string name="pk_application_extra_settings" translatable="false">
-        application_extra_settings
-    </string>
     <string name="pk_all_applications_settings_hide_system_switch" translatable="false">
         all_applications_settings_hide_system_switch
     </string>
@@ -205,9 +186,6 @@
         application_details_action_buttons
     </string>
     <string name="pk_all_services_settings" translatable="false">all_services_settings</string>
-    <string name="pk_application_details_notifications" translatable="false">
-        application_details_notifications
-    </string>
     <string name="pk_application_details_permissions" translatable="false">
         application_details_permissions
     </string>
@@ -269,13 +247,7 @@
         3_2_pref
     </string>
 
-    <string name="pk_app_open_by_default" translatable="false">
-        app_open_by_default
-    </string>
-
     <!-- Default apps Settings -->
-    <string name="pk_default_assist_and_voice" translatable="false">default_assist_and_voice
-    </string>
     <string name="pk_default_assist" translatable="false">default_assist</string>
     <string name="pk_assist_use_screen_context" translatable="false">assist_use_screen_context</string>
     <string name="pk_default_voice_input" translatable="false">default_voice_input</string>
@@ -283,11 +255,7 @@
     </string>
     <string name="pk_default_autofill_options" translatable="false">default_autofill_options
     </string>
-    <string name="pk_opening_links_entry" translatable="false">opening_links_entry</string>
     <string name="pk_opening_links_options" translatable="false">opening_links_options</string>
-    <string name="pk_opening_links_app_details_entry" translatable="false">
-        opening_links_app_details_entry
-    </string>
     <string name="pk_opening_links_app_details" translatable="false">opening_links_app_details
     </string>
     <string name="pk_opening_links_app_details_state" translatable="false">
@@ -371,6 +339,12 @@
         wifi_control_hide_system_switch
     </string>
     <string name="pk_more_special_access" translatable="false">more_special_access</string>
+    <string name="pk_computer_control_special_access_entry" translatable="false">computer_control_special_access_entry</string>
+    <string name="pk_app_details_target_computer_control" translatable="false">app_details_target_computer_control</string>
+    <string name="pk_app_details_agent_computer_control" translatable="false">app_details_agent_computer_control</string>
+    <string name="psk_computer_control_special_access_fragment" translatable="false">computer_control_special_access_fragment</string>
+    <string name="psk_computer_control_agent_fragment" translatable="false">computer_control_agent_fragment</string>
+    <string name="psk_computer_control_target_fragment" translatable="false">computer_control_target_fragment</string>
 
     <!-- Accounts -->
     <string name="pk_account_list" translatable="false">account_list</string>
@@ -390,23 +364,12 @@
     <!-- Privacy -->
     <string name="pk_privacy_work_policy" translatable="false">privacy_work_policy</string>
     <string name="pk_privacy_manage_perms" translatable="false">privacy_manage_perms</string>
-    <string name="pk_show_password" translatable="false">privacy_show_password</string>
     <string name="pk_privacy_extra_settings" translatable="false">privacy_extra_settings</string>
     <string name="pk_mute_camera_switch" translatable="false">privacy_mute_camera</string>
     <string name="pk_mute_mic_switch" translatable="false">privacy_mute_mic</string>
-    <string name="pk_vehicle_data" translatable="false">vehicle_data</string>
+    <string name="pk_vehicle_data" translatable="false">vehicle_data_entry</string>
     <string name="pk_vehicle_data_delete_profile" translatable="false">vehicle_data_delete_profile</string>
-    <string name="pk_microphone_access" translatable="false">microphone_access</string>
-    <string name="pk_microphone_access_fragment" translatable="false">microphone_access_fragment</string>
-    <string name="pk_microphone_infotainment_apps_switch" translatable="false">
-        microphone_infotainment_apps_switch
-    </string>
-    <string name="pk_microphone_infotainment_apps_list" translatable="false">
-        microphone_infotainment_apps_list
-    </string>
     <string name="pk_privacy_app_function_entry" translatable="false">privacy_app_function_entry</string>
-    <string name="pk_camera_access" translatable="false">camera_access</string>
-    <string name="pk_camera_access_fragment" translatable="false">camera_access_fragment</string>
     <string name="pk_camera_required_apps_list" translatable="false">
         camera_required_apps_list
     </string>
@@ -418,12 +381,6 @@
     </string>
     <string name="pk_camera_infotainment_apps_group" translatable="false">
         camera_infotainment_apps_group
-    </string>
-    <string name="pk_camera_infotainment_apps_switch" translatable="false">
-        camera_infotainment_apps_switch
-    </string>
-    <string name="pk_camera_infotainment_apps_list" translatable="false">
-        camera_infotainment_apps_list
     </string>
     <string name="pk_camera_required_apps_switch" translatable="false">
         camera_required_apps_switch
@@ -469,12 +426,9 @@
     <!-- Display Settings -->
     <string name="pk_adaptive_brightness_switch" translatable="false">adaptive_brightness_switch
     </string>
-    <string name="pk_brightness_level" translatable="false">brightness_level</string>
-    <string name="pk_theme_toggle" translatable="false">theme_toggle</string>
     <string name="pk_display_extra_settings" translatable="false">display_extra_settings</string>
     <!-- DateTime Settings -->
     <string name="pk_auto_datetime_switch" translatable="false">auto_datetime_switch</string>
-    <string name="pk_auto_timezone_switch" translatable="false">auto_timezone_switch</string>
     <string name="pk_date_picker_entry" translatable="false">date_picker_entry</string>
     <string name="pk_time_picker_entry" translatable="false">time_picker_entry</string>
     <string name="pk_timezone_picker_screen_entry" translatable="false">
@@ -485,13 +439,9 @@
 
     <!-- Sound Settings -->
     <string name="pk_audio_destination" translatable="false">audio_destination</string>
-    <string name="pk_audio_destination_new" translatable="false">audio_destination_new</string>
-    <string name="pk_volume_settings" translatable="false">volume_settings</string>
-    <string name="pk_default_ringtone" translatable="false">default_ringtone</string>
     <string name="pk_default_notification" translatable="false">default_notification</string>
     <string name="pk_default_alarm" translatable="false">default_alarm</string>
     <string name="pk_sounds_extra_settings" translatable="false">sounds_extra_settings</string>
-    <string name="pk_ringtone_picker" translatable="false">ringtone_picker</string>
 
     <!-- Audio casting settings -->
     <string name="pk_audio_route_preference_group" translatable="false">audio_route_preference_group</string>
@@ -516,7 +466,6 @@
     <string name="pk_location_app_permissions" translatable="false">location_app_permissions
     </string>
     <string name="pk_location_services" translatable="false">location_services</string>
-    <string name="pk_location_state_switch" translatable="false">location_state_switch</string>
     <string name="pk_adas_location_state_switch" translatable="false">
         adas_location_state_switch
     </string>
@@ -530,29 +479,20 @@
     <string name="pk_location_access_fragment" translatable="false">
         location_access_fragment
     </string>
-    <string name="pk_location_access" translatable="false">location_access</string>
-    <string name="pk_location_adas_app_info" translatable="false">location_adas_app_info</string>
     <string name="pk_location_access_disclaimer" translatable="false">
         location_access_disclaimer
     </string>
     <string name="pk_location_required_apps_group" translatable="false">
         location_required_apps_group
     </string>
-    <string name="pk_location_infotainment_apps_group" translatable="false">
-        location_infotainment_apps_group
-    </string>
     <string name="pk_auto_local_time_disclaimer" translatable="false">auto_local_time_disclaimer</string>
 
     <!-- Microphone Settings -->
-    <string name="pk_microphone_state_switch" translatable="false">microphone_state_switch</string>
     <string name="pk_microphone_manage_permissions" translatable="false">
         microphone_manage_permissions
     </string>
     <string name="pk_microphone_recent_accesses_category" translatable="false">
         microphone_recent_accesses_category
-    </string>
-    <string name="pk_microphone_recent_accesses_view_all_entry" translatable="false">
-        microphone_recent_accesses_view_all_entry
     </string>
     <string name="pk_microphone_recent_requests" translatable="false">
         microphone_recent_requests
@@ -601,11 +541,11 @@
     <string name="pk_language_and_input_extra_settings" translatable="false">
         pk_language_and_input_extra_settings
     </string>
-    <string name="pk_current_languages" translatable="false">current_languages</string>
-    <string name="pk_add_language" translatable="false">add_language</string>
+
     <string name="pk_language_picker" translatable="false">language_picker</string>
     <string name="pk_child_locale_picker" translatable="false">child_locale_picker</string>
     <string name="pk_autofill_picker_entry" translatable="false">autofill_picker_entry</string>
+    <string name="pk_regional_numbering_format" translatable="false">regional_numbering_format</string>
 
     <!-- Keyboard Settings -->
     <string name="pk_keyboard_entry" translatable="false">keyboard_entry</string>
@@ -616,9 +556,6 @@
     <!-- TTS Settings -->
     <string name="pk_tts_settings_entry" translatable="false">tts_settings_entry</string>
     <string name="pk_tts_preferred_engine_entry" translatable="false">tts_preferred_engine_entry
-    </string>
-    <string name="pk_tts_preferred_engine_options" translatable="false">
-        tts_preferred_engine_options
     </string>
     <string name="pk_tts_playback_group" translatable="false">tts_playback_group</string>
     <string name="pk_tts_default_language" translatable="false">tts_default_language</string>
@@ -639,15 +576,6 @@
     <string name="pk_build_number" translatable="false">build_number</string>
     <string name="pk_regulatory_labels" translatable="false">regulatory_labels</string>
     <string name="pk_about_bluetooth_mac_address" translatable="false">about_bluetooth_mac_address
-    </string>
-
-    <!-- Hardware Info -->
-    <string name="pk_hardware_info_device_model" translatable="false">hardware_info_device_model
-    </string>
-    <string name="pk_hardware_info_device_serial" translatable="false">hardware_info_device_serial
-    </string>
-    <string name="pk_hardware_info_device_revision" translatable="false">
-        hardware_info_device_revision
     </string>
 
     <!-- Reset Options -->
@@ -676,7 +604,7 @@
     <string name="pk_usb_debugging_toggle" translatable="false">usb_debugging_toggle</string>
 
     <!-- Security -->
-    <string name="pk_enterprise_privacy_settings" translatable="false">enterprise_privacy_settings</string>
+    <string name="pk_enterprise_privacy_settings" translatable="false">enterprise_privacy_settings_entry</string>
     <string name="pk_manage_device_admin_settings" translatable="false">manage_device_admin_settings</string>
 
     <!-- Device Admin -->
@@ -685,8 +613,6 @@
     <string name="pk_device_admin_add_warning" translatable="false">device_admin_add_warning</string>
     <string name="pk_device_admin_add_policies" translatable="false">device_admin_add_policies</string>
     <string name="pk_device_admin_add_support" translatable="false">device_admin_add_support</string>
-    <string name="pk_device_admin_add_action" translatable="false">device_admin_add_action</string>
-    <string name="pk_device_admin_add_cancel" translatable="false">device_admin_add_cancel</string>
     <string name="pk_device_admin_activated_apps" translatable="false">device_admin_activated_apps</string>
     <string name="pk_device_admin_deactivated_apps" translatable="false">device_admin_deactivated_apps</string>
     <string name="pk_device_admin_apps_description" translatable="false">device_admin_apps_description</string>
@@ -696,9 +622,7 @@
     <string name="pk_enterprise_privacy_bug_reports" translatable="false">enterprise_privacy_bug_reports</string>
     <string name="pk_enterprise_privacy_ca_certs_current_user" translatable="false">enterprise_privacy_ca_certs_current_user</string>
     <string name="pk_enterprise_privacy_device_access_desc" translatable="false">enterprise_privacy_device_access_desc</string>
-    <string name="pk_enterprise_privacy_exposure_category" translatable="false">enterprise_privacy_exposure_category</string>
     <string name="pk_enterprise_privacy_exposure_desc" translatable="false">enterprise_privacy_exposure_desc</string>
-    <string name="pk_enterprise_privacy_exposure_changes_category" translatable="false">enterprise_privacy_exposure_changes_category</string>
     <string name="pk_enterprise_privacy_failed_password_wipe_current_user" translatable="false">enterprise_privacy_failed_password_wipe_current_user</string>
     <string name="pk_enterprise_privacy_global_http_proxy" translatable="false">enterprise_privacy_global_http_proxy</string>
     <string name="pk_enterprise_privacy_header" translatable="false">enterprise_privacy_header</string>
@@ -710,7 +634,6 @@
     <string name="pk_enterprise_privacy_list_enterprise_set_default_apps" translatable="false">enterprise_privacy_list_enterprise_set_default_apps</string>
     <string name="pk_enterprise_privacy_location_access_package" translatable="false">enterprise_privacy_location_access_package</string>
     <string name="pk_enterprise_privacy_location_access_package_footer" translatable="false">enterprise_privacy_location_access_package_footer</string>
-    <string name="pk_enterprise_privacy_lock_device" translatable="false">enterprise_privacy_lock_device</string>
     <string name="pk_enterprise_privacy_microphone_access_package" translatable="false">enterprise_privacy_microphone_access_package</string>
     <string name="pk_enterprise_privacy_microphone_access_package_footer" translatable="false">enterprise_privacy_microphone_access_package_footer</string>
     <string name="pk_enterprise_privacy_network_logs" translatable="false">enterprise_privacy_network_logs</string>
@@ -724,7 +647,6 @@
     <!-- Accessibility -->
     <string name="pk_accessibility_settings_entry" translatable="false">accessibility_settings_entry</string>
     <string name="pk_captions_settings_header" translatable="false">captions_settings_header</string>
-    <string name="pk_show_captions_switch" translatable="false">show_captions_switch</string>
     <string name="pk_captions_settings_style_subheader" translatable="false">captions_settings_style_subheader</string>
     <string name="pk_captions_size_settings_entry" translatable="false">captions_size_settings_entry</string>
     <string name="pk_captions_style_settings_entry" translatable="false">captions_style_settings_entry</string>
@@ -741,10 +663,27 @@
     <string name="pk_camera_recent_accesses_category" translatable="false">
         camera_recent_accesses_category
     </string>
-    <string name="pk_camera_recent_accesses_view_all_entry" translatable="false">
-        camera_recent_accesses_view_all_entry
-    </string>
     <string name="pk_camera_recent_requests" translatable="false">
         camera_recent_requests
     </string>
+    <string name="pk_tts_preferred_engine_options" translatable="false">tts_preferred_engine_options</string>
+    <string name="pk_alarms_and_reminders_hide_system_switch" translatable="false">alarms_and_reminders_hide_system_switch</string>
+    <string name="pk_hardware_info_device_model" translatable="false">hardware_info_device_model</string>
+    <string name="pk_hardware_info_device_serial" translatable="false">hardware_info_device_serial</string>
+    <string name="pk_hardware_info_device_revision" translatable="false">hardware_info_device_revision</string>
+    <string name="pk_screen_reader_settings" translatable="false">screen_reader_settings</string>
+    <string name="pk_captions_settings" translatable="false">captions_settings</string>
+    <string name="pk_enterprise_privacy_exposure_category" translatable="false">enterprise_privacy_exposure_category</string>
+    <string name="pk_enterprise_privacy_exposure_changes_category" translatable="false">enterprise_privacy_exposure_changes_category</string>
+    <string name="pk_enterprise_privacy_device_access_category" translatable="false">enterprise_privacy_device_access_category</string>
+    <string name="pk_legal_terms" translatable="false">terms</string>
+    <string name="pk_computer_control_agent_header" translatable="false">computer_control_agent_header</string>
+    <string name="pk_computer_control_agent_description" translatable="false">computer_control_agent_description</string>
+    <string name="pk_computer_control_agent_assistant_warning" translatable="false">computer_control_agent_assistant_warning</string>
+    <string name="pk_computer_control_agent_footer" translatable="false">computer_control_agent_footer</string>
+    <string name="pk_computer_control_target_header" translatable="false">computer_control_target_header</string>
+    <string name="pk_computer_control_target_footer" translatable="false">computer_control_target_footer</string>
+
+    <string name="pk_computer_control_agent_list" translatable="false">computer_control_agent_list</string>
+    <string name="pk_computer_control_target_list" translatable="false">computer_control_target_list</string>
 </resources>

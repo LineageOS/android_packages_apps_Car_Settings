@@ -71,7 +71,7 @@ public class BrightnessSlider extends SettingsQCItem {
                         UserHandle.of(UserHandle.myUserId()), /* flags= */ 0);
         UserManager userManager = context.getSystemService(UserManager.class);
         mIsVisibleBackgroundUsersSupported =
-                userManager != null ? userManager.isVisibleBackgroundUsersSupported() : false;
+                userManager != null ? userManager.isVisibleBackgroundFullUsersSupported() : false;
         if (mIsVisibleBackgroundUsersSupported) {
             mDisplayManager = context.getSystemService(DisplayManager.class);
         }

@@ -21,12 +21,9 @@ import static com.android.car.settings.common.PreferenceController.CONDITIONALLY
 
 import static com.google.common.truth.Truth.assertThat;
 
-import static org.junit.Assert.assertTrue;
-import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.any;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -37,7 +34,6 @@ import android.app.AlertDialog;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.location.LocationManager;
@@ -49,12 +45,12 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.rule.ActivityTestRule;
 
-import com.android.car.settings.Flags;
 import com.android.car.settings.R;
 import com.android.car.settings.common.ConfirmationDialogFragment;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
 import com.android.car.settings.testutils.BaseCarSettingsTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.car.ui.preference.CarUiSwitchPreference;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
@@ -72,6 +68,9 @@ import org.mockito.MockitoSession;
 import java.util.List;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve .testutils.BaseCarSettingsTestActivity")
 public class AdasLocationSwitchPreferenceControllerTest {
     private LifecycleOwner mLifecycleOwner;
     private Context mContext = spy(ApplicationProvider.getApplicationContext());
@@ -163,7 +162,8 @@ public class AdasLocationSwitchPreferenceControllerTest {
                 .registerReceiver(broadcastReceiverArgumentCaptor.capture(),
                         intentFilterCaptor.capture(), eq(Context.RECEIVER_NOT_EXPORTED));
         List<IntentFilter> actions = intentFilterCaptor.getAllValues();
-        assertTrue(actions.get(0).hasAction(LocationManager.ACTION_ADAS_GNSS_ENABLED_CHANGED));
+        assertThat(actions.get(0).hasAction(LocationManager.ACTION_ADAS_GNSS_ENABLED_CHANGED))
+                .isTrue();
 
         when(mLocationManager.isAdasGnssLocationEnabled()).thenReturn(true);
         broadcastReceiverArgumentCaptor.getValue().onReceive(mContext,
@@ -187,7 +187,7 @@ public class AdasLocationSwitchPreferenceControllerTest {
                 .registerReceiver(broadcastReceiverArgumentCaptor.capture(),
                         intentFilterCaptor.capture(), eq(Context.RECEIVER_NOT_EXPORTED));
         List<IntentFilter> actions = intentFilterCaptor.getAllValues();
-        assertTrue(actions.get(0).hasAction(LocationManager.MODE_CHANGED_ACTION));
+        assertThat(actions.get(0).hasAction(LocationManager.MODE_CHANGED_ACTION)).isTrue();
 
         when(mLocationManager.isLocationEnabled()).thenReturn(true);
         when(mLocationManager.isAdasGnssLocationEnabled()).thenReturn(true);

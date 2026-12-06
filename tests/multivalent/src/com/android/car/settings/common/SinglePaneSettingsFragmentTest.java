@@ -24,6 +24,7 @@ import androidx.test.rule.ActivityTestRule;
 
 import com.android.car.settings.testutils.RootTestSettingsFragment;
 import com.android.car.settings.testutils.SinglePaneTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.ui.toolbar.NavButtonMode;
 import com.android.car.ui.toolbar.ToolbarController;
 
@@ -32,6 +33,9 @@ import org.junit.Test;
 
 import java.util.concurrent.atomic.AtomicReference;
 
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve SinglePaneTestActivity")
 public class SinglePaneSettingsFragmentTest
         extends SettingsFragmentTestCase<SinglePaneTestActivity> {
 

@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"Avtomobilingiz <xliff:g id="DEVICE_NAME">%1$s</xliff:g> qurilmasidan uziladi."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"Avtomobilning Bluetooth manzili: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"Qurilmaning Bluetooth manzili: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"Bluetooth qurilmaning MAC manzili."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"Avtomobil nomi"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"Bu avtomobilni qayta nomlang"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"Qurilmani qayta nomlash"</string>
@@ -228,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Audio oqim sozlamalari"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"Audio oqim QR kodi"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Ulanish uchun QR kodni skanerlang"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"Audio oqimni tinglash uchun boshqa foydalanuvchilar shaxsiy Android qurilmalariga mos quloqliklarni ulashi mumkin. Keyin bu QR kodni skanerlash kifoya."</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"<xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> strimini tinglash uchun boshqa foydalanuvchilar shaxsiy Android qurilmalariga mos quloqliklarni ulashi mumkin. Keyin bu QR kodni skanerlash kifoya."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"Parol: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"Nomi"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"Strim nomini kiriting"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"Parol"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"Parolni kiriting"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"Moslikni yaxshilash"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"Eshitish moslamasi kabi ayrim qurilmalar oson ulanishi uchun audio sifatini pasaytirish"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"Sozlamalarni oʻzgartirish uchun audio ulashuvini faolsizlantiring"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Bluetooth orqali ulanish so‘rovi"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Juftlash va ulash"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Bluetooth orqali ulanish kodi"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Telefon"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Media"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Telefon chaqiruvlari"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Media audio"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Internetga ulanish"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Telefon chaqiruvlari profilini almashtirish"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Media audio profilini almashtirish"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"Internetga kirish profilini almashtirish"</string>
     <string name="language_settings" msgid="2079258598337245546">"Tillar"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Tillar va matn kiritish"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Raqamlash formati"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"Standart"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Lotin"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Arab"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Taklif qilingan"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Barcha tillar"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Klaviatura"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"Navigatsiya tovushi"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"Rington"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"Bildirishnoma"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"Avtomobil karnaylari"</string>
+    <string name="media_title" msgid="7646236384411562311">"Tovush"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"Media"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"Musiqa va videolar uchun ovoz balandligini sozlash"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"Signal"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Wi-Fi tarmoqlarni boshqarish"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Wi-Fi tarmoqlarni boshqarish ilovaga Wi-Fi aloqasini yoqish yoki faolsizlantirish, Wi-Fi tarmoqlarni aniqlash va ularga ulanish, tarmoqlar kiritish yoki ularni olib tashlash yoki faqat mahalliy hotspotni ishga tushirish imkoniyatini beradi."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"Yana"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"Ekran avtomatizatsiyasi"</string>
     <string name="location_settings_title" msgid="901334356682423679">"Joylashuv"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Geolokatsiyani yoqish"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Siz belgilagan har qanday ilova yordamida avtomobilingiz joylashuvidan foydalaning."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Axborot-hordiq ilovalari"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"Axborot-hordiq ilovalari"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Ilovalarga joylashuvingizga kirish uchun ruxsat bering"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Bu parametrni faolsizlantirsangiz, barcha ilovalar uchun joylashuvdan foydalanish bekor qilinadi, faqat haydovchiga yordam uchun zarurlari faolsizlantirilmaydi"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Bu parametrni faolsizlantirsangiz, joylashuv axborotini talab qiladigan haydovchiga yordam funksiyalari oʻchiriladi"</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Siyosat"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Avtomobil ishlab chiqaruvchisi avtomobil kamerasini hali ham koʻrishi mumkin"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Axborot-hordiq ilovalari"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Axborot-hordiq ilovalari surat va video yozib olishiga ruxsat berish"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Ruxsat berilgan"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"Doimiy"</string>
@@ -981,13 +1005,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"Tarif rejalari"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"Internet tarifingiz muddati tugadi"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Tarif rejalari"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Tayyor"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Avtomobilingizda bu funksiya ishlamaydi"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"Yopish"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Tatbiq etish"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"Yaratish"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Tomonlar nisbati sozlamalari"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"Tomonlar nisbati oʻzgarishi bilan ilova qaytadan ishga tushadi. Oʻzgarishlar saqlanmasligi mumkin. Ayrim ilovalar muayyan tomonlar nisbatiga optimallashtirilmagan boʻlishi mumkin."</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"Tomonlar nisbati oʻzgarishi bilan ilova qaytadan ishga tushadi. Oʻzgarishlar saqlanmasligi mumkin. Ayrim ilovalar muayyan tomonlar nisbatiga moslanmagan boʻlishi yoki uni dastaklamasligi mumkin."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Ilova standarti"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"Butun ekran"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"Yarim ekran"</string>
@@ -1002,4 +1025,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Vidjet yaratib, kirishga ruxsat berilsinmi?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"<xliff:g id="WIDGET_LABEL">%2$s</xliff:g> vidjeti yaratilgandan keyin <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> koʻrsatilgan barcha maʼlumotlarga kira oladi."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"<xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g>ga vidjet yaratib, kirishiga doim ruxsab berilsin"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"Hammasini tozalash"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"Ruxsat berilgan"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"Ruxsat berilmagan"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"Har safar so‘ralsin"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> vazifalarni bajarishda yordam berish uchun ruxsat berilgan ilovalar ekran kontentini koʻrib, ular bilan oʻzaro aloqa qilishi mumkin."</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> standart raqamli assistent sifatida sozlanganida vazifalarni bajarishda yordam berish uchun ruxsat berilgan ilovalar ekran kontentini koʻrib, ular bilan oʻzaro aloqa qilishi mumkin."</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"Ekran avtomatizatsiyasini ishlatish uchun <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ilovasini yordamchi sifatida sozlang"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"Bu sozlamalar <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> standart raqamli assistentingiz boʻlganda amal qiladi"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"Bu ekrandagi ilovani olib tashlasangiz, <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> baribir boshqa usullar bilan <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> xizmatiga ulangan ilovalar bilan oʻzaro aloqa qilishi mumkin."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Ekran avtomatizatsiyasidan faqat birlamchi raqamli yordamchi sifatida sozlangan ilova foydalanishi mumkin."</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Ruxsat berilgan ilovalar"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"Hali <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ilovasiga hech qanday ilova bilan ekran avtomatizatsiyasi ishlatishga ruxsat bermadingiz"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Ilova standart raqamli assistent sifatida sozlansa, vazifalarni bajarishda yordam berish uchun ruxsat berilgan ilovalar ekran kontentini koʻrib, ular bilan oʻzaro aloqa qilishi mumkin."</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"Ilova standart raqamli assistent sifatida sozlansa, vazifalarni bajarishda yordam berish uchun <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ekran kontentini koʻrib, ular bilan oʻzaro aloqa qilishi mumkin."</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> bilan ekran avtomatizatsiyasi ishlatiladigan ilovalar yoʻq"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"Ekran avtomatizatsiyasi ishlatiladigan ilovalar oʻrnatilmagan"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"Hech qanday ilovaga doimiy ruxsat berilmagan"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 ta ilovaga doimiy ruxsat berilgan}other{# ta ilovaga doimiy ruxsat berilgan}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Birlamchi raqamli yordamchi"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Boshqa raqamli assistentlar"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Raqamli assistentlar"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"Ilovalar olib tashlandi"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"Har safar so‘ralsin"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"Vazifalarni bajarishda yordam berish uchun raqamli asistentlarga ekrandagi kontentni koʻrib, ular bilan oʻzaro aloqa qilishga ruxsat bering"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"Raqamli assistentlar yoʻq"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 ta raqamli assistent}other{# ta raqamli assistent}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"Har doim ruxsat berilsin"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"Rad etish"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> qurilmasida ekran avtomatizatsiyasi ishlatilmoqda"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ilovasiga <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ilovasini koʻrish va oʻzaro aloqa qilishga ruxsat bering"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"&lt;b&gt;Har safar soʻralsin&lt;/b&gt; yoki &lt;b&gt;Ruxsat berilmasin&lt;/b&gt; bandini tanlasangiz ham, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> baribir <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> bilan boshqa usullar orqali oʻzaro aloqa qilishi mumkin."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

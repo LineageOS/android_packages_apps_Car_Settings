@@ -25,6 +25,7 @@ import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
+import android.os.Process;
 import android.os.UserHandle;
 
 import androidx.activity.ComponentActivity;
@@ -105,7 +106,7 @@ public class AllowBindAppWidgetActivity extends ComponentActivity implements
             mAppWidgetId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, -1);
             mProfile = intent.getParcelableExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER_PROFILE);
             if (mProfile == null) {
-                mProfile = android.os.Process.myUserHandle();
+                mProfile = Process.myUserHandle();
             }
             mComponentName = intent.getParcelableExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER);
             mBindOptions = intent.getParcelableExtra(AppWidgetManager.EXTRA_APPWIDGET_OPTIONS);
@@ -141,6 +142,8 @@ public class AllowBindAppWidgetActivity extends ComponentActivity implements
                 new boolean[]{mAlwaysUse}, (dialog, which, checkStatus) -> {
                     mAlwaysUse = checkStatus;
                 });
+        builder.setOnDismissListener(dialog -> finish());
+        builder.setOnCancelListener(dialog -> finish());
 
         mDialog = builder.create();
         mDialog.show();

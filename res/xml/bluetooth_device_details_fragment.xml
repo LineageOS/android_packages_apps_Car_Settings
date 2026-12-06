@@ -26,8 +26,8 @@
         settings:selectable="true"
         settings:searchable="false"/>
     <com.android.car.settings.common.ActionButtonsPreference
-        android:key="@string/pk_bluetooth_device_action_buttons"
-        settings:controller="com.android.car.settings.bluetooth.BluetoothDeviceActionButtonsPreferenceController"
+        android:key="@string/pk_bluetooth_device_connection_state"
+        settings:controller="com.android.car.settings.bluetooth.BluetoothDeviceConnectionStatePreferenceController"
         settings:searchable="false"/>
     <PreferenceCategory
         android:key="@string/pk_bluetooth_device_profiles"

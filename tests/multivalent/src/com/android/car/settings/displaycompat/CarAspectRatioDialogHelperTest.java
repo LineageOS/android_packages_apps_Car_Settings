@@ -70,6 +70,8 @@ public class CarAspectRatioDialogHelperTest {
     private Runnable mDismissRunnable;
     @Mock
     private AspectRatioManager mAspectRatioManager;
+    @Mock
+    private PackageManager mPackageManager;
 
     private CarAspectRatioDialogHelper mHelper;
     private MockitoSession mSession;
@@ -81,6 +83,9 @@ public class CarAspectRatioDialogHelperTest {
                 .initMocks(this)
                 .strictness(Strictness.LENIENT)
                 .startMocking();
+        when(mContext.getPackageManager()).thenReturn(mPackageManager);
+        when(mPackageManager.getLaunchIntentForPackage(TEST_PACKAGE_NAME))
+                .thenReturn(new Intent(Intent.ACTION_MAIN));
         ComponentName testComponentName = new ComponentName(TEST_PACKAGE_NAME, "TestClass");
 
         mHelper = new CarAspectRatioDialogHelper(mContext, mDismissRunnable, testComponentName,

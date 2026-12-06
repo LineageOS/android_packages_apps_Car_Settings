@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"យានជំនិះរបស់អ្នក​នឹងផ្ដាច់ពី <xliff:g id="DEVICE_NAME">%1$s</xliff:g> ។"</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"អាសយដ្ឋានប៊្លូធូស​របស់យានជំនិះ៖ <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"អាសយដ្ឋាន​ប៊្លូធូស​របស់ឧបករណ៍៖ <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"អាសយដ្ឋាន MAC របស់ឧបករណ៍ប៊្លូធូស។"</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"ឈ្មោះយានជំនិះ"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"ប្ដូរឈ្មោះ​យានជំនិះនេះ"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"ប្ដូរឈ្មោះឧបករណ៍"</string>
@@ -228,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"ការកំណត់ការចាក់សំឡេងលើអ៊ីនធឺណិត"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"កូដ QR ការចាក់សំឡេងលើអ៊ីនធឺណិត"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"ស្កេនកូដ QR ដើម្បីភ្ជាប់"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"ដើម្បីស្ដាប់ការចាក់សំឡេងលើអ៊ីនធឺណិត អ្នកផ្សេងទៀតអាចភ្ជាប់កាសដែលត្រូវគ្នាទៅនឹងឧបករណ៍ Android របស់ពួកគេ។ បន្ទាប់មកពួកគេអាចស្កេនកូដ QR នេះបាន។"</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"ដើម្បីស្ដាប់ <xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> អ្នកផ្សេងទៀតអាចភ្ជាប់កាសដែលត្រូវគ្នាទៅនឹងឧបករណ៍ Android របស់ពួកគេ។ បន្ទាប់មកពួកគេអាចស្កេនកូដ QR នេះបាន។"</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"ពាក្យ​សម្ងាត់៖ %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"ឈ្មោះ"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"បញ្ចូលឈ្មោះការផ្សាយ"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"ពាក្យសម្ងាត់"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"បញ្ចូល​ពាក្យ​សម្ងាត់"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"ធ្វើឱ្យភាពត្រូវគ្នាប្រសើរឡើង"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"ជួយឧបករណ៍មួយចំនួន ដូចជាឧបករណ៍ជំនួយការស្ដាប់ ភ្ជាប់ដោយកាត់បន្ថយគុណភាពសំឡេង"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"បិទការស្ដាប់សំឡេងរួមគ្នា ដើម្បីផ្លាស់ប្ដូរការកំណត់"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"សំណើ​ផ្គូផ្គង​តាម​ប៊្លូធូស"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"ផ្គូផ្គង និងភ្ជាប់"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"លេខកូដផ្គូផ្គងប៊្លូធូស"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"ប៊្លូធូស"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"ទូរសព្ទ"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"មេឌៀ"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"ការហៅទូរសព្ទ"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"សំឡេង​មេឌៀ"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"ការចូលប្រើ​អ៊ីនធឺណិត"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"ប៊ូតុងបិទ/បើកកម្រងព័ត៌មានការហៅទូរសព្ទ"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"ប៊ូតុងបិទ/បើកកម្រងព័ត៌មានសំឡេងមេឌៀ"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"ប៊ូតុងបិទ/បើកកម្រងព័ត៌មានសម្រាប់ចូលប្រើអ៊ីនធឺណិត"</string>
     <string name="language_settings" msgid="2079258598337245546">"ភាសា"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"ភាសា និងការបញ្ចូល"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"ទម្រង់លេខរៀង"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"លំនាំដើម"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"ឡាតាំង"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"អារ៉ាប់"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"សូមណែនាំ"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"ភាសាទាំងអស់"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"ក្ដារចុច"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"កម្រិតសំឡេង​ការរុករក"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"សំឡេង​រោទ៍"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"ការ​ជូន​ដំណឹង"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"ឧបករណ៍បំពងសំឡេងរថយន្ត"</string>
+    <string name="media_title" msgid="7646236384411562311">"សំឡេង"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"មេឌៀ"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"កំណត់​កម្រិត​សំឡេង​សម្រាប់​តន្ត្រី និង​វីដេអូ"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"ម៉ោងរោទ៍"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"ការ​គ្រប់គ្រង Wi-Fi"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"ការ​គ្រប់គ្រង Wi-Fi អនុញ្ញាតឱ្យ​កម្មវិធីបើក ឬបិទ Wi-Fi ស្កេន និងភ្ជាប់បណ្តាញ Wi-Fi បញ្ចូល ឬលុប​បណ្តាញ ឬចាប់ផ្តើម​តែហតស្ប៉ត​មូលដ្ឋាន​ប៉ុណ្ណោះ។"</string>
     <string name="more_special_access_title" msgid="166115485446645971">"ច្រើន​ទៀត"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"ស្វ័យប្រវត្តិកម្មអេក្រង់"</string>
     <string name="location_settings_title" msgid="901334356682423679">"ទីតាំង"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"ប្រើទីតាំង"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"ប្រើទីតាំងរថយន្តរបស់អ្នកតាមរយៈកម្មវិធីណាមួយដែលអ្នកបានបញ្ជាក់។"</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"កម្មវិធីព័ត៌មាននិងកម្សាន្ត"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"កម្មវិធីព័ត៌មាននិងកម្សាន្ត"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"អនុញ្ញាតឱ្យកម្មវិធីមានសិទ្ធិចូលប្រើទីតាំងរបស់អ្នក"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"ប្រសិនបើបិទ​ទីតាំងនេះ វានឹងដកសិទ្ធិចូលប្រើទីតាំង​សម្រាប់កម្មវិធីទាំងអស់ លើកលែងតែ​កម្មវិធីដែលត្រូវការ​មុខងារជំនួយអ្នកបើកបរ"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"ប្រសិនបើអ្នក​បិទមុខងារនេះ កម្មវិធីជំនួយ​អ្នកបើកបរ​ដែលផ្អែកលើ​ព័ត៌មានទីតាំងនឹង​ត្រូវបានបិទ"</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"គោលការណ៍"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"ក្រុមហ៊ុនផលិតរថយន្តរបស់អ្នកអាចនៅតែមានសិទ្ធិចូលប្រើកាមេរ៉ារថយន្តរបស់អ្នក"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"កម្មវិធីព័ត៌មាននិងកម្សាន្ត"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"អនុញ្ញាតឱ្យកម្មវិធីព័ត៌មាននិងកម្សាន្តថតរូបភាព និងថតវីដេអូ"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"បាន​អនុញ្ញាត"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"គ្រប់ពេល"</string>
@@ -981,13 +1005,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"មើល​គម្រោង"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"គម្រោងអ៊ីនធឺណិតរបស់អ្នកបានផុតកំណត់"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"មើល​គម្រោង"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"រួចរាល់"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"យានជំនិះរបស់អ្នកមិនអាចប្រើមុខងារនេះបានទេ"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"បិទ"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"ដាក់ប្រើ"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"បង្កើត"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"ការ​កំណត់សមាមាត្រ​"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"កម្មវិធីនេះ​នឹងចាប់ផ្ដើមឡើងវិញ នៅពេលអ្នកប្ដូរសមាមាត្រ។ អ្នកអាចបាត់បង់​ការផ្លាស់ប្ដូរ​ដែលមិនបានរក្សាទុក។ កម្មវិធីមួយចំនួនអាចមិនត្រូវបានបង្កើនប្រសិទ្ធភាពសម្រាប់សមាមាត្រជាក់លាក់ទេ។"</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"កម្មវិធីនេះ​នឹងចាប់ផ្ដើមឡើងវិញ នៅពេលអ្នកប្ដូរសមាមាត្រ។ អ្នកអាចនឹងបាត់បង់​ការផ្លាស់ប្ដូរ​ដែលមិនបានរក្សាទុក។ កម្មវិធីមួយចំនួនប្រហែលជាមិនត្រូវបានបង្កើនប្រសិទ្ធភាព ឬមិនអាចប្រើសមាមាត្រជាក់លាក់បានទេ។"</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"លំនាំដើមនៃកម្មវិធី"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"អេក្រង់ពេញ"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"ពាក់កណ្ដាល​អេក្រង់"</string>
@@ -1002,4 +1025,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"បង្កើត​ធាតុ​ក្រាហ្វិក និងអនុញ្ញាត​ឱ្យ​ចូល​ប្រើប្រាស់ដែរឬទេ?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"បន្ទាប់ពីអ្នកបង្កើតធាតុ​ក្រាហ្វិក <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> រួច <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> អាចចូលប្រើអ្វីគ្រប់យ៉ាងដែលបង្ហាញ។"</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"អនុញ្ញាត​ឱ្យ​ <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> បង្កើត​ធាតុ​ក្រាហ្វិក និង​ចូល​ដំណើរ​ការ​ទិន្នន័យ​របស់​វា​ជា​និច្ច"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"ដកចេញទាំងអស់"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"បាន​អនុញ្ញាត"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"មិនបានអនុញ្ញាត"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"សួរគ្រប់ពេល"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> អាចមើលឃើញ និងធ្វើអន្តរកម្មជាមួយខ្លឹមសារអេក្រង់របស់កម្មវិធីដែលអ្នកបានអនុញ្ញាតឱ្យជួយអ្នកបំពេញកិច្ចការ។"</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"នៅពេល <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ត្រូវបានកំណត់ជាជំនួយការឌីជីថលលំនាំដើមរបស់អ្នក វាអាចមើលឃើញ និងធ្វើអន្តរកម្មជាមួយខ្លឹមសារអេក្រង់របស់កម្មវិធីដែលអ្នកបានអនុញ្ញាត ដើម្បីជួយអ្នកបំពេញកិច្ចការនានា។"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"កំណត់ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ជាជំនួយការរបស់អ្នក ដើម្បីប្រើស្វ័យប្រវត្តិកម្មអេក្រង់"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"ការកំណត់ទាំងនេះនឹងត្រូវបានអនុវត្ត ពេល <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ជាជំនួយការឌីជីថលលំនាំដើមរបស់អ្នក"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"នៅពេលអ្នកដកកម្មវិធីនៅលើអេក្រង់នេះចេញ <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> ប្រហែលជានៅតែអាចធ្វើអន្តរកម្មជាមួយកម្មវិធីដែលបានភ្ជាប់ជាមួយ <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> តាមវិធីផ្សេងទៀតបានដដែល។"</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"មានតែកម្មវិធីដែលអ្នកបានកំណត់ជាជំនួយការឌីជីថលលំនាំដើមរបស់អ្នកប៉ុណ្ណោះ ទើបអាចប្រើស្វ័យប្រវត្តិកម្មអេក្រង់បាន។"</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"កម្មវិធីដែលអ្នកបានអនុញ្ញាត"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"អ្នកមិនទាន់បានអនុញ្ញាតឱ្យ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ប្រើស្វ័យប្រវត្តិកម្មអេក្រង់ជាមួយកម្មវិធីណាមួយនៅឡើយទេ"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"នៅពេលកម្មវិធីត្រូវបានកំណត់ជាជំនួយការឌីជីថលលំនាំដើមរបស់អ្នក កម្មវិធីនោះអាចមើលឃើញ និងធ្វើអន្តរកម្មជាមួយខ្លឹមសារអេក្រង់របស់កម្មវិធីដែលអ្នកបានអនុញ្ញាត ដើម្បីជួយអ្នកបំពេញកិច្ចការនានា។"</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"នៅពេលកម្មវិធីត្រូវបានកំណត់ជាជំនួយការឌីជីថលលំនាំដើមរបស់អ្នក កម្មវិធីនោះអាចមើលឃើញ និងធ្វើអន្តរកម្មជាមួយ <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ដើម្បីជួយអ្នកបំពេញកិច្ចការនានា។"</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"អ្នកមិនមានកម្មវិធីដែលអាចប្រើស្វ័យប្រវត្តិកម្មអេក្រង់ជាមួយ <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ទេ"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"អ្នកមិនមានកម្មវិធីដែលអាចប្រើស្វ័យប្រវត្តិកម្មអេក្រង់ទេ"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"គ្មានកម្មវិធីដែលត្រូវបានអនុញ្ញាតជានិច្ច"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{បានអនុញ្ញាតកម្មវិធី 1 ជានិច្ច}other{បានអនុញ្ញាតកម្មវិធី # ជានិច្ច}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"ជំនួយការឌីជីថលលំនាំដើម"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"ជំនួយការឌីជីថលផ្សេងទៀត"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"ជំនួយការឌីជីថល"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"បានដកកម្មវិធីចេញ"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"សួរគ្រប់ពេល"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"អនុញ្ញាតឱ្យជំនួយការឌីជីថលមើលឃើញ និងធ្វើអន្តរកម្មជាមួយខ្លឹមសារអេក្រង់ ដើម្បីជួយអ្នកបំពេញកិច្ចការ"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"គ្មានជំនួយការឌីជីថល"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{ជំនួយការឌីជីថល 1}other{ជំនួយការឌីជីថល #}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"អនុញ្ញាត​ជានិច្ច"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"មិនអនុញ្ញាត"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"ការប្រើស្វ័យប្រវត្តិកម្មអេក្រង់នៅលើ <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"អនុញ្ញាតឱ្យ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> មើលឃើញ និងធ្វើអន្តរកម្មជាមួយ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"ទោះបីជាអ្នកជ្រើសរើស &lt;b&gt;\"សួរគ្រប់ពេល\"&lt;/b&gt; ឬ &lt;b&gt;\"មិនអនុញ្ញាត\"&lt;/b&gt; ក៏ដោយ ក៏ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ប្រហែលជានៅតែអាចធ្វើអន្តរកម្មជាមួយ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> តាមវិធីផ្សេងទៀតបានដដែល។"</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

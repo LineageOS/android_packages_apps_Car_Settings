@@ -38,13 +38,16 @@ import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.pm.UserInfo;
+import android.os.Bundle;
 import android.os.UserHandle;
 import android.os.UserManager;
 
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
+import com.android.car.settings.R;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
+import com.android.dx.mockito.inline.extended.StaticMockitoSessionBuilder;
 import com.android.settingslib.RestrictedLockUtilsInternal;
 
 import org.junit.After;
@@ -97,12 +100,11 @@ public abstract class BaseEnterpriseTestCase {
             throw new IllegalStateException("Already set session - subclasses should NOT explicitly"
                     + " call setFixtures()");
         }
-        mSession = ExtendedMockito.mockitoSession()
-                .initMocks(this)
-                .spyStatic(UserManager.class)
-                .mockStatic(RestrictedLockUtilsInternal.class)
-                .strictness(Strictness.LENIENT)
-                .startMocking();
+        StaticMockitoSessionBuilder builder =
+                ExtendedMockito.mockitoSession()
+                        .initMocks(this)
+                        .mockStatic(RestrictedLockUtilsInternal.class);
+        mSession = builder.strictness(Strictness.LENIENT).startMocking();
 
         assertWithMessage("mDpm").that(mDpm).isNotNull();
         assertWithMessage("mUm").that(mUm).isNotNull();
@@ -111,19 +113,32 @@ public abstract class BaseEnterpriseTestCase {
         when(mSpiedContext.getSystemService(PackageManager.class)).thenReturn(mSpiedPm);
         when(mSpiedContext.getPackageManager()).thenReturn(mSpiedPm);
         when(mSpiedContext.getSystemService(UserManager.class)).thenReturn(mUm);
-        doReturn(mUm).when(() -> UserManager.get(any()));
+        when(mSpiedContext.getSystemService(Context.USER_SERVICE)).thenReturn(mUm);
 
-        ActivityInfo defaultActivityInfo =
-                mRealPm.getReceiverInfo(mDefaultAdmin, PackageManager.GET_META_DATA);
+        ActivityInfo defaultActivityInfo = getReceiverInfo(
+                mDefaultAdmin, R.xml.empty_device_admin);
         mDefaultDeviceAdminInfo = new DeviceAdminInfo(mRealContext, defaultActivityInfo);
         mDefaultResolveInfo = new ResolveInfo();
         mDefaultResolveInfo.activityInfo = defaultActivityInfo;
 
-        ActivityInfo fancyActivityInfo =
-                mRealPm.getReceiverInfo(mFancyAdmin, PackageManager.GET_META_DATA);
+        ActivityInfo fancyActivityInfo = getReceiverInfo(
+                mFancyAdmin, R.xml.fancy_device_admin);
         mFancyDeviceAdminInfo = new DeviceAdminInfo(mRealContext, fancyActivityInfo);
         mFancyResolveInfo = new ResolveInfo();
         mFancyResolveInfo.activityInfo = fancyActivityInfo;
+    }
+
+    private ActivityInfo getReceiverInfo(ComponentName componentName, int xmlResId) {
+        try {
+            return mRealPm.getReceiverInfo(componentName, PackageManager.GET_META_DATA);
+        } catch (PackageManager.NameNotFoundException e) {
+            ActivityInfo activityInfo = new ActivityInfo();
+            activityInfo.packageName = componentName.getPackageName();
+            activityInfo.name = componentName.getClassName();
+            activityInfo.metaData = new Bundle();
+            activityInfo.metaData.putInt("android.app.device_admin", xmlResId);
+            return activityInfo;
+        }
     }
 
     @After

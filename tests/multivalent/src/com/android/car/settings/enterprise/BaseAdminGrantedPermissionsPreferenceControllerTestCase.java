@@ -58,6 +58,7 @@ abstract class BaseAdminGrantedPermissionsPreferenceControllerTestCase
 
     @Before
     public void setController() {
+        mockHasDeviceAdminFeature();
         mSpiedController = spy(newController(mApplicationFeatureProvider));
     }
 

@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"<xliff:g id="DEVICE_NAME">%1$s</xliff:g> இலிருந்து உங்கள் வாகனத்தின் புளூடூத் இணைப்பு துண்டிக்கப்படும்."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"வாகனத்தின் புளூடூத் முகவரி: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"சாதனத்தின் புளூடூத் முகவரி: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"புளூடூத் சாதனத்தின் MAC முகவரி."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"வாகனத்தின் பெயர்"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"வாகனத்திற்கு மறுபெயரிடுதல்"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"சாதனத்திற்கு மறுபெயரிடுதல்"</string>
@@ -228,7 +229,15 @@
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"ஆடியோ ஸ்ட்ரீம் அமைப்புகள்"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"ஆடியோ ஸ்ட்ரீம் QR குறியீடு"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"இணைக்க QR குறியீட்டை ஸ்கேன் செய்யுங்கள்"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"ஆடியோ ஸ்ட்ரீமைக் கேட்க, பிறர் இணக்கமான ஹெட்ஃபோன்களைத் தங்கள் Android சாதனத்துடன் இணைக்கலாம். அதன்பிறகு அவர்கள் இந்த QR குறியீட்டை ஸ்கேன் செய்யலாம்."</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"<xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g> கேட்க, இணக்கமான ஹெட்ஃபோன்களைப் பிறர் தங்கள் Android சாதனத்துடன் இணைக்கலாம். பிறகு அவர்கள் இந்த QR குறியீட்டை ஸ்கேன் செய்யலாம்."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"கடவுச்சொல்: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"பெயர்"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"ஸ்ட்ரீம் பெயரை டைப் செய்யுங்கள்"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"கடவுச்சொல்"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"கடவுச்சொல்லை டைப் செய்யுங்கள்"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"இணக்கத்தன்மையை மேம்படுத்துதல்"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"ஆடியோ தரத்தைக் குறைப்பதன் மூலம் செவித்துணைக் கருவிகள் போன்ற சில சாதனங்களை இணைக்க உதவுகிறது"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"அமைப்புகளை மாற்ற ஆடியோ பகிர்வை ஆஃப் செய்யுங்கள்"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"புளூடூத் இணைப்பிற்கான கோரிக்கை"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"ஜோடி சேர்த்து, இணை"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"புளூடூத் இணைத்தல் குறியீடு"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"புளூடூத்"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"மொபைல்"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"மீடியா"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"மொபைல் அழைப்புகள்"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"மீடியா ஆடியோ"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"இணைய அணுகல்"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"மொபைல் அழைப்புகளுக்கான சுயவிவரத்தை நிலைமாற்றும்"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"மீடியா ஆடியோ சுயவிவரத்தை நிலைமாற்றும்"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"இணைய அணுகல் சுயவிவரத்தை நிலைமாற்றும்"</string>
     <string name="language_settings" msgid="2079258598337245546">"மொழிகள்"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"மொழிகள் &amp; உள்ளீடு"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"எண் வடிவம்"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"இயல்பு"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"லத்தீன்"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"அரபிக்"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"பரிந்துரைகள்"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"அனைத்து மொழிகளும்"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"கீபோர்டு"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"வழிசெலுத்தலுக்கான ஒலியளவு"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"ரிங்டோன்"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"அறிவிப்பு"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"கார் ஸ்பீக்கர்கள்"</string>
+    <string name="media_title" msgid="7646236384411562311">"ஒலி"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"மீடியா"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"இசை மற்றும் வீடியோக்களுக்கான ஒலியளவை அமை"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"அலாரம்"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"வைஃபை அணுகல்"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"’வைஃபை கட்டுப்பாடு’ மூலம் ஆப்ஸிலிருந்து வைஃபையை ஆன் அல்லது ஆஃப் செய்யலாம், வைஃபை நெட்வொர்க்குகளை ஸ்கேன் செய்து இணைக்கலாம், நெட்வொர்க்குகளைச் சேர்க்ககலாம் அல்லது அகற்றலாம் அல்லது சாதனத்திற்குள் மட்டும் இயங்கும் ஹாட்ஸ்பாட்டைத் தொடங்கலாம்."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"மேலும்"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"ஸ்கிரீன் ஆட்டோமேஷன்"</string>
     <string name="location_settings_title" msgid="901334356682423679">"இடம்"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"இருப்பிடத்தைப் பயன்படுத்துதல்"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"நீங்கள் குறிப்பட்ட எந்த ஆப்ஸுடனும் உங்கள் காரின் இருப்பிடத்தைப் பயன்படுத்தலாம்."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"இன்ஃபோடெயின்மென்ட் ஆப்ஸ்"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"இன்ஃபோடெயின்மென்ட் ஆப்ஸ்"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"உங்கள் இருப்பிடத்தை அணுக ஆப்ஸை அனுமதியுங்கள்"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"இதை முடக்கினால், ஓட்டுநர் உதவி அம்சத்திற்குத் தேவையான ஆப்ஸைத் தவிர, மற்ற ஆப்ஸ் அனைத்துக்கும் இருப்பிட அணுகல் அகற்றப்படும்."</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"இதை முடக்கினால், இருப்பிடத் தகவல்களைச் சார்ந்துள்ள ஓட்டுநர் உதவி ஆப்ஸ் முடக்கப்படும்"</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"கொள்கை"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"உங்கள் காரின் கேமராவிற்கான அணுகலை இப்போதும் உங்கள் கார் தயாரிப்பாளர் கொண்டிருக்கக்கூடும்"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"இன்ஃபோடெயின்மென்ட் ஆப்ஸ்"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"படங்களை எடுக்கவும் வீடியோவை ரெக்கார்டு செய்யவும் இன்ஃபோடெயின்மென்ட் ஆப்ஸை அனுமதிக்கலாம்"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"அனுமதிக்கப்பட்டது"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"எப்போதும்"</string>
@@ -799,7 +823,7 @@
     <string name="lockpassword_password_too_long" msgid="1709616257350671045">"{count,plural, =1{# எழுத்தை விடக் குறைவாக இருக்க வேண்டும்}other{# எழுத்துகளை விடக் குறைவாக இருக்க வேண்டும்}}"</string>
     <string name="lockpassword_pin_too_long" msgid="8315542764465856288">"{count,plural, =1{# இலக்கத்தை விடக் குறைவாக இருக்க வேண்டும்}other{# இலக்கங்களை விடக் குறைவாக இருக்க வேண்டும்}}"</string>
     <string name="lockpassword_pin_no_sequential_digits" msgid="6511579896796310956">"இலக்கங்கள் ஏறுவரிசையில், இறங்குவரிசையில் அல்லது ஒரே இலக்கத்தைப் பயன்படுத்துவது அனுமதிக்கப்படவில்லை"</string>
-    <string name="setup_lock_settings_options_button_label" msgid="3337845811029780896">"திரைப் பூட்டு விருப்பங்கள்"</string>
+    <string name="setup_lock_settings_options_button_label" msgid="3337845811029780896">"ஸ்கிரீன் லாக் விருப்பங்கள்"</string>
     <string name="credentials_reset" msgid="873900550885788639">"அனுமதிச் சான்றுகளை அழித்தல்"</string>
     <string name="credentials_reset_summary" msgid="6067911547500459637">"அனைத்து சான்றிதழ்களையும் அகற்றும்"</string>
     <string name="credentials_reset_hint" msgid="3459271621754137661">"அனைத்து உள்ளடக்கத்தையும் அகற்ற வேண்டுமா?"</string>
@@ -981,13 +1005,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"திட்டங்களைக் காட்டு"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"உங்கள் இணையத் திட்டங்கள் காலாவதியாகிவிட்டன"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"திட்டங்களைக் காட்டு"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"முடிந்தது"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"உங்கள் வாகனம் இந்த அம்சத்தை ஆதரிக்கவில்லை"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"மூடு"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"பயன்படுத்து"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"உருவாக்கு"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"தோற்ற விகித அமைப்புகள்"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"தோற்ற விகிதத்தை நீங்கள் மாற்றும்போது ஆப்ஸ் மீண்டும் தொடங்கும். சேமிக்கப்படாத மாற்றங்களை நீங்கள் இழக்க நேரிடலாம். குறிப்பிட்ட தோற்ற விகிதங்களில் சில ஆப்ஸைப் பயன்படுத்த முடியாமல் போகலாம்."</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"தோற்ற விகிதத்தை மாற்றினால் ஆப்ஸ் மீண்டும் தொடங்கும். சேமிக்கப்படாத மாற்றங்களை இழக்க நேரிடலாம். சில ஆப்ஸில் குறிப்பிட்ட தோற்ற விகிதங்களைப் பயன்படுத்த முடியாமல் போகலாம் அல்லது அவை சரியாகச் செயல்படாமல் போகலாம்."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"ஆப்ஸ் இயல்பு"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"முழுத்திரை"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"பாதித்திரை"</string>
@@ -1002,4 +1025,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"விட்ஜெட்டை உருவாக்கி அணுகல் வழங்கவா?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"<xliff:g id="WIDGET_LABEL">%2$s</xliff:g> விட்ஜெட்டை நீங்கள் உருவாக்கிய பிறகு, திரையில் காட்டப்படும் அனைத்தையும் <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> அணுக முடியும்."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"விட்ஜெட்களை உருவாக்கவும், அவற்றின் தரவை அணுகவும் <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> ஐ எப்போதும் அனுமதி"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"அனைத்தையும் அகற்று"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"அனுமதிக்கப்பட்டது"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"அனுமதிக்கப்படவில்லை"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"ஒவ்வொரு முறையும் கேள்"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"பணிகளை நிறைவுசெய்ய உங்களுக்கு உதவ, நீங்கள் அனுமதித்துள்ள ஆப்ஸின் திரையில் உள்ளவற்றைப் பார்க்கவும் அணுகவும் <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> முடியும்."</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ஆப்ஸை உங்கள் இயல்பு டிஜிட்டல் அசிஸ்டண்ட்டாக அமைத்தால், பணிகளை நிறைவுசெய்ய உங்களுக்கு உதவ, நீங்கள் அனுமதித்துள்ள ஆப்ஸின் திரையில் உள்ளவற்றைப் பார்க்கவும் அணுகவும் அந்த ஆப்ஸால் முடியும்."</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"திரை ஆட்டோமேஷனைப் பயன்படுத்த <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ஆப்ஸை அசிஸ்டண்ட்டாக அமைத்தல்"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ஆப்ஸ் உங்கள் இயல்பு டிஜிட்டல் அசிஸ்டண்ட்டாக இருக்கும்போது இந்த அமைப்புகள் பொருந்தும்"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"இந்தத் திரையில் ஓர் ஆப்ஸை நீங்கள் அகற்றினாலும், <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> உடன் இணைக்கப்பட்டுள்ள ஆப்ஸைப் பிற வழிகளில் <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> தொடர்ந்து அணுக முடியும்."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"நீங்கள் இயல்பு டிஜிட்டல் அசிஸ்டண்ட்டாக அமைத்துள்ள ஆப்ஸால் மட்டுமே திரை ஆட்டோமேஷனைப் பயன்படுத்த முடியும்."</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"நீங்கள் அனுமதித்துள்ள ஆப்ஸ்"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"இதுவரை எந்த ஆப்ஸிலும் திரை ஆட்டோமேஷனைப் பயன்படுத்த <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ஆப்ஸை நீங்கள் அனுமதிக்கவில்லை"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"ஓர் ஆப்ஸை உங்கள் இயல்பு டிஜிட்டல் அசிஸ்டண்ட்டாக அமைத்தால், பணிகளை நிறைவுசெய்ய உங்களுக்கு உதவுவதற்கு, நீங்கள் அனுமதித்துள்ள ஆப்ஸின் திரையில் உள்ளவற்றைப் பார்க்கவும் அணுகவும் அந்த ஆப்ஸால் முடியும்."</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"ஓர் ஆப்ஸை உங்கள் இயல்பு டிஜிட்டல் அசிஸ்டண்ட்டாக அமைத்தால், பணிகளை நிறைவுசெய்ய உங்களுக்கு உதவ அந்த ஆப்ஸால் <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ஆப்ஸைப் பார்க்கவும் அணுகவும் முடியும்."</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ஆப்ஸில் திரை ஆட்டோமேஷனைப் பயன்படுத்தக்கூடிய ஆப்ஸ் எதுவும் உங்களிடம் இல்லை"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"திரை ஆட்டோமேஷனைப் பயன்படுத்தக்கூடிய ஆப்ஸ் எதுவும் உங்களிடம் இல்லை"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"எப்போதும் அனுமதியுள்ள ஆப்ஸ் எதுவுமில்லை"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{எப்போதும் அனுமதியுள்ள ஆப்ஸ்: 1}other{எப்போதும் அனுமதியுள்ள ஆப்ஸ்: #}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"இயல்பு டிஜிட்டல் அசிஸ்டண்ட்"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"பிற டிஜிட்டல் அசிஸ்டண்ட்டுகள்"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"டிஜிட்டல் அசிஸ்டண்ட்டுகள்"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"ஆப்ஸ் அகற்றப்பட்டது"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"ஒவ்வொரு முறையும் கேள்"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"பணிகளை நிறைவுசெய்ய உங்களுக்கு உதவ, திரையில் உள்ளவற்றைப் பார்க்கவும் அணுகவும் டிஜிட்டல் அசிஸ்டண்ட்டுகளை அனுமதிக்கும்"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"டிஜிட்டல் அசிஸ்டண்ட்டுகள் இல்லை"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 டிஜிட்டல் அசிஸ்டண்ட்}other{# டிஜிட்டல் அசிஸ்டண்ட்டுகள்}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"எப்போதும் அனுமதி"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"அனுமதிக்காதே"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ஆப்ஸில் திரை ஆட்டோமேஷனைப் பயன்படுத்துதல்"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ஆப்ஸைப் பார்க்கவும் அணுகவும் <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ஆப்ஸை அனுமதித்தல்"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"நீங்கள் &lt;b&gt;ஒவ்வொரு முறையும் கேள்&lt;/b&gt; அல்லது &lt;b&gt;அனுமதிக்காதே&lt;/b&gt; என்பதைத் தேர்வுசெய்தாலும், <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ஆப்ஸ் பிற வழிகளில் <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ஆப்ஸைத் தொடர்ந்து அணுகக்கூடும்."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

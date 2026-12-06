@@ -16,7 +16,7 @@
 
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
                   xmlns:settings="http://schemas.android.com/apk/res-auto"
-                  android:key="@string/pk_microphone_access"
+                  android:key="@string/psk_microphone_access"
                   android:title="@string/microphone_access_settings_title">
     <com.android.car.settings.common.LogicalPreferenceGroup>
         <com.android.car.settings.common.ColoredSwitchPreference

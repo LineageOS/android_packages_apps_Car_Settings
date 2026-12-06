@@ -62,7 +62,8 @@ public class AudioRouteSelectorController extends PreferenceController<AudioRout
 
     @Override
     protected int getDefaultAvailabilityStatus() {
-        if (Flags.newAudioRoutingUi()) {
+        if (Flags.newAudioRoutingUi() && mRouteManager != null
+                && mRouteManager.isAudioRoutingEnabled()) {
             return AVAILABLE;
         }
         return CONDITIONALLY_UNAVAILABLE;

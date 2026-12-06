@@ -27,6 +27,7 @@ import static com.android.car.settings.qc.QCUtils.getAvailabilityStatusForZoneFr
 import android.app.PendingIntent;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothClass;
+import android.bluetooth.BluetoothCsipSetCoordinator;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothProfile;
 import android.content.Context;
@@ -49,6 +50,7 @@ import com.android.car.settings.bluetooth.BluetoothUtils;
 import com.android.car.settings.common.Logger;
 import com.android.car.settings.enterprise.EnterpriseUtils;
 import com.android.settingslib.bluetooth.CachedBluetoothDevice;
+import com.android.settingslib.bluetooth.CachedBluetoothDeviceManager;
 import com.android.settingslib.bluetooth.HidProfile;
 import com.android.settingslib.bluetooth.LocalBluetoothManager;
 import com.android.settingslib.bluetooth.LocalBluetoothProfile;
@@ -56,6 +58,7 @@ import com.android.settingslib.bluetooth.LocalBluetoothProfile;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -100,7 +103,8 @@ public class PairedBluetoothDevices extends SettingsQCItem {
 
         QCList.Builder listBuilder = new QCList.Builder();
 
-        if (!BluetoothAdapter.getDefaultAdapter().isEnabled()) {
+        BluetoothAdapter adapter = BluetoothUtils.getAdapter(getContext());
+        if (adapter == null || !adapter.isEnabled()) {
             listBuilder.addRow(new QCRow.Builder()
                     .setIcon(Icon.createWithResource(getContext(),
                             R.drawable.ic_settings_bluetooth_disabled))
@@ -109,16 +113,27 @@ public class PairedBluetoothDevices extends SettingsQCItem {
             return listBuilder.build();
         }
 
-        Collection<CachedBluetoothDevice> cachedDevices =
-                mBluetoothManager.getCachedDeviceManager().getCachedDevicesCopy();
+        CachedBluetoothDeviceManager cachedDeviceManager =
+                mBluetoothManager.getCachedDeviceManager();
+        Collection<CachedBluetoothDevice> cachedDevices = cachedDeviceManager != null
+                ? cachedDeviceManager.getCachedDevicesCopy() : List.of();
 
         //TODO(b/198339129): Use BluetoothDeviceFilter.BONDED_DEVICE_FILTER
         Set<BluetoothDevice> bondedDevices = mBluetoothManager.getBluetoothAdapter()
                 .getBondedDevices();
 
         List<CachedBluetoothDevice> filteredDevices = new ArrayList<>();
+        Set<Integer> seenGroupIds = new HashSet<>();
         for (CachedBluetoothDevice cachedDevice : cachedDevices) {
-            if (bondedDevices != null && bondedDevices.contains(cachedDevice.getDevice())) {
+            boolean isBonded = bondedDevices != null
+                    && bondedDevices.contains(cachedDevice.getDevice());
+            boolean isSubDevice = cachedDeviceManager != null
+                    && cachedDeviceManager.isSubDevice(cachedDevice.getDevice());
+            int groupId = cachedDevice.getGroupId();
+            boolean isDuplicateGroup = groupId != BluetoothCsipSetCoordinator.GROUP_ID_INVALID
+                    && !seenGroupIds.add(groupId);
+
+            if (isBonded && !isSubDevice && !isDuplicateGroup) {
                 filteredDevices.add(cachedDevice);
             }
         }
@@ -182,28 +197,19 @@ public class PairedBluetoothDevices extends SettingsQCItem {
         boolean newState = intent.getBooleanExtra(QC_ACTION_TOGGLE_STATE, true);
         if (BLUETOOTH_BUTTON.equals(buttonType)) {
             if (newState) {
-                LocalBluetoothProfile phoneProfile = getProfile(device,
-                        BluetoothProfile.HEADSET_CLIENT);
-                LocalBluetoothProfile mediaProfile = getProfile(device, BluetoothProfile.A2DP_SINK);
-                // If trying to connect and both phone and media are disabled, connecting will
-                // always fail. In this case force both profiles on.
-                if (phoneProfile != null && mediaProfile != null
-                        && !phoneProfile.isEnabled(device.getDevice())
-                        && !mediaProfile.isEnabled(device.getDevice())) {
-                    phoneProfile.setEnabled(device.getDevice(), true);
-                    mediaProfile.setEnabled(device.getDevice(), true);
-                }
-                device.connect();
+                BluetoothUtils.connectDevice(device);
             } else if (device.isConnected()) {
                 device.disconnect();
             }
         } else if (PHONE_BUTTON.equals(buttonType)) {
-            LocalBluetoothProfile profile = getProfile(device, BluetoothProfile.HEADSET_CLIENT);
+            LocalBluetoothProfile profile = BluetoothUtils.getProfile(device,
+                    BluetoothProfile.HEADSET_CLIENT);
             if (profile != null) {
                 profile.setEnabled(device.getDevice(), newState);
             }
         } else if (MEDIA_BUTTON.equals(buttonType)) {
-            LocalBluetoothProfile profile = getProfile(device, BluetoothProfile.A2DP_SINK);
+            LocalBluetoothProfile profile = BluetoothUtils.getProfile(device,
+                    BluetoothProfile.A2DP_SINK);
             if (profile != null) {
                 profile.setEnabled(device.getDevice(), newState);
             }
@@ -311,18 +317,9 @@ public class PairedBluetoothDevices extends SettingsQCItem {
                 .build();
     }
 
-    private LocalBluetoothProfile getProfile(CachedBluetoothDevice device, int profileId) {
-        for (LocalBluetoothProfile profile : device.getProfiles()) {
-            if (profile.getProfileId() == profileId) {
-                return profile;
-            }
-        }
-        return null;
-    }
-
     private BluetoothProfileToggleState getBluetoothProfileToggleState(CachedBluetoothDevice device,
             int profileId) {
-        LocalBluetoothProfile profile = getProfile(device, profileId);
+        LocalBluetoothProfile profile = BluetoothUtils.getProfile(device, profileId);
         if (!device.isConnected() || profile == null) {
             return new BluetoothProfileToggleState(false, false, false, false);
         }

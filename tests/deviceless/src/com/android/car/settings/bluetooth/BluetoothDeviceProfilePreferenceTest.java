@@ -26,14 +26,15 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothManager;
 import android.content.Context;
 
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.runner.AndroidJUnit4;
 
 import com.android.car.settings.R;
+import com.android.car.settings.testutils.ShadowBluetoothAdapter;
 import com.android.settingslib.bluetooth.CachedBluetoothDevice;
 import com.android.settingslib.bluetooth.LocalBluetoothProfile;
 import com.android.settingslib.bluetooth.PanProfile;
@@ -60,7 +61,12 @@ public class BluetoothDeviceProfilePreferenceTest {
     public void setUp() {
         MockitoAnnotations.initMocks(this);
         mContext = InstrumentationRegistry.getInstrumentation().getContext();
-        mDevice = BluetoothAdapter.getDefaultAdapter().getRemoteDevice("00:11:22:33:AA:BB");
+
+        ShadowBluetoothAdapter.enableBluetoothAdapter(
+                mContext.getSystemService(BluetoothManager.class));
+
+        mDevice = mContext.getSystemService(
+                BluetoothManager.class).getAdapter().getRemoteDevice("00:11:22:33:AA:BB");
         when(mCachedDevice.getDevice()).thenReturn(mDevice);
         when(mProfile.toString()).thenReturn("key");
         when(mProfile.getNameResource(mDevice)).thenReturn(R.string.bt_profile_name);

@@ -95,7 +95,7 @@ public final class DataUsageUtils {
         SubscriptionInfo subscriptionInfo = subscriptionManager.getDefaultDataSubscriptionInfo();
         if (subscriptionInfo == null) {
             List<SubscriptionInfo> list = subscriptionManager.getAllSubscriptionInfoList();
-            if (list.size() == 0) {
+            if (list.isEmpty()) {
                 return SubscriptionManager.INVALID_SUBSCRIPTION_ID;
             }
             subscriptionInfo = list.get(0);

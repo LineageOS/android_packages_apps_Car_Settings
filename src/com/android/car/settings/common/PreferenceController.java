@@ -238,7 +238,7 @@ public abstract class PreferenceController<V extends Preference> implements
     /**
      * Returns the key for the preference managed by this controller set at construction.
      */
-    protected final String getPreferenceKey() {
+    public final String getPreferenceKey() {
         return mPreferenceKey;
     }
 
@@ -333,6 +333,16 @@ public abstract class PreferenceController<V extends Preference> implements
     private boolean isAvailable() {
         int availabilityStatus = getAvailabilityStatus();
         return availabilityStatus == AVAILABLE || availabilityStatus == AVAILABLE_FOR_VIEWING;
+    }
+
+    /** Returns whether the preference is available for reading and writing. */
+    public boolean isReadWrite() {
+        return getAvailabilityStatus() == AVAILABLE;
+    }
+
+    /** Returns whether the preference is only available for reading. */
+    public boolean isReadOnly() {
+        return getAvailabilityStatus() == AVAILABLE_FOR_VIEWING;
     }
 
     // Controller lifecycle ========================================================================

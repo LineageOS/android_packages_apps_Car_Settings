@@ -18,19 +18,21 @@ package com.android.car.settings.common;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import static org.junit.Assert.assertNotNull;
-
 import android.content.Intent;
 
 import androidx.test.rule.ActivityTestRule;
 
 import com.android.car.settings.testutils.DualPaneTestActivity;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 
 import org.junit.Rule;
 import org.junit.Test;
 
 import java.util.concurrent.atomic.AtomicReference;
 
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.NOT_MIGRATED,
+        details = "Unable to resolve DualPaneTestActivity")
 public class DualPaneSettingsFragmentTest extends SettingsFragmentTestCase<DualPaneTestActivity> {
 
     @Rule
@@ -51,8 +53,8 @@ public class DualPaneSettingsFragmentTest extends SettingsFragmentTestCase<DualP
             mFragment.launchFragment(otherFragment.get());
         });
         Intent intent = mActivity.getStartActivityListener().getLastValue();
-        assertNotNull(intent);
-        assertNotNull(intent.getComponent());
+        assertThat(intent).isNotNull();
+        assertThat(intent.getComponent()).isNotNull();
         assertThat(intent.getComponent().getClassName()).isEqualTo(
                 SubSettingsActivity.class.getName());
     }

@@ -37,6 +37,7 @@ public final class FailedPasswordWipeCurrentUserPreferenceControllerTest
 
     @Before
     public void setUp() throws Exception {
+        mockHasDeviceAdminFeature();
         mController = new FailedPasswordWipeCurrentUserPreferenceController(mSpiedContext,
                 mPreferenceKey, mFragmentController, mUxRestrictions,
                 mEnterprisePrivacyFeatureProvider);

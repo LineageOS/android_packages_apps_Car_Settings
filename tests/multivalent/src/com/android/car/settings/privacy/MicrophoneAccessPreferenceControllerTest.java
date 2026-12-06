@@ -22,17 +22,15 @@ import static org.mockito.Mockito.withSettings;
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
 import android.hardware.SensorPrivacyManager;
-import android.platform.test.flag.junit.SetFlagsRule;
-
 import androidx.lifecycle.LifecycleOwner;
 import androidx.preference.Preference;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
-import com.android.car.settings.Flags;
 import com.android.car.settings.common.FragmentController;
 import com.android.car.settings.common.PreferenceController;
 import com.android.car.settings.common.PreferenceControllerTestUtil;
+import com.android.car.settings.testutils.SkipOnRobolectric;
 import com.android.car.settings.testutils.TestLifecycleOwner;
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
 
@@ -46,6 +44,9 @@ import org.mockito.MockitoAnnotations;
 import org.mockito.MockitoSession;
 
 @RunWith(AndroidJUnit4.class)
+@SkipOnRobolectric(
+        reason = SkipOnRobolectric.Reason.MOCK_INCOMPATIBILITY,
+        details = "MockitoSession was not concluded with 'finishMocking()'")
 public class MicrophoneAccessPreferenceControllerTest {
     private LifecycleOwner mLifecycleOwner;
     private Context mContext = ApplicationProvider.getApplicationContext();
@@ -58,13 +59,9 @@ public class MicrophoneAccessPreferenceControllerTest {
     @Mock
     private SensorPrivacyManager mMockSensorPrivacyManager;
 
-    @Rule
-    public final SetFlagsRule mSetFlagsRule = new SetFlagsRule();
-
     @Before
     public void setUp() {
         MockitoAnnotations.initMocks(this);
-        mSetFlagsRule.enableFlags(Flags.FLAG_MICROPHONE_PRIVACY_UPDATES);
         mLifecycleOwner = new TestLifecycleOwner();
         mSession = ExtendedMockito.mockitoSession()
                 .mockStatic(SensorPrivacyManager.class, withSettings().lenient())

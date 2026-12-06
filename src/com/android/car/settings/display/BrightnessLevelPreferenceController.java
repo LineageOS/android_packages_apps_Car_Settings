@@ -18,9 +18,9 @@ package com.android.car.settings.display;
 
 import static android.os.UserManager.DISALLOW_CONFIG_BRIGHTNESS;
 
-import static com.android.car.settings.enterprise.ActionDisabledByAdminDialogFragment.DISABLED_BY_ADMIN_CONFIRM_DIALOG_TAG;
 import static com.android.car.settings.enterprise.EnterpriseUtils.hasUserRestrictionByDpm;
 import static com.android.car.settings.enterprise.EnterpriseUtils.hasUserRestrictionByUm;
+import static com.android.car.settings.enterprise.ActionDisabledByAdminDialogFragment.DISABLED_BY_ADMIN_CONFIRM_DIALOG_TAG;
 import static com.android.settingslib.display.BrightnessUtils.GAMMA_SPACE_MAX;
 import static com.android.settingslib.display.BrightnessUtils.convertGammaToLinear;
 import static com.android.settingslib.display.BrightnessUtils.convertLinearToGamma;
@@ -80,7 +80,7 @@ public class BrightnessLevelPreferenceController extends PreferenceController<Se
         mMinimumBacklight = powerManager.getMinimumScreenBrightnessSetting();
         UserManager userManager = context.getSystemService(UserManager.class);
         mIsVisibleBackgroundUsersSupported =
-                userManager != null && userManager.isVisibleBackgroundUsersSupported();
+                userManager != null && userManager.isVisibleBackgroundFullUsersSupported();
         if (mIsVisibleBackgroundUsersSupported) {
             mDisplayManager = context.getSystemService(DisplayManager.class);
         }
@@ -128,20 +128,18 @@ public class BrightnessLevelPreferenceController extends PreferenceController<Se
     @Override
     protected boolean handlePreferenceChanged(SeekBarPreference preference, Object newValue) {
         int gamma = (Integer) newValue;
-        int linear = convertGammaToLinear(gamma, mMinimumBacklight, mMaximumBacklight);
-        saveScreenBrightnessLinearValue(linear);
+        saveScreenBrightnessGammaValue(gamma);
         return true;
     }
 
+    private void saveScreenBrightnessGammaValue(int gamma) {
+        int linear = convertGammaToLinear(gamma, mMinimumBacklight, mMaximumBacklight);
+        saveScreenBrightnessLinearValue(linear);
+    }
+
     private int getSeekbarValue() {
-        int gamma = GAMMA_SPACE_MAX;
-        try {
-            int linear = getScreenBrightnessLinearValue();
-            gamma = convertLinearToGamma(linear, mMinimumBacklight, mMaximumBacklight);
-        } catch (Settings.SettingNotFoundException e) {
-            LOG.w("Can't find setting for SCREEN_BRIGHTNESS.");
-        }
-        return gamma;
+        int linear = getScreenBrightnessLinearValue();
+        return convertLinearToGamma(linear, mMinimumBacklight, mMaximumBacklight);
     }
 
     @Override
@@ -161,22 +159,31 @@ public class BrightnessLevelPreferenceController extends PreferenceController<Se
     }
 
     @VisibleForTesting
-    int getScreenBrightnessLinearValue() throws Settings.SettingNotFoundException {
+    int getScreenBrightnessLinearValue() {
         if (mIsVisibleBackgroundUsersSupported && mDisplayManager != null) {
-            float linearFloat = mDisplayManager.getBrightness(getMyOccupantZoneDisplayId());
-            return BrightnessSynchronizer.brightnessFloatToInt(linearFloat);
+            int displayId = getMyOccupantZoneDisplayId();
+            float linearFloat = mDisplayManager.getBrightness(displayId);
+            int linear = BrightnessSynchronizer.brightnessFloatToInt(linearFloat);
+            LOG.d("getScreenBrightnessLinearValue displayId: " + displayId + " linear: " + linear);
+            return linear;
         }
 
-        return Settings.System.getIntForUser(getContext().getContentResolver(),
-                Settings.System.SCREEN_BRIGHTNESS, UserHandle.myUserId());
+        try {
+            return Settings.System.getIntForUser(getContext().getContentResolver(),
+                    Settings.System.SCREEN_BRIGHTNESS, UserHandle.myUserId());
+        } catch (Settings.SettingNotFoundException e) {
+            LOG.w("Can't find setting for SCREEN_BRIGHTNESS.");
+            return mMaximumBacklight;
+        }
     }
 
     @VisibleForTesting
     void saveScreenBrightnessLinearValue(int linear) {
         if (mIsVisibleBackgroundUsersSupported) {
             if (mDisplayManager != null) {
+                int displayId = getMyOccupantZoneDisplayId();
                 float linearFloat = BrightnessSynchronizer.brightnessIntToFloat(linear);
-                mDisplayManager.setBrightness(getMyOccupantZoneDisplayId(), linearFloat);
+                mDisplayManager.setBrightness(displayId, linearFloat);
             }
         } else {
             Settings.System.putIntForUser(getContext().getContentResolver(),
@@ -185,7 +192,13 @@ public class BrightnessLevelPreferenceController extends PreferenceController<Se
     }
 
     private int getMyOccupantZoneDisplayId() {
-        return ((CarSettingsApplication) getContext().getApplicationContext())
+        int displayId = ((CarSettingsApplication) getContext().getApplicationContext())
                 .getMyOccupantZoneDisplayId();
+        int contextDisplayId = getContext().getDisplayId();
+        LOG.d("getMyOccupantZoneDisplayId: occupantZoneDisplayId=" + displayId
+                + ", contextDisplayId=" + contextDisplayId);
+        return displayId;
     }
+
+
 }

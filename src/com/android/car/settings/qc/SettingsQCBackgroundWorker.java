@@ -198,7 +198,7 @@ public abstract class SettingsQCBackgroundWorker<E extends SettingsQCItem> imple
             Uri uri = worker.getUri();
             Context context = worker.getContext();
             mLastUpdateTimeLookup.put(uri, SystemClock.uptimeMillis());
-            if (UserManager.isVisibleBackgroundUsersEnabled()
+            if (UserManager.isVisibleBackgroundFullUsersEnabled()
                     && UserManager.get(context).isUserVisible()) {
                 context.getContentResolver().notifyChange(uri, /* observer= */ null,
                         NOTIFY_NO_DELAY);

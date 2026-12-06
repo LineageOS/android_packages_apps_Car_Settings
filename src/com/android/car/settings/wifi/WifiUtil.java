@@ -40,6 +40,7 @@ import android.net.wifi.WifiConfiguration;
 import android.net.wifi.WifiManager;
 import android.os.Handler;
 import android.os.SimpleClock;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.widget.Toast;
@@ -80,7 +81,7 @@ public class WifiUtil {
     private static final Clock ELAPSED_REALTIME_CLOCK = new SimpleClock(ZoneOffset.UTC) {
         @Override
         public long millis() {
-            return android.os.SystemClock.elapsedRealtime();
+            return SystemClock.elapsedRealtime();
         }
     };
 
@@ -488,13 +489,13 @@ public class WifiUtil {
         return new StringBuilder("WIFI:")
                 .append("S:")
                 .append(escapeSpecialCharacters(ssid))
-                .append(";")
+                .append(';')
                 .append("T:")
                 .append(TextUtils.isEmpty(securityString) ? empty : securityString)
-                .append(";")
+                .append(';')
                 .append("P:")
                 .append(TextUtils.isEmpty(password) ? empty : escapeSpecialCharacters(password))
-                .append(";")
+                .append(';')
                 .append("H:")
                 .append(hiddenSsid)
                 .append(";;")

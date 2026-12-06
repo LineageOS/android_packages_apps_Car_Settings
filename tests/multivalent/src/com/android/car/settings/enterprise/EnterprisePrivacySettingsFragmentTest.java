@@ -15,8 +15,6 @@
  */
 package com.android.car.settings.enterprise;
 
-import static android.car.test.mocks.AndroidMockitoHelper.syncCallOnMainThread;
-
 import static com.google.common.truth.Truth.assertWithMessage;
 
 import static org.mockito.Mockito.never;
@@ -39,7 +37,7 @@ public final class EnterprisePrivacySettingsFragmentTest extends BaseEnterpriseT
 
     @Before
     public void setFragment() throws Exception {
-        mFragment = syncCallOnMainThread(() -> new EnterprisePrivacySettingsFragment());
+        mFragment = new EnterprisePrivacySettingsFragment();
     }
 
     @Test

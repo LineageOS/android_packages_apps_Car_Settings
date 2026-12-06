@@ -72,7 +72,6 @@ public class BluetoothPairingController implements OnCheckedChangeListener,
         mBluetoothManager = BluetoothUtils.getLocalBtManager(context);
         mDevice = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
 
-        String message = "";
         if (mBluetoothManager == null) {
             throw new IllegalStateException("Could not obtain LocalBluetoothManager");
         } else if (mDevice == null) {
@@ -370,7 +369,7 @@ public class BluetoothPairingController implements OnCheckedChangeListener,
                 break;
 
             case BluetoothDevice.PAIRING_VARIANT_PASSKEY:
-                int pass = Integer.parseInt(passkey);
+                Integer.parseInt(passkey);
                 break;
 
             case BluetoothDevice.PAIRING_VARIANT_PASSKEY_CONFIRMATION:

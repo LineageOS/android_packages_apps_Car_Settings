@@ -194,6 +194,7 @@
     <string name="bluetooth_disconnect_all_profiles" msgid="2017519733701757244">"Автомобіль від’єднається від пристрою <xliff:g id="DEVICE_NAME">%1$s</xliff:g>."</string>
     <string name="bluetooth_vehicle_mac_address" msgid="7069234636525805937">"Адреса Bluetooth автомобіля: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
     <string name="bluetooth_device_mac_address" msgid="3949829271575045069">"Адреса Bluetooth пристрою: <xliff:g id="ADDRESS">%1$s</xliff:g>"</string>
+    <string name="bluetooth_device_address_purpose" msgid="4380633641752944936">"MAC-адреса пристрою з Bluetooth."</string>
     <string name="bluetooth_name" msgid="2609869978821094114">"Назва автомобіля"</string>
     <string name="bluetooth_rename_vehicle" msgid="5769424875066563154">"Перейменувати цей автомобіль"</string>
     <string name="bluetooth_rename_device" msgid="8406868875363878712">"Перейменувати пристрій"</string>
@@ -223,12 +224,20 @@
     <string name="share_audio_switch_title" msgid="8798673733841544186">"Поділитись аудіо"</string>
     <string name="share_audio_switch_summary" msgid="5123598607194828495">"Слухачам потрібно мати власні навушники LE Audio"</string>
     <string name="share_audio_test_sound_title" msgid="7570329148373530884">"Перевірте звук"</string>
-    <string name="share_audio_test_sound_summary" msgid="7071332264787908147">"Усі, хто слухає, зможуть чути його"</string>
+    <string name="share_audio_test_sound_summary" msgid="7071332264787908147">"Усі підключені користувачі почують тестовий звук"</string>
     <string name="audio_sharing_active_media_devices" msgid="3845107517790253262">"Активні носії"</string>
     <string name="audio_stream_settings_category_title" msgid="4274632745953092854">"Налаштування аудіопотоку"</string>
     <string name="audio_streaming_title" msgid="174897810502966132">"QR-код аудіопотоку"</string>
     <string name="scan_qr_code_to_connect" msgid="734470733189688139">"Сканувати QR-код, щоб підключитися"</string>
-    <string name="audio_stream_qr_code_description" msgid="7809312868707708527">"Щоб слухати аудіопотік, інші користувачі можуть підключити сумісні навушники до свого пристрою Android, а тоді відсканувати цей QR-код."</string>
+    <string name="audio_stream_qr_code_description" msgid="615794267400842630">"Щоб слухати аудіопотік \"<xliff:g id="AUDIO_STREAM_NAME">%1$s</xliff:g>\", інші люди можуть підключити сумісні навушники до свого пристрою Android, а тоді відсканувати цей QR-код."</string>
+    <string name="audio_stream_qr_code_password" msgid="516224312806379929">"Пароль: %1$s"</string>
+    <string name="audio_sharing_stream_name_title" msgid="4169477248508492980">"Назва"</string>
+    <string name="audio_sharing_stream_name_hint" msgid="690172643799178384">"Введіть назву потокового аудіо"</string>
+    <string name="audio_sharing_stream_password_title" msgid="469165463012231211">"Пароль"</string>
+    <string name="audio_sharing_stream_password_hint" msgid="3889264617838016046">"Введіть пароль"</string>
+    <string name="audio_sharing_stream_compatibility_title" msgid="2440293114413061277">"Покращення сумісності"</string>
+    <string name="audio_sharing_stream_compatibility_description" msgid="1461408320742116347">"Допомагає деяким пристроям (наприклад, слуховим апаратам) підключатися, знижуючи якість звуку"</string>
+    <string name="audio_sharing_stream_compatibility_disabled_description" msgid="6514108634773868875">"Щоб змінити налаштування, вимкніть надсилання аудіо"</string>
     <string name="bluetooth_notif_ticker" msgid="7192577740198156792">"Запит Bluetooth на створення пари"</string>
     <string name="bluetooth_device_context_pair_connect" msgid="3138105800372470422">"Створити пару та підключитися"</string>
     <string name="bluetooth_pairing_key_msg" msgid="5066825929751599037">"Код підключення Bluetooth"</string>
@@ -246,8 +255,18 @@
     <string name="bluetooth_bonded_bluetooth_toggle_content_description" msgid="6800772154405846597">"Bluetooth"</string>
     <string name="bluetooth_bonded_phone_toggle_content_description" msgid="8152794643249938377">"Телефон"</string>
     <string name="bluetooth_bonded_media_toggle_content_description" msgid="7803420585378155404">"Медіа"</string>
+    <string name="bluetooth_profile_phone_calls" msgid="4960127322149537263">"Телефонні дзвінки"</string>
+    <string name="bluetooth_profile_media_audio" msgid="127525344339823637">"Звук медіафайлів"</string>
+    <string name="bluetooth_profile_internet_access" msgid="6054744179093443812">"Доступ до Інтернету"</string>
+    <string name="bluetooth_profile_phone_calls_content_description" msgid="527166448486305510">"Перемикач профілю для телефонних дзвінків"</string>
+    <string name="bluetooth_profile_media_audio_content_description" msgid="2491161896905878845">"Перемикач профілю для звуку медіафайлів"</string>
+    <string name="bluetooth_profile_internet_access_content_description" msgid="7535141248169658440">"Перемикач профілю для доступу до Інтернету"</string>
     <string name="language_settings" msgid="2079258598337245546">"Мови"</string>
     <string name="languages_and_input_settings" msgid="3672322610529408248">"Мови й введення"</string>
+    <string name="regional_numbering_format_title" msgid="3061584872654291093">"Формат нумерації"</string>
+    <string name="numbering_format_default" msgid="9119974072877475096">"За умовчанням"</string>
+    <string name="numbering_format_latn" msgid="4853021713831806613">"Римські цифри"</string>
+    <string name="numbering_format_arab" msgid="2652017037282453208">"Арабські цифри"</string>
     <string name="language_picker_list_suggested_header" msgid="7593893806003415948">"Пропоновані"</string>
     <string name="language_picker_list_all_header" msgid="1577387973934368428">"Усі мови"</string>
     <string name="keyboard_settings" msgid="1959697870618278081">"Клавіатура"</string>
@@ -263,6 +282,8 @@
     <string name="navi_volume_title" msgid="946292066759195165">"Гучність навігації"</string>
     <string name="incoming_call_volume_title" msgid="6972117872424656876">"Сигнал дзвінка"</string>
     <string name="notification_volume_title" msgid="6749411263197157876">"Сповіщення"</string>
+    <string name="media_car_speakers" msgid="1517452468212444049">"Автомобільні динаміки"</string>
+    <string name="media_title" msgid="7646236384411562311">"Звук"</string>
     <string name="media_volume_title" msgid="6697416686272606865">"Медіа"</string>
     <string name="media_volume_summary" msgid="2961762827637127239">"Налаштувати гучність для музики та відео"</string>
     <string name="alarm_volume_title" msgid="840384014895796587">"Будильник"</string>
@@ -459,10 +480,12 @@
     <string name="wifi_control_title" msgid="5660436566907731929">"Керування Wi-Fi"</string>
     <string name="wifi_control_description" msgid="6021926850423169261">"Додаток із дозволом на керування Wi-Fi може вмикати й вимикати Wi-Fi, шукати, додавати й вилучати мережі, підключатися до них, а також запускати локальну точку доступу."</string>
     <string name="more_special_access_title" msgid="166115485446645971">"Більше"</string>
+    <string name="computer_control_automation_page_title" msgid="7130855045651812548">"Автоматичні дії"</string>
     <string name="location_settings_title" msgid="901334356682423679">"Геодані"</string>
     <string name="location_toggle_title" msgid="836779750812064601">"Використовувати геодані"</string>
     <string name="location_toggle_summary" msgid="5651728747635881194">"Усі вказані вами додатки матимуть доступ до геоданих автомобіля."</string>
     <string name="location_infotainment_apps_toggle_title" msgid="2083924249183557387">"Інформаційно-розважальні додатки"</string>
+    <string name="location_infotainment_apps_list_title" msgid="3557395033616546634">"Інформаційно-розважальні додатки"</string>
     <string name="location_infotainment_apps_toggle_summary" msgid="6657657826985915806">"Дозволити додаткам доступ до ваших геоданих"</string>
     <string name="location_toggle_off_warning" msgid="5959449346865136081">"Якщо вимкнути цю опцію, доступ до геоданих буде скасовано для всіх додатків, крім потрібних для допомоги водію"</string>
     <string name="adas_location_toggle_off_warning" msgid="2269555998731648820">"Якщо вимкнути цю опцію, додатки для допомоги водію, які використовують геодані, буде вимкнено"</string>
@@ -709,6 +732,7 @@
     <string name="required_apps_privacy_policy_button_text" msgid="960364076891996263">"Політика"</string>
     <string name="camera_access_disclaimer_summary" msgid="442467418242962647">"Виробник вашого автомобіля може й надалі мати доступ до його камери"</string>
     <string name="camera_infotainment_apps_toggle_title" msgid="6628966732265022536">"Інформаційно-розважальні додатки"</string>
+    <string name="preference_group_empty_title" msgid="426642537734198792"></string>
     <string name="camera_infotainment_apps_toggle_summary" msgid="2422476957183039039">"Дозволити додаткам інформаційно-розважальної системи робити фото й записувати відео"</string>
     <string name="permission_grant_allowed" msgid="4844649705788049638">"Дозволено"</string>
     <string name="permission_grant_always" msgid="8851460274973784076">"Завжди"</string>
@@ -993,13 +1017,12 @@
     <string name="data_subscription_explore_options" msgid="4089747156447849054">"Переглянути плани"</string>
     <string name="connectivity_inactive_prompt" msgid="2325831357510029165">"Строк дії ваших тарифних планів Інтернету закінчився"</string>
     <string name="connectivity_inactive_action_text" msgid="1200295991890069311">"Переглянути плани"</string>
-    <string name="audio_route_dialog_neutral_button_text" msgid="3303313405283478327">"Готово"</string>
     <string name="unsupported_intents_toast_text" msgid="3112314947877145848">"Ваш автомобіль не підтримує цю функцію"</string>
     <string name="dialog_close_button_text" msgid="5969322308259876044">"Закрити"</string>
     <string name="dialog_apply_button_text" msgid="1103069196934735553">"Застосувати"</string>
     <string name="dialog_create_button_text" msgid="706194032067632007">"Створити"</string>
     <string name="aspect_ratio_dialog_title" msgid="5037908726234453003">"Налаштування формату"</string>
-    <string name="aspect_ratio_dialog_message" msgid="4199444972791605946">"Якщо змінити формат, додаток перезапуститься. Ви можете втратити незбережені зміни. Деякі додатки неможливо оптимізувати під певні формати."</string>
+    <string name="aspect_ratio_dialog_message" msgid="569400952148572178">"Якщо змінити формат, додаток перезапуститься. Ви можете втратити незбережені зміни. Деякі додатки неможливо оптимізувати під певні формати, або вони їх не підтримують."</string>
     <string name="aspect_ratio_dialog_app_default_text" msgid="5086218873843168173">"Формат додатка за умовчанням"</string>
     <string name="aspect_ratio_dialog_full_screen_text" msgid="888165107964490897">"На весь екран"</string>
     <string name="aspect_ratio_dialog_half_screen_text" msgid="3832684591279367444">"На половину екрана"</string>
@@ -1014,4 +1037,40 @@
     <string name="allow_bind_app_widget_activity_allow_bind_title" msgid="4395478700621003438">"Створити віджет і дозволити доступ?"</string>
     <string name="allow_bind_app_widget_activity_allow_bind" msgid="9186583202360968858">"Після створення віджета <xliff:g id="WIDGET_LABEL">%2$s</xliff:g> додаток <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> матиме доступ до всього контенту, що відображається."</string>
     <string name="allow_bind_app_widget_activity_always_allow_bind" msgid="5068031593959518141">"Завжди дозволяти додатку <xliff:g id="WIDGET_HOST_NAME">%1$s</xliff:g> створювати віджети й отримувати доступ до їх даних"</string>
+    <string name="computer_control_remove_all_title" msgid="8303346502150930660">"Вилучити всі"</string>
+    <string name="computer_control_consent_allowed" msgid="2053184146189844511">"Дозволено"</string>
+    <string name="computer_control_consent_not_allowed" msgid="6474026190955912231">"Заборонено"</string>
+    <string name="computer_control_consent_ask" msgid="4214031993592918017">"Запитувати щоразу"</string>
+    <string name="computer_control_automation_sub_heading" msgid="1496475325372528017">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> може переглядати контент на екрані в інших дозволених додатках і взаємодіяти з ним, щоб допомагати вам виконувати завдання."</string>
+    <string name="computer_control_automation_sub_heading_non_default_assistant" msgid="6611560567978459002">"Якщо ви вибрали додаток <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> як цифровий помічник за умовчанням, він зможе переглядати контент на екрані в інших дозволених додатках і взаємодіяти з ним, щоб допомагати вам виконувати завдання."</string>
+    <string name="computer_control_automation_banner_to_change_assistant_title" msgid="4344746961113682328">"Щоб використовувати автоматичні дії, зробіть <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> помічником"</string>
+    <string name="computer_control_automation_banner_to_change_assistant_text" msgid="6019289646976893590">"Ці налаштування застосовуватимуться, коли <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> буде вибрано як цифровий помічник за умовчанням"</string>
+    <string name="computer_control_automation_footer_summary" msgid="1416205670449919195">"Якщо ви вилучите додаток на цьому екрані, <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> усе одно зможе взаємодіяти з додатками, підключеними до <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>, іншим чином."</string>
+    <string name="computer_control_automation_footer_requirement" msgid="6271946204445034085">"Автоматичні дії може використовувати лише додаток, який ви вибрали як цифровий помічник за умовчанням."</string>
+    <string name="computer_control_automation_automatable_app_list_header" msgid="4873538421888867675">"Дозволені додатки"</string>
+    <string name="computer_control_automation_target_list_of_agent_empty_title" msgid="2413465406800458965">"Ви ще не дозволили додатку <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> використовувати автоматичні дії з іншими додатками"</string>
+    <string name="computer_control_automation_agent_list_header" msgid="409059218299632737">"Якщо ви вибрали додаток як цифровий помічник за умовчанням, він зможе переглядати контент на екрані в інших дозволених додатках і взаємодіяти з ним, щоб допомагати вам виконувати завдання."</string>
+    <string name="computer_control_automation_target_list_header" msgid="4171345482869450143">"Якщо ви вибрали додаток як цифровий помічник за умовчанням, він зможе переглядати контент у додатку <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> і взаємодіяти з ним, щоб допомагати вам виконувати завдання."</string>
+    <string name="computer_control_automation_agent_list_of_target_empty_title" msgid="743822122421718250">"У вас немає додатків, які можуть використовувати автоматичні дії, пов’язані з додатком <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_agent_list_empty_title" msgid="6419704483943783246">"У вас немає додатків, які можуть використовувати автоматичні дії"</string>
+    <string name="computer_control_automation_no_apps_allowed" msgid="5449471846978733222">"Немає завжди дозволених додатків"</string>
+    <string name="computer_control_automation_apps_allowed" msgid="585159353747754693">"{count,plural, =1{1 завжди дозволений додаток}one{# завжди дозволений додаток}few{# завжди дозволені додатки}many{# завжди дозволених додатків}other{# завжди дозволеного додатка}}"</string>
+    <string name="computer_control_automation_default_digital_assistant" msgid="290797177507606040">"Цифровий помічник за умовчанням"</string>
+    <string name="computer_control_automation_other_digital_assistants" msgid="5839919982821062083">"Інші цифрові помічники"</string>
+    <string name="computer_control_automation_digital_assistants" msgid="6926509175573270238">"Цифрові помічники"</string>
+    <string name="computer_control_automation_automatable_all_apps_removed" msgid="5826452436464035533">"Додатки вилучено"</string>
+    <string name="computer_control_automation_ask_every_time" msgid="2074616686912853742">"Запитувати щоразу"</string>
+    <string name="computer_control_automation_page_summary" msgid="8914159675674902662">"Дозвольте цифровим помічникам переглядати контент на екрані й взаємодіяти з ним, щоб допомагати вам виконувати завдання"</string>
+    <string name="computer_control_automation_no_agents_allowed" msgid="4541366115108698240">"Немає цифрових помічників"</string>
+    <string name="computer_control_automation_agents_allowed" msgid="2801151039110578395">"{count,plural, =1{1 цифровий помічник}one{# цифровий помічник}few{# цифрові помічники}many{# цифрових помічників}other{# цифрового помічника}}"</string>
+    <string name="computer_control_automation_always_allow" msgid="6251764262920421454">"Завжди дозволяти"</string>
+    <string name="computer_control_automation_dont_allow" msgid="3652454793145750794">"Не дозволяти"</string>
+    <string name="computer_control_automation_target_app_sub_heading" msgid="4934843620768081710">"Використання автоматичних дій у додатку <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="computer_control_automation_target_app_content_heading" msgid="3869155015892998730">"Дозвольте додатку <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> переглядати контент на екрані в додатку <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> і взаємодіяти з ним"</string>
+    <string name="computer_control_automation_target_app_footer_summary" msgid="4431526713371939044">"Навіть якщо ви виберете &lt;b&gt;Запитувати щоразу&lt;/b&gt; або &lt;b&gt;Не дозволяти&lt;/b&gt;, додаток <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> усе одно зможе взаємодіяти з додатком <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> іншим чином."</string>
+    <string name="pk_computer_control_consent_details_header" msgid="8041230266768177532">"computer_control_consent_details_header"</string>
+    <string name="pk_computer_control_consent_details_category" msgid="9009433034540048526">"computer_control_consent_details_category"</string>
+    <string name="pk_computer_control_consent_details_footer" msgid="2069338530858541228">"computer_control_consent_details_footer"</string>
+    <string name="psk_computer_control_consent_details" msgid="8684663914411302016">"psk_computer_control_consent_details"</string>
+    <string name="pk_computer_control_special_access_agent_list" msgid="483870995396430934">"computer_control_special_access_agent_list"</string>
 </resources>

@@ -524,6 +524,16 @@ public class AudioRouteItem {
         return mAudioDeviceType == TYPE_BLE_HEADSET || mAudioDeviceType == TYPE_BLUETOOTH_A2DP;
     }
 
+    /**
+     * Checks if the given {@link CachedBluetoothDevice} or any of its member devices is connected
+     * via LE Audio.
+     */
+    public static boolean isConnectedLeAudio(@Nullable CachedBluetoothDevice bluetoothDevice) {
+        return bluetoothDevice != null
+                && (bluetoothDevice.isConnectedLeAudioDevice()
+                        || bluetoothDevice.hasConnectedLeAudioMemberDevice());
+    }
+
     /** Redacts the given address if it's a valid Bluetooth address. */
     public static String redact(String address) {
         if (address == null || address.isEmpty()) {
@@ -583,7 +593,7 @@ public class AudioRouteItem {
         }
 
         private int getBluetoothAudioType(CachedBluetoothDevice bluetoothDevice) {
-            if (bluetoothDevice.isConnectedLeAudioDevice()) {
+            if (isConnectedLeAudio(bluetoothDevice)) {
                 return TYPE_BLE_HEADSET;
             } else if (bluetoothDevice.isConnectedA2dpDevice()) {
                 return TYPE_BLUETOOTH_A2DP;

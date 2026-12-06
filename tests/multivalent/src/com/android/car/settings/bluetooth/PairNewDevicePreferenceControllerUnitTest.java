@@ -45,6 +45,7 @@ import androidx.lifecycle.LifecycleOwner;
 import androidx.preference.SwitchPreference;
 import androidx.test.annotation.UiThreadTest;
 import androidx.test.core.app.ApplicationProvider;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.android.car.settings.R;
 import com.android.car.settings.common.ColoredSwitchPreference;
@@ -56,18 +57,20 @@ import com.android.car.settings.testutils.TestLifecycleOwner;
 
 import org.junit.Before;
 import org.junit.Test;
+import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import java.util.Collections;
 
+@RunWith(AndroidJUnit4.class)
 public final class PairNewDevicePreferenceControllerUnitTest {
     private static final String TEST_RESTRICTION =
             android.os.UserManager.DISALLOW_CONFIG_BLUETOOTH;
 
     private LifecycleOwner mLifecycleOwner;
-    private Context mContext = spy(ApplicationProvider.getApplicationContext());
+    private Context mContext;
     private SwitchPreference mSwitchPreference;
     private PairNewDevicePreferenceController mPreferenceController;
     private CarUxRestrictions mCarUxRestrictions;
@@ -86,9 +89,12 @@ public final class PairNewDevicePreferenceControllerUnitTest {
 
     @Before
     public void setUp() {
-        mLifecycleOwner = new TestLifecycleOwner();
+        mContext = spy(ApplicationProvider.getApplicationContext());
         MockitoAnnotations.initMocks(this);
+        when(mContext.getPackageManager()).thenReturn(mMockPm);
+        when(mMockPm.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH)).thenReturn(true);
         when(mContext.getSystemService(UserManager.class)).thenReturn(mUserManager);
+        mLifecycleOwner = new TestLifecycleOwner();
 
         mCarUxRestrictions = new CarUxRestrictions.Builder(/* reqOpt= */ true,
                 CarUxRestrictions.UX_RESTRICTIONS_BASELINE, /* timestamp= */ 0).build();

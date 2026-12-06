@@ -33,6 +33,7 @@ import com.android.car.qc.QCItem;
 import com.android.car.qc.QCList;
 import com.android.car.qc.QCRow;
 import com.android.car.settings.R;
+import com.android.car.settings.bluetooth.BluetoothUtils;
 import com.android.car.settings.enterprise.EnterpriseUtils;
 
 /**
@@ -87,11 +88,14 @@ public class BluetoothSwitch extends SettingsQCItem {
 
     @Override
     void onNotifyChange(Intent intent) {
-        boolean newState = intent.getBooleanExtra(QC_ACTION_TOGGLE_STATE, !isBluetoothOn());
-        if (newState) {
-            BluetoothAdapter.getDefaultAdapter().enable();
-        } else {
-            BluetoothAdapter.getDefaultAdapter().disable();
+        BluetoothAdapter adapter = BluetoothUtils.getAdapter(getContext());
+        if (adapter != null) {
+            boolean newState = intent.getBooleanExtra(QC_ACTION_TOGGLE_STATE, !isBluetoothOn());
+            if (newState) {
+                adapter.enable();
+            } else {
+                adapter.disable();
+            }
         }
     }
 
@@ -101,7 +105,10 @@ public class BluetoothSwitch extends SettingsQCItem {
     }
 
     private boolean isBluetoothOn() {
-        BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+        BluetoothAdapter adapter = BluetoothUtils.getAdapter(getContext());
+        if (adapter == null) {
+            return false;
+        }
         return adapter.getState() == BluetoothAdapter.STATE_ON
                 || adapter.getState() == BluetoothAdapter.STATE_TURNING_ON;
     }

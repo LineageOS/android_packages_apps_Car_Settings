@@ -20,30 +20,37 @@ import static android.content.pm.PackageManager.FEATURE_TELEPHONY_DATA;
 
 import android.car.drivingstate.CarUxRestrictions;
 import android.content.Context;
-import android.database.ContentObserver;
-import android.net.Uri;
-import android.os.Handler;
-import android.os.Looper;
 import android.os.PersistableBundle;
-import android.provider.Settings;
 import android.telephony.CarrierConfigManager;
 import android.telephony.SubscriptionManager;
-import android.telephony.TelephonyManager;
 
 import androidx.preference.TwoStatePreference;
 
 import com.android.car.settings.R;
 import com.android.car.settings.common.ConfirmationDialogFragment;
 import com.android.car.settings.common.FragmentController;
+import com.android.car.settings.common.Logger;
+import com.android.car.settings.network.mobiledata.DataRoamingStore;
+import com.android.car.settings.preferenceservice.PreferenceScreenRegistry;
+import com.android.car.settings.preferenceservice.preference.ExportedPreference;
+import com.android.settingslib.datastore.KeyValueStore;
+import com.android.settingslib.datastore.KeyedObserver;
 
 /** Business logic for toggling the roaming state. */
 // TODO: This preference should be available but unsearchable if subscription id is invalid.
 public class RoamingPreferenceController extends
-        NetworkBasePreferenceController<TwoStatePreference> implements
+        ExportedNetworkBasePreferenceController<Boolean, TwoStatePreference> implements
         MobileNetworkUpdateManager.MobileNetworkUpdateListener {
 
+    private static final Logger LOG = new Logger(RoamingPreferenceController.class);
+
     private final CarrierConfigManager mCarrierConfigManager;
-    private final RoamingStateChangeObserver mRoamingStateChangeObserver;
+    private final ExportedPreference mPreference;
+
+    private final KeyedObserver<String> mObserver = (key, reason) -> {
+        LOG.d("onKeyChanged key=" + key);
+        refreshUi();
+    };
 
     private final ConfirmationDialogFragment.ConfirmListener mConfirmListener =
             arguments -> setRoamingEnabled(true);
@@ -52,8 +59,21 @@ public class RoamingPreferenceController extends
             FragmentController fragmentController, CarUxRestrictions uxRestrictions) {
         super(context, preferenceKey, fragmentController, uxRestrictions);
         mCarrierConfigManager = context.getSystemService(CarrierConfigManager.class);
-        mRoamingStateChangeObserver = new RoamingStateChangeObserver(
-                new Handler(Looper.getMainLooper()), this::refreshUi);
+        mPreference = createExportedPreference();
+        if (mPreference == null) {
+            throw new IllegalStateException("Preference with key '" + preferenceKey
+                    + "' is not registered in PreferenceScreenRegistry.");
+        }
+    }
+
+    @Override
+    public void setFields(int subId) {
+        super.setFields(subId);
+
+        KeyValueStore storage = getPreferenceStorage();
+        if (storage instanceof DataRoamingStore) {
+            ((DataRoamingStore) storage).setSubId(subId);
+        }
     }
 
     @Override
@@ -63,7 +83,8 @@ public class RoamingPreferenceController extends
 
     @Override
     protected void onStartInternal() {
-        mRoamingStateChangeObserver.register(getContext(), getSubId());
+        getPreferenceStorage().addObserver(
+                DataRoamingStore.KEY, mObserver, getContext().getMainExecutor());
 
         ConfirmationDialogFragment.resetListeners(
                 (ConfirmationDialogFragment) getFragmentController().findDialogByTag(
@@ -75,15 +96,14 @@ public class RoamingPreferenceController extends
 
     @Override
     protected void onStopInternal() {
-        mRoamingStateChangeObserver.unregister(getContext());
+        getPreferenceStorage().removeObserver(DataRoamingStore.KEY, mObserver);
     }
 
     @Override
     protected void updateState(TwoStatePreference preference) {
         if (getContext().getPackageManager().hasSystemFeature(FEATURE_TELEPHONY_DATA)) {
             preference.setEnabled(getSubId() != SubscriptionManager.INVALID_SUBSCRIPTION_ID);
-            preference.setChecked(getTelephonyManager() != null
-                    ? getTelephonyManager().isDataRoamingEnabled() : false);
+            preference.setChecked(Boolean.TRUE.equals(getPreferenceValue()));
             return;
         }
         preference.setEnabled(false);
@@ -110,12 +130,12 @@ public class RoamingPreferenceController extends
     }
 
     private void setRoamingEnabled(boolean enabled) {
-        getTelephonyManager().setDataRoamingEnabled(enabled);
+        setPreferenceValue(enabled);
         refreshUi();
     }
 
     private boolean isDialogNeeded() {
-        boolean isRoamingEnabled = getTelephonyManager().isDataRoamingEnabled();
+        boolean isRoamingEnabled = Boolean.TRUE.equals(getPreferenceValue());
         PersistableBundle carrierConfig = mCarrierConfigManager.getConfigForSubId(getSubId());
 
         // Need dialog if we need to turn on roaming and the roaming charge indication is allowed.
@@ -135,35 +155,27 @@ public class RoamingPreferenceController extends
                 .build();
     }
 
-    /** Observer that listens to data roaming change. */
-    private static class RoamingStateChangeObserver extends ContentObserver {
+    @Override
+    public Boolean getPreferenceValue() {
+        return Boolean.TRUE.equals(
+                getPreferenceStorage().getValue(DataRoamingStore.KEY, Boolean.class));
+    }
 
-        private Runnable mChangeListener;
+    @Override
+    public boolean setPreferenceValue(Boolean value) {
+        getPreferenceStorage().setValue(DataRoamingStore.KEY, Boolean.class, value);
+        return true;
+    }
 
-        RoamingStateChangeObserver(Handler handler, Runnable changeListener) {
-            super(handler);
-            mChangeListener = changeListener;
-        }
+    protected KeyValueStore getPreferenceStorage() {
+        return mPreference.getStorage();
+    }
 
-        @Override
-        public void onChange(boolean selfChange) {
-            super.onChange(selfChange);
-            mChangeListener.run();
-        }
-
-        /** Register this observer to listen for updates to {@link Settings.Global#DATA_ROAMING}. */
-        public void register(Context context, int subId) {
-            Uri uri = Settings.Global.getUriFor(Settings.Global.DATA_ROAMING);
-            if (TelephonyManager.from(context).getSimCount() != 1) {
-                uri = Settings.Global.getUriFor(Settings.Global.DATA_ROAMING + subId);
-            }
-            context.getContentResolver().registerContentObserver(uri,
-                    /* notifyForDescendants= */ false, /* observer= */ this);
-        }
-
-        /** Unregister this observer. */
-        public void unregister(Context context) {
-            context.getContentResolver().unregisterContentObserver(/* observer= */ this);
-        }
+    /**
+     * Creates and returns the {@link ExportedPreference} associated with this controller.
+     */
+    public ExportedPreference createExportedPreference() {
+        return PreferenceScreenRegistry.getInstance(getContext())
+                .getExportedPreference(getPreferenceKey());
     }
 }
